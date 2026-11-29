@@ -40,8 +40,8 @@ export const DOCS_PAGES: (Page & { path: string; markdown: string })[] =
       const { path, title, description } = entry;
       const previous = ORDER[index - 1] ?? null;
       const next = ORDER[index + 1] ?? null;
-      const html = await renderPage(await readPage(entry.file, "html"));
-      const source = await readPage(entry.file, "markdown");
+      const source = await readPage(entry.file);
+      const html = await renderPage(source);
       return {
         path,
         title: `Backtick.js · ${title}`,

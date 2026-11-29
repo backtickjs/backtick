@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { diffLines, structuredPatch } from "diff";
+import { diffLines } from "diff";
 import MarkdownIt from "markdown-it";
 import GithubSlugger from "github-slugger";
 import anchor from "markdown-it-anchor";
@@ -17,12 +17,8 @@ const CONTENT: Record<string, string> = JSON.parse(
   await readFile(new URL("content.json", import.meta.url), "utf8"),
 );
 
-// A page's Markdown with every example written out: for the site, or as
-// agents read it.
-export async function readPage(
-  file: string,
-  as: "html" | "markdown",
-): Promise<string> {
+// A page's Markdown with every example written out.
+export async function readPage(file: string): Promise<string> {
   const source = contentOf(file);
   const includes = await Promise.all(
     [...source.matchAll(INCLUDE)].map(
@@ -34,9 +30,7 @@ export async function readPage(
           return `\`\`\`${lang} title="${title}"${folded}\n${code}\n\`\`\``;
         }
         const previous = (await readExample(before)).trimEnd();
-        return as === "html"
-          ? `\`\`\`${lang} title="${title}" added="${addedLines(previous, code)}"${folded}\n${code}\n\`\`\``
-          : `\`\`\`diff title="${title}"${folded}\n${unifiedDiff(previous, code)}\n\`\`\``;
+        return `\`\`\`${lang} title="${title}" added="${addedLines(previous, code)}"${folded}\n${code}\n\`\`\``;
       },
     ),
   );
@@ -77,19 +71,6 @@ function addedLines(before: string, after: string): string {
     line += count;
   }
   return ranges.join(",");
-}
-
-// The hunks of `after` against `before`, as a unified diff without its file
-// header: what changed, with three lines around it.
-function unifiedDiff(before: string, after: string): string {
-  return structuredPatch("", "", before + "\n", after + "\n", "", "", {
-    context: 3,
-  })
-    .hunks.map(
-      (hunk) =>
-        `@@ -${hunk.oldStart},${hunk.oldLines} +${hunk.newStart},${hunk.newLines} @@\n${hunk.lines.join("\n")}`,
-    )
-    .join("\n");
 }
 
 // The line numbers an `added="…"` names.

@@ -11,15 +11,11 @@ export function urlOf(path: string): string {
   return ORIGIN + path;
 }
 
-// Where a page's Markdown is served: `/docs/tutorial/` at `/docs/tutorial.md`.
-export function markdownPathOf(path: string): string {
-  return `${path.slice(0, -1)}.md`;
-}
-
 // A page: where it lives, ending in a slash, what
 // draws it, and what search results and link previews show for it. A page
 // with no path has no address of its own, as the one answering for addresses
-// that don't exist. A page with Markdown is also served as that, for agents.
+// that don't exist. A page with Markdown carries it in its document, for
+// agents that read the HTML without running its script.
 export type Page = {
   path: string | null;
   Page: Client<() => JSX.Element>;

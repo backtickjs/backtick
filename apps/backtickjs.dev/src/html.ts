@@ -1,6 +1,6 @@
 import { bundler } from "@backtickjs/bundler";
 import { readFile } from "node:fs/promises";
-import { markdownPathOf, ORIGIN, type Page, urlOf } from "./pages.js";
+import { ORIGIN, type Page, urlOf } from "./pages.js";
 
 // In development, a map into the host files in each bundle, for devtools.
 const sourcemap = process.env.NODE_ENV === "production" ? undefined : "inline";
@@ -9,7 +9,8 @@ const sourcemap = process.env.NODE_ENV === "production" ? undefined : "inline";
 const STYLE = await readFile(new URL("style.css", import.meta.url), "utf8");
 
 // A page's document: its component, drawn into it by Solid, and what search
-// results and link previews show for it. A page with Markdown links to it.
+// results and link previews show for it. A page with Markdown carries it in a
+// script the browser doesn't run.
 export async function toHtml({
   path,
   Page,
@@ -41,13 +42,6 @@ export async function toHtml({
         ? `<meta name="robots" content="noindex">`
         : `<link rel="canonical" href="${urlOf(path)}">`
     }
-    ${
-      markdown === undefined || path === null
-        ? ""
-        : `<link rel="alternate" type="text/markdown" href="${markdownPathOf(path)}">`
-    }
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Backtick">
     <meta property="og:title" content="${title}">
@@ -79,6 +73,11 @@ export async function toHtml({
   </head>
   <body>
     <div id="app"></div>
+    ${
+      markdown === undefined
+        ? ""
+        : `<script type="text/markdown" id="markdown">${markdown.replace(/<\/script/gi, "<\\/script")}</script>`
+    }
     <script type="text/plain" id="bundle">${code}</script>
     <script type="module">
       import { createRuntime } from "@backtickjs/core";

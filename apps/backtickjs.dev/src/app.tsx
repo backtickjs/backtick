@@ -1,7 +1,6 @@
 import { Hono } from "hono";
 import { toHtml } from "./html.js";
-import { LLMS_FULL_TXT, LLMS_TXT } from "./llms.js";
-import { markdownPathOf, NOT_FOUND, urlOf } from "./pages.js";
+import { NOT_FOUND, urlOf } from "./pages.js";
 import { DOCS_PAGES } from "./pages/Docs.js";
 import { Home } from "./pages/Home.js";
 
@@ -29,11 +28,9 @@ app.get("/", async (context) =>
   ),
 );
 
-// The docs, in the sidebar's order (see pages/Docs.tsx), each also as its
-// Markdown, for agents.
+// The docs, in the sidebar's order (see pages/Docs.tsx).
 for (const page of DOCS_PAGES) {
   app.get(page.path, async (context) => context.html(await toHtml(page)));
-  app.get(markdownPathOf(page.path), (context) => context.text(page.markdown));
 }
 
 // Pages the docs had before the Quick start replaced them, still linked from
@@ -58,9 +55,6 @@ app.get("/react-summit-talk", (context) =>
     302,
   ),
 );
-
-app.get("/llms.txt", (context) => context.text(LLMS_TXT));
-app.get("/llms-full.txt", (context) => context.text(LLMS_FULL_TXT));
 
 // What search engines read: every page, and none of the redirects.
 app.get("/sitemap.xml", (context) => {
