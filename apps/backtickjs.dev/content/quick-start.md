@@ -1,6 +1,6 @@
 ## 1. Install
 
-Start from a new Expo app, or use your own:
+Start from a new Expo app, or use your own (Node 22.15 or later):
 
 ```sh
 npx create-expo-app my-app
@@ -12,9 +12,10 @@ npm install @backtickjs/jsx-react    # Compiles their JSX for React
 npm install @backtickjs/expo         # Compiles them for Expo
 npm install hono @hono/node-server   # Your web server; any will do
 npm install -D @backtickjs/tsc       # tsc that also checks ClientScripts
+npm install -D @types/node           # Node types for your server
 ```
 
-Add these to `package.json`:
+Merge these into `package.json`:
 
 ```jsonc
 "scripts": {
@@ -40,14 +41,14 @@ import { reloadExpo } from "@backtickjs/expo/server";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 
-// For your app, add an attribute. Use these only inside cs`…`:
+// Packages from your app: mark them, and use them only inside cs`…`:
 import { Text } from "react-native" with { backtick: "client" };
 import { SafeAreaView } from "react-native-safe-area-context" with { backtick: "client" };
 
 // A server component: it runs on your server for each request.
 function Home() {
   const time = new Date().toLocaleTimeString();
-  // A splice $ marks a server value crossing into the ClientScript cs`…`.
+  // In cs`…`, $ splices in server values: data like $time, or client imports like $Text.
   return cs`(
     <$SafeAreaView>
       <$Text>Hello, world! It's {$time}.</$Text>
@@ -80,7 +81,7 @@ Give your server its own `tsconfig.json`:
 }
 ```
 
-Leave it out of your app's `tsconfig.json`:
+Exclude it from your app's `tsconfig.json`, next to `"include"`:
 
 ```json
 "exclude": ["server"]
@@ -138,9 +139,9 @@ export async function fetchScreen(path: string): Promise<ReactElement> {
 }
 ```
 
-## 4. Draw it
+## 4. Draw the screen
 
-Draw it in your own `Suspense`:
+Replace your home screen:
 
 ```tsx title="src/app/index.tsx"
 import { Suspense, useState } from "react";
@@ -159,6 +160,6 @@ Start your app in another terminal:
 npm start
 ```
 
-It shows "Hello, world!" and the time on your server. Edit `server/index.tsx` and save: it reloads.
+It shows "Hello, world!" and your server's time. Edit `server/index.tsx` and save: it reloads.
 
 Run `npm run typecheck:server` to check your server and its ClientScripts, or get [Backtick.js for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode) to check them as you type.
