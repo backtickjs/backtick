@@ -70,7 +70,7 @@ try {
 
 ### What crosses into a script
 
-Spliced values are written into the bundle as data, never as code. What can't cross, `build` rejects before anything reaches the client; [Errors](https://backtickjs.dev/docs/errors/#from-the-bundler) has each message and its fix.
+Spliced values are written into the bundle as data, never as code. What can't cross, `build` rejects before anything reaches the client.
 
 ### What a bundle is
 
@@ -104,8 +104,7 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
 
 - [`@backtickjs/core`](https://github.com/backtickjs/backtick/tree/main/packages/core): the `cs` tag, and `createRuntime`, which runs bundles in the app
 - [`@backtickjs/jsx-react`](https://github.com/backtickjs/backtick/tree/main/packages/jsx-react), [`@backtickjs/jsx-solid`](https://github.com/backtickjs/backtick/tree/main/packages/jsx-solid): each framework's JSX
-- [How it works](https://backtickjs.dev/docs/how-it-works/)
-- [Errors](https://backtickjs.dev/docs/errors/)
+- [Quick start](https://backtickjs.dev/docs/)
 
 ## License
 

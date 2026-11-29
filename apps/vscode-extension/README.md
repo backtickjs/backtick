@@ -23,5 +23,5 @@ Use Workspace Version**.
 
 ## Learn more
 
-- [How it works](https://backtickjs.dev/docs/how-it-works/)
+- [Quick start](https://backtickjs.dev/docs/)
 - [GitHub](https://github.com/backtickjs/backtick)

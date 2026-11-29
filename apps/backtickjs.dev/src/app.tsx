@@ -33,22 +33,6 @@ for (const page of DOCS_PAGES) {
   app.get(page.path, async (context) => context.html(await toHtml(page)));
 }
 
-// Pages the docs had before the Quick start replaced them, still linked from
-// READMEs and elsewhere.
-app.get("/docs/tutorial/", (context) => context.redirect("/docs/", 301));
-app.get("/docs/thinking-in-backtick/", (context) =>
-  context.redirect("/docs/", 301),
-);
-app.get("/docs/react-native-and-packages/", (context) =>
-  context.redirect("/docs/", 301),
-);
-app.get("/docs/testing/", (context) => context.redirect("/docs/", 301));
-app.get("/docs/errors/", (context) => context.redirect("/docs/", 301));
-app.get("/docs/how-it-works/", (context) => context.redirect("/docs/", 301));
-app.get("/docs/scripts-in-depth/", (context) =>
-  context.redirect("/docs/", 301),
-);
-
 app.get("/react-summit-talk", (context) =>
   context.redirect(
     "https://gitnation.com/contents/vibe-code-react-native-apps-from-your-phone-no-computer-needed",
@@ -56,11 +40,11 @@ app.get("/react-summit-talk", (context) =>
   ),
 );
 
-// What search engines read: every page, and none of the redirects.
+// What search engines read: every page.
 app.get("/sitemap.xml", (context) => {
-  const urls = ["/", ...DOCS_PAGES.map((page) => page.path)].map(
-    (path) => `  <url><loc>${urlOf(path)}</loc></url>`,
-  );
+  const urls = app.routes
+    .filter(({ method, path }) => method === "GET" && path.endsWith("/"))
+    .map(({ path }) => `  <url><loc>${urlOf(path)}</loc></url>`);
   return context.body(
     `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
