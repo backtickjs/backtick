@@ -6,9 +6,7 @@
   "scripts": {
     "format": "prettier --write src content",
     "format:check": "prettier --check src content",
-    "typecheck": "backtick-tsc --noEmit && backtick-tsc -p content/examples --noEmit && backtick-tsc -p content/examples/tsconfig.app.json --noEmit",
-    "test": "cd content/examples && node --no-warnings --import ./test/setup.ts --import @backtickjs/node-plugin --test 'test/**/*.test.tsx'",
-    "test:update": "cd content/examples && UPDATE=1 node --no-warnings --import ./test/setup.ts --import @backtickjs/node-plugin --test 'test/**/*.test.tsx'",
+    "typecheck": "backtick-tsc --noEmit",
     "build": "rm -rf dist && tspc -p tsconfig.build.json --noCheck && node dist/css.js && node dist/content.js",
     "start": "nodemon --watch src --watch content --ext ts,tsx,json,css,md --exec \"pnpm build && node dist/dev.js\"",
     "clean": "rm -rf node_modules dist"
@@ -16,7 +14,6 @@
   "dependencies": {
     "@backtickjs/bundler": "0.9.0",
     "@backtickjs/core": "0.9.0",
-    "@backtickjs/expo": "0.9.0",
     "@backtickjs/jsx-solid": "0.9.0",
     "@backtickjs/vscode-extension": "0.9.0",
     "@shikijs/colorized-brackets": "^4.5.0",
@@ -33,29 +30,14 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@backtickjs/jsx-react": "0.9.0",
-    "@backtickjs/node-plugin": "0.9.0",
     "@backtickjs/prettier-plugin": "0.9.0",
     "@backtickjs/tsc": "0.9.0",
     "@backtickjs/tspatch-plugin": "0.9.0",
     "@hono/node-server": "^2.1.4",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.7",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^25.9.1",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.7",
-    "expo-constants": "~57.0.20",
-    "expo-haptics": "~57.0.3",
-    "expo-linear-gradient": "~57.0.2",
-    "global-jsdom": "^30.0.0",
-    "jsdom": "^30.0.1",
     "nodemon": "^3.1.14",
     "prettier": "^3.6.2",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.3",
-    "react-native-web": "0.21.3",
     "ts-patch": "4.0.1"
   },
   "backtick": {

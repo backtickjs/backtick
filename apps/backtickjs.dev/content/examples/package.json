@@ -1,9 +1,0 @@
-{
-  "private": true,
-  "type": "module",
-  "backtick": {
-    "plugins": [
-      "@backtickjs/jsx-react/plugin"
-    ]
-  }
-}

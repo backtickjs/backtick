@@ -1,102 +1,164 @@
+## 1. Install
+
+Start from a new Expo app, or use your own:
+
 ```sh
-npx create-backtick-app@latest
+npx create-expo-app my-app
+cd my-app
+npm install @backtickjs/core         # Defines and runs ClientScripts
+npm install @backtickjs/bundler      # Bundles ClientScripts into one JS file per request
+npm install @backtickjs/node-plugin  # Compiles ClientScripts in Node
+npm install @backtickjs/jsx-react    # Compiles their JSX for React
+npm install @backtickjs/expo         # Compiles them for Expo
+npm install hono @hono/node-server   # Your web server; any will do
+npm install -D @backtickjs/tsc       # tsc that also checks ClientScripts
 ```
 
-It asks for a name, then creates an Expo app with a Backtick server beside
-it, on Node, and installs its packages. Give the name on the command line,
-`npx create-backtick-app@latest my-app`, and it asks nothing. It needs Node 22
-(22.15 or later) or 24 (24.3 or later), not 23. For a web page instead, pass
-`--template react` or `--template solid-js`; for a server on Bun,
-`--runtime bun`.
+Add these to `package.json`:
 
-## Open it on your phone
-
-1. Install Expo Go on your phone, from the App Store or Google Play.
-2. Connect your phone to the same Wi-Fi network as your computer.
-3. Start your project:
-
-   ```sh
-   cd my-app
-   npm start
-   ```
-
-   It starts your Backtick server and Expo together, and shows a QR code.
-
-4. Scan the QR code: with the Camera app on iPhone, or with Expo Go on
-   Android.
-
-No phone at hand? `npm run ios` opens the app in the iOS Simulator,
-`npm run android` in an Android emulator, and `npm run web` in a browser.
-
-The app shows a welcome screen. It isn't in the app: your server sent it.
-
-## Change the screen
-
-The screen is `server/Home.tsx`. Replace it with this, and save:
-
-```tsx file=quick-start/server/Home.tsx
-
+```jsonc
+"scripts": {
+  // ...
+  "postinstall": "backtick-installed-packages > installed-packages.json",
+  "dev:server": "node --watch --import @backtickjs/node-plugin server/index.tsx",
+  "typecheck:server": "backtick-tsc -p server --noEmit"
+},
+"backtick": {
+  "plugins": ["@backtickjs/jsx-react/plugin", "@backtickjs/expo/plugin"]
+}
 ```
 
-Your server restarts, and the app reloads: it shows the new screen, without
-rebuilding. Tap the counter, then reload the app, by pressing `r` in the
-terminal running it: the time changes, because the server ran `Home` again.
+Then run `npm install` again to write `installed-packages.json`.
 
-What you just wrote:
+## 2. Write a server
 
-- **`Home` is a server component.** It runs on your server, for every
-  request. Read from a database here, call an API, use any npm package: none of
-  it reaches the phone.
-- **`` cs`…` `` is a client script.** The code inside the backticks runs on the
-  phone. Here, it's the screen's JSX.
-- **`$time` is a splice.** It's a value from your server, written into the
-  screen as data. TypeScript checks it on both sides.
-- **`Counter` is a client component.** It's a script that takes props, used as
-  `<$Counter />`. Its state lives on the phone.
-- **`$View` and `$useState` are React Native and React,** with the same names
-  and types: `View` imported from `react-native` with
-  `with { backtick: "client" }`, and `useState` from `react`, the same way.
+```tsx title="server/index.tsx"
+// Server and client code share this file. Import as usual for your server:
+import { cs } from "@backtickjs/core";
+import { createRender } from "@backtickjs/bundler";
+import { reloadExpo } from "@backtickjs/expo/server";
+import { serve } from "@hono/node-server";
+import { Hono } from "hono";
 
-## What's in your project
+// For your app, add an attribute. Use these only inside cs`…`:
+import { Text } from "react-native" with { backtick: "client" };
+import { SafeAreaView } from "react-native-safe-area-context" with { backtick: "client" };
 
-```text
-my-app/
-├── app.json                  Expo's config
-├── client/
-│   ├── App.tsx               The app: fetches each screen from your server and draws it
-│   └── backtick.ts           What screens may import from the app, and its versions
-├── server/
-│   ├── index.tsx             Your server: its routes
-│   ├── Home.tsx              The screen you just changed
-│   ├── Home.test.tsx         A test that draws the welcome screen, run by npm test
-│   ├── HelloWave.tsx         The welcome screen's waving hand, safe to delete
-│   ├── test/                 What the test draws the screen with
-│   └── tsconfig.json         TypeScript for your server
-├── scripts/                  What npm start runs, and npm run reset-project
-├── installed-packages.json   Your packages' versions, written by npm install
-└── package.json
+// A server component: it runs on your server for each request.
+function Home() {
+  const time = new Date().toLocaleTimeString();
+  // A splice $ marks a server value crossing into the ClientScript cs`…`.
+  return cs`(
+    <$SafeAreaView>
+      <$Text>Hello, world! It's {$time}.</$Text>
+    </$SafeAreaView>
+  )`;
+}
+
+const render = createRender({ onBundlerError: console.error });
+const app = new Hono();
+app.get("/", (c) => render(c.req.raw, <Home />));
+serve({ fetch: app.fetch, port: 3000 }, () => reloadExpo());
 ```
 
-Everything in `server/` reaches users without an app release: deploy your
-server, and users get the change the next time they open the screen.
+Give your server its own `tsconfig.json`:
 
-`npm run typecheck` checks the app and your server, the code inside every
-`` cs`…` `` included. `npm test` draws the welcome screen and checks what it
-shows, so it fails now that you've changed the screen; the tutorial writes a
-test for yours. Tests run on Node, even when your server runs on Bun. `npm run reset-project` replaces `server/Home.tsx` with a
-blank screen, rewrites the test to match, and deletes `HelloWave.tsx`, when
-you're ready to start your own.
+```json title="server/tsconfig.json"
+{
+  "compilerOptions": {
+    "verbatimModuleSyntax": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "esnext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "@backtickjs/jsx-react"
+  }
+}
+```
 
-## A web page instead
+Leave it out of your app's `tsconfig.json`:
 
-With `--template react` or `--template solid-js`, `npm start` runs your server
-on http://localhost:3000, which serves the page: open it in a browser, and
-refresh after you save. The project has no `client/`: `server/html.ts` writes
-the page, which loads React or Solid from a CDN. It has no tests yet.
+```json
+"exclude": ["server"]
+```
 
-## Next steps
+Start it:
 
-- **[Tutorial](/docs/tutorial/):** build a coffee-ordering screen, step by step,
-  in the project you just created.
-- **[Thinking in Backtick](/docs/thinking-in-backtick/):** what runs where, and
-  what crosses between your server and the phone.
+```sh
+npm run dev:server
+```
+
+## 3. Connect your app
+
+List the packages a screen may use:
+
+```ts title="src/backtick.ts"
+import { createRuntime } from "@backtickjs/core";
+import * as React from "react";
+import * as JSXRuntime from "react/jsx-runtime";
+import * as ReactNative from "react-native";
+import * as SafeArea from "react-native-safe-area-context";
+import installedPackages from "../installed-packages.json";
+
+export const backtick = createRuntime({
+  moduleMap: {
+    react: React,
+    "react/jsx-runtime": JSXRuntime,
+    "react-native": ReactNative,
+    "react-native-safe-area-context": SafeArea,
+  },
+  installedPackages,
+});
+```
+
+Add a helper that fetches and runs a screen:
+
+```ts title="src/fetch-screen.ts"
+import Constants from "expo-constants";
+import type { ReactElement } from "react";
+import { backtick } from "./backtick";
+
+const devHost = Constants.expoConfig?.hostUri?.split(":")[0];
+
+const origin = devHost
+  ? `http://${devHost}:3000` // development: your computer
+  : "https://api.yourapp.com"; // production: your server
+
+export async function fetchScreen(path: string): Promise<ReactElement> {
+  const url = new URL(path, origin);
+  if (url.origin !== origin) {
+    throw new Error(`Invalid origin: ${url.origin}`);
+  }
+  const response = await backtick.fetch<ReactElement>(url);
+  return backtick.exec(await response.text());
+}
+```
+
+## 4. Draw it
+
+Draw it in your own `Suspense`:
+
+```tsx title="src/app/index.tsx"
+import { Suspense, useState } from "react";
+import { ActivityIndicator } from "react-native";
+import { fetchScreen } from "../fetch-screen";
+
+export default function Home() {
+  const [screen] = useState(() => fetchScreen("/"));
+  return <Suspense fallback={<ActivityIndicator />}>{screen}</Suspense>;
+}
+```
+
+Start your app in another terminal:
+
+```sh
+npm start
+```
+
+It shows "Hello, world!" and the time on your server. Edit `server/index.tsx` and save: it reloads.
+
+Run `npm run typecheck:server` to check your server and its ClientScripts, or get [Backtick.js for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode) to check them as you type.

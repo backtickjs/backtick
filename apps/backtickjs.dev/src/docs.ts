@@ -10,7 +10,6 @@ import { INCLUDE } from "./includes.js";
 // answer as a plain record of client values, and an interface does not.
 export type DocsLink = { title: string; path: string };
 export type DocsSection = { name: string; pages: DocsLink[] };
-export type Heading = { id: string; text: string };
 
 // The docs' Markdown and the example files it names, as the build gathers
 // them (content.ts): each file's text, by its path from content/.
@@ -119,23 +118,14 @@ const LANGS = {
 
 const markdown = new MarkdownIt();
 
-// Markdown as the page's HTML, and its second-level headings, which "On this
-// page" lists.
-export async function renderPage(
-  source: string,
-): Promise<{ html: string; headings: Heading[] }> {
-  const headings: Heading[] = [];
+// Markdown as the page's HTML.
+export async function renderPage(source: string): Promise<string> {
   // Ids as GitHub makes them, `splicesast` for `SplicesAs<T>`, rather than
   // percent-encoded.
   const slugger = new GithubSlugger();
   const md = new MarkdownIt().use(anchor, {
     level: [2, 3],
     slugify: (title) => slugger.slug(title),
-    callback: (token, { slug, title }) => {
-      if (token.tag === "h2") {
-        headings.push({ id: slug, text: title });
-      }
-    },
   });
   const tokens = md.parse(source, {});
 
@@ -147,7 +137,7 @@ export async function renderPage(
     }
   }
   md.renderer.rules.fence = (tokens, index) => fences.get(tokens[index])!;
-  return { html: md.renderer.render(tokens, md.options, {}), headings };
+  return md.renderer.render(tokens, md.options, {});
 }
 
 // A fence as the site's code panels draw one: its file's name above, if it
@@ -185,7 +175,7 @@ async function renderFence(info: string, content: string): Promise<string> {
     title === undefined
       ? ""
       : `<div class="border-b border-code-line px-5 py-3 font-mono text-xs text-code-muted">${escape(title)}</div>`;
-  const panel = `<div class="my-6 overflow-hidden rounded-2xl border border-code-line bg-code text-code-ink">${name}<pre class="m-0 overflow-x-auto py-4 font-mono text-[14px] leading-[1.6]">${lines}</pre></div>`;
+  const panel = `<div class="code-panel my-6 overflow-hidden rounded-2xl border border-code-line bg-code text-code-ink">${name}<pre class="m-0 overflow-x-auto py-4 font-mono text-[14px] leading-[1.6]">${lines}</pre></div>`;
   const details = /details="([^"]*)"/.exec(info)?.[1];
   return details === undefined
     ? panel

@@ -1,6 +1,5 @@
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
-import type { DocsLink, DocsSection, Heading } from "../docs.js";
+import type { DocsLink, DocsSection } from "../docs.js";
 import { Layout } from "./Layout.js";
 
 // Every docs page, by section, the one open marked.
@@ -33,41 +32,20 @@ const DocsNav = cs`(props: { sections: DocsSection[]; path: string }) => (
   </nav>
 )`;
 
-// The page's Markdown, as agents read it, copied whole.
-const CopyMarkdown = cs`(props: { path: string }) => {
-  const [copied, setCopied] = $createSignal(false);
-  const copy = async () => {
-    const text = await (await window.fetch(props.path)).text();
-    await window.navigator.clipboard.writeText(text);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
-  };
-  return (
-    <button
-      class="cursor-pointer rounded-full border border-line bg-paper px-3.5 py-1.5 text-sm font-medium transition hover:border-react/40"
-      onclick={copy}
-    >
-      {copied() ? "Copied" : "Copy as Markdown"}
-    </button>
-  );
-}`;
-
-// A docs page: the sections beside it, its headings after it on wide
-// screens, and the pages before and after it below. Its body is Markdown
+// A docs page: the sections beside it, and the pages before and after it
+// below. Its body is Markdown
 // rendered to HTML on the server.
 export const DocsLayout = cs`(props: {
   sections: DocsSection[];
   path: string;
-  markdownPath: string;
   title: string;
   description: string;
-  headings: Heading[];
   previous: DocsLink | null;
   next: DocsLink | null;
   html: string;
 }) => (
   <$Layout>
-    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 pt-4 lg:grid-cols-[210px_minmax(0,1fr)] xl:grid-cols-[210px_minmax(0,1fr)_190px]">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 pt-4 lg:grid-cols-[210px_minmax(0,1fr)]">
       <aside class="max-lg:hidden">
         <div class="sticky top-6">
           <$DocsNav sections={props.sections} path={props.path} />
@@ -81,10 +59,10 @@ export const DocsLayout = cs`(props: {
       </details>
 
       <article class="min-w-0">
-        <h1 class="text-[clamp(32px,5vw,44px)] leading-[1.1] font-bold tracking-[-0.03em]">
+        <h1 class="max-w-[42rem] text-[clamp(32px,5vw,44px)] leading-[1.1] font-bold tracking-[-0.03em]">
           {props.title}
         </h1>
-        <p class="mt-4 text-lg text-muted">{props.description}</p>
+        <p class="mt-4 max-w-[42rem] text-lg text-muted">{props.description}</p>
         <div class="docs-prose" innerHTML={props.html} />
 
         <nav class="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
@@ -110,33 +88,6 @@ export const DocsLayout = cs`(props: {
           )}
         </nav>
       </article>
-
-      <aside class="max-xl:hidden">
-        <div class="sticky top-6 grid gap-6 text-sm">
-          {props.headings.length === 0 ? null : (
-            <div>
-              <p class="mb-2 font-mono text-xs tracking-[0.12em] text-muted uppercase">
-                On this page
-              </p>
-              <ul class="grid gap-1.5">
-                {props.headings.map((heading) => (
-                  <li>
-                    <a
-                      href={"#" + heading.id}
-                      class="text-muted no-underline hover:text-ink"
-                    >
-                      {heading.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div>
-            <$CopyMarkdown path={props.markdownPath} />
-          </div>
-        </div>
-      </aside>
     </div>
   </$Layout>
 )`;

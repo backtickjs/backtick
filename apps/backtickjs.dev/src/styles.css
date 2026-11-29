@@ -122,6 +122,15 @@
   .docs-prose {
     margin-top: 40px;
   }
+  .docs-prose > :not(.code-panel) {
+    max-width: 42rem;
+  }
+  /* 90 characters of code, as Prettier wraps the docs, plus the lines' padding. */
+  .docs-prose .code-panel {
+    max-width: calc(90ch + 42px);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
   .docs-prose > :first-child {
     margin-top: 0;
   }
