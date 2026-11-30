@@ -23,7 +23,14 @@ const server = `http://${host}:3000`;
 
 // What runs the screens the server sends, with the modules the app provides:
 // one per app, so what a screen makes once stays made.
-const runtime = createRuntime({ moduleMap, installedPackages });
+const runtime = createRuntime({
+  moduleMap,
+  installedPackages,
+  load: async (input, init, runtime) => {
+    const response = await runtime.fetch(input, init);
+    return runtime.exec(await response.text());
+  },
+});
 
 // A screen as fetched, with what each stage of getting it cost so far:
 // `Screen` adds the render and logs the whole pipeline.

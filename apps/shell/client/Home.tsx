@@ -15,8 +15,7 @@ const homeOrigin = "https://app.backtickjs.com";
 // token is attached below JavaScript.
 async function openHome(): Promise<ReactNode> {
   const runtime = backtick.create();
-  const response = await runtime.fetch<ReactNode>(`${homeOrigin}/`);
-  return runtime.exec(await response.text());
+  return runtime.load<ReactNode>(`${homeOrigin}/`);
 }
 
 // The Backtick app: its home, drawn from its server afresh at each sign-in

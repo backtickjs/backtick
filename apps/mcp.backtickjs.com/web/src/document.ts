@@ -64,6 +64,10 @@ export async function toHtml(
           "solid-js": "1.9.17",
           "@supabase/supabase-js": "2.117.2",
         },
+        load: async (input, init, runtime) => {
+          const response = await runtime.fetch(input, init);
+          return runtime.exec(await response.text());
+        },
       });
       const page = await runtime.exec(
         document.getElementById("bundle").textContent,

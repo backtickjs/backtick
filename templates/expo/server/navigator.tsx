@@ -1,4 +1,4 @@
-import { cs } from "@backtickjs/core";
+import { cs, runtime } from "@backtickjs/core";
 import {
   DarkTheme,
   DefaultTheme,
@@ -16,7 +16,6 @@ import { useColorScheme } from "react-native" with { backtick: "client" };
 import { SafeAreaProvider } from "react-native-safe-area-context" with {
   backtick: "client",
 };
-import { loadBundle } from "./load-bundle.js";
 import { Colors } from "./theme.js";
 
 const Tabs = cs`$createNativeBottomTabNavigator()`;
@@ -25,7 +24,7 @@ const Tabs = cs`$createNativeBottomTabNavigator()`;
 const screens = cs`new Map<string, Promise<ReactNode>>()`;
 const FetchedScreen = cs`({ id, url }: { id: string; url: string }) => {
   if (!$screens.has(id)) {
-    $screens.set(id, $loadBundle<ReactNode>(url));
+    $screens.set(id, $runtime.load<ReactNode>(url));
   }
   return $use($screens.get(id)!);
 }`;
@@ -57,9 +56,7 @@ const App = cs`({ origin }: { origin: string }) => {
                 },
               }}
             >
-              {({ route }) => (
-                <$FetchedScreen id={route.key} url={origin + "/home"} />
-              )}
+              {({ route }) => <$FetchedScreen id={route.key} url="/home" />}
             </$Tabs.Screen>
             <$Tabs.Screen
               name="Explore"
@@ -70,9 +67,7 @@ const App = cs`({ origin }: { origin: string }) => {
                 },
               }}
             >
-              {({ route }) => (
-                <$FetchedScreen id={route.key} url={origin + "/explore"} />
-              )}
+              {({ route }) => <$FetchedScreen id={route.key} url="/explore" />}
             </$Tabs.Screen>
           </$Tabs.Navigator>
         </$NavigationContainer>

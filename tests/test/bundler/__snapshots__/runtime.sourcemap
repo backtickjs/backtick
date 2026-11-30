@@ -8,61 +8,13 @@ cs.lift(0 || (() =>           → cs` [-semantic -navigation]
 1                             → 1
 )())                          → ` [-semantic -navigation]
 cs.lift(0 || (() =>           → cs` [-semantic -navigation]
-(                             → (
-async                         → async
-                              →  
-(                             → (
-)                             → )
-                              →  
-=>                            → =>
-                              →  
-{                             → {
-\n                            → \n      
-const                         → const
-                              →  
-__cs_response                 → response
-                              →  
-=                             → =
-                              →  
-await                         → await
-                              →  
 (cs.splice(                   →  [-semantic -navigation]
 (runtime)                     → $runtime
 ))                            →  [-semantic -navigation]
 .                             → .
-fetch                         → fetch
+load                          → load
 (                             → (
 "https://app.example/screen"  → "https://app.example/screen"
-)                             → )
-;                             → ;
-\n                            → \n      
-return                        → return
-                              →  
-(cs.splice(                   →  [-semantic -navigation]
-(runtime)                     → $runtime
-))                            →  [-semantic -navigation]
-.                             → .
-exec                          → exec
-(                             → (
-(                             → (
-await                         → await
-                              →  
-__cs_response                 → response
-.                             → .
-text                          → text
-(                             → (
-)                             → )
-)                             → )
-                              →  
-as                            → as
-                              →  
-never                         → never
-)                             → )
-;                             → ;
-\n                            → \n    
-}                             → }
-)                             → )
-(                             → (
 )                             → )
 )())                          → ` [-semantic -navigation]
 cs.lift(0 || (() =>           → cs` [-semantic -navigation]

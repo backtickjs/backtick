@@ -36,6 +36,10 @@ function appRuntime(bundles: Record<string, string>) {
       requests.push(request);
       return new Response(bundles[new URL(request.url).pathname]);
     },
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
   });
   return { runtime, requests };
 }
@@ -52,13 +56,12 @@ function runOnPage(code: string): unknown {
 }
 
 describe("$runtime", () => {
-  it("fetches and runs a bundle through the runtime that ran the script", async () => {
+  it("loads a bundle through the runtime that ran the script", async () => {
     const screen = await bundleOf(cs.lift(0 || (() => (cs.splice((answer))) + 1)()));
     const { runtime: app, requests } = appRuntime({ "/screen": screen });
-    const root = await bundleOf(cs.lift(0 || (() => (async () => {
-      const __cs_response = await (cs.splice((runtime))).fetch("https://app.example/screen");
-      return (cs.splice((runtime))).exec((await __cs_response.text()) as never);
-    })())()));
+    const root = await bundleOf(
+      cs.lift(0 || (() => (cs.splice((runtime))).load("https://app.example/screen"))()),
+    );
     assert.equal(await await app.exec(root), 42);
     assert.equal(
       requests[0]!.headers.get("x-backtick-modules"),

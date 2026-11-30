@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { type Bundle, createRuntime } from "../dist/index.js";
+import { type Bundle, createRuntime, type Runtime } from "../dist/index.js";
 
 // Bundles written out as the bundler writes them: CommonJS, `$cached`
 // reading `module.cache` as its runtime hands it.
@@ -12,12 +12,21 @@ if (!$cache.has("count")) {
 }
 module.exports = ++$cache.get("count").count;
 `);
-const empty = { moduleMap: {}, installedPackages: {} };
+async function load(
+  input: Parameters<Runtime["fetch"]>[0],
+  init: RequestInit | undefined,
+  runtime: Runtime,
+) {
+  const response = await runtime.fetch(input, init);
+  return runtime.exec(await response.text());
+}
+const empty = { moduleMap: {}, installedPackages: {}, load };
 
 test("exec runs a bundle with the runtime's modules", async () => {
   const runtime = createRuntime({
     moduleMap: { app: { answer: 41 } },
     installedPackages: { app: "1.0.0" },
+    load,
   });
   const value = await runtime.exec(
     bundle<number>('module.exports = require("app").answer + 1;'),
@@ -53,7 +62,8 @@ test("a created runtime keeps its own values, apart from its runtime's", async (
 
 test("a module from a package without a version throws as the app starts", () => {
   assert.throws(
-    () => createRuntime({ moduleMap: { app: {} }, installedPackages: {} }),
+    () =>
+      createRuntime({ moduleMap: { app: {} }, installedPackages: {}, load }),
     /The module map offers "app", but app isn't in package.json's dependencies/,
   );
 });
@@ -64,6 +74,7 @@ function serve(answer: (request: Request) => Response | Promise<Response>) {
   const runtime = createRuntime({
     moduleMap: { app: { answer: 41 }, "app/extra": {} },
     installedPackages: { app: "1.0.0" },
+    load,
     fetch: (request) => {
       requests.push(request);
       return answer(request);
@@ -115,6 +126,60 @@ test("what fetch answers runs with exec", async () => {
   assert.equal(await runtime.exec(await response.text()), 42);
 });
 
+test("load, fetching then running, sends the runtime's modules", async () => {
+  const { requests, runtime } = serve(
+    () => new Response(bundle('module.exports = require("app").answer + 1;')),
+  );
+  assert.equal(await runtime.load<number>("https://api.test/answer"), 42);
+  assert.deepEqual(
+    JSON.parse(requests[0]!.headers.get("x-backtick-modules")!),
+    {
+      app: "1.0.0",
+      "app/extra": "1.0.0",
+    },
+  );
+});
+
+test("load goes through the app's load, handed fetch's arguments and the runtime", async () => {
+  const calls: unknown[][] = [];
+  const runtime = createRuntime({
+    ...empty,
+    load: async (input, init, loading) => {
+      calls.push([input, init, loading]);
+      return "loaded " + String(input);
+    },
+  });
+  const init = { method: "POST" };
+  assert.equal(await runtime.load<string>("/home", init), "loaded /home");
+  assert.deepEqual(calls, [["/home", init, runtime]]);
+});
+
+test("a created runtime hands the app's load itself", async () => {
+  const handed: unknown[] = [];
+  const runtime = createRuntime({
+    ...empty,
+    load: async (_input, _init, loading) => handed.push(loading),
+  });
+  const created = runtime.create();
+  await created.load("/");
+  assert.deepEqual(handed, [created]);
+});
+
+test("the app's load decides what a refusal does", async () => {
+  const runtime = createRuntime({
+    moduleMap: {},
+    installedPackages: {},
+    fetch: () => new Response("update the app", { status: 406 }),
+    load: async (input, init, loading) => {
+      const response = await loading.fetch(input, init);
+      return response.status === 406
+        ? "please update"
+        : loading.exec(await response.text());
+    },
+  });
+  assert.equal(await runtime.load("https://api.test/"), "please update");
+});
+
 test("a created runtime has its runtime's modules and fetch", async () => {
   const { requests, runtime } = serve(() => new Response("ok"));
   const created = runtime.create();
@@ -137,7 +202,7 @@ test("a created runtime has its runtime's modules and fetch", async () => {
 });
 
 test("exec refuses text that isn't a bundle", async () => {
-  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
+  const runtime = createRuntime({ moduleMap: {}, installedPackages: {}, load });
   // What reaches an app besides a bundle: error pages, JSON, empty bodies,
   // which would otherwise throw far from their cause, or run to `{}`.
   for (const text of [

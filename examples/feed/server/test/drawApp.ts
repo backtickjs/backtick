@@ -25,6 +25,10 @@ const runtime = createRuntime({
   moduleMap,
   installedPackages,
   fetch: (request) => app.fetch(request),
+  load: async (input, init, runtime) => {
+    const response = await runtime.fetch(input, init);
+    return runtime.exec(await response.text());
+  },
 });
 
 /** The requests the app made, in order: `GET /`, `GET /pages/1`… */

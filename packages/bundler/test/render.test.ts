@@ -74,7 +74,14 @@ test("the route's headers win over a render's own", async () => {
 // What an app's `exec` throws for a response: a refusal's bundle runs to its
 // error.
 async function thrownBy(response: Response): Promise<Error> {
-  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
+  const runtime = createRuntime({
+    moduleMap: {},
+    installedPackages: {},
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
+  });
   return runtime.exec((await response.text()) as Bundle<never>).then(
     () => assert.fail("ran"),
     (error: unknown) => error as Error,

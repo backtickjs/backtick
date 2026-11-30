@@ -77,6 +77,10 @@ it("draws a server's screen with the app's React Native", async () => {
       "react-native": ReactNativeWeb,
     },
     installedPackages: { react: "19.2.3", "react-native": "0.86.3" },
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
   }).exec(code);
   const errors: unknown[] = [];
   const error = console.error;

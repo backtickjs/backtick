@@ -7,6 +7,12 @@ export interface RuntimeOptions {
   readonly installedPackages: Readonly<Record<string, string>>;
   // sends requests; the global `fetch` by default
   readonly fetch?: (request: Request) => Response | Promise<Response>;
+  // loads a bundle as the app does: `runtime.load` and `$runtime.load` call it
+  readonly load: (
+    input: RequestInfo | URL,
+    init: RequestInit | undefined,
+    runtime: Runtime,
+  ) => Promise<unknown>;
 }
 
 /**
@@ -30,6 +36,11 @@ export interface Runtime {
     input: RequestInfo | URL,
     init?: RequestInit,
   ): Promise<BundleResponse<T>>;
+  /** `fetch`'s arguments; the bundle's value, by the app's `load`. */
+  load<T = unknown>(
+    input: RequestInfo | URL,
+    init?: RequestInit,
+  ): Promise<Awaited<T>>;
   /** A new runtime with the same modules and `fetch`, and its own cache. */
   create(): Runtime;
 }
@@ -52,9 +63,12 @@ export interface Runtime {
  *         "react-native": ReactNative,
  *       },
  *       installedPackages,
+ *       load: async (path, init, runtime) => {
+ *         const response = await runtime.fetch(new URL(path, origin), init);
+ *         return runtime.exec(await response.text());
+ *       },
  *     });
- *     const response = await runtime.fetch<ReactNode>(origin);
- *     const screen = await runtime.exec(await response.text());
+ *     const screen = await runtime.load<ReactNode>("/");
  */
 export function createRuntime(options: RuntimeOptions): Runtime {
   const { moduleMap } = options;
@@ -84,6 +98,9 @@ export function createRuntime(options: RuntimeOptions): Runtime {
       const request = new Request(input, init);
       request.headers.set("x-backtick-modules", JSON.stringify(modules));
       return (await transport(request)) as BundleResponse<T>;
+    },
+    async load<T>(input: RequestInfo | URL, init?: RequestInit) {
+      return (await options.load(input, init, runtime)) as Awaited<T>;
     },
     create: () => createRuntime(options),
   };

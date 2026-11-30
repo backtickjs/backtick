@@ -22,7 +22,14 @@ const moduleMap = {
   "@react-three/fiber/native": Fiber,
 };
 // `World` as the phone gets it: bundled by the server, run by the app.
-const runtime = createRuntime({ moduleMap, installedPackages });
+const runtime = createRuntime({
+  moduleMap,
+  installedPackages,
+  load: async (input, init, runtime) => {
+    const response = await runtime.fetch(input, init);
+    return runtime.exec(await response.text());
+  },
+});
 const bundle = await bundler.build({ input: World, modules: runtime.modules });
 const PlayedWorld = await runtime.exec(bundle.generate().code);
 

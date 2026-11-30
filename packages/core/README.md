@@ -91,7 +91,14 @@ A store build carries the modules it was built with, at their versions, for as l
 3. **The app sends its modules.** A runtime's `modules` gives each module in the map its package's version, and `createRuntime` throws as the app starts for a module from a package that isn't a dependency. `runtime.fetch` sends them as `x-backtick-modules`; another transport, such as a GraphQL variable, sends them itself:
 
    ```ts
-   const backtick = createRuntime({ moduleMap, installedPackages });
+   const backtick = createRuntime({
+     moduleMap,
+     installedPackages,
+     load: async (path, init, runtime) => {
+       const response = await runtime.fetch(new URL(path, origin), init);
+       return runtime.exec(await response.text());
+     },
+   });
    const variables = { modules: JSON.stringify(backtick.modules) };
    ```
 
@@ -116,7 +123,7 @@ A test draws a screen with a module map of its own, stand-ins included; its modu
 - `isClientImport`, `ClientImport`: its check and type.
 - `Bundle<T>`: a bundle's code, branded with what it runs to. `bundler.build(…).generate(…)` writes one.
 - `BundleResponse<T>`: a `Response` whose `text()` is a `Bundle<T>`: what the bundler's `render` answers, and what `runtime.fetch<T>` is typed to receive.
-- `createRuntime({ moduleMap, installedPackages, fetch? })`: what runs an app's bundles, a `Runtime`. `runtime.modules` is each module it provides at its package's version. `runtime.fetch<T>(url, init?)` is `fetch` with the `x-backtick-modules` header the server bundles for, a `BundleResponse<T>`, as the caller says. `runtime.exec(bundle)` runs a bundle to its value, as a promise, with `require` answered from `moduleMap`; a script runs another bundle with `$runtime.exec`, and the bundles a runtime runs share its cache: what a script makes once, made once per runtime. `runtime.create()` is a new runtime with the same modules and `fetch`, and its own cache, in the same realm: a host gives each app it opens one.
+- `createRuntime({ moduleMap, installedPackages, load, fetch? })`: what runs an app's bundles, a `Runtime`. `runtime.modules` is each module it provides at its package's version. `runtime.fetch<T>(url, init?)` is `fetch` with the `x-backtick-modules` header the server bundles for, a `BundleResponse<T>`, as the caller says. `runtime.exec(bundle)` runs a bundle to its value, as a promise, with `require` answered from `moduleMap`; a script runs another bundle with `$runtime.exec`, and the bundles a runtime runs share its cache: what a script makes once, made once per runtime. `runtime.load<T>(input, init?)`, with `fetch`'s arguments, calls the app's `load`, which decides where a bundle comes from and what a refusal or failure does; a script loads one with `$runtime.load`. `runtime.create()` is a new runtime with the same modules and `fetch`, and its own cache, in the same realm: a host gives each app it opens one.
 - `SplicesAs<T>`: `T` as a splice checks it, member by member. Used by the bundler to check its input.
 - `createJsxElement`, `isJsxElement`, `JsxElement`, `JsxElementOf`, `ServerComponent`: what a server-side JSX tag evaluates to before bundling, and what a server component answers. Used by the JSX packages' runtimes.
 - `create`, `isClientScript`, `ClientScript`, `ScriptModule`, `Param`: the compiled form of a script, written by the compiler and read by the bundler. Not for application code.

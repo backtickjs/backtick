@@ -51,6 +51,10 @@ export async function toHtml(page: Page): Promise<string> {
       const runtime = createRuntime({
         moduleMap,
         installedPackages: { "solid-js": "1.9.17" },
+        load: async (input, init, runtime) => {
+          const response = await runtime.fetch(input, init);
+          return runtime.exec(await response.text());
+        },
       });
       const page = await runtime.exec(
         document.getElementById("bundle").textContent,

@@ -328,4 +328,8 @@ export const backtick = createRuntime({
     },
   },
   installedPackages,
+  load: async (input, init, runtime) => {
+    const response = await runtime.fetch(input, init);
+    return runtime.exec(await response.text());
+  },
 });

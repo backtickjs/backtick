@@ -9,7 +9,14 @@ import { cs, type Client, createRuntime, type Runtime } from "@backtickjs/core";
 // runtime of its own has its own.
 async function run<T>(
   input: Client<T>,
-  runtime: Runtime = createRuntime({ moduleMap: {}, installedPackages: {} }),
+  runtime: Runtime = createRuntime({
+    moduleMap: {},
+    installedPackages: {},
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
+  }),
 ): Promise<T> {
   const bundle = await bundler.build({ input, modules: {} });
   const { code } = bundle.generate();
@@ -21,7 +28,14 @@ const home = cs`$store`;
 const details = cs`$store`;
 
 it("two bundles of an app share a value", async () => {
-  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
+  const runtime = createRuntime({
+    moduleMap: {},
+    installedPackages: {},
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
+  });
   const homeStore = await run(home, runtime);
   const detailsStore = await run(details, runtime);
   assert.equal(homeStore, detailsStore);
@@ -40,7 +54,14 @@ const a = box();
 const b = box();
 
 it("a value made in a function is each bundle's own", async () => {
-  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
+  const runtime = createRuntime({
+    moduleMap: {},
+    installedPackages: {},
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
+  });
   const [first, second] = await run(cs`[$a, $b]`, runtime);
   assert.notEqual(first, second);
   const [again] = await run(cs`[$a]`, runtime);

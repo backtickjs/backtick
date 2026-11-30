@@ -74,7 +74,12 @@ export async function evaluate<T extends Client<unknown> | (() => Spliceable)>(
   );
   // A runtime of its own each time, as each page load has: the same bundle
   // twice still runs twice.
-  return createRuntime({ moduleMap, installedPackages: modules }).exec(
-    code,
-  ) as Promise<Evaluated<T>>;
+  return createRuntime({
+    moduleMap,
+    installedPackages: modules,
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
+  }).exec(code) as Promise<Evaluated<T>>;
 }

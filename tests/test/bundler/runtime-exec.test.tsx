@@ -30,9 +30,20 @@ const withApp = () =>
   createRuntime({
     moduleMap: { app: { answer: 41 } },
     installedPackages: { app: "1.0.0" },
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
   });
 const withNothing = () =>
-  createRuntime({ moduleMap: {}, installedPackages: {} });
+  createRuntime({
+    moduleMap: {},
+    installedPackages: {},
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
+  });
 
 describe("a runtime's exec", () => {
   it("runs CommonJS with require answered from the module map", async () => {

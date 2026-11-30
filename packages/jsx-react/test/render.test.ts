@@ -78,6 +78,10 @@ function run(code: string) {
       "react-dom/client": ReactDomClient,
     },
     installedPackages: { react: "19.2.3", "react-dom": "19.2.3" },
+    load: async (input, init, runtime) => {
+      const response = await runtime.fetch(input, init);
+      return runtime.exec(await response.text());
+    },
   }).exec(code as Bundle<React.ReactNode>);
 }
 
