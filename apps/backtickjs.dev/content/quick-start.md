@@ -22,7 +22,7 @@ Merge these into `package.json`:
   // ...
   "postinstall": "backtick-installed-packages > installed-packages.json",
   "dev:server": "node --watch --import @backtickjs/node-plugin server/index.tsx",
-  "typecheck:server": "backtick-tsc -p server --noEmit"
+  "typecheck": "backtick-tsc -p server --noEmit && tsc --noEmit"
 },
 "backtick": {
   "plugins": ["@backtickjs/jsx-react/plugin", "@backtickjs/expo/plugin"]
@@ -180,4 +180,4 @@ npm start
 
 It shows a button with your server's time. Tap it: the count goes up in your app. Edit `server/index.tsx` and save: it reloads.
 
-Run `npm run typecheck:server` to check your server and its ClientScripts, or get [Backtick.js for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode) to check them as you type.
+Run `npm run typecheck` to check your server, its ClientScripts and your app, or get [Backtick.js for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode) to check them as you type. A new Expo app reports one error of its own, in `src/components/app-tabs.web.tsx`.

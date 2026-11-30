@@ -11,7 +11,7 @@
     "android": "concurrently --raw --kill-others npm:server \"expo start --android\"",
     "ios": "concurrently --raw --kill-others npm:server \"expo start --ios\"",
     "web": "concurrently --raw --kill-others npm:server \"expo start --web\"",
-    "typecheck": "tsc --noEmit && backtick-tsc -p server --noEmit",
+    "typecheck": "backtick-tsc -p server --noEmit && tsc --noEmit",
     "test": "node --import ./server/test/setup.mjs --import @backtickjs/node-plugin --test \"server/**/*.test.ts\"",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown ."

@@ -6,7 +6,7 @@
   "description": "The Backtick app's sign-in: an OAuth 2.1 authorization server, and the sign-in page",
   "scripts": {
     "dev": "node --env-file=.env.local scripts/dev.ts",
-    "typecheck": "pnpm run build && tsc --noEmit && backtick-tsc -p web --noEmit",
+    "typecheck": "pnpm run build && backtick-tsc -p web --noEmit && tsc --noEmit",
     "test": "node --test \"test/**/*.test.ts\"",
     "format": "prettier --write src test scripts web/src",
     "format:check": "prettier --check src test scripts web/src",

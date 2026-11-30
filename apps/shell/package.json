@@ -35,7 +35,7 @@
     "android": "expo run:android",
     "build": "tspc -p tsconfig.server.json --noCheck && node scripts/modules.ts",
     "postinstall": "backtick-installed-packages > installed-packages.json && ([ -z \"$EAS_BUILD\" ] || turbo run build --filter=shell^...)",
-    "typecheck": "tsc --noEmit && backtick-tsc -p server --noEmit",
+    "typecheck": "backtick-tsc -p server --noEmit && tsc --noEmit",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown .",
     "test": "jest",
