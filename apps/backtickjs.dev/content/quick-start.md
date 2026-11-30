@@ -34,24 +34,42 @@ Then run `npm install` again to write `installed-packages.json`.
 ## 2. Write a server
 
 ```tsx title="server/index.tsx"
-// Server and client code share this file. Import as usual for your server:
+// Server and client code share this file. Server imports, as usual:
 import { cs } from "@backtickjs/core";
 import { createRender } from "@backtickjs/bundler";
 import { reloadExpo } from "@backtickjs/expo/server";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 
-// Packages from your app: mark them, and use them only inside cs`…`:
-import { Text } from "react-native" with { backtick: "client" };
+// Client imports. Use them only inside client scripts, cs`…`, spliced in with $:
+import { useState } from "react" with { backtick: "client" };
+import { Pressable, StyleSheet, Text } from "react-native" with { backtick: "client" };
 import { SafeAreaView } from "react-native-safe-area-context" with { backtick: "client" };
+
+// A client value: made once, on the client.
+const styles = cs`$StyleSheet.create({
+  button: { margin: 24, padding: 20, borderRadius: 16, backgroundColor: "#0a7ea4" },
+  label: { color: "white", fontSize: 18 },
+  time: { color: "white", opacity: 0.8 },
+})`;
+
+// A client component: it runs on the client, like any React Native component.
+const Counter = cs`(props: { time: string }) => {
+  const [count, setCount] = $useState(0);
+  return (
+    <$Pressable style={$styles.button} onPress={() => setCount(count + 1)}>
+      <$Text style={$styles.label}>Tapped {count} times</$Text>
+      <$Text style={$styles.time}>Sent by your server at {props.time}</$Text>
+    </$Pressable>
+  );
+}`;
 
 // A server component: it runs on your server for each request.
 function Home() {
   const time = new Date().toLocaleTimeString();
-  // In cs`…`, $ splices in server values: data like $time, or client imports like $Text.
   return cs`(
     <$SafeAreaView>
-      <$Text>Hello, world! It's {$time}.</$Text>
+      <$Counter time={$time} />
     </$SafeAreaView>
   )`;
 }
@@ -160,6 +178,6 @@ Start your app in another terminal:
 npm start
 ```
 
-It shows "Hello, world!" and your server's time. Edit `server/index.tsx` and save: it reloads.
+It shows a button with your server's time. Tap it: the count goes up in your app. Edit `server/index.tsx` and save: it reloads.
 
 Run `npm run typecheck:server` to check your server and its ClientScripts, or get [Backtick.js for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode) to check them as you type.
