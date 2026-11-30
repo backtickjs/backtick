@@ -2,15 +2,13 @@ import type { Client } from "./Client.js";
 import { create } from "./ClientScript.js";
 import type { Spliceable, SplicesAs, Spliced } from "./Spliceable.js";
 
-// A string, so the error says it: `void` has no properties for TypeScript to
-// name as missing.
+// A string, so the error shows it: `void` has no members to name.
 type NoValue =
   "a script that makes no value: a script is one value, made at load. To run code where it's used, make it a function, cs`() => …`, and call it";
 
-// The root of a script
+// Virtual code only: a script, typed as the value it makes. `void` is refused.
 function lift<
-  // Whether `T` is exactly `void`: two such functions are the same type only
-  // when `T` and `void` are, so `never`, `any` and `undefined` pass.
+  // Exactly `void`: `never`, `any` and `undefined` pass.
   T extends (<U>() => U extends T ? 1 : 2) extends <U>() => U extends void
     ? 1
     : 2
@@ -23,23 +21,19 @@ function lift<
   );
 }
 
-// A constraint that is `unknown` for a value that splices, rather than
-// `Spliceable` itself or an intersection with it: either of those keeps a
-// literal a literal instead of widening it. Checked member by member, as
-// `SplicesAs<T>`, so an interface splices too. What can't be spliced is refused
-// once, where it is written, as not `Spliceable`, and is `any` after:
-// refused, `T` falls back to `Spliceable`, which splices to `unknown`.
-function splice<T extends [T] extends [SplicesAs<T>] ? unknown : Spliceable>(
-  _: T,
-): unknown extends Spliced<T> ? any : Spliced<T> {
+// Virtual code only: a host value as the client gets it. What can't be
+// spliced is refused once, where it's written, and is `any` after.
+function splice<
+  // `unknown`, not `Spliceable`, so a literal widens as a `let` would.
+  T extends [T] extends [SplicesAs<T>] ? unknown : Spliceable,
+>(_: T): unknown extends Spliced<T> ? any : Spliced<T> {
   throw new Error(
     "Don't call `cs.splice` directly; it's used to generate virtual " +
       "code for the typechecker. Write code using cs`...` instead.",
   );
 }
 
-// `await`, in a splice the host may await in: what the host's `await` gives,
-// wherever in the script the splice is written.
+// Virtual code only: what the host's `await` gives, for a splice it awaits.
 function awaited<T>(_: T): Awaited<T> {
   throw new Error(
     "Don't call `cs.awaited` directly; it's used to generate virtual " +
@@ -48,12 +42,11 @@ function awaited<T>(_: T): Awaited<T> {
 }
 
 /**
- * Writes a client script: code in the host's files that runs on the client.
- * The template is one expression, one class, or one function; a
- * function that returns JSX is a client component. `$name` and
- * `${expression}` splice host values into it. Returns a `Client<T>`, `T`
- * being what the script computes. Compiled when the host loads the file, by
- * a Backtick plugin; called uncompiled, it throws.
+ * A client script: code written on the host that runs on the client.
+ *
+ * One expression or one class. Statements go in a function, cs`() => { … }`:
+ * a component, or code that runs where it's called. `$name` and `${expr}`
+ * splice host values, read when the `cs` line runs.
  */
 export const cs = Object.assign(
   (_strings: TemplateStringsArray, ..._values: unknown[]): Client<unknown> => {
