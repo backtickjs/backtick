@@ -6,7 +6,7 @@
 // The phone's half needs auth.backtickjs.com's signing key (BACKTICK_SIGNING_JWK,
 // as Vercel has it) to make the phone's tokens; without it, it's skipped.
 import { importJWK, SignJWT, type JWK } from "jose";
-import { backtick } from "shell/backtick";
+import { runtime } from "shell/runtime";
 import { starter } from "../src/function/starter.ts";
 import { testUser } from "./testUser.ts";
 
@@ -94,7 +94,7 @@ async function open(
       ...(options.signed === false
         ? {}
         : { authorization: `Bearer ${await phoneToken(origin)}` }),
-      "x-backtick-modules": JSON.stringify(options.modules ?? backtick.modules),
+      "x-backtick-modules": JSON.stringify(options.modules ?? runtime.modules),
     },
   });
   const body = await response.text();

@@ -18,7 +18,7 @@ import installedPackages from "../installed-packages.json" with { type: "json" }
 // The app's runtime, its packages' versions as `npm install` wrote them:
 // what it sends a server, so it never gets a screen it can't run. Each app
 // opened gets its own, with `create()`.
-export const backtick = createRuntime({
+export const runtime = createRuntime({
   moduleMap: {
     get react() {
       return require("react");

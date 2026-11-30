@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "private": true,
   "exports": {
-    "./backtick": {
-      "types": "./build/client/backtick.d.ts",
-      "default": "./build/client/backtick.js"
+    "./runtime": {
+      "types": "./build/client/runtime.d.ts",
+      "default": "./build/client/runtime.js"
     },
     "./screens": {
       "types": "./build/server/index.d.ts",
@@ -16,8 +16,8 @@
   },
   "typesVersions": {
     "*": {
-      "backtick": [
-        "build/client/backtick.d.ts"
+      "runtime": [
+        "build/client/runtime.d.ts"
       ],
       "screens": [
         "build/server/index.d.ts"
@@ -28,7 +28,7 @@
     }
   },
   "description": "The Backtick app: sign in, see the apps your assistant made, and open them",
-  "main": "client/index.tsx",
+  "main": "client/index.ts",
   "scripts": {
     "build:android": "taskpolicy -b pnpm dlx eas-cli build -p android --profile production --local",
     "start": "expo start",

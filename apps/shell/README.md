@@ -2,12 +2,12 @@
 
 Backtick on phones, as its own app: it signs the user in, and every screen it shows comes from a server, Backtick's own included. Laid out in two folders:
 
-| Folder    | What it is                                                                                                                                                                                                                    |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `client/` | The Expo app, kept thin: its entry (`index.tsx`), the session and the links that are the shell's own commands (`links.ts`), Backtick's splash, and the home drawn from its server (`Home.tsx`), with Retry if it doesn't open |
-| `server/` | Backtick's home, deployed by `apps/app.backtickjs.com`: its routes (`index.tsx`), the screens they draw (`screens/`: sign-in, the app list, an app's source, and the apps themselves) and their pieces (`components/`)        |
+| Folder    | What it is                                                                                                                                                                                                                  |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `client/` | The Expo app, kept thin: its entry (`index.ts`), the session and the links that are the shell's own commands (`links.ts`), Backtick's splash, and the home drawn from its server (`App.tsx`), with Retry if it doesn't open |
+| `server/` | Backtick's home, deployed by `apps/app.backtickjs.com`: its routes (`index.tsx`), the screens they draw (`screens/`: sign-in, the app list, an app's source, and the apps themselves) and their pieces (`components/`)      |
 
-The shell's client fetches `https://app.backtickjs.com/` and draws it, with a runtime of its own each time (`backtick.create()`, from `client/backtick.ts`), so nothing of a signed-out user is kept. Everything else is the home's, sent by its server (`server/screens/navigator.tsx`): a React Navigation stack of the app list, an app's source, and an app, which it opens with a runtime of its own (`$runtime.create()`) from `https://<appId>.backtickjs.app/`, drawn in its own navigation tree. The home also follows links into apps and captures each app's preview. The module map (`client/backtick.ts`) hands screens unmodified packages, React Navigation's among them; not expo-router, which would be the shell's own router.
+The shell's client fetches `https://app.backtickjs.com/` and draws it, with a runtime of its own each time (`runtime.create()`, from `client/runtime.ts`), so nothing of a signed-out user is kept. Everything else is the home's, sent by its server (`server/screens/navigator.tsx`): a React Navigation stack of the app list, an app's source, and an app, which it opens with a runtime of its own (`$runtime.create()`) from `https://<appId>.backtickjs.app/`, drawn in its own navigation tree. The home also follows links into apps and captures each app's preview. The module map (`client/runtime.ts`) hands screens unmodified packages, React Navigation's among them; not expo-router, which would be the shell's own router.
 
 Links into the phone are the Backtick app's: `backtick://<path>`, written by `shellURL` (`server/links.ts`), and an app's own address, `https://<appId>.backtickjs.app/<path>`, as a verified App Link.
 
@@ -46,9 +46,9 @@ For iOS, run it with `EXPO_NO_CAPABILITY_SYNC=1`: the App ID's capabilities (Sig
 
 The shell is a workspace package too. `pnpm build` (`tsconfig.server.json`, with `tspc`) writes `build/`, which its `package.json` exports:
 
-| Import           | What it is                                                                                                                                                                          |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `shell/screens`  | Backtick's own screens (`server/`), compiled: what `apps/app.backtickjs.com` serves                                                                                                 |
-| `shell/backtick` | The shell's runtime (`client/backtick.ts`), read in Node without loading a module: its `modules` are what `apps/mcp.backtickjs.com` lets an app import, at the versions phones send |
+| Import          | What it is                                                                                                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shell/screens` | Backtick's own screens (`server/`), compiled: what `apps/app.backtickjs.com` serves                                                                                                |
+| `shell/runtime` | The shell's runtime (`client/runtime.ts`), read in Node without loading a module: its `modules` are what `apps/mcp.backtickjs.com` lets an app import, at the versions phones send |
 
 Not `dist/`: that's where `eas update` exports the app. `pnpm typecheck` checks the client and the server.
