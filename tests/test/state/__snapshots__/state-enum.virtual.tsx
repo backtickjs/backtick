@@ -21,12 +21,12 @@ const colorName: Client<(c: Color) => string> = cs.lift((() => (__cs_c: Color) =
 })());
 
 async function Swatch() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))((cs.splice(Color.Red)));
     return (
       <span onclick={() => __cs_setHeld((cs.splice(Color.Blue)))}>{(cs.splice((colorName)))(__cs_held())}</span>
     );
-  })());
+  })())());
 }
 
 it("Swatch", async (t) => {

@@ -1,24 +1,25 @@
 "use strict";
 const $modules = {
-  "27vkmoaboly3f:21:4": (module, exports, require) => {
+  "1cp58ghr0osap:21:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => {
-      const handlers = {
-        tap: $splice0(),
-        hold: $splice1(),
-      };
-      return handlers;
-    };
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        const handlers = {
+          tap: $splice0(),
+          hold: $splice1(),
+        };
+        return handlers;
+      })();
   },
-  "27vkmoaboly3f:13:44": (module, exports, require) => {
+  "1cp58ghr0osap:13:44": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => (id) => {
       $splice0()();
     };
   },
-  "27vkmoaboly3f:8:33": (module, exports, require) => {
+  "1cp58ghr0osap:8:33": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => () => {
@@ -44,12 +45,12 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("27vkmoaboly3f:21:4").default;
-const $cs1 = $require("27vkmoaboly3f:13:44").default;
-const $cs2 = $require("27vkmoaboly3f:8:33").default;
-const $value0 = $cached("27vkmoaboly3f:8:33", () => $cs2());
+const $cs0 = $require("1cp58ghr0osap:21:4").default;
+const $cs1 = $require("1cp58ghr0osap:13:44").default;
+const $cs2 = $require("1cp58ghr0osap:8:33").default;
+const $value0 = $cached("1cp58ghr0osap:8:33", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("27vkmoaboly3f:13:44", () => $cs1($thunk1));
+const $value2 = $cached("1cp58ghr0osap:13:44", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
 const $value4 = $cs0($thunk3, $thunk3);
 module.exports = $value4;

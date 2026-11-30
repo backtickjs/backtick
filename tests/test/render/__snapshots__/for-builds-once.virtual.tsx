@@ -29,7 +29,7 @@ const WaitingList = cs.lift((() => (__cs_props: { more: () => boolean }) => {
   return (void (For), (($For) => <$For each={__cs_items()}>{(__cs_item: string) => <em>{__cs_item}</em>}</$For>)(cs.splice((For))));
 })());
 
-const forBuildsOnce = cs.lift((() => {
+const forBuildsOnce = cs.lift((() => (() => {
   const [__cs_asked, __cs_setAsked] = (cs.splice((createSignal)))(0);
 
   return (
@@ -43,7 +43,7 @@ const forBuildsOnce = cs.lift((() => {
       />)(cs.splice((WaitingList)))}
     </div>
   );
-})());
+})())());
 
 it("forBuildsOnce", async (t) => {
   await snapshotCase(t, "forBuildsOnce", forBuildsOnce);

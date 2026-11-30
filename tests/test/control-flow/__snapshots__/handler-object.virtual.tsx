@@ -18,12 +18,12 @@ it("handlerObject", async (t) => {
   await snapshotCase(
     t,
     "handlerObject",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_handlers = {
         tap: (cs.splice((onTap))),
         hold: (cs.splice((onTap))),
       };
       return __cs_handlers;
-    })()),
+    })())()),
   );
 });

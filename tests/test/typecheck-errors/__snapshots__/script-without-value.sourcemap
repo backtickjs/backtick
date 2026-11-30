@@ -1,4 +1,10 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n  
 window           → window
@@ -12,6 +18,9 @@ log              → log
 ;                → ;
 \n               → \n
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 window           → window
@@ -72,6 +81,12 @@ parse            → parse
 )                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n  
 throw            → throw
@@ -85,4 +100,7 @@ Error            → Error
 ;                → ;
 \n               → \n
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]

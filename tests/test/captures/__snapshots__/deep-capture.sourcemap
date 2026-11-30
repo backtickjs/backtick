@@ -1,4 +1,10 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n    
 const            → const
@@ -16,6 +22,12 @@ return           → return
                  →  
 (cs.splice(      →  [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n      
 const            → const
@@ -41,11 +53,17 @@ __cs_outer       → outer
 ;                → ;
 \n               → \n    
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]
 ))               →  [-semantic -navigation]
 ;                → ;
 \n               → \n  
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (cs.splice(      →  [-semantic -navigation]

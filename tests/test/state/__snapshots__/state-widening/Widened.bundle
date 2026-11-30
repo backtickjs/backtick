@@ -8,28 +8,29 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "172czubxw4p4x:24:9": (module, exports, require) => {
+  "36lg6uzxzefir:24:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($splice0, $splice1, $splice2, $splice3, $splice4) => {
-      const [flag, setFlag] = $splice0()(true);
-      const [tone, setTone] = $splice1()($splice2());
-      const [step, setStep] = $splice3()(() => 0);
-      return (() => {
-        var _el$ = _tmpl$();
-        _el$.$$click = () => {
-          setFlag(false);
-          setTone($splice4());
-          setStep(() => () => 1);
-        };
-        (0, web_3.insert)(_el$, () => flag() + " " + tone() + " " + step()());
-        return _el$;
+    exports.default = ($splice0, $splice1, $splice2, $splice3, $splice4) =>
+      (() => {
+        const [flag, setFlag] = $splice0()(true);
+        const [tone, setTone] = $splice1()($splice2());
+        const [step, setStep] = $splice3()(() => 0);
+        return (() => {
+          var _el$ = _tmpl$();
+          _el$.$$click = () => {
+            setFlag(false);
+            setTone($splice4());
+            setStep(() => () => 1);
+          };
+          (0, web_3.insert)(_el$, () => flag() + " " + tone() + " " + step()());
+          return _el$;
+        })();
       })();
-    };
     (0, web_2.delegateEvents)(["click"]);
   },
 };
@@ -53,7 +54,7 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("172czubxw4p4x:24:9").default;
+const $cs1 = $require("36lg6uzxzefir:24:9").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $thunk2 = () => "warm";

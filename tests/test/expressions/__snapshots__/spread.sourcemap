@@ -1,4 +1,10 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n      
 const            → const
@@ -104,4 +110,7 @@ length           → length
 ;                → ;
 \n               → \n    
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]

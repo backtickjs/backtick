@@ -11,7 +11,7 @@ import { children, drawn } from "./dom.ts";
 // selected, and the row that no longer is. The third is not asked again, and
 // the host hears nothing about it.
 async function SelectableRows() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_selected, __cs_setSelected] = (cs.splice((createSignal)))(0);
     const __cs_isSelected = (cs.splice((createSelector)))(__cs_selected);
     return (
@@ -26,7 +26,7 @@ async function SelectableRows() {
         </div>
       </div>
     );
-  })());
+  })())());
 }
 
 describe("local state", () => {

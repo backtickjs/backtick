@@ -1,6 +1,6 @@
 "use strict";
 const $modules = {
-  "21r061mv5fq6m:81:4": (module, exports, require) => {
+  "36xl3c3ebjy2c:81:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => [1, 2].map((n) => $splice0() + n);
@@ -23,7 +23,7 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("21r061mv5fq6m:81:4").default;
+const $cs0 = $require("36xl3c3ebjy2c:81:4").default;
 const $thunk0 = () => "hello";
 const $value1 = $cs0($thunk0);
 module.exports = $value1;

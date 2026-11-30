@@ -7,11 +7,11 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // A script runs when the bundle does, at its top, as module-level code runs
 // when its module loads: once, whether or not what reads it is reached.
-const counted = cs.lift((() => {
+const counted = cs.lift((() => (() => {
   const __cs_counter = globalThis as unknown as { scriptRuns?: number };
   __cs_counter.scriptRuns = (__cs_counter.scriptRuns ?? 0) + 1;
   return "counted";
-})());
+})())());
 
 const unreached = cs.lift((() => <p>{false ? (cs.splice((counted))) : "ok"}</p>)());
 

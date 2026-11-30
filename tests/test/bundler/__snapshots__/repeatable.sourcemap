@@ -59,6 +59,12 @@ cs.lift((() =>   → cs` [-semantic -navigation]
 "shared"         → "shared"
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n  
 const            → const
@@ -275,6 +281,9 @@ section          → section
 ;                → ;
 \n               → \n
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (cs.splice(      →  [-semantic -navigation]

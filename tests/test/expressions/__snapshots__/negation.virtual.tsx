@@ -24,8 +24,8 @@ it("negativeZero", async (t) => {
   await snapshotCase(
     t,
     "negativeZero",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       return 1 / -0;
-    })()),
+    })())()),
   );
 });

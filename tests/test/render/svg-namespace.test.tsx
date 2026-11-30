@@ -17,7 +17,7 @@ async function Ring() {
   return cs`<circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" />`;
 }
 
-const svgNamespace = cs`{
+const svgNamespace = cs`(() => {
   const Dot = (props: { x: number }) => (
     <circle cx={props.x} cy="5" r="2">
       <title>{"dot " + props.x}</title>
@@ -36,7 +36,7 @@ const svgNamespace = cs`{
       </svg>
     </div>
   );
-}`;
+})()`;
 
 it("svgNamespace", async (t) => {
   await snapshotCase(t, "svgNamespace", svgNamespace);

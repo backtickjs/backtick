@@ -17,7 +17,7 @@ type Row = {
 // What a signal starts at is the other half of this: the initial is a call
 // here, not data, which is what a signal declared where it is evaluated allows.
 async function MemberRows() {
-  return cs`{
+  return cs`(() => {
     const build = (from: number) => {
       return Array.from({ length: 3 }, (_, at) => {
         return { id: from + at, label: $createSignal("row " + (from + at)) };
@@ -37,7 +37,7 @@ async function MemberRows() {
         </ul>
       </div>
     );
-  }`;
+  })()`;
 }
 
 it("MemberRows", async (t) => {

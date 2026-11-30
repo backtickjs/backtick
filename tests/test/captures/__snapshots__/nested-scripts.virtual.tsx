@@ -6,9 +6,9 @@ it("nestedScripts", async (t) => {
   await snapshotCase(
     t,
     "nestedScripts",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_x = 0;
       return (cs.splice(cs.lift((() => __cs_x)())));
-    })()),
+    })())()),
   );
 });

@@ -10,7 +10,7 @@ it("scriptBoundTagParam", async (t) => {
   await snapshotCase(
     t,
     "scriptBoundTagParam",
-    cs`{
+    cs`(() => {
       const twice = (Row: (p: { n: number }) => JSX.Element) => (
         <ul>
           {${cs`<Row n={1} />`}}
@@ -18,6 +18,6 @@ it("scriptBoundTagParam", async (t) => {
         </ul>
       );
       return twice((p: { n: number }) => <li>{"row " + p.n}</li>);
-    }`,
+    })()`,
   );
 });

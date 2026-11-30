@@ -9,7 +9,7 @@ it("stdlibEs2015", async (t) => {
   await snapshotCase(
     t,
     "stdlibEs2015",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_xs = [3, 8, 12, 5];
       const __cs_word = "backtick";
       return {
@@ -24,6 +24,6 @@ it("stdlibEs2015", async (t) => {
         codePoint: "\u{1F600}".codePointAt(0),
         keys: Object.keys({ a: 1, b: 2 }),
       };
-    })()),
+    })())()),
   );
 });

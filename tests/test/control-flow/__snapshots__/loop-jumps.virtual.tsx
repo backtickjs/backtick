@@ -9,7 +9,7 @@ it("loopJumps", async (t) => {
   await snapshotCase(
     t,
     "loopJumps",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       let __cs_out = "";
       for (let __cs_i = 0; __cs_i < 5; __cs_i = __cs_i + 1) {
         if (__cs_i === 1) {
@@ -24,6 +24,6 @@ it("loopJumps", async (t) => {
         }
       }
       return __cs_out;
-    })()),
+    })())()),
   );
 });

@@ -16,11 +16,11 @@ it("a function spliced twice and called twice runs twice", async () => {
     seen.push(args[0]);
   };
   try {
-    await evaluate(cs.lift((() => {
+    await evaluate(cs.lift((() => (() => {
       (cs.splice((log)))();
       (cs.splice((log)))();
       return "logged";
-    })()));
+    })())()));
   } finally {
     window.console.log = consoleLog;
   }

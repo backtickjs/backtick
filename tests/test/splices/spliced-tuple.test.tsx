@@ -10,9 +10,9 @@ it("splicedTuple", async (t) => {
   await snapshotCase(
     t,
     "splicedTuple",
-    cs`{
+    cs`(() => {
       const [x, z]: readonly [x: number, z: number] = $position;
       return x + z;
-    }`,
+    })()`,
   );
 });

@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → objects/object-dots-key.test.tsx 12:8 {…
+() => (  → objects/object-dots-key.test.tsx 12:8 (()…
+() => {  → objects/object-dots-key.test.tsx 12:9 () => {
 const    → objects/object-dots-key.test.tsx 13:7 const 
 base     → objects/object-dots-key.test.tsx 13:13 base
  =       → objects/object-dots-key.test.tsx 13:17  = 
@@ -18,4 +19,5 @@ base     → objects/object-dots-key.test.tsx 14:19 base
 2        → objects/object-dots-key.test.tsx 14:32 2
 ;        → objects/object-dots-key.test.tsx 14:35 ;
 }        → objects/object-dots-key.test.tsx 15:5 }
-;        → objects/object-dots-key.test.tsx 15:6 `,…
+)()      → objects/object-dots-key.test.tsx 15:6 )()
+;        → objects/object-dots-key.test.tsx 15:9 `,…

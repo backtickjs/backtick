@@ -71,6 +71,12 @@ makeClass        → makeClass
 ))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n      
 const            → const
@@ -144,8 +150,17 @@ name             → name
 ;                → ;
 \n               → \n    
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n      
 const            → const
@@ -176,4 +191,7 @@ value            → value
 ;                → ;
 \n               → \n    
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]

@@ -25,6 +25,12 @@ __cs_n                                    → n
 }                                         → }
 )())                                      → ` [-semantic -navigation]
 cs.lift((() =>                            → cs` [-semantic -navigation]
+(                                         → (
+(                                         → (
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
 {                                         → {
 \n                                        → \n  
 const                                     → const
@@ -46,6 +52,9 @@ return                                    → return
 ;                                         → ;
 \n                                        → \n
 }                                         → }
+)                                         → )
+(                                         → (
+)                                         → )
 )())                                      → ` [-semantic -navigation]
 cs.lift((() =>                            → cs` [-semantic -navigation]
 (                                         → (
@@ -67,6 +76,12 @@ __cs_text                                 → text
 }                                         → }
 )())                                      → ` [-semantic -navigation]
 cs.lift((() =>                            → cs` [-semantic -navigation]
+(                                         → (
+(                                         → (
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
 {                                         → {
 \n  // @ts-expect-error: Argument of type 'boolean' is not assignable to parameter of type 'string'.\n  → \n  // @ts-expect-error: Argument of type 'boolean' is not assignable to parameter of type 'string'.\n  
 const                                     → const
@@ -89,4 +104,7 @@ return                                    → return
 ;                                         → ;
 \n                                        → \n
 }                                         → }
+)                                         → )
+(                                         → (
+)                                         → )
 )())                                      → ` [-semantic -navigation]

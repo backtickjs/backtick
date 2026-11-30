@@ -2,6 +2,12 @@ cs.lift((() =>   → cs` [-semantic -navigation]
 4                → 4
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n      
 const            → const
@@ -46,4 +52,7 @@ __cs_z           → z
 ;                → ;
 \n               → \n    
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]

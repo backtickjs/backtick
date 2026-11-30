@@ -1,4 +1,10 @@
 cs.lift((() =>                            → cs` [-semantic -navigation]
+(                                         → (
+(                                         → (
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
 {                                         → {
 \n                                        → \n  
 const                                     → const
@@ -45,6 +51,12 @@ return                                    → return
                                           →  
 (cs.splice(                               →  [-semantic -navigation]
 cs.lift((() =>                            → cs` [-semantic -navigation]
+(                                         → (
+(                                         → (
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
 {                                         → {
 \n                                        → \n    
 const                                     → const
@@ -76,9 +88,15 @@ n                                         → n
 ;                                         → ;
 \n                                        → \n  
 }                                         → }
+)                                         → )
+(                                         → (
+)                                         → )
 )())                                      → ` [-semantic -navigation]
 ))                                        →  [-semantic -navigation]
 ;                                         → ;
 \n                                        → \n
 }                                         → }
+)                                         → )
+(                                         → (
+)                                         → )
 )())                                      → ` [-semantic -navigation]

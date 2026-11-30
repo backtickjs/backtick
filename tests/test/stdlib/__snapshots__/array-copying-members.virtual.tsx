@@ -10,7 +10,7 @@ it("arrayCopyingMembers", async (t) => {
   await snapshotCase(
     t,
     "arrayCopyingMembers",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_rows = [3, 1, 2];
       const __cs_sorted = __cs_rows.toSorted((__cs_a, __cs_b) => __cs_a - __cs_b);
       const __cs_reversed = __cs_rows.toReversed();
@@ -27,6 +27,6 @@ it("arrayCopyingMembers", async (t) => {
         "|" +
         __cs_rows.join(",")
       );
-    })()),
+    })())()),
   );
 });

@@ -11,10 +11,10 @@ it("indexAbsent", async (t) => {
   await snapshotCase(
     t,
     "indexAbsent",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_names = ["zero", "one"];
       const __cs_missing = (cs.splice((answers)))["nowhere"] ?? "gone";
       return __cs_names[1] + "/" + __cs_missing;
-    })()),
+    })())()),
   );
 });

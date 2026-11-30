@@ -5,7 +5,7 @@ import * as core from "@backtickjs/core";
 import ts from "typescript";
 import { dollarNames, type Test } from "./tests.ts";
 
-// A test's text as the body of one client script, `cs\`{ … }\``, in a host
+// A test's text as the body of one client script, `cs\`(() => { … })()\``, in a host
 // module of its own; compiled by Backtick, bundled for the client.
 //
 // Each `$` name the test reads (`$DONE`, `$DONOTEVALUATE`) is, in a script, a
@@ -23,7 +23,7 @@ export async function compile(test: Test): Promise<Compiled> {
       (name) =>
         `const ${name.slice(1)} = createImport({ name: ${JSON.stringify(name)}, from: "test262", version: "1.0.0" });`,
     ),
-    `export default cs\`{\n${test.source}\n}\`;`,
+    `export default cs\`(() => {\n${test.source}\n})()\`;`,
   ].join("\n");
 
   const refused: string[] = [];

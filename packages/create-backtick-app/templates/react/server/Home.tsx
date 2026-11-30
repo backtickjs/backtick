@@ -8,7 +8,7 @@ export async function Home() {
   const node = process.version;
   const assembledAt = new Date().toLocaleTimeString();
 
-  return cs`{
+  return cs`(() => {
     const styles = {
       page: {
         maxWidth: 640,
@@ -61,5 +61,5 @@ export async function Home() {
         </a>
       </main>
     );
-  }`;
+  })()`;
 }

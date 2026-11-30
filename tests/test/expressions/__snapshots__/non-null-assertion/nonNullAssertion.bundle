@@ -1,13 +1,14 @@
 "use strict";
 const $modules = {
-  "bid8r58d3fdk:12:4": (module, exports, require) => {
+  "14u1f9zeknphu:12:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      const rows = [1, 2, 3];
-      const first = rows.find((row) => row > 1);
-      return first * 10;
-    };
+    exports.default = () =>
+      (() => {
+        const rows = [1, 2, 3];
+        const first = rows.find((row) => row > 1);
+        return first * 10;
+      })();
   },
 };
 const $exports = {};
@@ -27,6 +28,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("bid8r58d3fdk:12:4").default;
+const $cs0 = $require("14u1f9zeknphu:12:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

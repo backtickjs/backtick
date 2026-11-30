@@ -25,7 +25,7 @@ import { Path, Svg } from "react-native-svg" with { backtick: "client" };
 // Apple (on an iPhone) are one tap; email opens Backtick's sign-in page.
 // Each is a shell link that opens the system's sign-in browser.
 export function SignIn() {
-  return cs`{
+  return cs`(() => {
     const styles = $StyleSheet.create({
       screen: { flex: 1, paddingHorizontal: 24 },
       // Lifted above the centre, so the group sits about 40% down.
@@ -161,5 +161,5 @@ export function SignIn() {
         <SignIn />
       </$SafeAreaProvider>
     );
-  }`;
+  })()`;
 }

@@ -14,13 +14,13 @@ import { snapshotCase } from "../snapshotCase.ts";
 // it goes there. Anything that resolves a hole by comparing spans gets this one
 // wrong.
 function wrap(start: Client<number>): Client<number> {
-  return cs`{
+  return cs`(() => {
     const outer = $start;
-    return ${foo(cs`{
+    return ${foo(cs`(() => {
       const middle = 10;
       return middle + ${same(cs`outer`)};
-    }`)};
-  }`;
+    })()`)};
+  })()`;
 }
 
 function foo(start: Client<number>): Client<number> {

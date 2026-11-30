@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const [said, setSaid] = $splice0()("");
     return (<form onsubmit={(event) => {
             event.preventDefault();
@@ -14,5 +14,5 @@ exports.default = (($splice0) => {
             {said()}
           </button>
         </form>);
-});
+})());
 }

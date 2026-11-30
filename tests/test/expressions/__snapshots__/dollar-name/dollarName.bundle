@@ -1,19 +1,20 @@
 "use strict";
 const $modules = {
-  "sl458m2swc6c:17:4": (module, exports, require) => {
+  "9lyzq3qt19sw:17:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      const foo$ = 1;
-      return $splice0(foo$);
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        const foo$ = 1;
+        return $splice0(foo$);
+      })();
   },
-  "sl458m2swc6c:10:9": (module, exports, require) => {
+  "9lyzq3qt19sw:10:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => $splice0() + 2;
   },
-  "sl458m2swc6c:19:19": (module, exports, require) => {
+  "9lyzq3qt19sw:19:19": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
@@ -36,9 +37,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("sl458m2swc6c:17:4").default;
-const $cs1 = $require("sl458m2swc6c:10:9").default;
-const $cs2 = $require("sl458m2swc6c:19:19").default;
+const $cs0 = $require("9lyzq3qt19sw:17:4").default;
+const $cs1 = $require("9lyzq3qt19sw:10:9").default;
+const $cs2 = $require("9lyzq3qt19sw:19:19").default;
 const $thunk0 = (foo$) => $cs1(() => $cs2(foo$));
 const $value1 = $cs0($thunk0);
 module.exports = $value1;

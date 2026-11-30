@@ -9,21 +9,21 @@ exports.default = (() => (value) => [value, value]);
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     function wrap(value) {
         return [value];
     }
     const wrapNumber = (wrap);
     return wrapNumber(1);
-});
+})());
 }
 
 // 22:34
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const pairString = ($splice0());
     return pairString("a");
-});
+})());
 }

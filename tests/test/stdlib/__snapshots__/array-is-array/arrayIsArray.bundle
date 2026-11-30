@@ -1,19 +1,20 @@
 "use strict";
 const $modules = {
-  "311zee6pw10s9:11:4": (module, exports, require) => {
+  "12u4ak5g5z3rh:11:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      return [
-        Array.isArray([]),
-        Array.isArray([1, 2]),
-        Array.isArray("ab"),
-        Array.isArray({
-          length: 0,
-        }),
-        Array.isArray(null),
-      ];
-    };
+    exports.default = () =>
+      (() => {
+        return [
+          Array.isArray([]),
+          Array.isArray([1, 2]),
+          Array.isArray("ab"),
+          Array.isArray({
+            length: 0,
+          }),
+          Array.isArray(null),
+        ];
+      })();
   },
 };
 const $exports = {};
@@ -33,6 +34,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("311zee6pw10s9:11:4").default;
+const $cs0 = $require("12u4ak5g5z3rh:11:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

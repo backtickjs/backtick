@@ -6,7 +6,7 @@ it("tryCatch", async (t) => {
   await snapshotCase(
     t,
     "tryCatch",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_message = "boom";
       try {
         throw __cs_message;
@@ -16,6 +16,6 @@ it("tryCatch", async (t) => {
         }
         return "caught something else";
       }
-    })()),
+    })())()),
   );
 });

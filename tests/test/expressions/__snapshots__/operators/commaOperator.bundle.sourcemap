@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → expressions/operators.test.tsx 89:8 {…
+() => (  → expressions/operators.test.tsx 89:8 (()…
+() => {  → expressions/operators.test.tsx 89:9 () => {
 let      → expressions/operators.test.tsx 90:7 let 
 n        → expressions/operators.test.tsx 90:11 n
  =       → expressions/operators.test.tsx 90:12  = 
@@ -24,4 +25,5 @@ last     → expressions/operators.test.tsx 92:18 last
 ]        → expressions/operators.test.tsx 92:22 ]
 ;        → expressions/operators.test.tsx 92:23 ;
 }        → expressions/operators.test.tsx 93:5 }
-;        → expressions/operators.test.tsx 93:6 `,…
+)()      → expressions/operators.test.tsx 93:6 )()
+;        → expressions/operators.test.tsx 93:9 `,…

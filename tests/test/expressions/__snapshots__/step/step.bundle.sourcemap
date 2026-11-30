@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → expressions/step.test.tsx 12:8 {…
+() => (  → expressions/step.test.tsx 12:8 (()…
+() => {  → expressions/step.test.tsx 12:9 () => {
 let      → expressions/step.test.tsx 13:7 let 
 total    → expressions/step.test.tsx 13:11 total
  =       → expressions/step.test.tsx 13:16  = 
@@ -63,4 +64,5 @@ n        → expressions/step.test.tsx 21:43 n
 ]        → expressions/step.test.tsx 21:44 ]
 ;        → expressions/step.test.tsx 21:45 ;
 }        → expressions/step.test.tsx 22:5 }
-;        → expressions/step.test.tsx 22:6 `,…
+)()      → expressions/step.test.tsx 22:6 )()
+;        → expressions/step.test.tsx 22:9 `,…

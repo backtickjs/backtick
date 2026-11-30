@@ -14,7 +14,7 @@ async function Label({ text }: { text: Client<string> }) {
 // A prop derived from a signal, handed to a server component drawn in the
 // script that holds the signal. As in Solid, `"Count: " + count()` is read
 // again each time the label is drawn, so it follows the count.
-const counter = cs.lift((() => {
+const counter = cs.lift((() => (() => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
   return (
     <div>
@@ -22,7 +22,7 @@ const counter = cs.lift((() => {
       {(cs.splice((<Label text={cs.lift((() => "Count: " + __cs_count())())} />)))}
     </div>
   );
-})());
+})())());
 
 // `react-native-client/derived-prop.test.ts` is the same in React.
 it("a prop derived from a signal follows it", async () => {

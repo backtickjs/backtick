@@ -13,7 +13,7 @@ import { children, drawn, text } from "./dom.ts";
 // `index` runs again. Reading it eagerly — the number at the moment the row was
 // drawn — leaves all three stale.
 async function RotatingRows() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_names, __cs_setNames] = (cs.splice((createSignal)))<string[]>(["a", "b", "c"]);
     const __cs_rotate = () => {
       const __cs_held = __cs_names();
@@ -31,7 +31,7 @@ async function RotatingRows() {
         </div>
       </div>
     );
-  })());
+  })())());
 }
 
 describe("local state", () => {

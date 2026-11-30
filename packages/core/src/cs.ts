@@ -49,7 +49,7 @@ function awaited<T>(_: T): Awaited<T> {
 
 /**
  * Writes a client script: code in the host's files that runs on the client.
- * The template is one expression, one block in braces, or one function; a
+ * The template is one expression, one class, or one function; a
  * function that returns JSX is a client component. `$name` and
  * `${expression}` splice host values into it. Returns a `Client<T>`, `T`
  * being what the script computes. Compiled when the host loads the file, by

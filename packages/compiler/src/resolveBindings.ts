@@ -55,7 +55,7 @@ import { programOf } from "./programOf.js";
  * capture to dodge a same-named binding it threads through.
  *
  * Resolution spans scripts: a reference in a nested script
- * (`cs`{ const x = 0; return ${cs`x`}; }``) resolves to the enclosing binding
+ * (`cs`(() => { const x = 0; return ${cs`x`}; })()``) resolves to the enclosing binding
  * and so shares its key, keeping independently rewritten scripts consistent. A
  * splice placeholder is not a variable — it evaluates host code in the enclosing
  * scope — so it is never captured, though the pass descends into any scripts

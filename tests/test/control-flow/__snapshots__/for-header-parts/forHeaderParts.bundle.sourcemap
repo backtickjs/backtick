@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → control-flow/for-header-parts.test.tsx 11:8 {…
+() => (  → control-flow/for-header-parts.test.tsx 11:8 (()…
+() => {  → control-flow/for-header-parts.test.tsx 11:9 () => {
 let      → control-flow/for-header-parts.test.tsx 12:7 let 
 i        → control-flow/for-header-parts.test.tsx 12:11 i
  =       → control-flow/for-header-parts.test.tsx 12:12  = 
@@ -33,4 +34,5 @@ return   → control-flow/for-header-parts.test.tsx 18:7 return
 seen     → control-flow/for-header-parts.test.tsx 18:14 seen
 ;        → control-flow/for-header-parts.test.tsx 18:18 ;
 }        → control-flow/for-header-parts.test.tsx 19:5 }
-;        → control-flow/for-header-parts.test.tsx 19:6 `,…
+)()      → control-flow/for-header-parts.test.tsx 19:6 )()
+;        → control-flow/for-header-parts.test.tsx 19:9 `,…

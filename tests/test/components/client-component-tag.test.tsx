@@ -11,7 +11,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // another: typed by its own signature, and drawn by the client.
 const Badge = cs`(props: { n: number }) => <b>{"badge " + props.n}</b>`;
 
-const badges = cs`{
+const badges = cs`(() => {
   const [scale, setScale] = $createSignal(1);
   return (
     <div>
@@ -19,7 +19,7 @@ const badges = cs`{
       <button onclick={() => setScale(scale() * 2)}>double</button>
     </div>
   );
-}`;
+})()`;
 
 it("clientComponentTag", async (t) => {
   await snapshotCase(t, "clientComponentTag", badges);

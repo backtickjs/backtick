@@ -8,25 +8,26 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "272luia50ttfl:24:9": (module, exports, require) => {
+  "285v6seyk5mbl:24:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($splice0, $splice1, $splice2, $splice3) => {
-      const [held, setHeld] = $splice0()($splice1());
-      return (() => {
-        var _el$ = _tmpl$();
-        _el$.$$click = () => setHeld($splice2());
-        (0, web_3.insert)(_el$, () => $splice3()(held()));
-        return _el$;
+    exports.default = ($splice0, $splice1, $splice2, $splice3) =>
+      (() => {
+        const [held, setHeld] = $splice0()($splice1());
+        return (() => {
+          var _el$ = _tmpl$();
+          _el$.$$click = () => setHeld($splice2());
+          (0, web_3.insert)(_el$, () => $splice3()(held()));
+          return _el$;
+        })();
       })();
-    };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "272luia50ttfl:19:48": (module, exports, require) => {
+  "285v6seyk5mbl:19:48": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => (c) => {
@@ -54,13 +55,13 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("272luia50ttfl:24:9").default;
-const $cs2 = $require("272luia50ttfl:19:48").default;
+const $cs1 = $require("285v6seyk5mbl:24:9").default;
+const $cs2 = $require("285v6seyk5mbl:19:48").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $thunk2 = () => 0;
 const $thunk3 = () => 1;
-const $value4 = $cached("272luia50ttfl:19:48", () => $cs2($thunk3));
+const $value4 = $cached("285v6seyk5mbl:19:48", () => $cs2($thunk3));
 const $thunk5 = () => $value4;
 const $value6 = $cs1($thunk1, $thunk2, $thunk3, $thunk5);
 const $thunk7 = () => $value6;

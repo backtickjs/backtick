@@ -8,9 +8,9 @@ const createSignal = {
 };
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "hqxpelakn6j0:28:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4) => {\n    const [n, setN] = $splice0()($splice1());\n    setN(6);\n    const [c, setC] = $splice2()($splice3());\n    setC($splice4());\n    return [n(), c()];\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;IACD,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGN,QAAA,EAAa,CAACC,QAAA,EAAK,CAAC;IACtCK,IAAI,CAAC,CAAC,CAAC;IACP,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGN,QAAA,EAAa,CAACC,QAAA,EAAY,CAAC;IAC7CK,IAAI,CAACJ,QAAA,EAAa,CAAC;IACnB,OAAO,CAACC,CAAC,EAAE,EAAEE,CAAC,EAAE,CAAC;AACnB,CAAC","names":["$splice0","$splice1","$splice2","$splice3","$splice4","n","setN","c","setC"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
+  id: "1fkbvoh5f74fy:28:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4) => (() => {\n    const [n, setN] = $splice0()($splice1());\n    setN(6);\n    const [c, setC] = $splice2()($splice3());\n    setC($splice4());\n    return [n(), c()];\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,MAAC;IACF,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGN,QAAA,EAAa,CAACC,QAAA,EAAK,CAAC;IACtCK,IAAI,CAAC,CAAC,CAAC;IACP,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGN,QAAA,EAAa,CAACC,QAAA,EAAY,CAAC;IAC7CK,IAAI,CAACJ,QAAA,EAAa,CAAC;IACnB,OAAO,CAACC,CAAC,EAAE,EAAEE,CAAC,EAAE,CAAC;AACnB,CAAC,GAAG","names":["$splice0","$splice1","$splice2","$splice3","$splice4","n","setN","c","setC"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
   dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
@@ -19,7 +19,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 // What a splice hands over keeps the width the host gave it.

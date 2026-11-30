@@ -26,11 +26,11 @@ function linesAround(code: string, text: string): [string, string] {
 
 describe("a comment above a statement in a script", () => {
   it("lands directly above the statement it was written above", () => {
-    const { virtualCode } = virtual(`{
+    const { virtualCode } = virtual(`(() => {
       const coins = { x: 1 };
       // @ts-expect-error: an object is read by a string
       return coins[0];
-    }`);
+    })()`);
     const [directive, next] = linesAround(virtualCode, "@ts-expect-error");
     assert.strictEqual(
       directive,
@@ -40,19 +40,19 @@ describe("a comment above a statement in a script", () => {
   });
 
   it("carries `@ts-ignore` too", () => {
-    const { virtualCode } = virtual(`{
+    const { virtualCode } = virtual(`(() => {
       // @ts-ignore
       return 1;
-    }`);
+    })()`);
     assert.match(virtualCode, /\/\/ @ts-ignore\n/);
   });
 
   it("carries the other comments above a statement as written", () => {
-    const { virtualCode } = virtual(`{
+    const { virtualCode } = virtual(`(() => {
       // a note
       /* a block comment */
       return 1;
-    }`);
+    })()`);
     const [note] = linesAround(virtualCode, "// a note");
     const [block, next] = linesAround(virtualCode, "/* a block comment */");
     assert.strictEqual(note, "// a note");
@@ -61,13 +61,13 @@ describe("a comment above a statement in a script", () => {
   });
 
   it("keeps a comment inside an expression, in parentheses or a JSX child", () => {
-    const { virtualCode } = virtual(`{
+    const { virtualCode } = virtual(`(() => {
       const total = 1;
       return (
         // above an element
         <div>{/* in a child */ total}</div>
       );
-    }`);
+    })()`);
     assert.match(virtualCode, /\/\/ above an element\n\s*<div>/);
     assert.match(virtualCode, /\{\/\* in a child \*\/ ?__cs_total\}/);
   });

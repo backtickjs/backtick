@@ -9,7 +9,7 @@ it("capturedObjectAssignment", async (t) => {
   await snapshotCase(
     t,
     "capturedObjectAssignment",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_counter = { count: 0 };
       const __cs_bump = (cs.splice(cs.lift((() => () => {
         __cs_counter.count += 1;
@@ -17,6 +17,6 @@ it("capturedObjectAssignment", async (t) => {
       __cs_bump();
       __cs_bump();
       return __cs_counter.count;
-    })()),
+    })())()),
   );
 });

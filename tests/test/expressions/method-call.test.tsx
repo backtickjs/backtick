@@ -6,9 +6,9 @@ it("methodCall", async (t) => {
   await snapshotCase(
     t,
     "methodCall",
-    cs`{
+    cs`(() => {
       const greeting = "Hello";
       return greeting.concat(", ", "World").toUpperCase();
-    }`,
+    })()`,
   );
 });

@@ -89,11 +89,11 @@ async function responseThatThrows(
 ): Promise<BundleResponse<never>> {
   const { name, message } = error;
   const build = await bundler.build({
-    input: cs`{
+    input: cs`(() => {
       const error = new Error($message);
       error.name = $name;
       throw error;
-    }`,
+    })()`,
     modules: {},
   });
   const headers = new Headers(init?.headers);

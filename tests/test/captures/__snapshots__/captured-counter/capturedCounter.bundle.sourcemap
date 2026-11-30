@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → captures/captured-counter.test.tsx 11:8 {…
+() => (  → captures/captured-counter.test.tsx 11:8 (()…
+() => {  → captures/captured-counter.test.tsx 11:9 () => {
 let      → captures/captured-counter.test.tsx 12:7 let 
 count    → captures/captured-counter.test.tsx 12:11 count
  =       → captures/captured-counter.test.tsx 12:16  = 
@@ -29,4 +30,5 @@ bump     → captures/captured-counter.test.tsx 17:23 bump
 ()       → captures/captured-counter.test.tsx 17:27 ()
 ;        → captures/captured-counter.test.tsx 17:29 ;
 }        → captures/captured-counter.test.tsx 18:5 }
-;        → captures/captured-counter.test.tsx 18:6 `,…
+)()      → captures/captured-counter.test.tsx 18:6 )()
+;        → captures/captured-counter.test.tsx 18:9 `,…

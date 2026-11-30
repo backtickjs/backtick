@@ -24,22 +24,22 @@ describe("a class script", () => {
   });
 
   it("is made at each run where it captures", async () => {
-    const same = await evaluate(cs`{
+    const same = await evaluate(cs`(() => {
       const make = (label: string) =>
         ${cs`class Labelled {
           name = label;
         }`};
       const A = make("a");
       return [A === make("b"), new A().name];
-    }`);
+    })()`);
     assert.deepEqual(same, [false, "a"]);
   });
 
   it("is made where it's read when it's handed a capture", async () => {
-    const value = await evaluate(cs`{
+    const value = await evaluate(cs`(() => {
       const n = 2;
       return new ${holder(cs`n`)}().value;
-    }`);
+    })()`);
     assert.equal(value, 2);
   });
 });

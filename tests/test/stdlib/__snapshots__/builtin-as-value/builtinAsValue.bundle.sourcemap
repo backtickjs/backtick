@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → stdlib/builtin-as-value.test.tsx 16:8 {…
+() => (  → stdlib/builtin-as-value.test.tsx 16:8 (()…
+() => {  → stdlib/builtin-as-value.test.tsx 16:9 () => {
 const    → stdlib/builtin-as-value.test.tsx 17:7 const 
 floor    → stdlib/builtin-as-value.test.tsx 17:13 floor
  =       → stdlib/builtin-as-value.test.tsx 17:18  = 
@@ -36,4 +37,5 @@ ceil     → stdlib/builtin-as-value.test.tsx 19:38 ceil
 )        → stdlib/builtin-as-value.test.tsx 19:47 )
 ;        → stdlib/builtin-as-value.test.tsx 19:48 ;
 }        → stdlib/builtin-as-value.test.tsx 20:5 }
-;        → stdlib/builtin-as-value.test.tsx 20:6 `,…
+)()      → stdlib/builtin-as-value.test.tsx 20:6 )()
+;        → stdlib/builtin-as-value.test.tsx 20:9 `,…

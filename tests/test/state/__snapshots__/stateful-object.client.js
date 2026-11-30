@@ -17,12 +17,12 @@ exports.default = (($splice0) => (initial) => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const c = $splice0()(10);
     return (<button onclick={() => {
             c.add(5);
         }}>
           {c.get()}
         </button>);
-});
+})());
 }

@@ -25,12 +25,12 @@ it("splicedLiteralWidens", async (t) => {
   await snapshotCase(
     t,
     "splicedLiteralWidens",
-    cs`{
+    cs`(() => {
       const [n, setN] = $createSignal($five);
       setN(6);
       const [c, setC] = $createSignal(${Color.Red});
       setC(${Color.Blue});
       return [n(), c()];
-    }`,
+    })()`,
   );
 });

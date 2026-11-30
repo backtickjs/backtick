@@ -26,7 +26,7 @@ async function Section({ title }: { title: Client<string> }) {
   )`;
 }
 
-const parent = cs`{
+const parent = cs`(() => {
   const [count, setCount] = $createSignal(0);
   return (
     <div>
@@ -36,7 +36,7 @@ const parent = cs`{
       {${(<Section title={cs`"Section " + count()`} />)}}
     </div>
   );
-}`;
+})()`;
 
 it("a server component's client child keeps its state", async () => {
   render(await evaluate(() => parent));

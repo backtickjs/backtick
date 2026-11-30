@@ -4,17 +4,17 @@ import type { Client } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
 function outerBase(inner: Client<number>): Client<number> {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const __cs_base = 1;
     return __cs_base + (cs.splice(middleBase(inner)));
-  })());
+  })())());
 }
 
 function middleBase(inner: Client<number>): Client<number> {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const __cs_base = 2;
     return __cs_base * (cs.splice((inner)));
-  })());
+  })())());
 }
 
 // `cs`base`` is written under the outer `base`, but is threaded through two
@@ -25,9 +25,9 @@ it("deepShadowing", async (t) => {
   await snapshotCase(
     t,
     "deepShadowing",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_base = 10;
       return (cs.splice(outerBase(cs.lift((() => __cs_base)()))));
-    })()),
+    })())()),
   );
 });

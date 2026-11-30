@@ -9,7 +9,7 @@ it("jsonRoundTrip", async (t) => {
   await snapshotCase(
     t,
     "jsonRoundTrip",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_numbers = JSON.stringify([1, 2, 3]);
       const __cs_text = JSON.stringify("hi");
       const __cs_flag = JSON.stringify(true);
@@ -28,6 +28,6 @@ it("jsonRoundTrip", async (t) => {
         "|" +
         JSON.stringify(JSON.parse(__cs_held))
       );
-    })()),
+    })())()),
   );
 });

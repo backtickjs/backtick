@@ -19,7 +19,7 @@ import { tagRoot } from "./tagRoot.js";
 export interface RuntimeScript {
   id: string;
   // the module's `kind`
-  kind: "function" | "class" | "expression" | "block";
+  kind: "function" | "class" | "expression";
   // the module's `scope`
   scope: "module" | "function";
   // the module's `params`, an array literal of literals
@@ -157,23 +157,19 @@ export function rewriteScript(
     );
   }
 
-  // A script is one expression, one class or one block: statements go in
-  // braces. A class is written as a declaration, `class Foo {}`.
+  // A script is one expression or one class: statements go in a function.
+  // A class is written as a declaration, `class Foo {}`.
   const [statement] = fileWithPlaceholders.statements;
   if (
     fileWithPlaceholders.statements.length !== 1 ||
-    !(
-      ts.isExpressionStatement(statement!) ||
-      ts.isBlock(statement!) ||
-      isClass(ts, statement!)
-    )
+    !(ts.isExpressionStatement(statement!) || isClass(ts, statement!))
   ) {
     return leftAsWritten([
       {
         range: scriptRange,
         message:
-          "A `cs` client script is one expression, one class or one block: " +
-          "write statements in braces, e.g. cs`{ a(); b(); }`.",
+          "A `cs` client script is one expression or one class: " +
+          "write statements in a function, e.g. cs`() => { a(); b(); }`.",
         category: ts.DiagnosticCategory.Error,
         code: 0,
       },
@@ -183,9 +179,8 @@ export function rewriteScript(
   const expression = ts.isExpressionStatement(statement!)
     ? skipParentheses(ts, statement.expression)
     : undefined;
-  const kind = ts.isBlock(statement!)
-    ? "block"
-    : expression === undefined || ts.isClassExpression(expression)
+  const kind =
+    expression === undefined || ts.isClassExpression(expression)
       ? "class"
       : ts.isArrowFunction(expression) || ts.isFunctionExpression(expression)
         ? "function"

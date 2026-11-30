@@ -11,10 +11,10 @@ import { snapshotCase } from "../snapshotCase.ts";
 // answers with what it drew, where an action answers with nothing and would
 // draw nothing.
 async function Panel() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(2);
     return <em>{__cs_n()}</em>;
-  })());
+  })())());
 }
 
 it("componentAnswersScript", async (t) => {

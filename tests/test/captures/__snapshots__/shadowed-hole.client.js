@@ -2,13 +2,13 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const total = 1;
     {
         const total = 2;
         return total + $splice0();
     }
-});
+})());
 }
 
 // 28:5

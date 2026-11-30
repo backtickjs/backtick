@@ -11,7 +11,7 @@ import { evaluate } from "../evaluate.ts";
 // after it close up by staying where they are, so what is written is the one
 // removal.
 async function RemovableRows() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3, 4, 5]);
     return (
       <table>
@@ -32,7 +32,7 @@ async function RemovableRows() {
         </tbody>
       </table>
     );
-  })());
+  })())());
 }
 
 it("a removal takes out the one row", async () => {

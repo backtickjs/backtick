@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → expressions/arrow.test.tsx 9:8 {…
+() => (  → expressions/arrow.test.tsx 9:8 (()…
+() => {  → expressions/arrow.test.tsx 9:9 () => {
 const    → expressions/arrow.test.tsx 10:7 const 
 base     → expressions/arrow.test.tsx 10:13 base
  =       → expressions/arrow.test.tsx 10:17  = 
@@ -18,4 +19,5 @@ two      → expressions/arrow.test.tsx 11:50 two
 base     → expressions/arrow.test.tsx 11:56 base
 ;        → expressions/arrow.test.tsx 11:60 ;
 }        → expressions/arrow.test.tsx 12:5 }
-;        → expressions/arrow.test.tsx 12:6 `,…
+)()      → expressions/arrow.test.tsx 12:6 )()
+;        → expressions/arrow.test.tsx 12:9 `,…

@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {       → stdlib/stdlib-es2015.test.tsx 12:8 {…
+() => (       → stdlib/stdlib-es2015.test.tsx 12:8 (()…
+() => {       → stdlib/stdlib-es2015.test.tsx 12:9 () => {
 const         → stdlib/stdlib-es2015.test.tsx 13:7 const 
 xs            → stdlib/stdlib-es2015.test.tsx 13:13 xs
  =            → stdlib/stdlib-es2015.test.tsx 13:15  = 
@@ -138,4 +139,5 @@ b             → stdlib/stdlib-es2015.test.tsx 25:35 b
 )             → stdlib/stdlib-es2015.test.tsx 25:41 )
 ;             → stdlib/stdlib-es2015.test.tsx 26:8 ;
 }             → stdlib/stdlib-es2015.test.tsx 27:5 }
-;             → stdlib/stdlib-es2015.test.tsx 27:6 `,…
+)()           → stdlib/stdlib-es2015.test.tsx 27:6 )()
+;             → stdlib/stdlib-es2015.test.tsx 27:9 `,…

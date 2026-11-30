@@ -7,7 +7,7 @@ it("forEndless", async (t) => {
   await snapshotCase(
     t,
     "forEndless",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       let __cs_i = 0;
       for (;;) {
         if (__cs_i === 4) {
@@ -16,6 +16,6 @@ it("forEndless", async (t) => {
         __cs_i = __cs_i + 1;
       }
       return __cs_i;
-    })()),
+    })())()),
   );
 });

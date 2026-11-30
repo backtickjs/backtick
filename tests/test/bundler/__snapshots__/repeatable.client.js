@@ -30,7 +30,7 @@ exports.default = (() => "shared");
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6, $splice7) => {
+exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6, $splice7) => (() => {
     const [count, setCount] = $splice0()(1);
     const rows = [1, 2, 3];
     const total = count() + $splice1(rows);
@@ -45,7 +45,7 @@ exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, 
         {($For => <$For each={rows}>{(row) => <li>{row + count()}</li>}</$For>)($splice7(rows))}
       </ul>
     </section>);
-});
+})());
 }
 
 // 24:29

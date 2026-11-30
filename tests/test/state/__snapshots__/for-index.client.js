@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => {
+exports.default = (($splice0, $splice1) => (() => {
     const [names, setNames] = $splice0()(["a", "b", "c"]);
     const rotate = () => {
         const held = names();
@@ -16,5 +16,5 @@ exports.default = (($splice0, $splice1) => {
           </$For>)($splice1())}
         </div>
       </div>);
-});
+})());
 }

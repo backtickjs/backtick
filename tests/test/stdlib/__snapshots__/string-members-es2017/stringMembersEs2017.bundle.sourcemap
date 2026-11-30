@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {     → stdlib/string-members-es2017.test.tsx 12:8 {…
+() => (     → stdlib/string-members-es2017.test.tsx 12:8 (()…
+() => {     → stdlib/string-members-es2017.test.tsx 12:9 () => {
 const       → stdlib/string-members-es2017.test.tsx 13:7 const 
 word        → stdlib/string-members-es2017.test.tsx 13:13 word
  =          → stdlib/string-members-es2017.test.tsx 13:17  = 
@@ -99,4 +100,5 @@ offset      → stdlib/string-members-es2017.test.tsx 19:67 offset
 )           → stdlib/string-members-es2017.test.tsx 19:73 )
 ;           → stdlib/string-members-es2017.test.tsx 20:8 ;
 }           → stdlib/string-members-es2017.test.tsx 21:5 }
-;           → stdlib/string-members-es2017.test.tsx 21:6 `,…
+)()         → stdlib/string-members-es2017.test.tsx 21:6 )()
+;           → stdlib/string-members-es2017.test.tsx 21:9 `,…

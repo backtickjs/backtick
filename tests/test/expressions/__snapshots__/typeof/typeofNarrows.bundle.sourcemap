@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {   → expressions/typeof.test.tsx 35:8 {…
+() => (   → expressions/typeof.test.tsx 35:8 (()…
+() => {   → expressions/typeof.test.tsx 35:9 () => {
 const     → expressions/typeof.test.tsx 36:7 const 
 measure   → expressions/typeof.test.tsx 36:13 measure
  =        → expressions/typeof.test.tsx 36:20  = 
@@ -32,4 +33,5 @@ measure   → expressions/typeof.test.tsx 38:31 measure
 ]         → expressions/typeof.test.tsx 38:41 ]
 ;         → expressions/typeof.test.tsx 38:42 ;
 }         → expressions/typeof.test.tsx 39:5 }
-;         → expressions/typeof.test.tsx 39:6 `,…
+)()       → expressions/typeof.test.tsx 39:6 )()
+;         → expressions/typeof.test.tsx 39:9 `,…

@@ -24,8 +24,8 @@ export interface ScriptModule {
   // `params[i]` is the function's `$splice<i>` or `$capture<i>`
   readonly params: readonly Param[];
   // What the script is written as: a function, `(props) => …`; a class,
-  // `class … {}`; an expression; or a block, which is the function it runs.
-  readonly kind: "function" | "class" | "expression" | "block";
+  // `class … {}`; or an expression.
+  readonly kind: "function" | "class" | "expression";
   // Where its `cs` is written in its host file: at the module's top level,
   // run once, so its value is the app's, shared by every bundle of it, as a
   // module-level `const` is; or in a function, run each call, so each value

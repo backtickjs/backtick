@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const numbers = JSON.stringify([1, 2, 3]);
     const text = JSON.stringify("hi");
     const flag = JSON.stringify(true);
@@ -19,5 +19,5 @@ exports.default = (() => {
         JSON.stringify(back) +
         "|" +
         JSON.stringify(JSON.parse(held)));
-});
+})());
 }

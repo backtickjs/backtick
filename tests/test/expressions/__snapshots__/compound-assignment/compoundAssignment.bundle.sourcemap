@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {   → expressions/compound-assignment.test.tsx 12:8 {…
+() => (   → expressions/compound-assignment.test.tsx 12:8 (()…
+() => {   → expressions/compound-assignment.test.tsx 12:9 () => {
 let       → expressions/compound-assignment.test.tsx 13:7 let 
 n         → expressions/compound-assignment.test.tsx 13:11 n
  =        → expressions/compound-assignment.test.tsx 13:12  = 
@@ -71,4 +72,5 @@ x         → expressions/compound-assignment.test.tsx 25:41 x
 ]         → expressions/compound-assignment.test.tsx 25:42 ]
 ;         → expressions/compound-assignment.test.tsx 25:43 ;
 }         → expressions/compound-assignment.test.tsx 26:5 }
-;         → expressions/compound-assignment.test.tsx 26:6 `,…
+)()       → expressions/compound-assignment.test.tsx 26:6 )()
+;         → expressions/compound-assignment.test.tsx 26:9 `,…

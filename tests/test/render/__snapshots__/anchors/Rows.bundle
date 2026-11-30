@@ -9,7 +9,7 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "xj9kj8w2bwlg:34:9": (module, exports, require) => {
+  "1du15vl136qki:34:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -19,33 +19,34 @@ const $modules = {
     const web_5 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>clear`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($splice0, $splice1) => {
-      const [ids, setIds] = $splice0()([1, 2, 3]);
-      const clear = () => {
-        setIds([]);
-      };
-      return [
-        (() => {
-          var _el$ = _tmpl$();
-          _el$.$$click = clear;
-          return _el$;
-        })(),
-        (0, web_5.memo)(() =>
-          (($For) =>
-            (0, web_4.createComponent)($For, {
-              get each() {
-                return ids();
-              },
-              children: (id) =>
-                (() => {
-                  var _el$2 = _tmpl$2();
-                  (0, web_3.insert)(_el$2, "row " + id);
-                  return _el$2;
-                })(),
-            }))($splice1()),
-        ),
-      ];
-    };
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        const [ids, setIds] = $splice0()([1, 2, 3]);
+        const clear = () => {
+          setIds([]);
+        };
+        return [
+          (() => {
+            var _el$ = _tmpl$();
+            _el$.$$click = clear;
+            return _el$;
+          })(),
+          (0, web_5.memo)(() =>
+            (($For) =>
+              (0, web_4.createComponent)($For, {
+                get each() {
+                  return ids();
+                },
+                children: (id) =>
+                  (() => {
+                    var _el$2 = _tmpl$2();
+                    (0, web_3.insert)(_el$2, "row " + id);
+                    return _el$2;
+                  })(),
+              }))($splice1()),
+          ),
+        ];
+      })();
     (0, web_2.delegateEvents)(["click"]);
   },
 };
@@ -69,7 +70,7 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("xj9kj8w2bwlg:34:9").default;
+const $cs1 = $require("1du15vl136qki:34:9").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $thunk2 = () => $i2;

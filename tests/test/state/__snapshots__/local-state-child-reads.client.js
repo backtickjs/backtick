@@ -14,14 +14,14 @@ exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5) 
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => {
+exports.default = (($splice0, $splice1, $splice2) => (() => {
     const selected = $splice0()(0);
     return (<div>
         <span onclick={() => selected[1](1)}>select</span>
         {$splice1(selected)}
         {$splice2(selected)}
       </div>);
-});
+})());
 }
 
 // 41:29

@@ -9,7 +9,7 @@ it("typeofTable", async (t) => {
   await snapshotCase(
     t,
     "typeofTable",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_count = (cs.splice((createSignal)))(0);
       return [
         typeof undefined,
@@ -23,7 +23,7 @@ it("typeofTable", async (t) => {
         typeof Math.floor,
         typeof __cs_count,
       ];
-    })()),
+    })())()),
   );
 });
 
@@ -32,10 +32,10 @@ it("typeofNarrows", async (t) => {
   await snapshotCase(
     t,
     "typeofNarrows",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_measure = (__cs_v: string | number) =>
         typeof __cs_v === "string" ? __cs_v.length : __cs_v * 2;
       return [__cs_measure("abc"), __cs_measure(4)];
-    })()),
+    })())()),
   );
 });

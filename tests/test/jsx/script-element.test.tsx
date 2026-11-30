@@ -8,7 +8,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // spellings draw the same thing — the difference is where the element is
 // written, not what it is.
 async function Card() {
-  return cs`{
+  return cs`(() => {
     const [label, setLabel] = $createSignal("hi");
 
     // A handler written inline and one held under a name: both are client code,
@@ -30,7 +30,7 @@ async function Card() {
     };
 
     return <div style="padding: 0">{row(12)}</div>;
-  }`;
+  })()`;
 }
 
 it("Card", async (t) => {

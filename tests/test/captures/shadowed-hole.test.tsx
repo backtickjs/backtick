@@ -12,13 +12,13 @@ import { snapshotCase } from "../snapshotCase.ts";
 // entry captures cannot collide with either: a capture is a parameter, numbered
 // `$0` upward, and `$` starts no name a script can write.
 function wrapShadowed(fragment: Client<number>): Client<number> {
-  return cs`{
+  return cs`(() => {
     const total = 1;
     {
       const total = 2;
       return total + $fragment;
     }
-  }`;
+  })()`;
 }
 
 it("shadowedHole", async (t) => {

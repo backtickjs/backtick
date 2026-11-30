@@ -33,7 +33,7 @@ const ReadingRow = async ({
 )`;
 
 async function ReadingPanel() {
-  return cs`{
+  return cs`(() => {
     const selected = $createSignal(0);
     return (
       <div>
@@ -42,7 +42,7 @@ async function ReadingPanel() {
         {${(<ReadingRow id={cs`1`} selected={cs`selected`} />)}}
       </div>
     );
-  }`;
+  })()`;
 }
 
 // What one `ReadingRow` draws, in the three positions it read the signal from: a

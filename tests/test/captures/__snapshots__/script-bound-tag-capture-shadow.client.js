@@ -9,10 +9,10 @@ exports.default = (() => (props) => <h2>{props.title}</h2>);
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => {
+exports.default = (($splice0, $splice1) => (() => {
     const Card = (props) => <i>{$splice0() + props.n}</i>;
     return <p>{$splice1(Card)}</p>;
-});
+})());
 }
 
 // 18:18
@@ -51,7 +51,7 @@ exports.default = (() => "b");
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const twice = (Card) => (<div>
           <Card n={1}/>
           <Card n={2}/>
@@ -60,5 +60,5 @@ exports.default = (($splice0) => {
           {($Card => <$Card title="host"/>)($splice0())}
           {twice((props) => (<i>{"row " + props.n}</i>))}
         </section>);
-});
+})());
 }

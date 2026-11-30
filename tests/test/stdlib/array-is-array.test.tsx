@@ -8,7 +8,7 @@ it("arrayIsArray", async (t) => {
   await snapshotCase(
     t,
     "arrayIsArray",
-    cs`{
+    cs`(() => {
       return [
         Array.isArray([]),
         Array.isArray([1, 2]),
@@ -16,6 +16,6 @@ it("arrayIsArray", async (t) => {
         Array.isArray({ length: 0 }),
         Array.isArray(null),
       ];
-    }`,
+    })()`,
   );
 });

@@ -6,9 +6,9 @@ it("nestedScripts", async (t) => {
   await snapshotCase(
     t,
     "nestedScripts",
-    cs`{
+    cs`(() => {
       const x = 0;
       return ${cs`x`};
-    }`,
+    })()`,
   );
 });

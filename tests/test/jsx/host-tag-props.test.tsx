@@ -22,10 +22,10 @@ describe("a host tag's props", () => {
   it("arrive spread, valueless, dashed and as an element", async () => {
     render(
       await evaluate(
-        () => cs`{
+        () => cs`(() => {
           const rest = { label: "spread" };
           return <$Badge {...rest} disabled data-id="seven" icon=<b>!</b> />;
-        }`,
+        })()`,
       ),
     );
     const badge = screen.getByText("spread");

@@ -33,7 +33,7 @@ const ReadingRow = async ({
 ))());
 
 async function ReadingPanel() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const __cs_selected = (cs.splice((createSignal)))(0);
     return (
       <div>
@@ -42,7 +42,7 @@ async function ReadingPanel() {
         {(cs.splice((<ReadingRow id={cs.lift((() => 1)())} selected={cs.lift((() => __cs_selected)())} />)))}
       </div>
     );
-  })());
+  })())());
 }
 
 // What one `ReadingRow` draws, in the three positions it read the signal from: a

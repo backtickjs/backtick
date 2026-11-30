@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → expressions/spread.test.tsx 12:8 {…
+() => (  → expressions/spread.test.tsx 12:8 (()…
+() => {  → expressions/spread.test.tsx 12:9 () => {
 const    → expressions/spread.test.tsx 13:7 const 
 front    → expressions/spread.test.tsx 13:13 front
  =       → expressions/spread.test.tsx 13:18  = 
@@ -65,4 +66,5 @@ twice    → expressions/spread.test.tsx 18:36 twice
 length   → expressions/spread.test.tsx 18:42 length
 ;        → expressions/spread.test.tsx 18:48 ;
 }        → expressions/spread.test.tsx 19:5 }
-;        → expressions/spread.test.tsx 19:6 `,…
+)()      → expressions/spread.test.tsx 19:6 )()
+;        → expressions/spread.test.tsx 19:9 `,…

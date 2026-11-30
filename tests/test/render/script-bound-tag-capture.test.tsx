@@ -10,7 +10,7 @@ import { evaluate } from "../evaluate.ts";
 // A tag naming a function an enclosing script holds. The nested script captures
 // it the way it captures any binding, and calls it as a component: once, with
 // its props read on access.
-const scriptBoundTagCapture = cs`{
+const scriptBoundTagCapture = cs`(() => {
   const [count, setCount] = $createSignal(0);
   const Badge = (props: { n: number }) => <b>{"n " + props.n}</b>;
 
@@ -18,10 +18,10 @@ const scriptBoundTagCapture = cs`{
     <div>
       {${cs`<Badge n={count()} />`}}
       {
-        ${cs`{
+        ${cs`(() => {
           const skipped = 10;
           return ${cs`<Badge n={count() + 100} />`};
-        }`}
+        })()`}
       }
       {${cs`<section>{${cs`<Badge n={count() + 1000} />`}}</section>`}}
       {
@@ -32,7 +32,7 @@ const scriptBoundTagCapture = cs`{
       <button onclick={() => setCount(count() + 1)}>more</button>
     </div>
   );
-}`;
+})()`;
 
 it("scriptBoundTagCapture", async (t) => {
   await snapshotCase(t, "scriptBoundTagCapture", scriptBoundTagCapture);

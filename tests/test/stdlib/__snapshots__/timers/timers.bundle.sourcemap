@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {        → stdlib/timers.test.tsx 25:8 {…
+() => (        → stdlib/timers.test.tsx 25:8 (()…
+() => {        → stdlib/timers.test.tsx 25:9 () => {
 const          → stdlib/timers.test.tsx 26:7 const 
 stop           → stdlib/timers.test.tsx 26:13 stop
  =             → stdlib/timers.test.tsx 26:17  = 
@@ -44,4 +45,5 @@ return         → stdlib/timers.test.tsx 30:7 return
 "cleared"      → stdlib/timers.test.tsx 30:14 "cleared"
 ;              → stdlib/timers.test.tsx 30:23 ;
 }              → stdlib/timers.test.tsx 31:5 }
-;              → stdlib/timers.test.tsx 31:6 `,…
+)()            → stdlib/timers.test.tsx 31:6 )()
+;              → stdlib/timers.test.tsx 31:9 `,…

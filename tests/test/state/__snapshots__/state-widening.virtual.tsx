@@ -21,7 +21,7 @@ enum Tone {
 }
 
 async function Widened() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_flag, __cs_setFlag] = (cs.splice((createSignal)))(true);
     const [__cs_tone, __cs_setTone] = (cs.splice((createSignal)))((cs.splice(Tone.Warm)));
     const [__cs_step, __cs_setStep] = (cs.splice((createSignal)))<() => number>(() => 0);
@@ -36,7 +36,7 @@ async function Widened() {
         {__cs_flag() + " " + __cs_tone() + " " + __cs_step()()}
       </span>
     );
-  })());
+  })())());
 }
 
 it("Widened", async (t) => {

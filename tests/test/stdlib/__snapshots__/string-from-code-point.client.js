@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     return (<span>{String.fromCodePoint(72, 105) + String.fromCodePoint()}</span>);
-});
+})());
 }

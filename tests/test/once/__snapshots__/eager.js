@@ -5,16 +5,16 @@ import { render } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "ao8286wkty1p:10:16",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => {\n    const counter = globalThis;\n    counter.scriptRuns = (counter.scriptRuns ?? 0) + 1;\n    return "counted";\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBASmB;IACjB,MAAMA,OAAO,GAAGC,UAAgD;IAChED,OAAO,CAACE,UAAU,GAAG,CAACF,OAAO,CAACE,UAAU,IAAI,CAAC,IAAI,CAAC;IAClD,OAAO,SAAS;AAClB,CAAC","names":["counter","globalThis","scriptRuns"],"ignoreList":[],"sources":["once/eager.test.tsx"]}',
+  id: "27p2xklus8mnx:10:16",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => (() => {\n    const counter = globalThis;\n    counter.scriptRuns = (counter.scriptRuns ?? 0) + 1;\n    return "counted";\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBASmB,OAAC;IAClB,MAAMA,OAAO,GAAGC,UAAgD;IAChED,OAAO,CAACE,UAAU,GAAG,CAACF,OAAO,CAACE,UAAU,IAAI,CAAC,IAAI,CAAC;IAClD,OAAO,SAAS;AAClB,CAAC,GAAG","names":["counter","globalThis","scriptRuns"],"ignoreList":[],"sources":["once/eager.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "block",
+  kind: "expression",
   scope: "module",
 };
 const $module1 = {
-  id: "ao8286wkty1p:16:18",
+  id: "27p2xklus8mnx:16:18",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>ok`);\nexports.default = $splice0 => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAeqBA,QAAA,IAAAC,MAAA,EAAgC","names":["$splice0","_tmpl$"],"ignoreList":[],"sources":["once/eager.test.tsx"]}',
   dependencies: ["solid-js/web"],

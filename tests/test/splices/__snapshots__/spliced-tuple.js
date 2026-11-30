@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "g51hocejus75:7:21",
+  id: "9et5d7hn9a2z:7:21",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 4;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMwB,OAAC","names":[],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   dependencies: [],
@@ -11,12 +11,12 @@ const $module0 = {
   scope: "module",
 };
 const $module1 = {
-  id: "g51hocejus75:13:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => {\n    const [x, z] = $splice0();\n    return x + z;\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYOA,QAAA;IACD,MAAM,CAACC,CAAC,EAAEC,CAAC,CAAC,GAAoCF,QAAA,EAAS;IACzD,OAAOC,CAAC,GAAGC,CAAC;AACd,CAAC","names":["$splice0","x","z"],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
+  id: "9et5d7hn9a2z:13:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => (() => {\n    const [x, z] = $splice0();\n    return x + z;\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYOA,QAAA,KAAC;IACF,MAAM,CAACC,CAAC,EAAEC,CAAC,CAAC,GAAoCF,QAAA,EAAS;IACzD,OAAOC,CAAC,GAAGC,CAAC;AACd,CAAC,GAAG","names":["$splice0","x","z"],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 // A tuple crosses as a tuple, labels included, so a script can type it as the

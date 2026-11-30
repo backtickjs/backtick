@@ -12,11 +12,11 @@ const Holder = cs`class Holder {
   other = $Point;
 }`;
 
-const loud = cs`{
+const loud = cs`(() => {
   class Loud extends $Point<number> {
     greet() {
       return 1;
     }
   }
   return new Loud(1);
-}`;
+})()`;

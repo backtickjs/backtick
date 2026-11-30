@@ -8,7 +8,7 @@ it("arrayMembers", async (t) => {
   await snapshotCase(
     t,
     "arrayMembers",
-    cs`{
+    cs`(() => {
       const coins = [1, 2, 3];
       const four = 4;
       return {
@@ -22,6 +22,6 @@ it("arrayMembers", async (t) => {
         doubled: coins.map((n) => n * 2),
         small: coins.filter((n) => n < 3),
       };
-    }`,
+    })()`,
   );
 });

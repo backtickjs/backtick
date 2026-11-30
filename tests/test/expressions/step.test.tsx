@@ -9,7 +9,7 @@ it("step", async (t) => {
   await snapshotCase(
     t,
     "step",
-    cs`{
+    cs`(() => {
       let total = 0;
       for (let i = 0; i < 3; i++) {
         total = total + i;
@@ -19,6 +19,6 @@ it("step", async (t) => {
       const after = ++n;
       const down = n--;
       return [total, before, after, down, n];
-    }`,
+    })()`,
   );
 });

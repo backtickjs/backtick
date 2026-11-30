@@ -10,10 +10,10 @@ describe("JSX in a script", () => {
   it("spreads attributes onto an element", async () => {
     render(
       await evaluate(
-        () => cs.lift((() => {
+        () => cs.lift((() => (() => {
           const __cs_rest = { title: "spread", "data-kind": "span" };
           return <span {...__cs_rest}>styled</span>;
-        })()),
+        })())()),
       ),
     );
     const span = screen.getByText("styled");
@@ -24,14 +24,14 @@ describe("JSX in a script", () => {
   it("draws a component a member tag names", async () => {
     render(
       await evaluate(
-        () => cs.lift((() => {
+        () => cs.lift((() => (() => {
           const __cs_Text = {
             Small: (__cs_props: { children: string }) => (
               <small>{__cs_props.children}</small>
             ),
           };
           return <__cs_Text.Small>fine print</__cs_Text.Small>;
-        })()),
+        })())()),
       ),
     );
     assert.equal(screen.getByText("fine print").tagName, "SMALL");

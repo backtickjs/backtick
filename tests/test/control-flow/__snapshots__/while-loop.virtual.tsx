@@ -6,7 +6,7 @@ it("whileLoop", async (t) => {
   await snapshotCase(
     t,
     "whileLoop",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       let __cs_i = 0;
       let __cs_total = 0;
       while (__cs_i < 5) {
@@ -17,6 +17,6 @@ it("whileLoop", async (t) => {
         __cs_i = __cs_i + 1;
       }
       return __cs_total;
-    })()),
+    })())()),
   );
 });

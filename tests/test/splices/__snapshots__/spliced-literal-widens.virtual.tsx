@@ -25,12 +25,12 @@ it("splicedLiteralWidens", async (t) => {
   await snapshotCase(
     t,
     "splicedLiteralWidens",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const [__cs_n, __cs_setN] = (cs.splice((createSignal)))((cs.splice((five))));
       __cs_setN(6);
       const [__cs_c, __cs_setC] = (cs.splice((createSignal)))((cs.splice(Color.Red)));
       __cs_setC((cs.splice(Color.Blue)));
       return [__cs_n(), __cs_c()];
-    })()),
+    })())()),
   );
 });

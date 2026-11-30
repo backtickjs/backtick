@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → expressions/negation.test.tsx 27:8 {…
+() => (  → expressions/negation.test.tsx 27:8 (()…
+() => {  → expressions/negation.test.tsx 27:9 () => {
 return   → expressions/negation.test.tsx 28:7 return 
 1        → expressions/negation.test.tsx 28:14 1
  /       → expressions/negation.test.tsx 28:15  / 
@@ -7,4 +8,5 @@ return   → expressions/negation.test.tsx 28:7 return
 0        → expressions/negation.test.tsx 28:19 0
 ;        → expressions/negation.test.tsx 28:20 ;
 }        → expressions/negation.test.tsx 29:5 }
-;        → expressions/negation.test.tsx 29:6 `,…
+)()      → expressions/negation.test.tsx 29:6 )()
+;        → expressions/negation.test.tsx 29:9 `,…

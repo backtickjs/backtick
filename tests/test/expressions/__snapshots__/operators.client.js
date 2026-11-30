@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const n = 5;
     return [
         n ** 2,
@@ -17,26 +17,26 @@ exports.default = (() => {
         "length" in [n],
         [n] instanceof Array,
     ];
-});
+})());
 }
 
 // 33:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const s = "7";
     const o = { a: 1, b: 2 };
     const deleted = delete o.a;
     return [+s, ~5, void s === null, deleted, "a" in o];
-});
+})());
 }
 
 // 46:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     let n = 3;
     n **= 2;
     n <<= 1;
@@ -52,14 +52,14 @@ exports.default = (() => {
     let c = true;
     c &&= false;
     return [n, a, b, c];
-});
+})());
 }
 
 // 71:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const o = { n: 1 };
     const list = [1, 2];
     o.n += 1;
@@ -68,16 +68,16 @@ exports.default = (() => {
     list[1] **= 3;
     --list[1];
     return [o.n, list];
-});
+})());
 }
 
 // 89:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     let n = 0;
     const last = (n++, n + 10);
     return [n, last];
-});
+})());
 }

@@ -1,30 +1,33 @@
 "use strict";
 const $modules = {
-  "8up2nb5o0inm:28:4": (module, exports, require) => {
+  "3jf390s3ov96:28:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      const base = 10;
-      return $splice0(base);
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        const base = 10;
+        return $splice0(base);
+      })();
   },
-  "8up2nb5o0inm:7:9": (module, exports, require) => {
+  "3jf390s3ov96:7:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      const base = 1;
-      return base + $splice0();
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        const base = 1;
+        return base + $splice0();
+      })();
   },
-  "8up2nb5o0inm:14:9": (module, exports, require) => {
+  "3jf390s3ov96:14:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      const base = 2;
-      return base * $splice0();
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        const base = 2;
+        return base * $splice0();
+      })();
   },
-  "8up2nb5o0inm:30:25": (module, exports, require) => {
+  "3jf390s3ov96:30:25": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
@@ -47,10 +50,10 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("8up2nb5o0inm:28:4").default;
-const $cs1 = $require("8up2nb5o0inm:7:9").default;
-const $cs2 = $require("8up2nb5o0inm:14:9").default;
-const $cs3 = $require("8up2nb5o0inm:30:25").default;
+const $cs0 = $require("3jf390s3ov96:28:4").default;
+const $cs1 = $require("3jf390s3ov96:7:9").default;
+const $cs2 = $require("3jf390s3ov96:14:9").default;
+const $cs3 = $require("3jf390s3ov96:30:25").default;
 const $thunk0 = (base) => $cs1(() => $cs2(() => $cs3(base)));
 const $value1 = $cs0($thunk0);
 module.exports = $value1;

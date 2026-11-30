@@ -1,12 +1,13 @@
 "use strict";
 const $modules = {
-  "3amzui83z49rq:19:4": (module, exports, require) => {
+  "3qo162lm3pbpo:19:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      const page = JSON.parse($splice0());
-      return page.rows[0] + " of " + page.count;
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        const page = JSON.parse($splice0());
+        return page.rows[0] + " of " + page.count;
+      })();
   },
 };
 const $exports = {};
@@ -26,7 +27,7 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3amzui83z49rq:19:4").default;
+const $cs0 = $require("3qo162lm3pbpo:19:4").default;
 const $thunk0 = () => '{"rows":["one","two"],"count":2}';
 const $value1 = $cs0($thunk0);
 module.exports = $value1;

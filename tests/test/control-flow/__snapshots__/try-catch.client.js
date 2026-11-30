@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const message = "boom";
     try {
         throw message;
@@ -13,5 +13,5 @@ exports.default = (() => {
         }
         return "caught something else";
     }
-});
+})());
 }

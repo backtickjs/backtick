@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → control-flow/partial-return.test.tsx 23:8 {…
+() => (  → control-flow/partial-return.test.tsx 23:8 (()…
+() => {  → control-flow/partial-return.test.tsx 23:9 () => {
 const    → control-flow/partial-return.test.tsx 24:7 const 
 pick     → control-flow/partial-return.test.tsx 24:13 pick
  =       → control-flow/partial-return.test.tsx 24:17  = 
@@ -29,4 +30,5 @@ false    → control-flow/partial-return.test.tsx 29:32 false
 ]        → control-flow/partial-return.test.tsx 29:38 ]
 ;        → control-flow/partial-return.test.tsx 29:39 ;
 }        → control-flow/partial-return.test.tsx 30:5 }
-;        → control-flow/partial-return.test.tsx 30:6 `,…
+)()      → control-flow/partial-return.test.tsx 30:6 )()
+;        → control-flow/partial-return.test.tsx 30:9 `,…

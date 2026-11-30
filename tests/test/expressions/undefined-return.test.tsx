@@ -14,10 +14,10 @@ it("undefinedReturn", async (t) => {
   await snapshotCase(
     t,
     "undefinedReturn",
-    cs`{
+    cs`(() => {
       const stored = $lying;
       const caught = $lying();
       return 1;
-    }`,
+    })()`,
   );
 });

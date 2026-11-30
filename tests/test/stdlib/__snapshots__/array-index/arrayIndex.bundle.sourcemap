@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → stdlib/array-index.test.tsx 11:8 {…
+() => (  → stdlib/array-index.test.tsx 11:8 (()…
+() => {  → stdlib/array-index.test.tsx 11:9 () => {
 const    → stdlib/array-index.test.tsx 12:7 const 
 coins    → stdlib/array-index.test.tsx 12:13 coins
  =       → stdlib/array-index.test.tsx 12:18  = 
@@ -49,4 +50,5 @@ return   → stdlib/array-index.test.tsx 17:7 return
 total    → stdlib/array-index.test.tsx 17:14 total
 ;        → stdlib/array-index.test.tsx 17:19 ;
 }        → stdlib/array-index.test.tsx 18:5 }
-;        → stdlib/array-index.test.tsx 18:6 `,…
+)()      → stdlib/array-index.test.tsx 18:6 )()
+;        → stdlib/array-index.test.tsx 18:9 `,…

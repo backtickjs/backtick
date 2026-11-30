@@ -7,7 +7,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // character past ASCII each come out percent-encoded, and a number is written
 // as a string first. Decoding reads the same bytes back.
 async function Encoded() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     return (
       <span>
         {"/at?q=" +
@@ -18,7 +18,7 @@ async function Encoded() {
           decodeURIComponent("a%20b%2Bc%26d%23%C3%A9")}
       </span>
     );
-  })());
+  })())());
 }
 
 it("Encoded", async (t) => {

@@ -5,9 +5,9 @@ import { cs } from "@backtickjs/core";
 // is a function, called where it runs.
 
 // @ts-expect-error: a script that makes no value
-export const block = cs`{
+export const block = cs`(() => {
   window.console.log("logged");
-}`;
+})()`;
 
 // @ts-expect-error: a script that makes no value
 export const expression = cs`window.console.log("logged")`;
@@ -26,6 +26,6 @@ export const parsed = cs`JSON.parse("{}")`;
 
 // A script that always throws is a value too: it throws at load. Last, as
 // TypeScript reads what follows it as unreachable.
-export const thrown = cs`{
+export const thrown = cs`(() => {
   throw new Error("thrown");
-}`;
+})()`;

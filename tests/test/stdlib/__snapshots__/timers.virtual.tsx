@@ -22,12 +22,12 @@ it("timers", async (t) => {
   await snapshotCase(
     t,
     "timers",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_stop = window.clearInterval;
       const __cs_repeating = window.setInterval(() => 0, 1000);
       __cs_stop(__cs_repeating);
       window.clearTimeout(window.setTimeout(() => 0, 1000));
       return "cleared";
-    })()),
+    })())()),
   );
 });

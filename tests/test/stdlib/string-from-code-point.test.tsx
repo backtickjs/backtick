@@ -7,11 +7,11 @@ import { snapshotCase } from "../snapshotCase.ts";
 // never a value read off. Called with none, which the schema says answers with
 // the empty string rather than refusing the way an empty `Math.min` does.
 async function Written() {
-  return cs`{
+  return cs`(() => {
     return (
       <span>{String.fromCodePoint(72, 105) + String.fromCodePoint()}</span>
     );
-  }`;
+  })()`;
 }
 
 it("Written", async (t) => {

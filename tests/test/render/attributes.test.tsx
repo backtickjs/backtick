@@ -111,7 +111,7 @@ describe("a field's value", () => {
   // Once a field is edited, its `value` and `checked` attributes are only its
   // defaults, so a write that reaches the attribute changes nothing shown.
   async function Field() {
-    return cs`{
+    return cs`(() => {
       const [text, setText] = $createSignal("first");
       const [isOn, setIsOn] = $createSignal(false);
       return (
@@ -128,7 +128,7 @@ describe("a field's value", () => {
           </button>
         </div>
       );
-    }`;
+    })()`;
   }
 
   it("follows a write after the field was edited", async () => {

@@ -10,7 +10,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // In a script, the library's component as the library types it: a handler, a
 // slot taking script JSX, and children.
-const counter = cs.lift((() => {
+const counter = cs.lift((() => (() => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
   return (
     (void (Button), (($Button) => <$Button
@@ -21,7 +21,7 @@ const counter = cs.lift((() => {
       <span>{"Pressed " + __cs_count() + " times"}</span>
     </$Button>)(cs.splice((Button))))
   );
-})());
+})())());
 
 // A prop the library doesn't take a value for, caught as Solid would.
 export const wrongVariant = cs.lift((() => (

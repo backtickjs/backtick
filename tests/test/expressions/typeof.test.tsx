@@ -9,7 +9,7 @@ it("typeofTable", async (t) => {
   await snapshotCase(
     t,
     "typeofTable",
-    cs`{
+    cs`(() => {
       const count = $createSignal(0);
       return [
         typeof undefined,
@@ -23,7 +23,7 @@ it("typeofTable", async (t) => {
         typeof Math.floor,
         typeof count,
       ];
-    }`,
+    })()`,
   );
 });
 
@@ -32,10 +32,10 @@ it("typeofNarrows", async (t) => {
   await snapshotCase(
     t,
     "typeofNarrows",
-    cs`{
+    cs`(() => {
       const measure = (v: string | number) =>
         typeof v === "string" ? v.length : v * 2;
       return [measure("abc"), measure(4)];
-    }`,
+    })()`,
   );
 });

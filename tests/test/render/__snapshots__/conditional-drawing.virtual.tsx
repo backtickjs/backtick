@@ -39,7 +39,7 @@ const Held = cs.lift((() => (__cs_props: { again: () => boolean }) => {
   return <>{__cs_shown() ? <em>shown</em> : <i>waiting</i>}</>;
 })());
 
-const conditionalDrawing = cs.lift((() => {
+const conditionalDrawing = cs.lift((() => (() => {
   const [__cs_builds, __cs_setBuilds] = (cs.splice((createSignal)))(0);
 
   return (
@@ -55,7 +55,7 @@ const conditionalDrawing = cs.lift((() => {
       </section>
     </div>
   );
-})());
+})())());
 
 describe("a component whose drawing is a conditional", () => {
   it("is built once, and draws the branch the write chose", async () => {

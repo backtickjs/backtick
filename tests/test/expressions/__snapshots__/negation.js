@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "3ucocch4sr77y:14:4",
+  id: "339m4fvizpvz0:14:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => count => {\n    const floor = -1;\n    const step = -count;\n    return floor + step + -2;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAaO,MAACA,KAAa;IACf,MAAMC,KAAK,GAAG,CAAC,CAAC;IAChB,MAAMC,IAAI,GAAG,CAACF,KAAK;IACnB,OAAOC,KAAK,GAAGC,IAAI,GAAG,CAAC,CAAC;AAC1B,CAAC","names":["count","floor","step"],"ignoreList":[],"sources":["expressions/negation.test.tsx"]}',
   dependencies: [],
@@ -11,12 +11,12 @@ const $module0 = {
   scope: "function",
 };
 const $module1 = {
-  id: "3ucocch4sr77y:27:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => {\n    return 1 / -0;\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BO;IACD,OAAO,CAAC,GAAG,CAAC,CAAC;AACf,CAAC","names":[],"ignoreList":[],"sources":["expressions/negation.test.tsx"]}',
+  id: "339m4fvizpvz0:27:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => (() => {\n    return 1 / -0;\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BO,OAAC;IACF,OAAO,CAAC,GAAG,CAAC,CAAC;AACf,CAAC,GAAG","names":[],"ignoreList":[],"sources":["expressions/negation.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 // A negative literal is written as one, and reaches the wire as one: `-1` is

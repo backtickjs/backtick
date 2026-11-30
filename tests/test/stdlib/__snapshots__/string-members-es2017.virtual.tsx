@@ -9,7 +9,7 @@ it("stringMembersEs2017", async (t) => {
   await snapshotCase(
     t,
     "stringMembersEs2017",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_word = "ab";
       return {
         padded: __cs_word.padStart(4) + "|" + __cs_word.padEnd(5, "-="),
@@ -18,6 +18,6 @@ it("stringMembersEs2017", async (t) => {
         replaced: "a.b.c".replaceAll(".", "/"),
         replacedBy: "a.b".replaceAll(".", (__cs_found, __cs_offset) => "" + __cs_offset),
       };
-    })()),
+    })())()),
   );
 });

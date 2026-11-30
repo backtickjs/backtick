@@ -2,12 +2,12 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "3amzui83z49rq:19:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => {\n    const page = JSON.parse($splice0());\n    return page.rows[0] + " of " + page.count;\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBOA,QAAA;IACD,MAAMC,IAAI,GAAGC,IAAI,CAACC,KAAK,CAACH,QAAA,EAAS,CAAsC;IAEvE,OAAOC,IAAI,CAACG,IAAI,CAAC,CAAC,CAAC,GAAG,MAAM,GAAGH,IAAI,CAACI,KAAK;AAC3C,CAAC","names":["$splice0","page","JSON","parse","rows","count"],"ignoreList":[],"sources":["expressions/type-assertion.test.tsx"]}',
+  id: "3qo162lm3pbpo:19:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => (() => {\n    const page = JSON.parse($splice0());\n    return page.rows[0] + " of " + page.count;\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBOA,QAAA,KAAC;IACF,MAAMC,IAAI,GAAGC,IAAI,CAACC,KAAK,CAACH,QAAA,EAAS,CAAsC;IAEvE,OAAOC,IAAI,CAACG,IAAI,CAAC,CAAC,CAAC,GAAG,MAAM,GAAGH,IAAI,CAACI,KAAK;AAC3C,CAAC,GAAG","names":["$splice0","page","JSON","parse","rows","count"],"ignoreList":[],"sources":["expressions/type-assertion.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 const answered = '{"rows":["one","two"],"count":2}';

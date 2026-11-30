@@ -18,12 +18,12 @@ it("handlerObject", async (t) => {
   await snapshotCase(
     t,
     "handlerObject",
-    cs`{
+    cs`(() => {
       const handlers = {
         tap: $onTap,
         hold: $onTap,
       };
       return handlers;
-    }`,
+    })()`,
   );
 });

@@ -1,18 +1,19 @@
 "use strict";
 const $modules = {
-  "376ffut9l2xr3:12:4": (module, exports, require) => {
+  "36xumouoks2en:12:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      const word = "ab";
-      return {
-        padded: word.padStart(4) + "|" + word.padEnd(5, "-="),
-        trimmed: "  x  ".trimStart() + "|" + "  x  ".trimEnd() + "|",
-        at: [word.at(0), word.at(-1), word.at(5)],
-        replaced: "a.b.c".replaceAll(".", "/"),
-        replacedBy: "a.b".replaceAll(".", (found, offset) => "" + offset),
-      };
-    };
+    exports.default = () =>
+      (() => {
+        const word = "ab";
+        return {
+          padded: word.padStart(4) + "|" + word.padEnd(5, "-="),
+          trimmed: "  x  ".trimStart() + "|" + "  x  ".trimEnd() + "|",
+          at: [word.at(0), word.at(-1), word.at(5)],
+          replaced: "a.b.c".replaceAll(".", "/"),
+          replacedBy: "a.b".replaceAll(".", (found, offset) => "" + offset),
+        };
+      })();
   },
 };
 const $exports = {};
@@ -32,6 +33,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("376ffut9l2xr3:12:4").default;
+const $cs0 = $require("36xumouoks2en:12:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

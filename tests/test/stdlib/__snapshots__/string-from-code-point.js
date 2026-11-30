@@ -3,12 +3,12 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "7lcft72v2y3x:10:9",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>Hi`);\nexports.default = () => {\n    return _tmpl$();\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBASY;IACR,OAAAA,MAAA;AAGF,CAAC","names":["_tmpl$"],"ignoreList":[],"sources":["stdlib/string-from-code-point.test.tsx"]}',
+  id: "3b3cbwni282cx:10:9",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>Hi`);\nexports.default = () => (() => {\n    return _tmpl$();\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBASY,OAAC;IACT,OAAAA,MAAA;AAGF,CAAC,GAAG","names":["_tmpl$"],"ignoreList":[],"sources":["stdlib/string-from-code-point.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 // A namespace static taking a rest parameter, so the whole of the call crosses

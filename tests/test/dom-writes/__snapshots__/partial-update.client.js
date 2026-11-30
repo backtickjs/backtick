@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => {
+exports.default = (($splice0, $splice1) => (() => {
     const rows = [1, 2, 3, 4].map((id) => ({
         id: id,
         label: $splice0()("row " + id),
@@ -25,5 +25,5 @@ exports.default = (($splice0, $splice1) => {
           </tbody>
         </table>
       </div>);
-});
+})());
 }

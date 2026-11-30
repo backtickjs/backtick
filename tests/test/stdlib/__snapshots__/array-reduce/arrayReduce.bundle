@@ -1,22 +1,23 @@
 "use strict";
 const $modules = {
-  "32uyy4dbi2509:13:4": (module, exports, require) => {
+  "173f0qe0odibz:13:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      const prices = [4.5, 3.25, 2];
-      const total = prices.reduce((sum, price) => sum + price, 0);
-      const names = ["a", "b", "c"];
-      const joined = names.reduce((all, one, index) => all + index + one, "");
-      const empty = [];
-      return (
-        total.toFixed(2) +
-        "|" +
-        joined +
-        "|" +
-        empty.reduce((sum, one) => sum + one, 0)
-      );
-    };
+    exports.default = () =>
+      (() => {
+        const prices = [4.5, 3.25, 2];
+        const total = prices.reduce((sum, price) => sum + price, 0);
+        const names = ["a", "b", "c"];
+        const joined = names.reduce((all, one, index) => all + index + one, "");
+        const empty = [];
+        return (
+          total.toFixed(2) +
+          "|" +
+          joined +
+          "|" +
+          empty.reduce((sum, one) => sum + one, 0)
+        );
+      })();
   },
 };
 const $exports = {};
@@ -36,6 +37,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("32uyy4dbi2509:13:4").default;
+const $cs0 = $require("173f0qe0odibz:13:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

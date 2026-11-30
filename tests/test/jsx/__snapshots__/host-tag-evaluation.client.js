@@ -11,11 +11,11 @@ exports.default = (() => (props) => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const counter = globalThis;
     counter.evaluations = (counter.evaluations ?? 0) + 1;
     return (props) => <b>counted</b>;
-});
+})());
 }
 
 // 20:19

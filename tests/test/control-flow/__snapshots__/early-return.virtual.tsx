@@ -7,13 +7,13 @@ it("earlyReturn", async (t) => {
   await snapshotCase(
     t,
     "earlyReturn",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       let __cs_n = 0;
       if (__cs_n === 0) {
         return;
       }
       __cs_n = 1;
       return __cs_n;
-    })()),
+    })())()),
   );
 });

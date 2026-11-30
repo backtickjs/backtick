@@ -13,10 +13,10 @@ it("builtinAsValue", async (t) => {
   await snapshotCase(
     t,
     "builtinAsValue",
-    cs`{
+    cs`(() => {
       const floor = Math.floor;
       const apply = (f: (n: number) => number, n: number) => f(n);
       return floor(3.5) + apply(Math.ceil, 3.5);
-    }`,
+    })()`,
   );
 });

@@ -1,31 +1,32 @@
 "use strict";
 const $module0 = require("solid-js/web");
 const $modules = {
-  "1cygqeaz3p044:13:4": (module, exports, require) => {
+  "1rgsv7t93n918:13:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<ul>`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<li>`);
-    exports.default = ($splice0, $splice1) => {
-      const twice = (Row) =>
-        (() => {
-          var _el$ = _tmpl$();
-          (0, web_2.insert)(_el$, () => $splice0(Row), null);
-          (0, web_2.insert)(_el$, () => $splice1(Row), null);
-          return _el$;
-        })();
-      return twice((p) =>
-        (() => {
-          var _el$2 = _tmpl$2();
-          (0, web_2.insert)(_el$2, () => "row " + p.n);
-          return _el$2;
-        })(),
-      );
-    };
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        const twice = (Row) =>
+          (() => {
+            var _el$ = _tmpl$();
+            (0, web_2.insert)(_el$, () => $splice0(Row), null);
+            (0, web_2.insert)(_el$, () => $splice1(Row), null);
+            return _el$;
+          })();
+        return twice((p) =>
+          (() => {
+            var _el$2 = _tmpl$2();
+            (0, web_2.insert)(_el$2, () => "row " + p.n);
+            return _el$2;
+          })(),
+        );
+      })();
   },
-  "1cygqeaz3p044:16:13": (module, exports, require) => {
+  "1rgsv7t93n918:16:13": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -34,7 +35,7 @@ const $modules = {
         n: 1,
       });
   },
-  "1cygqeaz3p044:17:13": (module, exports, require) => {
+  "1rgsv7t93n918:17:13": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -63,9 +64,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("1cygqeaz3p044:13:4").default;
-const $cs1 = $require("1cygqeaz3p044:16:13").default;
-const $cs2 = $require("1cygqeaz3p044:17:13").default;
+const $cs0 = $require("1rgsv7t93n918:13:4").default;
+const $cs1 = $require("1rgsv7t93n918:16:13").default;
+const $cs2 = $require("1rgsv7t93n918:17:13").default;
 const $thunk0 = (Row) => $cs1(Row);
 const $thunk1 = (Row) => $cs2(Row);
 const $value2 = $cs0($thunk0, $thunk1);

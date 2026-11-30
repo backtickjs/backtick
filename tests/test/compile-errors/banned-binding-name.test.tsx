@@ -2,7 +2,7 @@ import { cs } from "@backtickjs/core";
 
 // Strict mode's names, refused where a script binds one. `undefined` has its
 // own test.
-const declared = cs`{
+const declared = cs`(() => {
   const eval = 1;
   const arguments = 1;
   const let = 1;
@@ -16,7 +16,7 @@ const declared = cs`{
   const public = 1;
   const await = 1;
   return 0;
-}`;
+})()`;
 
 const parameter = cs`(
   eval: number,
@@ -33,7 +33,7 @@ const parameter = cs`(
   await: number,
 ) => 0`;
 
-const caught = cs`{
+const caught = cs`(() => {
   try {
     const a = 1;
   } catch (eval) {
@@ -95,4 +95,4 @@ const caught = cs`{
     const b = 2;
   }
   return 0;
-}`;
+})()`;

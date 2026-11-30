@@ -9,7 +9,7 @@ it("compoundAssignment", async (t) => {
   await snapshotCase(
     t,
     "compoundAssignment",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       let __cs_n = 10;
       __cs_n += 5;
       __cs_n -= 3;
@@ -23,6 +23,6 @@ it("compoundAssignment", async (t) => {
       let __cs_x = 1;
       __cs_x += __cs_x = 5;
       return [__cs_n, __cs_text, __cs_answered, __cs_total, __cs_x];
-    })()),
+    })())()),
   );
 });

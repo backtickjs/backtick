@@ -9,7 +9,7 @@ it("compoundAssignment", async (t) => {
   await snapshotCase(
     t,
     "compoundAssignment",
-    cs`{
+    cs`(() => {
       let n = 10;
       n += 5;
       n -= 3;
@@ -23,6 +23,6 @@ it("compoundAssignment", async (t) => {
       let x = 1;
       x += x = 5;
       return [n, text, answered, total, x];
-    }`,
+    })()`,
   );
 });

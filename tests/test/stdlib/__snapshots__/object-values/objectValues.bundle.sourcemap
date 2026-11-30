@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → stdlib/object-values.test.tsx 11:8 {…
+() => (  → stdlib/object-values.test.tsx 11:8 (()…
+() => {  → stdlib/object-values.test.tsx 11:9 () => {
 const    → stdlib/object-values.test.tsx 12:7 const 
 prices   → stdlib/object-values.test.tsx 12:13 prices
  =       → stdlib/object-values.test.tsx 12:19  = 
@@ -46,4 +47,5 @@ prices   → stdlib/object-values.test.tsx 15:62 prices
 ]        → stdlib/object-values.test.tsx 15:77 ]
 ;        → stdlib/object-values.test.tsx 16:8 ;
 }        → stdlib/object-values.test.tsx 17:5 }
-;        → stdlib/object-values.test.tsx 17:6 `,…
+)()      → stdlib/object-values.test.tsx 17:6 )()
+;        → stdlib/object-values.test.tsx 17:9 `,…

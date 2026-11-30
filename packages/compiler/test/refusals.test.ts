@@ -27,8 +27,8 @@ describe("refusals", () => {
     for (const body of [
       '"a\\\\b"',
       '"use \\`cs\\`"',
-      "{ // a \\`cs\\` script\n return 1; }",
-      "{ /* \\` */ return 1; }",
+      "(() => { // a \\`cs\\` script\n return 1; })()",
+      "(() => { /* \\` */ return 1; })()",
     ]) {
       assert.deepStrictEqual(refusals(body), [], body);
     }
@@ -65,10 +65,10 @@ describe("refusals", () => {
 
   it("a declared `$` name is refused, not emitted", () => {
     for (const body of [
-      "{ function $done() {} }",
-      "{ class $Done {} }",
-      "{ const $done = 1; }",
-      "{ (($done) => 1)(); }",
+      "(() => { function $done() {} })()",
+      "(() => { class $Done {} })()",
+      "(() => { const $done = 1; })()",
+      "(() => { (($done) => 1)(); })()",
     ]) {
       assert.deepStrictEqual(
         refusals(body),
@@ -81,12 +81,13 @@ describe("refusals", () => {
     }
   });
 
-  it("a script that isn't one expression, one class or one block is refused", () => {
+  it("a script that isn't one expression or one class is refused", () => {
     for (const body of [
       "a(); b()",
       "a()\nb()",
       "const x = 1",
       "if (a) b()",
+      "{ a(); b(); }",
       "export class A {}",
       "abstract class A {}",
       "",
@@ -94,13 +95,18 @@ describe("refusals", () => {
       assert.deepStrictEqual(
         refusals(body),
         [
-          "A `cs` client script is one expression, one class or one block: " +
-            "write statements in braces, e.g. cs`{ a(); b(); }`.",
+          "A `cs` client script is one expression or one class: " +
+            "write statements in a function, e.g. cs`() => { a(); b(); }`.",
         ],
         body,
       );
     }
-    for (const body of ["a()", "a();", "{ a(); b(); }", "class A {}"]) {
+    for (const body of [
+      "a()",
+      "a();",
+      "(() => { a(); b(); })()",
+      "class A {}",
+    ]) {
       assert.deepStrictEqual(refusals(body), [], body);
     }
   });
@@ -115,7 +121,7 @@ describe("refusals", () => {
         "tag is spliced: `<$Card>`.",
     ]);
     assert.deepStrictEqual(
-      refusals("{ const Card = () => 1; return <Card />; }"),
+      refusals("(() => { const Card = () => 1; return <Card />; })()"),
       [],
     );
     assert.deepStrictEqual(refusals("<div />"), []);
@@ -127,7 +133,9 @@ describe("refusals", () => {
         "as a tag is spliced: `<$ui.Card>`.",
     ]);
     assert.deepStrictEqual(
-      refusals("{ const ui = { Card: () => 1 }; return <ui.Card />; }"),
+      refusals(
+        "(() => { const ui = { Card: () => 1 }; return <ui.Card />; })()",
+      ),
       [],
     );
   });
@@ -139,7 +147,7 @@ describe("refusals", () => {
   });
 
   it("a name strict mode forbids is refused", () => {
-    assert.deepStrictEqual(refusals("{ const await = 1; }"), [
+    assert.deepStrictEqual(refusals("(() => { const await = 1; })()"), [
       "`await` is not allowed as a variable declaration name: it is " +
         "reserved in module code.",
     ]);

@@ -8,12 +8,12 @@ it("objectValues", async (t) => {
   await snapshotCase(
     t,
     "objectValues",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_prices = { apple: 1, pear: 2 };
       return {
         values: Object.values(__cs_prices),
         holds: [Object.hasOwn(__cs_prices, "pear"), Object.hasOwn(__cs_prices, "plum")],
       };
-    })()),
+    })())()),
   );
 });

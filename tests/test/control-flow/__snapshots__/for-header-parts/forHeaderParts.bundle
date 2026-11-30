@@ -1,17 +1,18 @@
 "use strict";
 const $modules = {
-  "2espgmzktnj99:11:4": (module, exports, require) => {
+  "1e9vbuwwnpepf:11:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      let i = 0;
-      let seen = "";
-      for (; i < 3; ) {
-        seen = seen + i;
-        i = i + 1;
-      }
-      return seen;
-    };
+    exports.default = () =>
+      (() => {
+        let i = 0;
+        let seen = "";
+        for (; i < 3; ) {
+          seen = seen + i;
+          i = i + 1;
+        }
+        return seen;
+      })();
   },
 };
 const $exports = {};
@@ -31,6 +32,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("2espgmzktnj99:11:4").default;
+const $cs0 = $require("1e9vbuwwnpepf:11:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

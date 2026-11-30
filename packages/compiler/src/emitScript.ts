@@ -4,7 +4,6 @@ import type ts from "typescript";
 import type { ClientScript } from "./parseFile.js";
 import type { BindingResolution, ResolvedParam } from "./resolveBindings.js";
 import { namesValue } from "./inTypePosition.js";
-import { isClass } from "./isClass.js";
 import { tagRoot } from "./tagRoot.js";
 
 /** A script as the client runs it, and where its code came from. */
@@ -231,11 +230,9 @@ export function emitScript(
       // is its class as an expression.
       const body = ts.isExpressionStatement(statement)
         ? ts.visitNode(statement.expression, visit, ts.isExpression)
-        : isClass(ts, statement)
-          ? classExpression(
-              ts.visitNode(statement, visit, ts.isClassDeclaration),
-            )
-          : ts.visitNode(statement, visit, ts.isBlock);
+        : classExpression(
+            ts.visitNode(statement, visit, ts.isClassDeclaration),
+          );
       const entry = ts.setTextRange(
         f.createArrowFunction(
           undefined,

@@ -1,19 +1,20 @@
 "use strict";
 const $modules = {
-  "385xpgt8q0ek2:12:4": (module, exports, require) => {
+  "251v86zrwap54:12:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      const counter = {
-        count: 0,
-      };
-      const bump = $splice0(counter);
-      bump();
-      bump();
-      return counter.count;
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        const counter = {
+          count: 0,
+        };
+        const bump = $splice0(counter);
+        bump();
+        bump();
+        return counter.count;
+      })();
   },
-  "385xpgt8q0ek2:14:21": (module, exports, require) => {
+  "251v86zrwap54:14:21": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => () => {
@@ -38,8 +39,8 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("385xpgt8q0ek2:12:4").default;
-const $cs1 = $require("385xpgt8q0ek2:14:21").default;
+const $cs0 = $require("251v86zrwap54:12:4").default;
+const $cs1 = $require("251v86zrwap54:14:21").default;
 const $thunk0 = (counter) => $cs1(counter);
 const $value1 = $cs0($thunk0);
 module.exports = $value1;

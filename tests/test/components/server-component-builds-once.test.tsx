@@ -10,7 +10,7 @@ import { evaluate } from "../evaluate.ts";
 // timer it starts then writes: read where the splice stands, the write would
 // build it again, with a signal never written and a timer never fired.
 async function Held({ again }: { again: Client<() => boolean> }) {
-  return cs`{
+  return cs`(() => {
     const [shown, setShown] = $createSignal(false);
 
     const started = window.setTimeout(() => {
@@ -21,10 +21,10 @@ async function Held({ again }: { again: Client<() => boolean> }) {
 
     const read = shown();
     return <em>{"read " + read}</em>;
-  }`;
+  })()`;
 }
 
-const held = cs`{
+const held = cs`(() => {
   const [builds, setBuilds] = $createSignal(0);
   return (
     <div>
@@ -41,7 +41,7 @@ const held = cs`{
       }</section>
     </div>
   );
-}`;
+})()`;
 
 describe("a server component that reads a signal as it sets up", () => {
   it("is built once", async () => {

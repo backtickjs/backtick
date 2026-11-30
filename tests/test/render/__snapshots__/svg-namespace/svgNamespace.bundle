@@ -3,7 +3,7 @@ const { untrack: $i0 } = require("solid-js");
 const { For: $i1 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "330rusny0q2yl:20:21": (module, exports, require) => {
+  "12x4qqkx266u9:20:21": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -20,44 +20,47 @@ const $modules = {
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(
         `<div><a href=/shapes>shapes</a><svg viewBox="0 0 30 10"width=120><foreignObject x=0 y=0 width=10 height=10><p>html again`,
       );
-    exports.default = ($splice0, $splice1) => {
-      const Dot = (props) =>
-        (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild;
-          (0, web_5.insert)(_el$2, () => "dot " + props.x);
-          (0, web_4.effect)(() => (0, web_3.setAttribute)(_el$, "cx", props.x));
-          return _el$;
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        const Dot = (props) =>
+          (() => {
+            var _el$ = _tmpl$(),
+              _el$2 = _el$.firstChild;
+            (0, web_5.insert)(_el$2, () => "dot " + props.x);
+            (0, web_4.effect)(() =>
+              (0, web_3.setAttribute)(_el$, "cx", props.x),
+            );
+            return _el$;
+          })();
+        return (() => {
+          var _el$3 = _tmpl$2(),
+            _el$4 = _el$3.firstChild,
+            _el$5 = _el$4.nextSibling,
+            _el$6 = _el$5.firstChild;
+          (0, web_5.insert)(_el$5, $splice0, _el$6);
+          (0, web_5.insert)(
+            _el$5,
+            () =>
+              (($For) =>
+                (0, web_2.createComponent)($For, {
+                  each: [10, 20],
+                  children: (x) =>
+                    (0, web_2.createComponent)(Dot, {
+                      x: x,
+                    }),
+                }))($splice1()),
+            _el$6,
+          );
+          return _el$3;
         })();
-      return (() => {
-        var _el$3 = _tmpl$2(),
-          _el$4 = _el$3.firstChild,
-          _el$5 = _el$4.nextSibling,
-          _el$6 = _el$5.firstChild;
-        (0, web_5.insert)(_el$5, $splice0, _el$6);
-        (0, web_5.insert)(
-          _el$5,
-          () =>
-            (($For) =>
-              (0, web_2.createComponent)($For, {
-                each: [10, 20],
-                children: (x) =>
-                  (0, web_2.createComponent)(Dot, {
-                    x: x,
-                  }),
-              }))($splice1()),
-          _el$6,
-        );
-        return _el$3;
       })();
-    };
   },
   "o9e7zz7zzcul:356:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "330rusny0q2yl:17:9": (module, exports, require) => {
+  "12x4qqkx266u9:17:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -89,14 +92,14 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("330rusny0q2yl:20:21").default;
+const $cs0 = $require("12x4qqkx266u9:20:21").default;
 const $cs1 = $require("o9e7zz7zzcul:356:9").default;
-const $cs2 = $require("330rusny0q2yl:17:9").default;
+const $cs2 = $require("12x4qqkx266u9:17:9").default;
 const $thunk0 = () => $i0;
 const $value1 = $cs2();
 const $thunk2 = () => $value1;
 const $value3 = $cs1($thunk0, $thunk2);
 const $thunk4 = () => $value3;
 const $thunk5 = () => $i1;
-const $value6 = $cached("330rusny0q2yl:20:21", () => $cs0($thunk4, $thunk5));
+const $value6 = $cached("12x4qqkx266u9:20:21", () => $cs0($thunk4, $thunk5));
 module.exports = $value6;

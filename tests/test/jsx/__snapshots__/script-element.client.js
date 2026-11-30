@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const [label, setLabel] = $splice0()("hi");
     const row = (size) => {
         const css = "font-size: " + size + "px";
@@ -18,5 +18,5 @@ exports.default = (($splice0) => {
         </div>);
     };
     return <div style="padding: 0">{row(12)}</div>;
-});
+})());
 }

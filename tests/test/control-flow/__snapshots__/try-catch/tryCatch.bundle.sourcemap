@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {                  → control-flow/try-catch.test.tsx 9:8 {…
+() => (                  → control-flow/try-catch.test.tsx 9:8 (()…
+() => {                  → control-flow/try-catch.test.tsx 9:9 () => {
 const                    → control-flow/try-catch.test.tsx 10:7 const 
 message                  → control-flow/try-catch.test.tsx 10:13 message
  =                       → control-flow/try-catch.test.tsx 10:20  = 
@@ -30,4 +31,5 @@ return                   → control-flow/try-catch.test.tsx 17:9 return
 ;                        → control-flow/try-catch.test.tsx 17:39 ;
 }                        → control-flow/try-catch.test.tsx 18:7 }
 }                        → control-flow/try-catch.test.tsx 19:5 }
-;                        → control-flow/try-catch.test.tsx 19:6 `,…
+)()                      → control-flow/try-catch.test.tsx 19:6 )()
+;                        → control-flow/try-catch.test.tsx 19:9 `,…

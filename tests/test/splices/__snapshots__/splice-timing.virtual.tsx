@@ -18,10 +18,10 @@ describe("a splice is read when the `cs` line runs", () => {
 
   it("in a function inside a block, a let assigned after", async () => {
     let x = "a";
-    const read = cs.lift((() => {
+    const read = cs.lift((() => (() => {
       const __cs_get = () => (cs.splice((x)));
       return __cs_get;
-    })());
+    })())());
     x = "b";
     const get = await evaluate(read);
     assert.equal(get(), "a");
@@ -36,11 +36,11 @@ describe("a splice is read when the `cs` line runs", () => {
 
   it("in and out of a function, the same value", async () => {
     let size = 1;
-    const pair = cs.lift((() => {
+    const pair = cs.lift((() => (() => {
       const __cs_now = (cs.splice((size)));
       const __cs_later = () => (cs.splice((size)));
       return [__cs_now, __cs_later()];
-    })());
+    })())());
     size = 2;
     assert.deepEqual(await evaluate(pair), [1, 1]);
   });

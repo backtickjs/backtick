@@ -7,7 +7,7 @@ it("forEndless", async (t) => {
   await snapshotCase(
     t,
     "forEndless",
-    cs`{
+    cs`(() => {
       let i = 0;
       for (;;) {
         if (i === 4) {
@@ -16,6 +16,6 @@ it("forEndless", async (t) => {
         i = i + 1;
       }
       return i;
-    }`,
+    })()`,
   );
 });

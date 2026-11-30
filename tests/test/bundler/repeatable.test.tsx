@@ -18,7 +18,7 @@ function Card(props: { readonly title: string | Client<string> }) {
 
 const shared = cs`"shared"`;
 
-const page = () => cs`{
+const page = () => cs`(() => {
   const [count, setCount] = $createSignal(1);
   const rows = [1, 2, 3];
   const total = count() + ${cs`rows.length`};
@@ -35,7 +35,7 @@ const page = () => cs`{
       </ul>
     </section>
   );
-}`;
+})()`;
 
 const code = async (value: Client<unknown>) => (await bundle(value)).code;
 

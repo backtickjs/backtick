@@ -2,9 +2,9 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     window.console.log("logged");
-});
+})());
 }
 
 // 13:27
@@ -50,7 +50,7 @@ exports.default = (() => JSON.parse("{}"));
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     throw new Error("thrown");
-});
+})());
 }

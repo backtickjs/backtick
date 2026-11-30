@@ -1,31 +1,32 @@
 "use strict";
 const $modules = {
-  "1nb9j9gha9a2e:12:4": (module, exports, require) => {
+  "2k37i7hx4a4pe:12:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      const numbers = JSON.stringify([1, 2, 3]);
-      const text = JSON.stringify("hi");
-      const flag = JSON.stringify(true);
-      const held = JSON.stringify({
-        a: 1,
-        b: "two",
-      });
-      const back = JSON.parse(numbers);
-      return (
-        numbers +
-        "|" +
-        text +
-        "|" +
-        flag +
-        "|" +
-        held +
-        "|" +
-        JSON.stringify(back) +
-        "|" +
-        JSON.stringify(JSON.parse(held))
-      );
-    };
+    exports.default = () =>
+      (() => {
+        const numbers = JSON.stringify([1, 2, 3]);
+        const text = JSON.stringify("hi");
+        const flag = JSON.stringify(true);
+        const held = JSON.stringify({
+          a: 1,
+          b: "two",
+        });
+        const back = JSON.parse(numbers);
+        return (
+          numbers +
+          "|" +
+          text +
+          "|" +
+          flag +
+          "|" +
+          held +
+          "|" +
+          JSON.stringify(back) +
+          "|" +
+          JSON.stringify(JSON.parse(held))
+        );
+      })();
   },
 };
 const $exports = {};
@@ -45,6 +46,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("1nb9j9gha9a2e:12:4").default;
+const $cs0 = $require("2k37i7hx4a4pe:12:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

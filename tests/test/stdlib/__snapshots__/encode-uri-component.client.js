@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     return (<span>
         {"/at?q=" +
             encodeURIComponent("a b+c&d#é") +
@@ -11,5 +11,5 @@ exports.default = (() => {
             " " +
             decodeURIComponent("a%20b%2Bc%26d%23%C3%A9")}
       </span>);
-});
+})());
 }

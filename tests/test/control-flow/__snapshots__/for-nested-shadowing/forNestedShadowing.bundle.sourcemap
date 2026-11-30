@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → control-flow/for-nested-shadowing.test.tsx 12:8 {…
+() => (  → control-flow/for-nested-shadowing.test.tsx 12:8 (()…
+() => {  → control-flow/for-nested-shadowing.test.tsx 12:9 () => {
 let      → control-flow/for-nested-shadowing.test.tsx 13:7 let 
 out      → control-flow/for-nested-shadowing.test.tsx 13:11 out
  =       → control-flow/for-nested-shadowing.test.tsx 13:14  = 
@@ -58,4 +59,5 @@ return   → control-flow/for-nested-shadowing.test.tsx 20:7 return
 out      → control-flow/for-nested-shadowing.test.tsx 20:14 out
 ;        → control-flow/for-nested-shadowing.test.tsx 20:17 ;
 }        → control-flow/for-nested-shadowing.test.tsx 21:5 }
-;        → control-flow/for-nested-shadowing.test.tsx 21:6 `,…
+)()      → control-flow/for-nested-shadowing.test.tsx 21:6 )()
+;        → control-flow/for-nested-shadowing.test.tsx 21:9 `,…

@@ -7,43 +7,44 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "1o8290c5hfi65:9:9": (module, exports, require) => {
+  "26zlbobl1kpnn:9:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = () => {
-      const positive = Number.EPSILON > 0;
-      const largest = Number.MAX_VALUE > 1e308;
-      const safe =
-        Number.MAX_SAFE_INTEGER === 9007199254740991 &&
-        Number.MIN_SAFE_INTEGER === -9007199254740991 &&
-        Number.MIN_VALUE > 0 &&
-        Number.isSafeInteger(3) &&
-        !Number.isSafeInteger(Number.MAX_SAFE_INTEGER + 1);
-      const whole = Number.isInteger(2);
-      const fractional = Number.isInteger(2.5);
-      const written = Number.isFinite("2");
-      return (() => {
-        var _el$ = _tmpl$();
-        (0, web_2.insert)(
-          _el$,
-          whole +
-            " " +
-            fractional +
-            " " +
-            written +
-            " " +
-            positive +
-            " " +
-            largest +
-            " " +
-            safe,
-        );
-        return _el$;
+    exports.default = () =>
+      (() => {
+        const positive = Number.EPSILON > 0;
+        const largest = Number.MAX_VALUE > 1e308;
+        const safe =
+          Number.MAX_SAFE_INTEGER === 9007199254740991 &&
+          Number.MIN_SAFE_INTEGER === -9007199254740991 &&
+          Number.MIN_VALUE > 0 &&
+          Number.isSafeInteger(3) &&
+          !Number.isSafeInteger(Number.MAX_SAFE_INTEGER + 1);
+        const whole = Number.isInteger(2);
+        const fractional = Number.isInteger(2.5);
+        const written = Number.isFinite("2");
+        return (() => {
+          var _el$ = _tmpl$();
+          (0, web_2.insert)(
+            _el$,
+            whole +
+              " " +
+              fractional +
+              " " +
+              written +
+              " " +
+              positive +
+              " " +
+              largest +
+              " " +
+              safe,
+          );
+          return _el$;
+        })();
       })();
-    };
   },
 };
 const $exports = {
@@ -66,7 +67,7 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("1o8290c5hfi65:9:9").default;
+const $cs1 = $require("26zlbobl1kpnn:9:9").default;
 const $thunk0 = () => $i0;
 const $value1 = $cs1();
 const $thunk2 = () => $value1;

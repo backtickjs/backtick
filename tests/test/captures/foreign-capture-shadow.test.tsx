@@ -15,19 +15,19 @@ import { snapshotCase } from "../snapshotCase.ts";
 // threaded to — carrying the fragment somewhere the outer `base` does not
 // enclose is a different error.
 function innerBase(carried: Client<number>): Client<number> {
-  return cs`{
+  return cs`(() => {
     const base = 100;
     return ${cs`base + $carried`};
-  }`;
+  })()`;
 }
 
 it("foreignCaptureShadow", async (t) => {
   await snapshotCase(
     t,
     "foreignCaptureShadow",
-    cs`{
+    cs`(() => {
       const base = 1;
       return ${innerBase(cs`base`)};
-    }`,
+    })()`,
   );
 });

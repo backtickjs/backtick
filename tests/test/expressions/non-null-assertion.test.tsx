@@ -9,11 +9,11 @@ it("nonNullAssertion", async (t) => {
   await snapshotCase(
     t,
     "nonNullAssertion",
-    cs`{
+    cs`(() => {
       const rows = [1, 2, 3];
       const first = rows.find((row) => row > 1)!;
 
       return first * 10;
-    }`,
+    })()`,
   );
 });

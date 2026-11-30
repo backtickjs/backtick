@@ -9,7 +9,7 @@ it("forNestedShadowing", async (t) => {
   await snapshotCase(
     t,
     "forNestedShadowing",
-    cs`{
+    cs`(() => {
       let out = "";
       for (let i = 0; i < 2; i = i + 1) {
         const i = "-";
@@ -18,6 +18,6 @@ it("forNestedShadowing", async (t) => {
         }
       }
       return out;
-    }`,
+    })()`,
   );
 });

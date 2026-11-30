@@ -1,7 +1,7 @@
 "use strict";
 const $module0 = require("solid-js/web");
 const $modules = {
-  "38fdqkbskqqkj:26:4": (module, exports, require) => {
+  "lzfgi3om6ro5:26:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -25,7 +25,7 @@ const $modules = {
         return _el$;
       })();
   },
-  "38fdqkbskqqkj:11:13": (module, exports, require) => {
+  "lzfgi3om6ro5:11:13": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -38,33 +38,34 @@ const $modules = {
         return _el$;
       })();
   },
-  "38fdqkbskqqkj:16:9": (module, exports, require) => {
+  "lzfgi3om6ro5:16:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<i>`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<p>`);
-    exports.default = ($splice0, $splice1) => {
-      const Card = (props) =>
-        (() => {
-          var _el$ = _tmpl$();
-          (0, web_2.insert)(_el$, () => $splice0() + props.n);
-          return _el$;
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        const Card = (props) =>
+          (() => {
+            var _el$ = _tmpl$();
+            (0, web_2.insert)(_el$, () => $splice0() + props.n);
+            return _el$;
+          })();
+        return (() => {
+          var _el$2 = _tmpl$2();
+          (0, web_2.insert)(_el$2, () => $splice1(Card));
+          return _el$2;
         })();
-      return (() => {
-        var _el$2 = _tmpl$2();
-        (0, web_2.insert)(_el$2, () => $splice1(Card));
-        return _el$2;
       })();
-    };
   },
-  "38fdqkbskqqkj:29:20": (module, exports, require) => {
+  "lzfgi3om6ro5:29:20": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => "a";
   },
-  "38fdqkbskqqkj:18:17": (module, exports, require) => {
+  "lzfgi3om6ro5:18:17": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -73,7 +74,7 @@ const $modules = {
         n: 1,
       });
   },
-  "38fdqkbskqqkj:30:20": (module, exports, require) => {
+  "lzfgi3om6ro5:30:20": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => "b";
@@ -98,13 +99,13 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("38fdqkbskqqkj:26:4").default;
-const $cs1 = $require("38fdqkbskqqkj:11:13").default;
-const $cs2 = $require("38fdqkbskqqkj:16:9").default;
-const $cs3 = $require("38fdqkbskqqkj:29:20").default;
-const $cs4 = $require("38fdqkbskqqkj:18:17").default;
-const $cs5 = $require("38fdqkbskqqkj:30:20").default;
-const $value0 = $cached("38fdqkbskqqkj:11:13", () => $cs1());
+const $cs0 = $require("lzfgi3om6ro5:26:4").default;
+const $cs1 = $require("lzfgi3om6ro5:11:13").default;
+const $cs2 = $require("lzfgi3om6ro5:16:9").default;
+const $cs3 = $require("lzfgi3om6ro5:29:20").default;
+const $cs4 = $require("lzfgi3om6ro5:18:17").default;
+const $cs5 = $require("lzfgi3om6ro5:30:20").default;
+const $value0 = $cached("lzfgi3om6ro5:11:13", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cs3();
 const $thunk3 = () => $value2;

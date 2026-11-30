@@ -16,7 +16,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 type Row = { id: number; label: string };
 
 async function Rows() {
-  return cs`{
+  return cs`(() => {
     const [rows, setRows] = $createSignal<Row[]>([]);
     const add = (row: Row) => {
       setRows([row]);
@@ -32,7 +32,7 @@ async function Rows() {
         </div>
       </div>
     );
-  }`;
+  })()`;
 }
 
 it("Rows", async (t) => {

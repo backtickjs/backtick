@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => {
+exports.default = (($splice0, $splice1) => (() => {
     const [ids, setIds] = $splice0()([1, 2, 3, 4, 5]);
     const swap = () => {
         const held = ids();
@@ -20,5 +20,5 @@ exports.default = (($splice0, $splice1) => {
           </tbody>
         </table>
       </div>);
-});
+})());
 }

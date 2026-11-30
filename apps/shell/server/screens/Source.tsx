@@ -37,7 +37,7 @@ export async function Source(props: { user: string; id: string }) {
   const version = data?.version ?? null;
   const { colors, background, lines } = await highlight(data?.source ?? "");
   const { ink, muted } = palette.dark;
-  return cs`{
+  return cs`(() => {
     const styles = $StyleSheet.create({
       screen: { flex: 1 },
       header: { gap: 4, paddingHorizontal: 16, paddingVertical: 12 },
@@ -98,5 +98,5 @@ export async function Source(props: { user: string; id: string }) {
     }
 
     return <Source />;
-  }`;
+  })()`;
 }

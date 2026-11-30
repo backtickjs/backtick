@@ -1,24 +1,25 @@
 "use strict";
 const $modules = {
-  "3g7ol1xnrqdpp:10:4": (module, exports, require) => {
+  "1hdraapr1wisl:10:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      const n = 5;
-      return [
-        n ** 2,
-        n & 6,
-        n | 8,
-        n ^ 1,
-        n << 2,
-        -n >> 1,
-        -n >>> 28,
-        n == 5,
-        n != 5,
-        "length" in [n],
-        [n] instanceof Array,
-      ];
-    };
+    exports.default = () =>
+      (() => {
+        const n = 5;
+        return [
+          n ** 2,
+          n & 6,
+          n | 8,
+          n ^ 1,
+          n << 2,
+          -n >> 1,
+          -n >>> 28,
+          n == 5,
+          n != 5,
+          "length" in [n],
+          [n] instanceof Array,
+        ];
+      })();
   },
 };
 const $exports = {};
@@ -38,6 +39,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3g7ol1xnrqdpp:10:4").default;
+const $cs0 = $require("1hdraapr1wisl:10:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

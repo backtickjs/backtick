@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {      → expressions/method-call.test.tsx 9:8 {…
+() => (      → expressions/method-call.test.tsx 9:8 (()…
+() => {      → expressions/method-call.test.tsx 9:9 () => {
 const        → expressions/method-call.test.tsx 10:7 const 
 greeting     → expressions/method-call.test.tsx 10:13 greeting
  =           → expressions/method-call.test.tsx 10:21  = 
@@ -19,4 +20,5 @@ toUpperCase  → expressions/method-call.test.tsx 11:45 toUpperCase
 ()           → expressions/method-call.test.tsx 11:56 ()
 ;            → expressions/method-call.test.tsx 11:58 ;
 }            → expressions/method-call.test.tsx 12:5 }
-;            → expressions/method-call.test.tsx 12:6 `,…
+)()          → expressions/method-call.test.tsx 12:6 )()
+;            → expressions/method-call.test.tsx 12:9 `,…

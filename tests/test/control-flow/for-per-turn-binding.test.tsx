@@ -9,12 +9,12 @@ it("forPerTurnBinding", async (t) => {
   await snapshotCase(
     t,
     "forPerTurnBinding",
-    cs`{
+    cs`(() => {
       let last: () => number = () => 0;
       for (let i = 0; i < 3; i = i + 1) {
         last = () => i;
       }
       return last();
-    }`,
+    })()`,
   );
 });

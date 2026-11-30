@@ -2,40 +2,40 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "zqr0jsdf8ub6:17:9",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => {\n    const outer = $splice0();\n    return $splice1(outer);\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBY,CAAAA,QAAA,EAAAC,QAAA;IACR,MAAMC,KAAK,GAAGF,QAAA,EAAM;IACpB,OAAOC,QAAA,CAAAC,KAAA,CAGH;AACN,CAAC","names":["$splice0","$splice1","outer"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
+  id: "bkicuwary3vy:17:9",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => (() => {\n    const outer = $splice0();\n    return $splice1(outer);\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBY,CAAAA,QAAA,EAAAC,QAAA,MAAC;IACT,MAAMC,KAAK,GAAGF,QAAA,EAAM;IACpB,OAAOC,QAAA,CAAAC,KAAA,CAGA;AACT,CAAC,GAAG","names":["$splice0","$splice1","outer"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
-    { kind: "splice", bindings: ["outer$zqr0jsdf8ub6$0"] },
+    { kind: "splice", bindings: ["outer$bkicuwary3vy$0"] },
   ],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 const $module1 = {
-  id: "zqr0jsdf8ub6:19:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $capture1) => {\n    const middle = 10;\n    return middle + $splice0($capture1);\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBoB,CAAAA,QAAA,EAAAC,SAAA;IACd,MAAMC,MAAM,GAAG,EAAE;IACjB,OAAOA,MAAM,GAAGF,QAAA,CAAAC,SAAA,CAAkB;AACpC,CAAC","names":["$splice0","$capture1","middle"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
+  id: "bkicuwary3vy:19:17",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $capture1) => (() => {\n    const middle = 10;\n    return middle + $splice0($capture1);\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBoB,CAAAA,QAAA,EAAAC,SAAA,MAAC;IACf,MAAMC,MAAM,GAAG,EAAE;IACjB,OAAOA,MAAM,GAAGF,QAAA,CAAAC,SAAA,CAAkB;AACpC,CAAC,GAAG","names":["$splice0","$capture1","middle"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
-    { kind: "capture", key: "outer$zqr0jsdf8ub6$0" },
+    { kind: "capture", key: "outer$bkicuwary3vy$0" },
   ],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 const $module2 = {
-  id: "zqr0jsdf8ub6:21:29",
+  id: "bkicuwary3vy:21:29",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgCA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
-  params: [{ kind: "capture", key: "outer$zqr0jsdf8ub6$0" }],
+  params: [{ kind: "capture", key: "outer$bkicuwary3vy$0" }],
   kind: "expression",
   scope: "function",
 };
 const $module3 = {
-  id: "zqr0jsdf8ub6:27:9",
+  id: "bkicuwary3vy:27:9",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BYA,QAAA,IAAAA,QAAA,EAAM,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
@@ -44,7 +44,7 @@ const $module3 = {
   scope: "function",
 };
 const $module4 = {
-  id: "zqr0jsdf8ub6:38:4",
+  id: "bkicuwary3vy:38:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAc,GAAGC,QAAA,EAAc","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
@@ -56,7 +56,7 @@ const $module4 = {
   scope: "function",
 };
 const $module5 = {
-  id: "zqr0jsdf8ub6:38:14",
+  id: "bkicuwary3vy:38:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCiB,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
@@ -65,7 +65,7 @@ const $module5 = {
   scope: "function",
 };
 const $module6 = {
-  id: "zqr0jsdf8ub6:38:31",
+  id: "bkicuwary3vy:38:31",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCkC,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],

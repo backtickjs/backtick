@@ -8,12 +8,12 @@ it("bindinglessCatch", async (t) => {
   await snapshotCase(
     t,
     "bindinglessCatch",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       try {
         throw "boom";
       } catch {
         return "caught";
       }
-    })()),
+    })())()),
   );
 });

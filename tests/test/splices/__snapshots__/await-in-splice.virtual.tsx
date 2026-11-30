@@ -19,10 +19,10 @@ it("awaitInStatementsSplice", async (t) => {
   await snapshotCase(
     t,
     "awaitInStatementsSplice",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_greeting = (cs.splice(cs.awaited(fetchGreeting())));
       return __cs_greeting + "!";
-    })()),
+    })())()),
   );
 });
 

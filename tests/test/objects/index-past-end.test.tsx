@@ -10,9 +10,9 @@ it("indexPastEnd", async (t) => {
   await snapshotCase(
     t,
     "indexPastEnd",
-    cs`{
+    cs`(() => {
       const names = ["zero", "one"];
       return names[9];
-    }`,
+    })()`,
   );
 });

@@ -14,9 +14,9 @@ it("dollarName", async (t) => {
   await snapshotCase(
     t,
     "dollarName",
-    cs`{
+    cs`(() => {
       const foo$ = 1;
       return ${add(cs`foo$`)};
-    }`,
+    })()`,
   );
 });

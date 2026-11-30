@@ -1,4 +1,10 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n  
 const            → const
@@ -92,6 +98,12 @@ __cs_count       → count
 \n               → \n        
 (cs.splice(      →  [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
+(                → (
+(                → (
+)                → )
+                 →  
+=>               → =>
+                 →  
 {                → {
 \n               → \n          
 const            → const
@@ -129,6 +141,9 @@ __cs_count       → count
 ;                → ;
 \n               → \n        
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]
 ))               →  [-semantic -navigation]
 \n               → \n      
@@ -267,4 +282,7 @@ div              → div
 ;                → ;
 \n               → \n
 }                → }
+)                → )
+(                → (
+)                → )
 )())             → ` [-semantic -navigation]

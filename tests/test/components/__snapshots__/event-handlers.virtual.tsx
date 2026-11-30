@@ -13,7 +13,7 @@ it("eventHandlers", async (t) => {
   await snapshotCase(
     t,
     "eventHandlers",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const [__cs_said, __cs_setSaid] = (cs.splice((createSignal)))("");
 
       return (
@@ -34,6 +34,6 @@ it("eventHandlers", async (t) => {
           </button>
         </form>
       );
-    })()),
+    })())()),
   );
 });

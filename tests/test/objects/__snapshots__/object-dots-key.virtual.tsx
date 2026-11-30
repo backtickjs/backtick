@@ -9,9 +9,9 @@ it("objectDotsKey", async (t) => {
   await snapshotCase(
     t,
     "objectDotsKey",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_base = { a: 1 };
       return { ...__cs_base, "...": 2 };
-    })()),
+    })())()),
   );
 });

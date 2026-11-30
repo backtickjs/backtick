@@ -19,7 +19,7 @@ export async function Home() {
   // The whole layout is the screen's, safe areas included: iOS insets a root
   // scroll view itself, and Android draws under its status bar, so the screen
   // pads for it.
-  return cs`{
+  return cs`(() => {
     const styles = $StyleSheet.create({
       screen: {
         padding: 24,
@@ -80,5 +80,5 @@ export async function Home() {
         </$Text>
       </$ScrollView>
     );
-  }`;
+  })()`;
 }

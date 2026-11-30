@@ -29,7 +29,7 @@ const WaitingList = cs`(props: { more: () => boolean }) => {
   return <$For each={items()}>{(item: string) => <em>{item}</em>}</$For>;
 }`;
 
-const forBuildsOnce = cs`{
+const forBuildsOnce = cs`(() => {
   const [asked, setAsked] = $createSignal(0);
 
   return (
@@ -43,7 +43,7 @@ const forBuildsOnce = cs`{
       />
     </div>
   );
-}`;
+})()`;
 
 it("forBuildsOnce", async (t) => {
   await snapshotCase(t, "forBuildsOnce", forBuildsOnce);

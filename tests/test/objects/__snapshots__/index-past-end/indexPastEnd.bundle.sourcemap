@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → objects/index-past-end.test.tsx 13:8 {…
+() => (  → objects/index-past-end.test.tsx 13:8 (()…
+() => {  → objects/index-past-end.test.tsx 13:9 () => {
 const    → objects/index-past-end.test.tsx 14:7 const 
 names    → objects/index-past-end.test.tsx 14:13 names
  =       → objects/index-past-end.test.tsx 14:18  = 
@@ -16,4 +17,5 @@ names    → objects/index-past-end.test.tsx 15:14 names
 ]        → objects/index-past-end.test.tsx 15:21 ]
 ;        → objects/index-past-end.test.tsx 15:22 ;
 }        → objects/index-past-end.test.tsx 16:5 }
-;        → objects/index-past-end.test.tsx 16:6 `,…
+)()      → objects/index-past-end.test.tsx 16:6 )()
+;        → objects/index-past-end.test.tsx 16:9 `,…

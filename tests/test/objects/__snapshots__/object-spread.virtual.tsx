@@ -14,7 +14,7 @@ it("objectSpread", async (t) => {
   await snapshotCase(
     t,
     "objectSpread",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_base = { a: 1, b: 2 };
       const __cs_over = { b: 9 };
       return {
@@ -22,6 +22,6 @@ it("objectSpread", async (t) => {
         ...__cs_over,
         c: 3,
       };
-    })()),
+    })())()),
   );
 });

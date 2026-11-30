@@ -17,7 +17,7 @@ exports.default = (($splice0, $splice1, $splice2) => (props) => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => {
+exports.default = (($splice0, $splice1) => (() => {
     const [asked, setAsked] = $splice0()(0);
     return (<div>
       <span>{"asked " + asked()}</span>
@@ -26,5 +26,5 @@ exports.default = (($splice0, $splice1) => {
                 return asked() < 5;
             }}/>)($splice1())}
     </div>);
-});
+})());
 }

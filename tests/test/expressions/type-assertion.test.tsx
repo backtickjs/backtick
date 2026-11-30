@@ -16,10 +16,10 @@ it("typeAssertion", async (t) => {
   await snapshotCase(
     t,
     "typeAssertion",
-    cs`{
+    cs`(() => {
       const page = JSON.parse($answered) as { rows: string[]; count: number };
 
       return page.rows[0] + " of " + page.count;
-    }`,
+    })()`,
   );
 });

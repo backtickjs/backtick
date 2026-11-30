@@ -8,27 +8,28 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "34cye697mq090:36:9": (module, exports, require) => {
+  "365tw19la7xee:36:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span>select`);
-    exports.default = ($splice0, $splice1, $splice2) => {
-      const selected = $splice0()(0);
-      return (() => {
-        var _el$ = _tmpl$(),
-          _el$2 = _el$.firstChild;
-        _el$2.$$click = () => selected[1](1);
-        (0, web_3.insert)(_el$, () => $splice1(selected), null);
-        (0, web_3.insert)(_el$, () => $splice2(selected), null);
-        return _el$;
+    exports.default = ($splice0, $splice1, $splice2) =>
+      (() => {
+        const selected = $splice0()(0);
+        return (() => {
+          var _el$ = _tmpl$(),
+            _el$2 = _el$.firstChild;
+          _el$2.$$click = () => selected[1](1);
+          (0, web_3.insert)(_el$, () => $splice1(selected), null);
+          (0, web_3.insert)(_el$, () => $splice2(selected), null);
+          return _el$;
+        })();
       })();
-    };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "34cye697mq090:26:6": (module, exports, require) => {
+  "365tw19la7xee:26:6": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -71,22 +72,22 @@ const $modules = {
         return _el$;
       })();
   },
-  "34cye697mq090:41:45": (module, exports, require) => {
+  "365tw19la7xee:41:45": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
   },
-  "34cye697mq090:41:28": (module, exports, require) => {
+  "365tw19la7xee:41:28": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 0;
   },
-  "34cye697mq090:42:45": (module, exports, require) => {
+  "365tw19la7xee:42:45": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
   },
-  "34cye697mq090:42:28": (module, exports, require) => {
+  "365tw19la7xee:42:28": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 1;
@@ -112,12 +113,12 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("34cye697mq090:36:9").default;
-const $cs2 = $require("34cye697mq090:26:6").default;
-const $cs3 = $require("34cye697mq090:41:45").default;
-const $cs4 = $require("34cye697mq090:41:28").default;
-const $cs5 = $require("34cye697mq090:42:45").default;
-const $cs6 = $require("34cye697mq090:42:28").default;
+const $cs1 = $require("365tw19la7xee:36:9").default;
+const $cs2 = $require("365tw19la7xee:26:6").default;
+const $cs3 = $require("365tw19la7xee:41:45").default;
+const $cs4 = $require("365tw19la7xee:41:28").default;
+const $cs5 = $require("365tw19la7xee:42:45").default;
+const $cs6 = $require("365tw19la7xee:42:28").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $value2 = $cs4();

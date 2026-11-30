@@ -21,7 +21,7 @@ enum Tone {
 }
 
 async function Widened() {
-  return cs`{
+  return cs`(() => {
     const [flag, setFlag] = $createSignal(true);
     const [tone, setTone] = $createSignal(${Tone.Warm});
     const [step, setStep] = $createSignal<() => number>(() => 0);
@@ -36,7 +36,7 @@ async function Widened() {
         {flag() + " " + tone() + " " + step()()}
       </span>
     );
-  }`;
+  })()`;
 }
 
 it("Widened", async (t) => {

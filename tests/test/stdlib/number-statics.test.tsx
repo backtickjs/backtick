@@ -6,7 +6,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // where `Number.isInteger` is called, and both are whole names the client
 // answers rather than a member read off a `Number` there is no value for.
 async function Checked() {
-  return cs`{
+  return cs`(() => {
     const positive = Number.EPSILON > 0;
     const largest = Number.MAX_VALUE > 1e308;
     const safe =
@@ -34,7 +34,7 @@ async function Checked() {
           safe}
       </span>
     );
-  }`;
+  })()`;
 }
 
 it("Checked", async (t) => {

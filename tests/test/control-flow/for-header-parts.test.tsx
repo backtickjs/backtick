@@ -8,7 +8,7 @@ it("forHeaderParts", async (t) => {
   await snapshotCase(
     t,
     "forHeaderParts",
-    cs`{
+    cs`(() => {
       let i = 0;
       let seen = "";
       for (; i < 3; ) {
@@ -16,6 +16,6 @@ it("forHeaderParts", async (t) => {
         i = i + 1;
       }
       return seen;
-    }`,
+    })()`,
   );
 });

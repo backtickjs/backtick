@@ -8,23 +8,24 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "w805fpyn186p:28:9": (module, exports, require) => {
+  "207e86lt1aj31:28:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
-    exports.default = ($splice0, $splice1, $splice2) => {
-      const size = $splice0()(16);
-      return (() => {
-        var _el$ = _tmpl$();
-        (0, web_2.insert)(_el$, () => $splice1(size), null);
-        (0, web_2.insert)(_el$, () => $splice2(size), null);
-        return _el$;
+    exports.default = ($splice0, $splice1, $splice2) =>
+      (() => {
+        const size = $splice0()(16);
+        return (() => {
+          var _el$ = _tmpl$();
+          (0, web_2.insert)(_el$, () => $splice1(size), null);
+          (0, web_2.insert)(_el$, () => $splice2(size), null);
+          return _el$;
+        })();
       })();
-    };
   },
-  "w805fpyn186p:16:2": (module, exports, require) => {
+  "207e86lt1aj31:16:2": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -45,12 +46,12 @@ const $modules = {
       })();
     (0, web_2.delegateEvents)(["click"]);
   },
-  "w805fpyn186p:32:33": (module, exports, require) => {
+  "207e86lt1aj31:32:33": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
   },
-  "w805fpyn186p:33:33": (module, exports, require) => {
+  "207e86lt1aj31:33:33": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
@@ -76,10 +77,10 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("w805fpyn186p:28:9").default;
-const $cs2 = $require("w805fpyn186p:16:2").default;
-const $cs3 = $require("w805fpyn186p:32:33").default;
-const $cs4 = $require("w805fpyn186p:33:33").default;
+const $cs1 = $require("207e86lt1aj31:28:9").default;
+const $cs2 = $require("207e86lt1aj31:16:2").default;
+const $cs3 = $require("207e86lt1aj31:32:33").default;
+const $cs4 = $require("207e86lt1aj31:33:33").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $thunk2 = (size) =>

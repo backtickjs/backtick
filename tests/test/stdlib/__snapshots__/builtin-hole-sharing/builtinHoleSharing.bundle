@@ -1,21 +1,23 @@
 "use strict";
 const { createSignal: $i0 } = require("solid-js");
 const $modules = {
-  "1xbvwys0tu8ne:19:4": (module, exports, require) => {
+  "36bpbpw4z9528:19:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => {
-      return $splice0() + $splice1();
-    };
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        return $splice0() + $splice1();
+      })();
   },
-  "1xbvwys0tu8ne:9:2": (module, exports, require) => {
+  "36bpbpw4z9528:9:2": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      return $splice0()(1)[0]();
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        return $splice0()(1)[0]();
+      })();
   },
-  "1xbvwys0tu8ne:13:16": (module, exports, require) => {
+  "36bpbpw4z9528:13:16": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => (n) => $splice0()(n + 10);
@@ -38,13 +40,13 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("1xbvwys0tu8ne:19:4").default;
-const $cs1 = $require("1xbvwys0tu8ne:9:2").default;
-const $cs2 = $require("1xbvwys0tu8ne:13:16").default;
+const $cs0 = $require("36bpbpw4z9528:19:4").default;
+const $cs1 = $require("36bpbpw4z9528:9:2").default;
+const $cs2 = $require("36bpbpw4z9528:13:16").default;
 const $thunk0 = () => $i0;
 const $value1 = $cs1($thunk0);
 const $thunk2 = () => $value1;
-const $value3 = $cached("1xbvwys0tu8ne:13:16", () => $cs2($thunk0));
+const $value3 = $cached("36bpbpw4z9528:13:16", () => $cs2($thunk0));
 const $thunk4 = () => $value3;
 const $value5 = $cs1($thunk4);
 const $thunk6 = () => $value5;

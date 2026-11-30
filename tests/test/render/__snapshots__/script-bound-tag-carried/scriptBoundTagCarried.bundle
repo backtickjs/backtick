@@ -3,7 +3,7 @@ const { createSignal: $i0 } = require("solid-js");
 const { untrack: $i1 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "avugs5avpuqp:30:30": (module, exports, require) => {
+  "3crryy29gf36b:30:30": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -11,23 +11,24 @@ const $modules = {
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<div><button>more`);
-    exports.default = ($splice0, $splice1) => {
-      const [count, setCount] = $splice0()(0);
-      const Badge = (p) =>
-        (() => {
-          var _el$ = _tmpl$();
-          (0, web_3.insert)(_el$, () => "outer " + p.n, null);
-          (0, web_3.insert)(_el$, () => p.children, null);
-          return _el$;
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        const [count, setCount] = $splice0()(0);
+        const Badge = (p) =>
+          (() => {
+            var _el$ = _tmpl$();
+            (0, web_3.insert)(_el$, () => "outer " + p.n, null);
+            (0, web_3.insert)(_el$, () => p.children, null);
+            return _el$;
+          })();
+        return (() => {
+          var _el$2 = _tmpl$2(),
+            _el$3 = _el$2.firstChild;
+          (0, web_3.insert)(_el$2, () => $splice1(count, Badge), _el$3);
+          _el$3.$$click = () => setCount(count() + 1);
+          return _el$2;
         })();
-      return (() => {
-        var _el$2 = _tmpl$2(),
-          _el$3 = _el$2.firstChild;
-        (0, web_3.insert)(_el$2, () => $splice1(count, Badge), _el$3);
-        _el$3.$$click = () => setCount(count() + 1);
-        return _el$2;
       })();
-    };
     (0, web_2.delegateEvents)(["click"]);
   },
   "o9e7zz7zzcul:356:9": (module, exports, require) => {
@@ -35,7 +36,7 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "avugs5avpuqp:15:9": (module, exports, require) => {
+  "3crryy29gf36b:15:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -43,28 +44,29 @@ const $modules = {
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<i>`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<section>`);
-    exports.default = ($splice0) => {
-      const Badge = (p) =>
-        (() => {
-          var _el$ = _tmpl$();
-          (0, web_3.insert)(_el$, () => "panel " + p.n);
-          return _el$;
+    exports.default = ($splice0) =>
+      (() => {
+        const Badge = (p) =>
+          (() => {
+            var _el$ = _tmpl$();
+            (0, web_3.insert)(_el$, () => "panel " + p.n);
+            return _el$;
+          })();
+        return (() => {
+          var _el$2 = _tmpl$2();
+          (0, web_3.insert)(
+            _el$2,
+            (0, web_2.createComponent)(Badge, {
+              n: 0,
+            }),
+            null,
+          );
+          (0, web_3.insert)(_el$2, () => $splice0().body, null);
+          return _el$2;
         })();
-      return (() => {
-        var _el$2 = _tmpl$2();
-        (0, web_3.insert)(
-          _el$2,
-          (0, web_2.createComponent)(Badge, {
-            n: 0,
-          }),
-          null,
-        );
-        (0, web_3.insert)(_el$2, () => $splice0().body, null);
-        return _el$2;
       })();
-    };
   },
-  "avugs5avpuqp:44:18": (module, exports, require) => {
+  "3crryy29gf36b:44:18": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -103,13 +105,13 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("avugs5avpuqp:30:30").default;
+const $cs0 = $require("3crryy29gf36b:30:30").default;
 const $cs1 = $require("o9e7zz7zzcul:356:9").default;
-const $cs2 = $require("avugs5avpuqp:15:9").default;
-const $cs3 = $require("avugs5avpuqp:44:18").default;
+const $cs2 = $require("3crryy29gf36b:15:9").default;
+const $cs3 = $require("3crryy29gf36b:44:18").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $thunk2 = (count, Badge) =>
   $cs1($thunk1, () => $cs2(() => ({ body: $cs3(Badge, count) })));
-const $value3 = $cached("avugs5avpuqp:30:30", () => $cs0($thunk0, $thunk2));
+const $value3 = $cached("3crryy29gf36b:30:30", () => $cs0($thunk0, $thunk2));
 module.exports = $value3;

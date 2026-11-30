@@ -10,7 +10,7 @@ it("arrayReduce", async (t) => {
   await snapshotCase(
     t,
     "arrayReduce",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_prices = [4.5, 3.25, 2];
       const __cs_total = __cs_prices.reduce((__cs_sum, __cs_price) => __cs_sum + __cs_price, 0);
       const __cs_names = ["a", "b", "c"];
@@ -23,6 +23,6 @@ it("arrayReduce", async (t) => {
         "|" +
         __cs_empty.reduce((__cs_sum, __cs_one) => __cs_sum + __cs_one, 0)
       );
-    })()),
+    })())()),
   );
 });

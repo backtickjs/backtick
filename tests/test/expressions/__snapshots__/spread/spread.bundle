@@ -1,16 +1,17 @@
 "use strict";
 const $modules = {
-  "umu4jsb4aovz:12:4": (module, exports, require) => {
+  "2tn29zzgaonop:12:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => {
-      const front = [1, 2];
-      const back = [3];
-      const none = [];
-      const all = [0, ...front, ...none, ...back, 4];
-      const twice = [...all, ...all];
-      return all.join(",") + "|" + twice.length;
-    };
+    exports.default = () =>
+      (() => {
+        const front = [1, 2];
+        const back = [3];
+        const none = [];
+        const all = [0, ...front, ...none, ...back, 4];
+        const twice = [...all, ...all];
+        return all.join(",") + "|" + twice.length;
+      })();
   },
 };
 const $exports = {};
@@ -30,6 +31,6 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("umu4jsb4aovz:12:4").default;
+const $cs0 = $require("2tn29zzgaonop:12:4").default;
 const $value0 = $cs0();
 module.exports = $value0;

@@ -8,21 +8,21 @@ import { snapshotCase } from "../snapshotCase.ts";
 // calls to the bottom level. Each script's module is still declared once.
 const d0 = cs.lift((() => 1)());
 
-const d1 = cs.lift((() => {
+const d1 = cs.lift((() => (() => {
   return (cs.splice((d0))) + (cs.splice((d0)));
-})());
+})())());
 
-const d2 = cs.lift((() => {
+const d2 = cs.lift((() => (() => {
   return (cs.splice((d1))) + (cs.splice((d1)));
-})());
+})())());
 
-const d3 = cs.lift((() => {
+const d3 = cs.lift((() => (() => {
   return (cs.splice((d2))) + (cs.splice((d2)));
-})());
+})())());
 
-const d4 = cs.lift((() => {
+const d4 = cs.lift((() => (() => {
   return (cs.splice((d3))) + (cs.splice((d3)));
-})());
+})())());
 
 it("diamond", async (t) => {
   await snapshotCase(t, "diamond", d4);

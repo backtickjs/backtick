@@ -10,7 +10,7 @@ it("arrayReduce", async (t) => {
   await snapshotCase(
     t,
     "arrayReduce",
-    cs`{
+    cs`(() => {
       const prices = [4.5, 3.25, 2];
       const total = prices.reduce((sum, price) => sum + price, 0);
       const names = ["a", "b", "c"];
@@ -23,6 +23,6 @@ it("arrayReduce", async (t) => {
         "|" +
         empty.reduce((sum, one) => sum + one, 0)
       );
-    }`,
+    })()`,
   );
 });

@@ -9,7 +9,7 @@ it("math", async (t) => {
   await snapshotCase(
     t,
     "math",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_rounded =
         Math.round(2.5) + "," + Math.round(-2.5) + "," + Math.round(-0.5);
       const __cs_edges =
@@ -33,6 +33,6 @@ it("math", async (t) => {
         "," +
         (Math.E > 2.71)
       );
-    })()),
+    })())()),
   );
 });

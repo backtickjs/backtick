@@ -2,7 +2,7 @@
 const { createSignal: $i0 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "3jvboykj8wq9z:16:4": (module, exports, require) => {
+  "28xa7jcns5s8p:16:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -11,25 +11,26 @@ const $modules = {
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
       `<form><textarea></textarea><input><button>`,
     );
-    exports.default = ($splice0) => {
-      const [said, setSaid] = $splice0()("");
-      return (() => {
-        var _el$ = _tmpl$(),
-          _el$2 = _el$.firstChild,
-          _el$3 = _el$2.nextSibling,
-          _el$4 = _el$3.nextSibling;
-        _el$.addEventListener("submit", (event) => {
-          event.preventDefault();
-          setSaid(event.type + " " + event.cancelable);
-        });
-        _el$2.$$input = (event) => setSaid(event.currentTarget.value);
-        _el$3.$$input = (event) => setSaid(event.currentTarget.value);
-        _el$4.$$click = (event) =>
-          setSaid(event.clientX + " " + event.currentTarget.tagName);
-        (0, web_3.insert)(_el$4, said);
-        return _el$;
+    exports.default = ($splice0) =>
+      (() => {
+        const [said, setSaid] = $splice0()("");
+        return (() => {
+          var _el$ = _tmpl$(),
+            _el$2 = _el$.firstChild,
+            _el$3 = _el$2.nextSibling,
+            _el$4 = _el$3.nextSibling;
+          _el$.addEventListener("submit", (event) => {
+            event.preventDefault();
+            setSaid(event.type + " " + event.cancelable);
+          });
+          _el$2.$$input = (event) => setSaid(event.currentTarget.value);
+          _el$3.$$input = (event) => setSaid(event.currentTarget.value);
+          _el$4.$$click = (event) =>
+            setSaid(event.clientX + " " + event.currentTarget.tagName);
+          (0, web_3.insert)(_el$4, said);
+          return _el$;
+        })();
       })();
-    };
     (0, web_2.delegateEvents)(["input", "click"]);
   },
 };
@@ -52,7 +53,7 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3jvboykj8wq9z:16:4").default;
+const $cs0 = $require("28xa7jcns5s8p:16:4").default;
 const $thunk0 = () => $i0;
 const $value1 = $cs0($thunk0);
 module.exports = $value1;

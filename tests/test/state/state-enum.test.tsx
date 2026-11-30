@@ -21,12 +21,12 @@ const colorName: Client<(c: Color) => string> = cs`(c: Color) => {
 }`;
 
 async function Swatch() {
-  return cs`{
+  return cs`(() => {
     const [held, setHeld] = $createSignal(${Color.Red});
     return (
       <span onclick={() => setHeld(${Color.Blue})}>{$colorName(held())}</span>
     );
-  }`;
+  })()`;
 }
 
 it("Swatch", async (t) => {

@@ -25,7 +25,7 @@ const SharedCounter = async ({ size }: { size: Client<Signal<number>> }) =>
   )`;
 
 async function SharingPanel() {
-  return cs`{
+  return cs`(() => {
     const size = $createSignal(16);
     return (
       <div>
@@ -33,7 +33,7 @@ async function SharingPanel() {
         {${(<SharedCounter size={cs`size`} />)}}
       </div>
     );
-  }`;
+  })()`;
 }
 
 describe("local state", () => {

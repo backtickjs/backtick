@@ -13,10 +13,10 @@ const Card = cs`(props: { title: string }) => <h2>{props.title}</h2>`;
 // Instantiated twice with different labels, so the enclosing script is
 // polymorphic and its nested script's captures arrive through a thunk.
 function labelled(label: Client<string>) {
-  return cs`{
+  return cs`(() => {
     const Card = (props: { n: number }) => <i>{$label + props.n}</i>;
     return <p>{${cs`<Card n={1} />`}}</p>;
-  }`;
+  })()`;
 }
 
 it("scriptBoundTagCaptureShadow", async (t) => {
@@ -40,7 +40,7 @@ it("scriptBoundTagScope", async (t) => {
   await snapshotCase(
     t,
     "scriptBoundTagScope",
-    cs`{
+    cs`(() => {
       const twice = (Card: (props: { n: number }) => JSX.Element) => (
         <div>
           <Card n={1} />
@@ -56,6 +56,6 @@ it("scriptBoundTagScope", async (t) => {
           ))}
         </section>
       );
-    }`,
+    })()`,
   );
 });

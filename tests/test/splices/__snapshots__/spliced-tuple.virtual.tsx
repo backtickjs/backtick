@@ -10,9 +10,9 @@ it("splicedTuple", async (t) => {
   await snapshotCase(
     t,
     "splicedTuple",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const [__cs_x, __cs_z]: readonly [x: number, z: number] = (cs.splice((position)));
       return __cs_x + __cs_z;
-    })()),
+    })())()),
   );
 });

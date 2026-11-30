@@ -12,7 +12,7 @@ import { evaluate } from "../evaluate.ts";
 // A host component whose script declares its own `Badge`, and draws what it was
 // handed beside it.
 async function Panel(props: { body: Client<JSXElement> }) {
-  return cs`{
+  return cs`(() => {
     const Badge = (p: { n: number }) => <i>{"panel " + p.n}</i>;
     return (
       <section>
@@ -20,14 +20,14 @@ async function Panel(props: { body: Client<JSXElement> }) {
         {$props.body}
       </section>
     );
-  }`;
+  })()`;
 }
 
 // A script handed to `Panel` as a prop, naming a function the script around it
 // holds. It lands inside `Panel`'s script, whose own `Badge` is in scope there
 // — and still calls the one it was written under, since that is the binding it
 // carries. The tag holds children too, read through the same record.
-const scriptBoundTagCarried = cs`{
+const scriptBoundTagCarried = cs`(() => {
   const [count, setCount] = $createSignal(0);
   const Badge = (p: { n: number; children: JSX.Element }) => (
     <b>
@@ -52,7 +52,7 @@ const scriptBoundTagCarried = cs`{
       <button onclick={() => setCount(count() + 1)}>more</button>
     </div>
   );
-}`;
+})()`;
 
 it("scriptBoundTagCarried", async (t) => {
   await snapshotCase(t, "scriptBoundTagCarried", scriptBoundTagCarried);

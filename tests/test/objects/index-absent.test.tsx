@@ -11,10 +11,10 @@ it("indexAbsent", async (t) => {
   await snapshotCase(
     t,
     "indexAbsent",
-    cs`{
+    cs`(() => {
       const names = ["zero", "one"];
       const missing = $answers["nowhere"] ?? "gone";
       return names[1] + "/" + missing;
-    }`,
+    })()`,
   );
 });

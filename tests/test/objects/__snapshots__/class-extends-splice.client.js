@@ -17,26 +17,26 @@ exports.default = (() => class Base {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     class Loud extends $splice0() {
         greet() {
             return super.greet() + "!";
         }
     }
     return new Loud("Ada").greet();
-});
+})());
 }
 
 // 28:37
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     class Counted extends $splice0() {
         greet() {
             return super.greet() + " times";
         }
     }
     return new Counted(3).greet();
-});
+})());
 }

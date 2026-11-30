@@ -21,7 +21,7 @@ it("statefulObject", async (t) => {
   await snapshotCase(
     t,
     "statefulObject",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_c = (cs.splice((counter)))(10);
       return (
         <button
@@ -32,6 +32,6 @@ it("statefulObject", async (t) => {
           {__cs_c.get()}
         </button>
       );
-    })()),
+    })())()),
   );
 });

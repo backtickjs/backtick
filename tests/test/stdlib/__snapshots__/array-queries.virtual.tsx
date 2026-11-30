@@ -9,7 +9,7 @@ it("arrayQueries", async (t) => {
   await snapshotCase(
     t,
     "arrayQueries",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_coins = [1, 2, 3, 4];
       return {
         at: [__cs_coins.at(0), __cs_coins.at(-1), __cs_coins.at(9)],
@@ -21,6 +21,6 @@ it("arrayQueries", async (t) => {
         reduceRight: __cs_coins.reduceRight((__cs_text, __cs_n) => __cs_text + __cs_n, ""),
         unchanged: __cs_coins,
       };
-    })()),
+    })())()),
   );
 });

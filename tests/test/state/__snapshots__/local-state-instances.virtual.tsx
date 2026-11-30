@@ -10,7 +10,7 @@ import { children, drawn, fontSize } from "./dom.ts";
 // once per place that reaches it — so two `<OwnCounter />` splices are two calls
 // of one script, and each declares a signal of its own.
 async function OwnCounter() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_size, __cs_setSize] = (cs.splice((createSignal)))(16);
     return (
       <span
@@ -22,7 +22,7 @@ async function OwnCounter() {
         press
       </span>
     );
-  })());
+  })())());
 }
 
 const instances = cs.lift((() => (

@@ -30,14 +30,14 @@ const again = (): Client<number> => {
 it("refuses a capture spliced where it is shadowed", async () => {
   await assert.rejects(
     bundler.build({
-      input: cs`{
+      input: cs`(() => {
         const total = 1;
         const first = ${keep(cs`total`)};
         {
           const total = 2;
           return first + total + ${again()};
         }
-      }`,
+      })()`,
       modules: {},
     }),
     {

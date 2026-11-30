@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → objects/computed-key.test.tsx 13:8 {…
+() => (  → objects/computed-key.test.tsx 13:8 (()…
+() => {  → objects/computed-key.test.tsx 13:9 () => {
 const    → objects/computed-key.test.tsx 14:7 const 
 base     → objects/computed-key.test.tsx 14:13 base
  =       → objects/computed-key.test.tsx 14:17  = 
@@ -39,4 +40,5 @@ a        → objects/computed-key.test.tsx 20:9 a
 4        → objects/computed-key.test.tsx 20:12 4
 ;        → objects/computed-key.test.tsx 21:8 ;
 }        → objects/computed-key.test.tsx 22:5 }
-;        → objects/computed-key.test.tsx 22:6 `,…
+)()      → objects/computed-key.test.tsx 22:6 )()
+;        → objects/computed-key.test.tsx 22:9 `,…

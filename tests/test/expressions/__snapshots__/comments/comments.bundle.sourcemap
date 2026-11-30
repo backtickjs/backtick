@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → expressions/comments.test.tsx 11:8 {…
+() => (  → expressions/comments.test.tsx 11:8 (()…
+() => {  → expressions/comments.test.tsx 11:9 () => {
 const    → expressions/comments.test.tsx 13:7 const 
 count    → expressions/comments.test.tsx 13:13 count
  =       → expressions/comments.test.tsx 13:18  = 
@@ -19,4 +20,5 @@ return   → expressions/comments.test.tsx 22:7 return
 "many"   → expressions/comments.test.tsx 22:14 "many"
 ;        → expressions/comments.test.tsx 22:20 ;
 }        → expressions/comments.test.tsx 23:5 }
-;        → expressions/comments.test.tsx 23:6 `,…
+)()      → expressions/comments.test.tsx 23:6 )()
+;        → expressions/comments.test.tsx 23:9 `,…

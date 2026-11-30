@@ -11,7 +11,7 @@ import { evaluate } from "../evaluate.ts";
 // change places. The rows between them stay where they are, so what moves is
 // the two rows and nothing else.
 async function SwappableRows() {
-  return cs`{
+  return cs`(() => {
     const [ids, setIds] = $createSignal<number[]>([1, 2, 3, 4, 5]);
     const swap = () => {
       const held = ids();
@@ -33,7 +33,7 @@ async function SwappableRows() {
         </table>
       </div>
     );
-  }`;
+  })()`;
 }
 
 it("a swap moves the two rows it swapped", async () => {

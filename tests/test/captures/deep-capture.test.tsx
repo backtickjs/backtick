@@ -15,13 +15,13 @@ import { snapshotCase } from "../snapshotCase.ts";
 // thunk: `captured` is what the hole hands that thunk, which is the only place
 // a wrong answer would show up.
 function wrap(start: Client<number>): Client<number> {
-  return cs`{
+  return cs`(() => {
     const outer = $start;
-    return ${cs`{
+    return ${cs`(() => {
       const middle = 10;
       return middle + ${cs`outer`};
-    }`};
-  }`;
+    })()`};
+  })()`;
 }
 
 it("deepCapture", async (t) => {

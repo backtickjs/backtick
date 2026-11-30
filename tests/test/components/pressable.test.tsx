@@ -14,7 +14,7 @@ import { evaluate } from "../evaluate.ts";
 // and `Text` takes a press, and this takes both — so a checkbox and a label are
 // one tap target while staying separately styled.
 async function Row() {
-  return cs`{
+  return cs`(() => {
     const [count, setCount] = $createSignal(0);
     return (
       <button
@@ -26,7 +26,7 @@ async function Row() {
         <span>{"pressed " + count() + " times"}</span>
       </button>
     );
-  }`;
+  })()`;
 }
 
 describe("screen", () => {

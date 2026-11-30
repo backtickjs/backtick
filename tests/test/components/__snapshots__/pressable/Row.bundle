@@ -8,7 +8,7 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "2hkoco5x0uep8:17:9": (module, exports, require) => {
+  "8pk3i9rg7xge:17:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -18,18 +18,19 @@ const $modules = {
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
       `<button id=row style=display:flex;gap:8px><span style=font-weight:700></span><span>`,
     );
-    exports.default = ($splice0) => {
-      const [count, setCount] = $splice0()(0);
-      return (() => {
-        var _el$ = _tmpl$(),
-          _el$2 = _el$.firstChild,
-          _el$3 = _el$2.nextSibling;
-        _el$.$$click = () => setCount(count() + 1);
-        (0, web_3.insert)(_el$2, () => (count() > 0 ? "☑" : "☐"));
-        (0, web_3.insert)(_el$3, () => "pressed " + count() + " times");
-        return _el$;
+    exports.default = ($splice0) =>
+      (() => {
+        const [count, setCount] = $splice0()(0);
+        return (() => {
+          var _el$ = _tmpl$(),
+            _el$2 = _el$.firstChild,
+            _el$3 = _el$2.nextSibling;
+          _el$.$$click = () => setCount(count() + 1);
+          (0, web_3.insert)(_el$2, () => (count() > 0 ? "☑" : "☐"));
+          (0, web_3.insert)(_el$3, () => "pressed " + count() + " times");
+          return _el$;
+        })();
       })();
-    };
     (0, web_2.delegateEvents)(["click"]);
   },
 };
@@ -53,7 +54,7 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("2hkoco5x0uep8:17:9").default;
+const $cs1 = $require("8pk3i9rg7xge:17:9").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $value2 = $cs1($thunk1);

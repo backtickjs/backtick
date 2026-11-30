@@ -7,16 +7,17 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "3tch88psikxru:10:9": (module, exports, require) => {
+  "2n35qy5u44nag:10:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
       `<span>/at?q=a%20b%2Bc%26d%23%C3%A9&amp;page=2.5 a b+c&amp;d#é`,
     );
-    exports.default = () => {
-      return _tmpl$();
-    };
+    exports.default = () =>
+      (() => {
+        return _tmpl$();
+      })();
   },
 };
 const $exports = {
@@ -39,7 +40,7 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("3tch88psikxru:10:9").default;
+const $cs1 = $require("2n35qy5u44nag:10:9").default;
 const $thunk0 = () => $i0;
 const $value1 = $cs1();
 const $thunk2 = () => $value1;

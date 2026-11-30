@@ -8,7 +8,7 @@ it("comments", async (t) => {
   await snapshotCase(
     t,
     "comments",
-    cs`{
+    cs`(() => {
       // leading line comment
       const count = 1; // trailing line comment
       /* block comment */
@@ -20,6 +20,6 @@ it("comments", async (t) => {
        * doc comment
        */
       return "many";
-    }`,
+    })()`,
   );
 });

@@ -10,7 +10,7 @@ it("computedKey", async (t) => {
   await snapshotCase(
     t,
     "computedKey",
-    cs`{
+    cs`(() => {
       const base = { a: 1, b: 2 };
       const name = "b";
       return {
@@ -19,6 +19,6 @@ it("computedKey", async (t) => {
         ["c" + "d"]: 3,
         a: 4,
       };
-    }`,
+    })()`,
   );
 });

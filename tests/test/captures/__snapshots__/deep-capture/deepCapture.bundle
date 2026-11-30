@@ -1,37 +1,39 @@
 "use strict";
 const $modules = {
-  "22sufdxid1i7s:28:39": (module, exports, require) => {
+  "3g1yt05553gsu:28:39": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0() + $splice1();
   },
-  "22sufdxid1i7s:18:9": (module, exports, require) => {
+  "3g1yt05553gsu:18:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => {
-      const outer = $splice0();
-      return $splice1(outer);
-    };
+    exports.default = ($splice0, $splice1) =>
+      (() => {
+        const outer = $splice0();
+        return $splice1(outer);
+      })();
   },
-  "22sufdxid1i7s:28:49": (module, exports, require) => {
+  "3g1yt05553gsu:28:49": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 1;
   },
-  "22sufdxid1i7s:20:13": (module, exports, require) => {
+  "3g1yt05553gsu:20:13": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $capture1) => {
-      const middle = 10;
-      return middle + $splice0($capture1);
-    };
+    exports.default = ($splice0, $capture1) =>
+      (() => {
+        const middle = 10;
+        return middle + $splice0($capture1);
+      })();
   },
-  "22sufdxid1i7s:22:24": (module, exports, require) => {
+  "3g1yt05553gsu:22:24": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
   },
-  "22sufdxid1i7s:28:66": (module, exports, require) => {
+  "3g1yt05553gsu:28:66": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 2;
@@ -54,12 +56,12 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("22sufdxid1i7s:28:39").default;
-const $cs1 = $require("22sufdxid1i7s:18:9").default;
-const $cs2 = $require("22sufdxid1i7s:28:49").default;
-const $cs3 = $require("22sufdxid1i7s:20:13").default;
-const $cs4 = $require("22sufdxid1i7s:22:24").default;
-const $cs5 = $require("22sufdxid1i7s:28:66").default;
+const $cs0 = $require("3g1yt05553gsu:28:39").default;
+const $cs1 = $require("3g1yt05553gsu:18:9").default;
+const $cs2 = $require("3g1yt05553gsu:28:49").default;
+const $cs3 = $require("3g1yt05553gsu:20:13").default;
+const $cs4 = $require("3g1yt05553gsu:22:24").default;
+const $cs5 = $require("3g1yt05553gsu:28:66").default;
 const $value0 = $cs2();
 const $thunk1 = () => $value0;
 const $thunk2 = (outer) => $cs4(outer);

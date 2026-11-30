@@ -10,9 +10,9 @@ it("indexPastEnd", async (t) => {
   await snapshotCase(
     t,
     "indexPastEnd",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_names = ["zero", "one"];
       return __cs_names[9];
-    })()),
+    })())()),
   );
 });

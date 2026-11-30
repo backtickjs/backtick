@@ -45,11 +45,11 @@ exports.default = (($splice0, $splice1) => $splice0() === $splice1());
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const make = (label) => $splice0(label);
     const A = make("a");
     return [A === make("b"), new A().name];
-});
+})());
 }
 
 // 29:11
@@ -65,10 +65,10 @@ exports.default = (($capture0) => class Labelled {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => {
+exports.default = (($splice0) => (() => {
     const n = 2;
     return new ($splice0(n))().value;
-});
+})());
 }
 
 // 41:27

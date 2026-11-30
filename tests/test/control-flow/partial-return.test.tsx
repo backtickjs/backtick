@@ -7,12 +7,12 @@ it("partialReturnScript", async (t) => {
   await snapshotCase(
     t,
     "partialReturnScript",
-    cs`{
+    cs`(() => {
       let n = 1;
       if (n === 2) {
         return "some";
       }
-    }`,
+    })()`,
   );
 });
 
@@ -20,13 +20,13 @@ it("partialReturnArrow", async (t) => {
   await snapshotCase(
     t,
     "partialReturnArrow",
-    cs`{
+    cs`(() => {
       const pick = (b: boolean) => {
         if (b) {
           return "taken";
         }
       };
       return [pick(true), pick(false)];
-    }`,
+    })()`,
   );
 });

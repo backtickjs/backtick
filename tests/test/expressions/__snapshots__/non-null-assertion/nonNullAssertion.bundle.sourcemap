@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → expressions/non-null-assertion.test.tsx 12:8 {…
+() => (  → expressions/non-null-assertion.test.tsx 12:8 (()…
+() => {  → expressions/non-null-assertion.test.tsx 12:9 () => {
 const    → expressions/non-null-assertion.test.tsx 13:7 const 
 rows     → expressions/non-null-assertion.test.tsx 13:13 rows
  =       → expressions/non-null-assertion.test.tsx 13:17  = 
@@ -31,4 +32,5 @@ first    → expressions/non-null-assertion.test.tsx 16:14 first
 10       → expressions/non-null-assertion.test.tsx 16:22 10
 ;        → expressions/non-null-assertion.test.tsx 16:24 ;
 }        → expressions/non-null-assertion.test.tsx 17:5 }
-;        → expressions/non-null-assertion.test.tsx 17:6 `,…
+)()      → expressions/non-null-assertion.test.tsx 17:6 )()
+;        → expressions/non-null-assertion.test.tsx 17:9 `,…

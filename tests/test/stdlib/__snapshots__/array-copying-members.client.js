@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const rows = [3, 1, 2];
     const sorted = rows.toSorted((a, b) => a - b);
     const reversed = rows.toReversed();
@@ -17,5 +17,5 @@ exports.default = (() => {
         inserted.join(",") +
         "|" +
         rows.join(","));
-});
+})());
 }

@@ -7,10 +7,10 @@ const ping = cs.lift((() => () => {
   __cs_n = 1;
 })());
 
-const script = cs.lift((() => {
+const script = cs.lift((() => (() => {
   const __cs_x = (cs.splice((ping)))();
   return 1;
-})());
+})())());
 
 // An error inside a checked initializer reports once: the duplicate copy
 // the check sequences is shielded.
@@ -18,8 +18,8 @@ const label = cs.lift((() => (__cs_text: string) => {
   return __cs_text;
 })());
 
-const wrongArgument = cs.lift((() => {
+const wrongArgument = cs.lift((() => (() => {
   // @ts-expect-error: Argument of type 'boolean' is not assignable to parameter of type 'string'.
   const __cs_x = (cs.splice((label)))(true);
   return 1;
-})());
+})())());

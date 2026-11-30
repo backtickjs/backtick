@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => {
+exports.default = (($splice0, $splice1, $splice2) => (() => {
     const [selected, setSelected] = $splice0()(0);
     const isSelected = $splice1()(selected);
     return (<div>
@@ -13,5 +13,5 @@ exports.default = (($splice0, $splice1, $splice2) => {
           </$For>)($splice2())}
         </div>
       </div>);
-});
+})());
 }

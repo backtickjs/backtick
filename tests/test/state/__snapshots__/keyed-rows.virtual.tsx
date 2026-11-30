@@ -10,7 +10,7 @@ import { children, drawn, text } from "./dom.ts";
 // rows, so nothing about the list is the object it was — the keys are the only
 // thing saying which row is which.
 async function SwappableRows() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
     const __cs_swap = () => {
       const __cs_held = __cs_ids();
@@ -28,7 +28,7 @@ async function SwappableRows() {
         </div>
       </div>
     );
-  })());
+  })())());
 }
 
 describe("local state", () => {

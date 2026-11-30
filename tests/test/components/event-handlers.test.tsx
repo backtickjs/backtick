@@ -13,7 +13,7 @@ it("eventHandlers", async (t) => {
   await snapshotCase(
     t,
     "eventHandlers",
-    cs`{
+    cs`(() => {
       const [said, setSaid] = $createSignal("");
 
       return (
@@ -34,6 +34,6 @@ it("eventHandlers", async (t) => {
           </button>
         </form>
       );
-    }`,
+    })()`,
   );
 });

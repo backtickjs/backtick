@@ -12,7 +12,7 @@ import { evaluate } from "../evaluate.ts";
 // and each label is a signal of its own. Writing one is a write to that row's
 // text, and nothing else: no row is rebuilt, and no other row hears of it.
 async function Labels() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const __cs_rows = [1, 2, 3, 4].map((__cs_id: number) => ({
       id: __cs_id,
       label: (cs.splice((createSignal)))("row " + __cs_id),
@@ -39,7 +39,7 @@ async function Labels() {
         </table>
       </div>
     );
-  })());
+  })())());
 }
 
 it("a label written changes that label's text and nothing else", async () => {

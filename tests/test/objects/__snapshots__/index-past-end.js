@@ -2,12 +2,12 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "3821as72cvvin:13:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => {\n    const names = ["zero", "one"];\n    return names[9];\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYO;IACD,MAAMA,KAAK,GAAG,CAAC,MAAM,EAAE,KAAK,CAAC;IAC7B,OAAOA,KAAK,CAAC,CAAC,CAAC;AACjB,CAAC","names":["names"],"ignoreList":[],"sources":["objects/index-past-end.test.tsx"]}',
+  id: "jeuffkb8zxr3:13:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => (() => {\n    const names = ["zero", "one"];\n    return names[9];\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYO,OAAC;IACF,MAAMA,KAAK,GAAG,CAAC,MAAM,EAAE,KAAK,CAAC;IAC7B,OAAOA,KAAK,CAAC,CAAC,CAAC;AACjB,CAAC,GAAG","names":["names"],"ignoreList":[],"sources":["objects/index-past-end.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "block",
+  kind: "expression",
   scope: "function",
 };
 // Where the two rules part company, pinned so a client implementer can see

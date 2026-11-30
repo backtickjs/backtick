@@ -10,7 +10,7 @@ const $modules = {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
-  "355p0s4lldaba:16:9": (module, exports, require) => {
+  "2ar5k3728ncmq:16:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -23,36 +23,37 @@ const $modules = {
         `<div><span>select</span><div>`,
       ),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<a>`);
-    exports.default = ($splice0, $splice1, $splice2) => {
-      const [selected, setSelected] = $splice0()(0);
-      const isSelected = $splice1()(selected);
-      return (() => {
-        var _el$ = _tmpl$(),
-          _el$2 = _el$.firstChild,
-          _el$3 = _el$2.nextSibling;
-        _el$2.$$click = () => setSelected(1);
-        (0, web_6.insert)(_el$3, () =>
-          (($For) =>
-            (0, web_5.createComponent)($For, {
-              each: [0, 1, 2],
-              children: (id) =>
-                (() => {
-                  var _el$4 = _tmpl$2();
-                  (0, web_6.insert)(_el$4, "row " + id);
-                  (0, web_4.effect)(() =>
-                    (0, web_3.setAttribute)(
-                      _el$4,
-                      "href",
-                      isSelected(id) ? "#open" : "#closed",
-                    ),
-                  );
-                  return _el$4;
-                })(),
-            }))($splice2()),
-        );
-        return _el$;
+    exports.default = ($splice0, $splice1, $splice2) =>
+      (() => {
+        const [selected, setSelected] = $splice0()(0);
+        const isSelected = $splice1()(selected);
+        return (() => {
+          var _el$ = _tmpl$(),
+            _el$2 = _el$.firstChild,
+            _el$3 = _el$2.nextSibling;
+          _el$2.$$click = () => setSelected(1);
+          (0, web_6.insert)(_el$3, () =>
+            (($For) =>
+              (0, web_5.createComponent)($For, {
+                each: [0, 1, 2],
+                children: (id) =>
+                  (() => {
+                    var _el$4 = _tmpl$2();
+                    (0, web_6.insert)(_el$4, "row " + id);
+                    (0, web_4.effect)(() =>
+                      (0, web_3.setAttribute)(
+                        _el$4,
+                        "href",
+                        isSelected(id) ? "#open" : "#closed",
+                      ),
+                    );
+                    return _el$4;
+                  })(),
+              }))($splice2()),
+          );
+          return _el$;
+        })();
       })();
-    };
     (0, web_2.delegateEvents)(["click"]);
   },
 };
@@ -76,7 +77,7 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("355p0s4lldaba:16:9").default;
+const $cs1 = $require("2ar5k3728ncmq:16:9").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $thunk2 = () => $i2;

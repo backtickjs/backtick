@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {  → control-flow/while-loop.test.tsx 9:8 {…
+() => (  → control-flow/while-loop.test.tsx 9:8 (()…
+() => {  → control-flow/while-loop.test.tsx 9:9 () => {
 let      → control-flow/while-loop.test.tsx 10:7 let 
 i        → control-flow/while-loop.test.tsx 10:11 i
  =       → control-flow/while-loop.test.tsx 10:12  = 
@@ -43,4 +44,5 @@ return   → control-flow/while-loop.test.tsx 19:7 return
 total    → control-flow/while-loop.test.tsx 19:14 total
 ;        → control-flow/while-loop.test.tsx 19:19 ;
 }        → control-flow/while-loop.test.tsx 20:5 }
-;        → control-flow/while-loop.test.tsx 20:6 `,…
+)()      → control-flow/while-loop.test.tsx 20:6 )()
+;        → control-flow/while-loop.test.tsx 20:9 `,…

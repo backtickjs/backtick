@@ -1,26 +1,27 @@
 "use strict";
 const { createSignal: $i0 } = require("solid-js");
 const $modules = {
-  "3a8v8m05unfqy:12:4": (module, exports, require) => {
+  "2rcmpu2j8716k:12:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => {
-      const count = $splice0()(0);
-      return [
-        typeof undefined,
-        typeof null,
-        typeof true,
-        typeof 1,
-        typeof "a",
-        typeof [1],
-        typeof {
-          a: 1,
-        },
-        typeof ((n) => n),
-        typeof Math.floor,
-        typeof count,
-      ];
-    };
+    exports.default = ($splice0) =>
+      (() => {
+        const count = $splice0()(0);
+        return [
+          typeof undefined,
+          typeof null,
+          typeof true,
+          typeof 1,
+          typeof "a",
+          typeof [1],
+          typeof {
+            a: 1,
+          },
+          typeof ((n) => n),
+          typeof Math.floor,
+          typeof count,
+        ];
+      })();
   },
 };
 const $exports = {};
@@ -40,7 +41,7 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3a8v8m05unfqy:12:4").default;
+const $cs0 = $require("2rcmpu2j8716k:12:4").default;
 const $thunk0 = () => $i0;
 const $value1 = $cs0($thunk0);
 module.exports = $value1;

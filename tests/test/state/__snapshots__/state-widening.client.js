@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4) => {
+exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4) => (() => {
     const [flag, setFlag] = $splice0()(true);
     const [tone, setTone] = $splice1()($splice2());
     const [step, setStep] = $splice3()(() => 0);
@@ -13,5 +13,5 @@ exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4) => {
         }}>
         {flag() + " " + tone() + " " + step()()}
       </span>);
-});
+})());
 }

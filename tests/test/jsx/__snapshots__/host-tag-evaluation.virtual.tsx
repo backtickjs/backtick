@@ -11,11 +11,11 @@ const Boom = cs.lift((() => (__cs_props: {}) => {
   throw new Error("boom");
 })());
 
-const Counted = cs.lift((() => {
+const Counted = cs.lift((() => (() => {
   const __cs_counter = globalThis as unknown as { evaluations?: number };
   __cs_counter.evaluations = (__cs_counter.evaluations ?? 0) + 1;
   return (__cs_props: {}) => <b>counted</b>;
-})());
+})())());
 
 const unreached = cs.lift((() => <p>{false ? (($Boom) => <$Boom />)(cs.splice((Boom))) : "ok"}</p>)());
 const twice = cs.lift((() => (

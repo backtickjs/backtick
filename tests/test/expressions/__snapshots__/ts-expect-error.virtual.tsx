@@ -9,10 +9,10 @@ it("tsExpectError", async (t) => {
   await snapshotCase(
     t,
     "tsExpectError",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       // @ts-expect-error: a string is not a number
       const __cs_count: number = "one";
       return __cs_count;
-    })()),
+    })())()),
   );
 });

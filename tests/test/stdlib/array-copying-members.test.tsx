@@ -10,7 +10,7 @@ it("arrayCopyingMembers", async (t) => {
   await snapshotCase(
     t,
     "arrayCopyingMembers",
-    cs`{
+    cs`(() => {
       const rows = [3, 1, 2];
       const sorted = rows.toSorted((a, b) => a - b);
       const reversed = rows.toReversed();
@@ -27,6 +27,6 @@ it("arrayCopyingMembers", async (t) => {
         "|" +
         rows.join(",")
       );
-    }`,
+    })()`,
   );
 });

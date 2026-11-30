@@ -11,7 +11,7 @@ import { drawn, fontSize } from "./dom.ts";
 // binding and share one signal: its getter is an input — a value that
 // re-evaluates when the signal changes — and its setter an effect.
 async function Stepper() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_size, __cs_setSize] = (cs.splice((createSignal)))(16);
     return (
       <span
@@ -23,7 +23,7 @@ async function Stepper() {
         press
       </span>
     );
-  })());
+  })())());
 }
 
 describe("local state", () => {

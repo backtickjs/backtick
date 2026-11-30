@@ -29,7 +29,7 @@ import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
 // The anchor tests below draw this into a target that is already holding
 // something and empty it, which a claim to the whole target would take with it.
 async function Rows() {
-  return cs.lift((() => {
+  return cs.lift((() => (() => {
     const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
     const __cs_clear = () => {
       __cs_setIds([]);
@@ -40,7 +40,7 @@ async function Rows() {
         {(void (For), (($For) => <$For each={__cs_ids()}>{(__cs_id: number) => <span>{"row " + __cs_id}</span>}</$For>)(cs.splice((For))))}
       </>
     );
-  })());
+  })())());
 }
 
 it("Rows", async (t) => {

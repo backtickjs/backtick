@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     const base = { a: 1, b: 2 };
     const name = "b";
     return {
@@ -11,5 +11,5 @@ exports.default = (() => {
         ["c" + "d"]: 3,
         a: 4,
     };
-});
+})());
 }

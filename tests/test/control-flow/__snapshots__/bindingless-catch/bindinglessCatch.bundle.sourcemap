@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {   → control-flow/bindingless-catch.test.tsx 11:8 {…
+() => (   → control-flow/bindingless-catch.test.tsx 11:8 (()…
+() => {   → control-flow/bindingless-catch.test.tsx 11:9 () => {
 try       → control-flow/bindingless-catch.test.tsx 12:7 try 
 {         → control-flow/bindingless-catch.test.tsx 12:11 {
 throw     → control-flow/bindingless-catch.test.tsx 13:9 throw 
@@ -13,4 +14,5 @@ return    → control-flow/bindingless-catch.test.tsx 15:9 return
 ;         → control-flow/bindingless-catch.test.tsx 15:24 ;
 }         → control-flow/bindingless-catch.test.tsx 16:7 }
 }         → control-flow/bindingless-catch.test.tsx 17:5 }
-;         → control-flow/bindingless-catch.test.tsx 17:6 `,…
+)()       → control-flow/bindingless-catch.test.tsx 17:6 )()
+;         → control-flow/bindingless-catch.test.tsx 17:9 `,…

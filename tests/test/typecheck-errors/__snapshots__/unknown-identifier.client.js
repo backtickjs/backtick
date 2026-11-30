@@ -2,9 +2,9 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     return hostValue + 1;
-});
+})());
 }
 
 // 15:25
@@ -20,9 +20,9 @@ exports.default = (() => () => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     return hostParam;
-});
+})());
 }
 
 // 26:23

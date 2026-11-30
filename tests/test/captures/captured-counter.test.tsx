@@ -8,13 +8,13 @@ it("capturedCounter", async (t) => {
   await snapshotCase(
     t,
     "capturedCounter",
-    cs`{
+    cs`(() => {
       let count = 0;
       const bump = () => {
         count = count + 1;
         return count;
       };
       return bump() + bump();
-    }`,
+    })()`,
   );
 });

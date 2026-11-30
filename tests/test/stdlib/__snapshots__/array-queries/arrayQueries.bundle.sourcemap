@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {        → stdlib/array-queries.test.tsx 12:8 {…
+() => (        → stdlib/array-queries.test.tsx 12:8 (()…
+() => {        → stdlib/array-queries.test.tsx 12:9 () => {
 const          → stdlib/array-queries.test.tsx 13:7 const 
 coins          → stdlib/array-queries.test.tsx 13:13 coins
  =             → stdlib/array-queries.test.tsx 13:18  = 
@@ -133,4 +134,5 @@ unchanged      → stdlib/array-queries.test.tsx 22:9 unchanged
 coins          → stdlib/array-queries.test.tsx 22:20 coins
 ;              → stdlib/array-queries.test.tsx 23:8 ;
 }              → stdlib/array-queries.test.tsx 24:5 }
-;              → stdlib/array-queries.test.tsx 24:6 `,…
+)()            → stdlib/array-queries.test.tsx 24:6 )()
+;              → stdlib/array-queries.test.tsx 24:9 `,…

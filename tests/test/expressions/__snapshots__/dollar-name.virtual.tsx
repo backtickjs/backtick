@@ -14,9 +14,9 @@ it("dollarName", async (t) => {
   await snapshotCase(
     t,
     "dollarName",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_foo$ = 1;
       return (cs.splice(add(cs.lift((() => __cs_foo$)()))));
-    })()),
+    })())()),
   );
 });

@@ -1,5 +1,6 @@
 // (carries sourcesContent)
-() => {    → control-flow/loop-jumps.test.tsx 12:8 {…
+() => (    → control-flow/loop-jumps.test.tsx 12:8 (()…
+() => {    → control-flow/loop-jumps.test.tsx 12:9 () => {
 let        → control-flow/loop-jumps.test.tsx 13:7 let 
 out        → control-flow/loop-jumps.test.tsx 13:11 out
  =         → control-flow/loop-jumps.test.tsx 13:14  = 
@@ -55,4 +56,5 @@ return     → control-flow/loop-jumps.test.tsx 26:7 return
 out        → control-flow/loop-jumps.test.tsx 26:14 out
 ;          → control-flow/loop-jumps.test.tsx 26:17 ;
 }          → control-flow/loop-jumps.test.tsx 27:5 }
-;          → control-flow/loop-jumps.test.tsx 27:6 `,…
+)()        → control-flow/loop-jumps.test.tsx 27:6 )()
+;          → control-flow/loop-jumps.test.tsx 27:9 `,…

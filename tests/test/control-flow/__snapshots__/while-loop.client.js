@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => {
+exports.default = (() => (() => {
     let i = 0;
     let total = 0;
     while (i < 5) {
@@ -13,5 +13,5 @@ exports.default = (() => {
         i = i + 1;
     }
     return total;
-});
+})());
 }

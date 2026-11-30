@@ -10,9 +10,9 @@ it("splicedFunctionParam", async (t) => {
   await snapshotCase(
     t,
     "splicedFunctionParam",
-    cs.lift((() => {
+    cs.lift((() => (() => {
       const __cs_apply = (__cs_f: () => number) => __cs_f() + 1;
       return __cs_apply((cs.splice(cs.lift((() => () => 2)()))));
-    })()),
+    })())()),
   );
 });

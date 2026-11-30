@@ -11,11 +11,11 @@ const Boom = cs`(props: {}) => {
   throw new Error("boom");
 }`;
 
-const Counted = cs`{
+const Counted = cs`(() => {
   const counter = globalThis as unknown as { evaluations?: number };
   counter.evaluations = (counter.evaluations ?? 0) + 1;
   return (props: {}) => <b>counted</b>;
-}`;
+})()`;
 
 const unreached = cs`<p>{false ? <$Boom /> : "ok"}</p>`;
 const twice = cs`(
