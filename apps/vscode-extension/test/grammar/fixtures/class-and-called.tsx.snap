@@ -1,0 +1,76 @@
+>const Point = cs`class Point {
+#^^^^^ source.tsx meta.var.expr.tsx storage.type.tsx
+#     ^ source.tsx meta.var.expr.tsx
+#      ^^^^^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx
+#           ^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+#            ^ source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+#             ^ source.tsx meta.var.expr.tsx
+#              ^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx entity.name.function.tagged-template.tsx
+#                ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx string.template.tsx punctuation.definition.string.template.begin.tsx
+#                 ^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx storage.type.class.tsx
+#                      ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx
+#                       ^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx entity.name.type.class.tsx
+#                            ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx
+#                             ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx punctuation.definition.block.tsx
+>  constructor(readonly x: number) {}
+#^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx
+#  ^^^^^^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx storage.type.tsx
+#             ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx punctuation.definition.parameters.begin.tsx
+#              ^^^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx storage.modifier.tsx
+#                      ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx
+#                       ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx variable.parameter.tsx
+#                        ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx meta.type.annotation.tsx keyword.operator.type.annotation.tsx
+#                         ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx meta.type.annotation.tsx
+#                          ^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx meta.type.annotation.tsx support.type.primitive.tsx
+#                                ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.parameters.tsx punctuation.definition.parameters.end.tsx
+#                                 ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx
+#                                  ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.block.tsx punctuation.definition.block.tsx
+#                                   ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx meta.method.declaration.tsx meta.block.tsx punctuation.definition.block.tsx
+>}`;
+#^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.class.tsx punctuation.definition.block.tsx
+# ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx string.template.tsx punctuation.definition.string.template.end.tsx
+#  ^ source.tsx punctuation.terminator.statement.tsx
+>const value = cs`(() => {
+#^^^^^ source.tsx meta.var.expr.tsx storage.type.tsx
+#     ^ source.tsx meta.var.expr.tsx
+#      ^^^^^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx
+#           ^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+#            ^ source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+#             ^ source.tsx meta.var.expr.tsx
+#              ^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx entity.name.function.tagged-template.tsx
+#                ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx string.template.tsx punctuation.definition.string.template.begin.tsx
+#                 ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.brace.round.tsx
+#                  ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.parameters.tsx punctuation.definition.parameters.begin.tsx
+#                   ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.parameters.tsx punctuation.definition.parameters.end.tsx
+#                    ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx
+#                     ^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx storage.type.function.arrow.tsx
+#                       ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx
+#                        ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx punctuation.definition.block.tsx
+>  const n = 1;
+#^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx
+#  ^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx meta.var.expr.tsx storage.type.tsx
+#       ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx meta.var.expr.tsx
+#        ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx
+#         ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+#          ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+#           ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx meta.var.expr.tsx
+#            ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx meta.var.expr.tsx constant.numeric.decimal.tsx
+#             ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx punctuation.terminator.statement.tsx
+>  return n + 1;
+#^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx
+#  ^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx keyword.control.flow.tsx
+#        ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx
+#         ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx variable.other.readwrite.tsx
+#          ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx
+#           ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx keyword.operator.arithmetic.tsx
+#            ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx
+#             ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx constant.numeric.decimal.tsx
+#              ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx punctuation.terminator.statement.tsx
+>})()`;
+#^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.arrow.tsx meta.block.tsx punctuation.definition.block.tsx
+# ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.brace.round.tsx
+#  ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.brace.round.tsx
+#   ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.brace.round.tsx
+#    ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx string.template.tsx punctuation.definition.string.template.end.tsx
+#     ^ source.tsx punctuation.terminator.statement.tsx
+>

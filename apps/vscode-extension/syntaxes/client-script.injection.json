@@ -25,9 +25,6 @@
           "include": "#script-opening-jsx"
         },
         {
-          "include": "source.tsx#decl-block"
-        },
-        {
           "include": "source.tsx#expression"
         }
       ]
