@@ -18,11 +18,13 @@ let highlighter: ReturnType<typeof createHighlighter> | undefined;
 
 // Each line as its tokens, each a colour's index in `colors` and its text:
 // a colour named once, not once per token, keeps a big app's source small.
-export async function highlight(source: string): Promise<{
+export interface Highlighted {
   colors: string[];
   background: string;
   lines: [number, string][][];
-}> {
+}
+
+export async function highlight(source: string): Promise<Highlighted> {
   highlighter ??= createHighlighter({
     themes: [theme],
     langs: [
