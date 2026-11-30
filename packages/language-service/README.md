@@ -1,6 +1,6 @@
 # @backtickjs/language-service
 
-[Backtick](https://backtickjs.com)'s diagnostics and completions, layered on top of TypeScript's language service.
+[Backtick.js](https://backtickjs.dev)'s diagnostics and completions, layered on top of TypeScript's language service.
 
 ## Internal
 

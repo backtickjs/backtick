@@ -1,6 +1,6 @@
 # @backtickjs/jsx-react
 
-React's JSX for [Backtick](https://backtickjs.com): a JSX runtime that type-checks the JSX in your server components against React's own types, and a compile plugin that runs React's JSX transform on each script at build time. React itself is imported for the client, as React Native and any other package is: `import { useState } from "react" with { backtick: "client" }`. React is a peer dependency: this package is built against React 19.2.3, and works with any later 19.x.
+React's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against React's own types, and a compile plugin that runs React's JSX transform on each script at build time. React itself is imported for the client, as React Native and any other package is: `import { useState } from "react" with { backtick: "client" }`. React is a peer dependency: this package is built against React 19.2.3, and works with any later 19.x.
 
 ## Install
 

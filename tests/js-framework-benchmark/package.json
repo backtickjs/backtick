@@ -6,7 +6,7 @@
   "description": "Backtick's implementation for Stefan Krause's js-framework-benchmark, and the runs measured with it",
   "js-framework-benchmark": {
     "frameworkVersion": "0.1.0",
-    "frameworkHomeURL": "https://backtickjs.com/",
+    "frameworkHomeURL": "https://backtickjs.dev/",
     "language": "TypeScript",
     "customURL": "/dist"
   },

@@ -1,6 +1,6 @@
 # @backtickjs/language-server
 
-A standalone [Volar](https://volarjs.dev) language server for [Backtick](https://backtickjs.com) client scripts.
+A standalone [Volar](https://volarjs.dev) language server for [Backtick.js](https://backtickjs.dev) client scripts.
 
 ## Internal
 

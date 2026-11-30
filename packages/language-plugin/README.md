@@ -1,6 +1,6 @@
 # @backtickjs/language-plugin
 
-The [Volar](https://volarjs.dev) language plugin that shows TypeScript what a [Backtick](https://backtickjs.com) client script means.
+The [Volar](https://volarjs.dev) language plugin that shows TypeScript what a [Backtick.js](https://backtickjs.dev) client script means.
 
 ## Internal
 

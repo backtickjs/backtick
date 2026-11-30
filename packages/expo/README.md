@@ -1,6 +1,6 @@
 # @backtickjs/expo
 
-[Backtick](https://backtickjs.com) for Expo apps: a compile step that writes your scripts as Expo writes your app's own code, and a call that reloads the app when your server restarts in development.
+[Backtick.js](https://backtickjs.dev) for Expo apps: a compile step that writes your scripts as Expo writes your app's own code, and a call that reloads the app when your server restarts in development.
 
 ## Install
 

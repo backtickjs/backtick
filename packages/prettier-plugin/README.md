@@ -1,6 +1,6 @@
 # @backtickjs/prettier-plugin
 
-A [Prettier](https://prettier.io) plugin that formats the code inside [Backtick](https://backtickjs.com) client scripts. Without it, Prettier leaves a `` cs`…` `` script as an opaque template string; with it, the script is formatted as TypeScript or JavaScript, like the rest of the file, with its splices kept in place.
+A [Prettier](https://prettier.io) plugin that formats the code inside [Backtick.js](https://backtickjs.dev) client scripts. Without it, Prettier leaves a `` cs`…` `` script as an opaque template string; with it, the script is formatted as TypeScript or JavaScript, like the rest of the file, with its splices kept in place.
 
 ## Install
 

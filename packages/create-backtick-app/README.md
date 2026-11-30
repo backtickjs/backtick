@@ -1,6 +1,6 @@
 # create-backtick-app
 
-Creates an app whose screens come from your server, with [Backtick](https://backtickjs.com): an Expo app with a Backtick server beside it, or with `--template react` or `--template solid-js`, a web page served by one. Each starts with a welcome screen written as a server component, a small client component, and a development setup that restarts the server when you save.
+Creates an app whose screens come from your server, with [Backtick.js](https://backtickjs.dev): an Expo app with a Backtick server beside it, or with `--template react` or `--template solid-js`, a web page served by one. Each starts with a welcome screen written as a server component, a small client component, and a development setup that restarts the server when you save.
 
 ## Usage
 

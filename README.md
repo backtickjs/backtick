@@ -1,7 +1,7 @@
-<a href="https://backtickjs.com/">
+<a href="https://backtickjs.dev/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png" />
-    <img src="assets/banner.png" alt="Backtick: fully server-driven React Native." />
+    <img src="assets/banner.png" alt="Backtick.js: fully server-driven React Native." />
   </picture>
 </a>
 
@@ -11,13 +11,13 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![VS Code extension](https://img.shields.io/badge/VS_Code-extension-007ACC)](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)
 
-## What is Backtick?
+## What is Backtick.js?
 
 Fully server-driven React Native. Write every screen in React, on your
 server: layout, data and behaviour. Changes ship with your next deploy, not
 your next app store release.
 
-[Website](https://backtickjs.com) · [Docs](https://backtickjs.dev/docs/) ·
+[Website](https://backtickjs.dev) · [Docs](https://backtickjs.dev/docs/) ·
 [VS Code extension](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode) ·
 [Discussions](https://github.com/backtickjs/backtick/discussions) ·
 [X](https://x.com/backtickjs) ·

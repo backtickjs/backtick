@@ -1,6 +1,6 @@
 # @backtickjs/typescript-plugin
 
-The tsserver plugin that type-checks [Backtick](https://backtickjs.com) client scripts in your editor.
+The tsserver plugin that type-checks [Backtick.js](https://backtickjs.dev) client scripts in your editor.
 
 ## Internal
 

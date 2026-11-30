@@ -2,10 +2,10 @@
   "name": "@backtickjs/vscode-extension",
   "version": "0.10.0",
   "displayName": "Backtick for VS Code",
-  "description": "Syntax highlighting and type-checking for Backtick.",
+  "description": "Syntax highlighting and type-checking for Backtick.js.",
   "publisher": "backtickjs",
   "icon": "images/icon.png",
-  "homepage": "https://backtickjs.com",
+  "homepage": "https://backtickjs.dev",
   "repository": {
     "type": "git",
     "url": "https://github.com/backtickjs/backtick",
