@@ -1,6 +1,9 @@
 packages:
   # What is published: the packages, all at one version.
   - "packages/*"
+  # What new apps start from (`create-expo-app --template`), and what the docs
+  # show, checked against the packages beside them.
+  - "templates/*"
   # Complete apps that show Backtick with other libraries, checked the same
   # way.
   - "examples/*"
