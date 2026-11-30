@@ -7,7 +7,7 @@
 
 <br />
 
-[![npm](https://img.shields.io/npm/v/create-backtick-app)](https://www.npmjs.com/package/create-backtick-app)
+[![npm](https://img.shields.io/npm/v/@backtickjs/core)](https://www.npmjs.com/package/@backtickjs/core)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![VS Code extension](https://img.shields.io/badge/VS_Code-extension-007ACC)](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)
 
@@ -25,15 +25,8 @@ your next app store release.
 
 ## Quick start
 
-```sh
-npx create-backtick-app@latest
-```
-
-It asks for a name, then creates an Expo app with a Backtick server beside
-it: run `npm start`,
-scan the QR code with your phone, and edit `server/Home.tsx` to change the
-screen. For a web page instead, pass `--template react` or
-`--template solid-js`; for a server on Bun, `--runtime bun`.
+Follow the [Quick start](https://backtickjs.dev/docs/): it adds Backtick.js to
+an Expo app and draws a screen from your server.
 
 ## What it looks like
 
@@ -97,7 +90,6 @@ const ReorderButton = cs`(props: { order: Order }) => {
 
 | Package                                                   | What it is                                                         |
 | --------------------------------------------------------- | ------------------------------------------------------------------ |
-| [`create-backtick-app`](packages/create-backtick-app)     | Creates a project: React Native, React or Solid, on Node or Bun    |
 | [`@backtickjs/core`](packages/core)                       | The `cs` tag, and the types for what crosses to the client         |
 | [`@backtickjs/bundler`](packages/bundler)                 | Runs server components and bundles a screen per request            |
 | [`@backtickjs/expo`](packages/expo)                       | Expo's compile step, and reloading the app when the server does    |

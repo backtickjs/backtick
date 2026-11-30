@@ -1,4 +1,0 @@
-# What running the templates here leaves behind. A template's own ignore file
-# is `templates/*/gitignore`, renamed as it's copied: npm drops a `.gitignore`
-# from a published package.
-templates/*/.expo/

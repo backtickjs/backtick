@@ -20,7 +20,7 @@ Name the plugin in `.prettierrc`:
 }
 ```
 
-Projects made with `create-backtick-app` already include this file. In VS Code, the [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) reads the same config, so format-on-save formats scripts too.
+In VS Code, the [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) reads the same config, so format-on-save formats scripts too.
 
 The plugin applies to `.ts`, `.tsx`, `.js` and `.jsx` files. Other embedded templates, such as CSS or GraphQL, are formatted by Prettier as usual.
 

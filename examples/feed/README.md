@@ -4,8 +4,6 @@ A feed for iOS and Android whose pages and items each come from their own route.
 
 Everything the app loads after the first screen is a [TanStack Query](https://tanstack.com/query) query keyed by its path, and every answer is a bundle the app runs. Backtick adds no protocol and no cache: the routes are ordinary routes, and React Query is the cache.
 
-Made with `create-backtick-app`, from its React Native template.
-
 ## Run it
 
 ```sh
