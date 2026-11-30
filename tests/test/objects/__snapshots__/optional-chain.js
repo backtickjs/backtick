@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOgB,MAACA,CAAuB;IACtC,OAAOA,CAAC,EAAEC,CAAC;AACb,CAAC","names":["p","x"],"ignoreList":[],"sources":["objects/optional-chain.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWgB,MAACA,CAAyC;IACxD,OAAOA,CAAC,EAAEC,KAAK,EAAEC,CAAC;AACpB,CAAC","names":["o","inner","z"],"ignoreList":[],"sources":["objects/optional-chain.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -25,7 +23,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeiB,MAACA,CAAgB;IAChC,OAAOA,CAAC,EAAEC,MAAM,CAAC,GAAG,CAAC;AACvB,CAAC","names":["s","concat"],"ignoreList":[],"sources":["objects/optional-chain.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -42,7 +39,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // `?.` propagates null one step: a null receiver reads as null — the

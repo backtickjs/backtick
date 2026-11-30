@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOe;IACbA,MAAM,CAACC,OAAO,CAACC,GAAG,CAAC,QAAQ,CAAC;AAC9B,CAAC","names":["window","console","log"],"ignoreList":[],"sources":["splices/action-spliced-twice.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -20,7 +19,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -29,7 +27,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwBsBA,QAAA,IAAAA,QAAA,EAAS,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/action-spliced-twice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // Code run at each use is a function, called where it's used: one function,

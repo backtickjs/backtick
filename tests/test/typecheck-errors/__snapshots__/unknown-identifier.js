@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASuB;IAErB,OAAOA,SAAS,GAAG,CAAC;AACtB,CAAC","names":["hostValue"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -14,7 +13,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAc2B;IAEzBA,KAAK,GAAG,CAAC;AACX,CAAC","names":["count"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -23,7 +21,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgD;IAE9C,OAAOA,SAAS;AAClB,CAAC","names":["hostParam"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "function",
 };
 const $module3 = {
@@ -32,7 +29,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyByB,MAAAA,MAAM,CAACC,QAAQ,CAACC,IAAI","names":["window","location","href"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 // A name a script didn't bind is the client's global: one the project

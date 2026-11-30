@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAM2B;IACzB,IAAIA,KAAK,GAAG,CAAC;IACb,MAAMC,IAAI,GAAGA,GAAA;QACXD,KAAK,GAAGA,KAAK,GAAG,CAAC;QACjB,OAAOA,KAAK;IACd,CAAC;IACD,OAAOC,IAAI,EAAE,GAAGA,IAAI,EAAE;AACxB,CAAC","names":["count","bump"],"ignoreList":[],"sources":["captures/captured-counter.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgB8CA,QAAA,IAAAA,QAAA,EAAgB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/captured-counter.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // Within one script, an arrow assigns an enclosing binding freely — the

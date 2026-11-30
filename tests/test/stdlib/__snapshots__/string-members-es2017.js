@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAO+B;IAC7B,MAAMA,IAAI,GAAG,IAAI;IACjB,OAAO;QACLC,MAAM,EAAED,IAAI,CAACE,QAAQ,CAAC,CAAC,CAAC,GAAG,GAAG,GAAGF,IAAI,CAACG,MAAM,CAAC,CAAC,EAAE,IAAI,CAAC;QACrDC,OAAO,EAAE,OAAO,CAACC,SAAS,EAAE,GAAG,GAAG,GAAG,OAAO,CAACC,OAAO,EAAE,GAAG,GAAG;QAC5DC,EAAE,EAAE,CAACP,IAAI,CAACO,EAAE,CAAC,CAAC,CAAC,EAAEP,IAAI,CAACO,EAAE,CAAC,CAAC,CAAC,CAAC,EAAEP,IAAI,CAACO,EAAE,CAAC,CAAC,CAAC,CAAC;QACzCC,QAAQ,EAAE,OAAO,CAACC,UAAU,CAAC,GAAG,EAAE,GAAG,CAAC;QACtCC,UAAU,EAAE,KAAK,CAACD,UAAU,CAAC,GAAG,EAAE,CAACE,KAAK,EAAEC,MAAM,KAAK,EAAE,GAAGA,MAAM;KACjE;AACH,CAAC","names":["word","padded","padStart","padEnd","trimmed","trimStart","trimEnd","at","replaced","replaceAll","replacedBy","found","offset"],"ignoreList":[],"sources":["stdlib/string-members-es2017.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBkDA,QAAA,IAAAA,QAAA,EAAoB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/string-members-es2017.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // The string members after ES2015 that read a string without changing

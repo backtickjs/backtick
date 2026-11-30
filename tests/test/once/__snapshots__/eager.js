@@ -10,7 +10,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASmB,OAAC;IAClB,MAAMA,OAAO,GAAGC,UAAgD;IAChED,OAAO,CAACE,UAAU,GAAG,CAACF,OAAO,CAACE,UAAU,IAAI,CAAC,IAAI,CAAC;IAClD,OAAO,SAAS;AAClB,CAAC,GAAG","names":["counter","globalThis","scriptRuns"],"ignoreList":[],"sources":["once/eager.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -19,7 +18,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAeqBA,QAAA,IAAAC,MAAA,EAAgC","names":["$splice0","_tmpl$"],"ignoreList":[],"sources":["once/eager.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 // A script runs when the bundle does, at its top, as module-level code runs

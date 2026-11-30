@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOgC,OAAC;IAC/BA,MAAM,CAACC,OAAO,CAACC,GAAG,CAAC,QAAQ,CAAC;AAC9B,CAAC,GAAG","names":["window","console","log"],"ignoreList":[],"sources":["typecheck-errors/script-without-value.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -14,7 +13,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAY6B,MAAAA,MAAM,CAACC,OAAO,CAACC,GAAG,CAAC,QAAQ,CAAC","names":["window","console","log"],"ignoreList":[],"sources":["typecheck-errors/script-without-value.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -23,7 +21,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcyB;IACvBA,MAAM,CAACC,OAAO,CAACC,GAAG,CAAC,QAAQ,CAAC;AAC9B,CAAC","names":["window","console","log"],"ignoreList":[],"sources":["typecheck-errors/script-without-value.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -32,7 +29,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkByBA,QAAA;IACvBA,QAAA,EAAO,EAAE;AACX,CAAC","names":["$splice0"],"ignoreList":[],"sources":["typecheck-errors/script-without-value.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module4 = {
@@ -41,7 +37,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwByB,OAAC;IACxB,MAAM,IAAIA,KAAK,CAAC,QAAQ,CAAC;AAC3B,CAAC,GAAG","names":["Error"],"ignoreList":[],"sources":["typecheck-errors/script-without-value.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module5 = {
@@ -50,7 +45,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6B0B,MAAAA,SAAS","names":["undefined"],"ignoreList":[],"sources":["typecheck-errors/script-without-value.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module6 = {
@@ -59,7 +53,6 @@ const $module6 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8ByB,MAAAA,IAAI,CAACC,KAAK,CAAC,IAAI,CAAC","names":["JSON","parse"],"ignoreList":[],"sources":["typecheck-errors/script-without-value.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 // A script is one value, made at load, so one that makes no value is refused

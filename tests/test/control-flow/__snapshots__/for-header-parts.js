@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAM0B;IACxB,IAAIA,CAAC,GAAG,CAAC;IACT,IAAIC,IAAI,GAAG,EAAE;IACb,OAAOD,CAAC,GAAG,CAAC,GAAI;QACdC,IAAI,GAAGA,IAAI,GAAGD,CAAC;QACfA,CAAC,GAAGA,CAAC,GAAG,CAAC;IACX;IACA,OAAOC,IAAI;AACb,CAAC","names":["i","seen"],"ignoreList":[],"sources":["control-flow/for-header-parts.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiB6CA,QAAA,IAAAA,QAAA,EAAe,EAAE","names":["$splice0"],"ignoreList":[],"sources":["control-flow/for-header-parts.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // Every part of the header is optional: this one declares nothing and updates

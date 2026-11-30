@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAKuC,OAAC","names":[],"ignoreList":[],"sources":["expressions/constant.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 it("constant", async (t) => {

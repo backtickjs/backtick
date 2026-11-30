@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcYA,QAAA;IACR,MAAMC,KAAK,GAAG,CAAC;IACf;QACE,MAAMA,KAAK,GAAG,CAAC;QACf,OAAOA,KAAK,GAAGD,QAAA,EAAS;IAC1B;AACF,CAAC","names":["$splice0","total"],"ignoreList":[],"sources":["captures/shadowed-hole.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -19,7 +18,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -28,7 +26,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2ByB,QAAE","names":[],"ignoreList":[],"sources":["captures/shadowed-hole.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -37,7 +34,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BqD,QAAE","names":[],"ignoreList":[],"sources":["captures/shadowed-hole.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 // A hole inside a block that shadows an outer name. Two call sites make the

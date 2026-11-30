@@ -23,7 +23,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYiBA,QAAA,IAAAA,QAAA,EAAa,CAAC,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["once/shared.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -32,7 +31,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAciBA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAAa,QAAQ,GAAGD,QAAA,EAAM,CAAC,CAAC,CAAC,EAAE;IAAA,OAAAC,IAAA;AAAA,IAAQ","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["once/shared.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -44,7 +42,6 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -57,7 +54,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "module",
 };
 const $module4 = {
@@ -70,7 +66,6 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // A script is one value for the bundle, made at its top: every read is that

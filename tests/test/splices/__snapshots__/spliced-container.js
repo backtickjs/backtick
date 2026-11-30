@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAamB,OAAC","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeiB,cAAQ","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -25,7 +23,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoB+CA,QAAA,IAAAA,QAAA,EAAM,CAACC,CAAC,GAAG,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A container the host built holding scripts, spliced whole.

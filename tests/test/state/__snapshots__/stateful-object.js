@@ -13,7 +13,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASmBA,QAAA,IAACC,OAAe;IACjC,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGH,QAAA,EAAa,CAACC,OAAO,CAAC;IAChD,OAAO;QACLG,GAAG,EAAEA,GAAA,GAAMF,KAAK,EAAE;QAClBG,GAAG,EAAGC,CAAS;YACbH,QAAQ,CAACD,KAAK,EAAE,GAAGI,CAAC,CAAC;QACvB;KACD;AACH,CAAC","names":["$splice0","initial","count","setCount","get","add","n"],"ignoreList":[],"sources":["state/stateful-object.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -22,7 +21,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAmB0BA,QAAA;IACxB,MAAMC,CAAC,GAAGD,QAAA,EAAQ,CAAC,EAAE,CAAC;IACtB;QAAA,IAAAE,IAAA,GAAAC,MAAA;QAAAD,IAAA,CAAAE,OAAA,GAEa;YACPH,CAAC,CAACI,GAAG,CAAC,CAAC,CAAC;QACV,CAAC;QAAAC,gBAAA,EAAAJ,IAAA,QAEAD,CAAC,CAACM,GAAG,EAAE;QAAA,OAAAL,IAAA;IAAA;AAGd,CAAC","names":["$splice0","c","_el$","_tmpl$","$$click","add","_$insert","get"],"ignoreList":[],"sources":["state/stateful-object.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -31,7 +29,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiC6CA,QAAA,IAAAA,QAAA,EAAe,EAAE","names":["$splice0"],"ignoreList":[],"sources":["state/stateful-object.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // An object with storage of its own, made by a client function: a signal holds

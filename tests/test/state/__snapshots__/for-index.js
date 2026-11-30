@@ -25,7 +25,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -34,7 +33,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAoCgCA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$RotatingRows","_$createComponent"],"ignoreList":[],"sources":["state/for-index.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -43,7 +41,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA0D2CA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$RotatingRows","_$createComponent"],"ignoreList":[],"sources":["state/for-index.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A list whose drawing reads where a member sits as well as what it is.

@@ -11,7 +11,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -20,7 +19,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA4BOA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAEED,QAAA;IAAA,OAAAC,IAAA;AAAA,IAEJ","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["components/component-host-props.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A component's props are the host's own. It runs while bundling and consumes

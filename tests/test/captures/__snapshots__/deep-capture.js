@@ -10,7 +10,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["outer$31o4hwvh0eddl$0"] },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -22,7 +21,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "capture", key: "outer$31o4hwvh0eddl$0" },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module2 = {
@@ -31,7 +29,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqB2BA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "outer$31o4hwvh0eddl$0" }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -43,7 +40,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -52,7 +48,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BoD,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -61,7 +56,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BuE,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 // Three scripts, and the binding skips the middle one.

@@ -14,7 +14,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYWA,QAAA,IAAAA,QAAA,EAAW,CAAC;IACb;QACE,IAAIC,IAAI,GAAG,CAAC;IACd;IACA,IAAIC,KAAK,GAAG,CAAC;IACb,KAAK,IAAIC,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAGA,CAAC,GAAG,CAAC,EAAE;QAChCD,KAAK,GAAGA,KAAK,GAAGC,CAAC;IACnB;IACA,OAAOF,IAAI,GAAG,GAAG,GAAGC,KAAK,GAAG,GAAG,GAAGC,CAAC;AACrC,CAAC,CAAC","names":["$splice0","late","total","i"],"ignoreList":[],"sources":["control-flow/full-statements.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -23,7 +22,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8BWA,QAAA,IAAAA,QAAA,EAAW,CAAC;IACb,IAAIC,CAAC;IACL,MAAMC,CAAC,GAAG,CAAC,EACTC,CAAC,GAAG,CAAC;IACP,OAAO,CAACF,CAAC,EAAEC,CAAC,GAAGC,CAAC,CAAC;AACnB,CAAC,CAAC","names":["$splice0","x","a","b"],"ignoreList":[],"sources":["control-flow/full-statements.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -32,7 +30,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4CWA,QAAA,IAAAA,QAAA,EAAW,CAAC;IACb,MAAMC,IAAI,GAAa,EAAE;IACzBC,KAAK,EAAE,KAAK,IAAIC,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAG,CAAC,EAAEA,CAAC,EAAE,EAAE;QACjC,KAAK,IAAIC,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAG,CAAC,EAAEA,CAAC,EAAE,EAAE;YAC1B,IAAIA,CAAC,KAAK,CAAC;gBAAE,SAASF,KAAK;YAC3B,IAAIC,CAAC,KAAK,CAAC;gBAAE,MAAMD,KAAK;YACxBD,IAAI,CAACI,IAAI,CAACF,CAAC,GAAG,GAAG,GAAGC,CAAC,CAAC;QACxB;IACF;IACA,OAAOH,IAAI;AACb,CAAC,CAAC","names":["$splice0","seen","outer","i","j","push"],"ignoreList":[],"sources":["control-flow/full-statements.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -41,7 +38,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+DWA,QAAA,IAAAA,QAAA,EAAW,CAAC;IACb,MAAMC,GAAG,GAAa,EAAE;IACxB,MAAMC,GAAG,GAAIC,IAAa;QACxB,IAAI;YACF,IAAIA,IAAI;gBAAE,MAAM,IAAIC,KAAK,CAAC,IAAI,CAAC;YAC/BH,GAAG,CAACI,IAAI,CAAC,OAAO,CAAC;QACnB,CAAC;QAAC,OAAOC,KAAK,EAAE;YACdL,GAAG,CAACI,IAAI,CAAC,QAAQ,CAAC;QACpB,CAAC;gBAAS;YACRJ,GAAG,CAACI,IAAI,CAAC,SAAS,CAAC;QACrB;IACF,CAAC;IACDH,GAAG,CAAC,KAAK,CAAC;IACVA,GAAG,CAAC,IAAI,CAAC;IACT,MAAMK,UAAU,GAAG,CAAC;QAClB,IAAI;YACF,OAAO,CAAC;QACV,CAAC;gBAAS;YACR,OAAO,CAAC;QACV;IACF,CAAC,GAAG;IACJ,OAAO,CAACN,GAAG,EAAEM,UAAU,CAAC;AAC1B,CAAC,CAAC","names":["$splice0","log","run","fail","Error","push","error","overridden"],"ignoreList":[],"sources":["control-flow/full-statements.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -50,7 +46,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8FWA,QAAA,IAAAA,QAAA,EAAW,CAAC;IACb,IAAI;QACF,MAAM,IAAIC,KAAK,CAAC,MAAM,CAAC;IACzB,CAAC;IAAC,OAAO,EAAEC,SAAc,EAAE;QACzB,OAAOA,OAAO;IAChB;AACF,CAAC,CAAC","names":["$splice0","Error","message"],"ignoreList":[],"sources":["control-flow/full-statements.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // Statements a script writes as any JavaScript function would, each running as

@@ -16,7 +16,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBASiBA,QAAA,IACf,CAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,CAACE,MAAM;IAACC,OAAO;IAASC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAEhC,EAFdN,QAAA,EAAK,CAGP","names":["$splice0","$Acme","_$createComponent","Button","variant","onClick","children"],"ignoreList":[],"sources":["bindings/library-namespace.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -25,7 +24,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAgB0BA,QAAA,IAExB,CAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,CAACE,IAAI,KAAG,EAAbH,QAAA,EAAK,CACP","names":["$splice0","$Acme","_$createComponent","Link"],"ignoreList":[],"sources":["bindings/library-namespace.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 // The library whole, its components read from it on the client.

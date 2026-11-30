@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuDqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -20,7 +19,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -29,7 +27,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqEoCA,QAAA,IAAAA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -41,7 +38,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -50,7 +46,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4EmCA,QAAA,UAAMA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module5 = {
@@ -59,7 +54,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoF0C,OAAC","names":[],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 // What an app provides, for a bundle to import.

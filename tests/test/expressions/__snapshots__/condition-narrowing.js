@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAO2B,UAAI","names":[],"ignoreList":[],"sources":["expressions/condition-narrowing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAS0EA,QAAA,KACxEC,IAAmB,EACnBC,KAAc;IAEd,IAAIA,KAAK,IAAID,IAAI,KAAK,IAAI,EAAE;QAC1B,OAAOA,IAAI,CAACE,WAAW,EAAE;IAC3B;IACA,IAAIH,QAAA,EAAe,IAAIC,IAAI,KAAK,IAAI,IAAIA,IAAI,CAACG,MAAM,CAAC,CAAC,CAAC,KAAK,GAAG,EAAE;QAC9D,OAAOH,IAAI,CAACI,MAAM,CAAC,GAAG,CAAC;IACzB;IACA,OAAO,MAAM;AACf,CAAC","names":["$splice0","text","upper","toUpperCase","charAt","concat"],"ignoreList":[],"sources":["expressions/condition-narrowing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -30,7 +28,6 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // A condition narrows in the virtual code: `text !== null` narrows `text` in

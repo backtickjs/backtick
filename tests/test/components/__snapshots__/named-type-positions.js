@@ -22,7 +22,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -31,7 +30,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAoCmCA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["components/named-type-positions.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const Rows = cs.create($module0, [createSignal, For]);

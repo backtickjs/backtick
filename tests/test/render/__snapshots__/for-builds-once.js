@@ -27,7 +27,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -39,7 +38,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -48,7 +46,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAgD4CA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$ForBuildsOnce","_$createComponent"],"ignoreList":[],"sources":["render/for-builds-once.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -57,7 +54,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAuDyDA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$ForBuildsOnce","_$createComponent"],"ignoreList":[],"sources":["render/for-builds-once.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // The same claim as `evaluateBuildsOnce`, with no bundle in it.

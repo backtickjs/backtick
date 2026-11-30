@@ -17,7 +17,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;;kBAeeA,QAAA;IACb,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGF,QAAA,EAAa,CAAC,CAAC,CAAC;IAC1C;QAAA,IAAAG,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA;QAAAL,IAAA,CAAAM,OAAA,GAIa,MAAMP,QAAQ,CAACD,KAAK,EAAE,GAAG,CAAC,CAAC;QAAAS,gBAAA,EAAAL,KAAA,QAEJJ,KAAK,EAAE,GAAG,CAAC,GAAG,GAAG,GAAG,GAAG;QAAAS,gBAAA,EAAAH,KAAA,QAChD,UAAU,GAAGN,KAAK,EAAE,GAAG,QAAQ;QAAA,OAAAE,IAAA;IAAA;AAG5C,CAAC","names":["$splice0","count","setCount","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","$$click","_$insert"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -26,7 +25,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA+BmCA,QAAA,KAAAC,IAAA,IAAAC,yBAAA,EAACD,IAAI,KAAG,EAAPD,QAAA,EAAI,CAAG","names":["$splice0","$Row","_$createComponent"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -35,7 +33,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAqCmCA,QAAA,KAAAC,IAAA,IAAAC,yBAAA,EAACD,IAAI,KAAG,EAAPD,QAAA,EAAI,CAAG","names":["$splice0","$Row","_$createComponent"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -44,7 +41,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA4CoCA,QAAA,KAAAC,IAAA,IAAAC,yBAAA,EAACD,IAAI,KAAG,EAAPD,QAAA,EAAI,CAAG","names":["$splice0","$Row","_$createComponent"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A drawing read the way Testing Library reads one: by role and by text, with

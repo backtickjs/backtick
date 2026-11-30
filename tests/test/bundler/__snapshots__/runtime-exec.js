@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsCoCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -17,7 +16,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2CoCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -26,7 +24,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmDqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -38,7 +35,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -47,7 +43,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0DqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -59,7 +54,6 @@ const $module5 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // What an app provides beside Solid, for a bundle to import.

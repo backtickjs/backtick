@@ -14,7 +14,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUmBA,QAAA,IAACC,KAAa;IAC7B,OAAO;QAAEA,KAAK,EAAED,QAAA,EAAa,CAACC,KAAK;KAAG;AACxC,CAAC","names":["$splice0","label"],"ignoreList":[],"sources":["state/script-state.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -26,7 +25,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // Storage a script declares for itself, rather than one a component owns and

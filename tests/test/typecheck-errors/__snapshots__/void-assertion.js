@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMoBA,QAAA;IAElB,MAAMC,CAAC,GAAGD,QAAA,EAAY;IACtB,OAAO,EAAE,GAAGC,CAAC;AACf,CAAC","names":["$splice0","a"],"ignoreList":[],"sources":["typecheck-errors/void-assertion.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const one = 1;

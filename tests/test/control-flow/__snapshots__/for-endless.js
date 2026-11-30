@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAKsB;IACpB,IAAIA,CAAC,GAAG,CAAC;IACT,SAAS;QACP,IAAIA,CAAC,KAAK,CAAC,EAAE;YACX;QACF;QACAA,CAAC,GAAGA,CAAC,GAAG,CAAC;IACX;IACA,OAAOA,CAAC;AACV,CAAC","names":["i"],"ignoreList":[],"sources":["control-flow/for-endless.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiByCA,QAAA,IAAAA,QAAA,EAAW,EAAE","names":["$splice0"],"ignoreList":[],"sources":["control-flow/for-endless.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // `for (;;)` has no condition, so `break` is the only way out.

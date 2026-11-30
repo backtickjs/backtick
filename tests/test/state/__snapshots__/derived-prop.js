@@ -17,7 +17,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAUYA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAOD,QAAA;IAAA,OAAAC,IAAA;AAAA,IAAa","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["state/derived-prop.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -29,7 +28,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["count$1665hd84uw4gi$0"] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -38,7 +36,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqB0BA,SAAA,aAAS,GAAGA,SAAK,EAAE","names":["$capture0"],"ignoreList":[],"sources":["state/derived-prop.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "count$1665hd84uw4gi$0" }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -47,7 +44,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA4BiCA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Counter","_$createComponent"],"ignoreList":[],"sources":["state/derived-prop.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A server component drawing what it's handed.

@@ -11,7 +11,6 @@ const $module0 = {
     { kind: "splice", bindings: ["total$2hnwuq01hkrnh$0"] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -20,7 +19,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkCgCA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["bundler/spliced-into-shadow.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "total$2hnwuq01hkrnh$0" }],
-  kind: "expression",
   scope: "function",
 };
 // A fragment written under the outer `total`, carried by host code into a hole

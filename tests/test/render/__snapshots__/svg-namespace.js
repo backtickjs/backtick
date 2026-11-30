@@ -18,7 +18,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAgBY,MAAAA,MAAA,EAAgE","names":["_tmpl$"],"ignoreList":[],"sources":["render/svg-namespace.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -30,7 +29,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -39,7 +37,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAyC2CA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$SvgNamespace","_$createComponent"],"ignoreList":[],"sources":["render/svg-namespace.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -48,7 +45,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA8CyDA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$SvgNamespace","_$createComponent"],"ignoreList":[],"sources":["render/svg-namespace.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // SVG written the way it is pasted: no tag says which language it is from.

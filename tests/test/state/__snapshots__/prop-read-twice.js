@@ -19,7 +19,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -31,7 +30,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["count$1qluy99nl1455$0"] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -40,7 +38,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBqCA,SAAA,KAAC;IAAEC,KAAK,EAAED,SAAK;CAAI,CAAC","names":["$capture0","count"],"ignoreList":[],"sources":["state/prop-read-twice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "count$1qluy99nl1455$0" }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -49,7 +46,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsBiCA,QAAA,KAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO,KAAG,EAAVD,QAAA,EAAO,CAAG","names":["$splice0","$Parent","_$createComponent"],"ignoreList":[],"sources":["state/prop-read-twice.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A prop built from the parent's signal, read twice by the server component

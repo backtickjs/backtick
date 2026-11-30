@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAIgB;IACd,IAAIA,CAAC,GAAG,CAAC;IACTA,CAAC,GAAG,CAAC;AACP,CAAC","names":["n"],"ignoreList":[],"sources":["typecheck-errors/void-initializer.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -14,7 +13,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASkBA,QAAA;IAChB,MAAMC,CAAC,GAAGD,QAAA,EAAK,EAAE;IACjB,OAAO,CAAC;AACV,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["typecheck-errors/void-initializer.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -23,7 +21,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBiB,MAACA,IAAY;IAC5B,OAAOA,IAAI;AACb,CAAC","names":["text"],"ignoreList":[],"sources":["typecheck-errors/void-initializer.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -32,7 +29,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoByBA,QAAA;IAEvB,MAAMC,CAAC,GAAGD,QAAA,EAAM,CAAC,IAAI,CAAC;IACtB,OAAO,CAAC;AACV,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["typecheck-errors/void-initializer.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 // A call of a function that returns nothing produces no value: its `void`

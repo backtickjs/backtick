@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBiB,OAAC;IAAEA,KAAK,EAAE;CAAG,CAAC","names":["count"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -17,7 +16,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBgBA,QAAA,IAAAA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -26,7 +24,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBmBA,QAAA,IAAAA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -35,7 +32,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoCY,OAAC;IAAEA,KAAK,EAAE;CAAO,CAAC","names":["label"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -47,7 +43,6 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -56,7 +51,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6C+BA,QAAA,KAACA,QAAA,EAAE,CAAC","names":["$splice0"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // An app's bundles share what its module-level scripts make, as an app's

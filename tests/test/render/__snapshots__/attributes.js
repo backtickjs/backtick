@@ -16,7 +16,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAiCgC,MAAAA,MAAA,EAI3B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -25,7 +24,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA+CgC,MAAAA,MAAA,EAM3B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -34,7 +32,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAkE+B,MAAAA,MAAA,EAA4B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -43,7 +40,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA0E+B,MAAAA,MAAA,EAK1B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -52,7 +48,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA2F+B,MAAAA,MAAA,EAK1B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -61,7 +56,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAwG+B,MAAAA,MAAA,EAAoB","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module6 = {
@@ -73,7 +67,6 @@ const $module6 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module7 = {
@@ -82,7 +75,6 @@ const $module7 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAoImCA,QAAA,KAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM,KAAG,EAATD,QAAA,EAAM,CAAG","names":["$splice0","$Field","_$createComponent"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // How a prop lands on the element it was drawn on: as the attribute a page's

@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOoCA,QAAA;IAClC,MAAMC,OAAO,GAAG;QAAEC,KAAK,EAAE;KAAG;IAC5B,MAAMC,IAAI,GAAGH,QAAA,CAAAC,OAAA,CAEV;IACHE,IAAI,EAAE;IACNA,IAAI,EAAE;IACN,OAAOF,OAAO,CAACC,KAAK;AACtB,CAAC","names":["$splice0","counter","count","bump"],"ignoreList":[],"sources":["captures/captured-object-assignment.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: ["counter$bg60wbiwj07m$0"] }],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASoBA,SAAA;IAChBA,SAAO,CAACC,KAAK,IAAI,CAAC;AACpB,CAAC","names":["$capture0","count"],"ignoreList":[],"sources":["captures/captured-object-assignment.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "counter$bg60wbiwj07m$0" }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -25,7 +23,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqBOA,QAAA,IAAAA,QAAA,EAAyB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/captured-object-assignment.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A nested script captures a variable's value, and an object's value is a

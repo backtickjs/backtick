@@ -18,7 +18,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -30,7 +29,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -42,7 +40,6 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -51,7 +48,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiCgBA,QAAA,IAAAA,QAAA,EAAc","names":["$splice0"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A spliced `undefined` crosses as itself, written `undefined`: alone, as an

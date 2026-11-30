@@ -21,7 +21,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -34,7 +33,6 @@ const $module1 = {
     { kind: "splice", bindings: ["size$37u58e4tpb2os$0"] },
     { kind: "splice", bindings: ["size$37u58e4tpb2os$0"] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -43,7 +41,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8BkCA,SAAA,IAAAA,SAAI","names":["$capture0"],"ignoreList":[],"sources":["state/local-state-prop.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "size$37u58e4tpb2os$0" }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -52,7 +49,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+BkCA,SAAA,IAAAA,SAAI","names":["$capture0"],"ignoreList":[],"sources":["state/local-state-prop.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "size$37u58e4tpb2os$0" }],
-  kind: "expression",
   scope: "module",
 };
 const $module4 = {
@@ -61,7 +57,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsCgCA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$SharingPanel","_$createComponent"],"ignoreList":[],"sources":["state/local-state-prop.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -70,7 +65,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAoD2CA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$SharingPanel","_$createComponent"],"ignoreList":[],"sources":["state/local-state-prop.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A signal crossing a component boundary: declared once by the script that

@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMwB,OAAC","names":[],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQwBA,QAAA;IACtB,MAAM,CAACC,CAAC,EAAEC,CAAC,CAAC,GAAoCF,QAAA,EAAS;IACzD,OAAOC,CAAC,GAAGC,CAAC;AACd,CAAC","names":["$splice0","x","z"],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -25,7 +23,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAc2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A tuple crosses as a tuple, labels included, so a script can type it as the

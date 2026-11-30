@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAIoB;IAClB,MAAMA,OAAO,GAAG,MAAM;IACtB,IAAI;QACF,MAAMA,OAAO;IACf,CAAC;IAAC,OAAOC,KAAK,EAAE;QACd,IAAIA,KAAK,KAAKD,OAAO,EAAE;YACrB,OAAO,aAAa;QACtB;QACA,OAAO,uBAAuB;IAChC;AACF,CAAC","names":["message","error"],"ignoreList":[],"sources":["control-flow/try-catch.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBuCA,QAAA,IAAAA,QAAA,EAAS,EAAE","names":["$splice0"],"ignoreList":[],"sources":["control-flow/try-catch.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const tryCatch = cs.create($module0, []);

@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYkB,MAACA,CAAQ;IACzB,MAAMC,CAAC,GAAGD,CAAC;IACX,OAAO,CAAC;AACV,CAAC","names":["x","y"],"ignoreList":[],"sources":["typecheck-errors/undefined-annotation.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -14,7 +13,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBmB,MAACA,CAAQ;IAC1B,IAAIC,CAAC,GAAG,EAAE;IAEVA,CAAC,GAAGD,CAAC;IACL,OAAO,CAAC;AACV,CAAC","names":["x","y"],"ignoreList":[],"sources":["typecheck-errors/undefined-annotation.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const stored = cs.create($module0, []);

@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOgB;IACd,MAAMA,OAAO,GACXC,IAAI,CAACC,KAAK,CAAC,GAAG,CAAC,GAAG,GAAG,GAAGD,IAAI,CAACC,KAAK,CAAC,CAAC,GAAG,CAAC,GAAG,GAAG,GAAGD,IAAI,CAACC,KAAK,CAAC,CAAC,GAAG,CAAC;IACnE,MAAMC,KAAK,GACTF,IAAI,CAACG,KAAK,CAAC,CAAC,GAAG,CAAC,GAAG,GAAG,GAAGH,IAAI,CAACI,IAAI,CAAC,CAAC,GAAG,CAAC,GAAG,GAAG,GAAGJ,IAAI,CAACK,KAAK,CAAC,CAAC,GAAG,CAAC;IACnE,MAAMC,KAAK,GACTN,IAAI,CAACO,GAAG,CAAC,CAAC,EAAE,CAAC,EAAE,CAAC,CAAC,GAAG,GAAG,GAAGP,IAAI,CAACQ,GAAG,CAAC,CAAC,EAAE,CAAC,EAAE,CAAC,CAAC,GAAG,GAAG,GAAGR,IAAI,CAACS,GAAG,CAAC,CAAC,CAAC,CAAC;IAClE,OACEV,OAAO,GACP,GAAG,GACHG,KAAK,GACL,GAAG,GACHI,KAAK,GACL,GAAG,GACHN,IAAI,CAACU,IAAI,CAAC,CAAC,CAAC,GACZ,GAAG,GACHV,IAAI,CAACW,IAAI,CAAC,CAAC,CAAC,CAAC,GACb,GAAG,GACHX,IAAI,CAACY,MAAM,CAAC,GAAG,CAAC,GAChB,GAAG,IACFZ,IAAI,CAACa,EAAE,GAAG,IAAI,CAAC,GAChB,GAAG,IACFb,IAAI,CAACc,CAAC,GAAG,IAAI,CAAC;AAEnB,CAAC","names":["rounded","Math","round","edges","floor","ceil","trunc","picks","min","max","abs","sqrt","sign","fround","PI","E"],"ignoreList":[],"sources":["stdlib/math.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkCmCA,QAAA,IAAAA,QAAA,EAAK,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/math.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // The one global. What it is, is the host's to answer; which members exist

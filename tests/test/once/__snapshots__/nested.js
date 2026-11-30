@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMiB,OAAC;IAAEA,CAAC,EAAE;CAAG,CAAC","names":["n"],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -20,7 +19,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -33,7 +31,6 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -42,7 +39,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBqC,YAAM","names":[],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -51,7 +47,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqBkB,MAACA,CAAS,IAAKA,CAAC,GAAG,CAAC","names":["n"],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module5 = {
@@ -60,7 +55,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwByCA,QAAA,IAAAA,QAAA,EAAO,CAAC,EAAE,CAAC","names":["$splice0"],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A script splicing another is made after it, as every constant is made after

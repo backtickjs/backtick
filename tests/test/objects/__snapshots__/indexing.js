@@ -14,7 +14,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUmCA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,CAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,GAAG,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -23,7 +22,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWmCA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,KAAK,CAAC,GAAG,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -32,7 +30,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcwBA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,CAAC;IAAEC,CAAC,EAAE;CAAG,EAAE,CAAC,CAAC,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -41,7 +38,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBwBA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAO,CAAyB,CAAC,CAAC,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -50,7 +46,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BS,OAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,CAAC,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -59,7 +54,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BS,OAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,GAAG,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module6 = {
@@ -68,7 +62,6 @@ const $module6 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4BS,OAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,CAAC,CAAC,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module7 = {
@@ -77,7 +70,6 @@ const $module7 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6BS,MAAC,CAAC;IAAEA,CAAC,EAAE;CAAG,EAAgC,GAAG,CAAC","names":["x"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module8 = {
@@ -86,7 +78,6 @@ const $module8 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8BS,WAAK,CAAC,CAAC,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module9 = {
@@ -98,7 +89,6 @@ const $module9 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // What `a[k]` does with a key of another type: what JavaScript does.

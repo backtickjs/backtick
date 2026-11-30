@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAKgB,MAACA,GAAW,IAAAC,yBAAA,EAAMD,GAAG,KAAG","names":["Tag","_$createComponent"],"ignoreList":[],"sources":["typecheck-errors/script-element-bound-tag.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "function",
   scope: "module",
 };
 // A component tag naming a binding the script holds calls it, so what the

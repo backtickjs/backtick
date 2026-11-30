@@ -24,7 +24,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -37,7 +36,6 @@ const $module1 = {
     { kind: "splice", bindings: ["selected$3k064jaj24ii1$0"] },
     { kind: "splice", bindings: ["selected$3k064jaj24ii1$0"] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -46,7 +44,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuC6B,OAAC","names":[],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -55,7 +52,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuC8CA,SAAA,IAAAA,SAAQ","names":["$capture0"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "selected$3k064jaj24ii1$0" }],
-  kind: "expression",
   scope: "module",
 };
 const $module4 = {
@@ -64,7 +60,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwC6B,OAAC","names":[],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module5 = {
@@ -73,7 +68,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwC8CA,SAAA,IAAAA,SAAQ","names":["$capture0"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "selected$3k064jaj24ii1$0" }],
-  kind: "expression",
   scope: "module",
 };
 const $module6 = {
@@ -82,7 +76,6 @@ const $module6 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA+DgCA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$ReadingPanel","_$createComponent"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module7 = {
@@ -91,7 +84,6 @@ const $module7 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAkF2CA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$ReadingPanel","_$createComponent"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A child reading a signal it was handed, in all three positions at once: a prop,

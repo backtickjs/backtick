@@ -18,7 +18,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // A splice prints as an expression ending in a type, and a `<` after a type is

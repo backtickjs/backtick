@@ -10,7 +10,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASgB,MAACA,KAAS;IACxB,MAAM,IAAIC,KAAK,CAAC,MAAM,CAAC;AACzB,CAAC","names":["props","Error"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -19,7 +18,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAamB,OAAC;IAClB,MAAMA,OAAO,GAAGC,UAAiD;IACjED,OAAO,CAACE,WAAW,GAAG,CAACF,OAAO,CAACE,WAAW,IAAI,CAAC,IAAI,CAAC;IACpD,OAAQC,KAAS,IAAAC,MAAA,EAAmB;AACtC,CAAC,GAAG","names":["counter","globalThis","evaluations","props","_tmpl$"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -28,7 +26,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAmBqBA,QAAA,IAAAC,MAAA,EAAiC","names":["$splice0","_tmpl$"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -40,7 +37,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "module",
 };
 const $module4 = {
@@ -49,7 +45,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4BgDA,QAAA,IAAAA,QAAA,EAAuB","names":["$splice0"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A host tag is a splice: its script is one value, made once for the bundle,

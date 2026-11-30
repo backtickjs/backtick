@@ -25,7 +25,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -34,7 +33,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsCgCA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$SwappableRows","_$createComponent"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -43,7 +41,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAmDgCA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$SwappableRows","_$createComponent"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -52,7 +49,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA+D4CA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$SwappableRows","_$createComponent"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A keyed list driven by a signal. Every write hands back a new array of new

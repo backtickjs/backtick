@@ -19,7 +19,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -34,7 +33,6 @@ const $module1 = {
       bindings: ["builds$2y30pncq4nr28$4", "setBuilds$2y30pncq4nr28$5"],
     },
   ],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -46,7 +44,6 @@ const $module2 = {
     { kind: "capture", key: "setBuilds$2y30pncq4nr28$5" },
     { kind: "capture", key: "builds$2y30pncq4nr28$4" },
   ],
-  kind: "function",
   scope: "module",
 };
 // A server component's script, run where its splice stands, as Solid runs a

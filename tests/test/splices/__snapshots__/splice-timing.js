@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYqBA,QAAA,UAAMA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -17,7 +16,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBoBA,QAAA;IACd,MAAMC,GAAG,GAAGA,GAAA,GAAMD,QAAA,EAAE;IACpB,OAAOC,GAAG;AACZ,CAAC","names":["$splice0","get"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module2 = {
@@ -26,7 +24,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+BuBA,QAAA,IAAAA,QAAA,EAAE,GAAG,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -38,7 +35,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module4 = {
@@ -50,7 +46,6 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -59,7 +54,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0DoBA,QAAA,UAAMA,QAAA,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module6 = {
@@ -68,7 +62,6 @@ const $module6 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkEkBA,QAAA,IAAAA,QAAA,EAAS","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A splice is read when the `cs` line runs, as a `${}` is in a template

@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOgB,MAACA,CAA4C;IAC3D,OAAO,CAACA,CAAC,CAACC,KAAK,EAAED,CAAC,CAACE,KAAK,EAAEC,CAAC,IAAI,CAAC,CAAC;AACnC,CAAC","names":["o","label","inner","z"],"ignoreList":[],"sources":["objects/optional-property.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -20,7 +19,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // `?` on a property means omittable: an absent member reads as null — the

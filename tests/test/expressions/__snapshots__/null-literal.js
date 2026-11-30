@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAM4D,MAC1DA,KAAoB;IAEpB,IAAIA,KAAK,KAAK,IAAI,EAAE;QAClB,OAAO,GAAG;IACZ;IACA,OAAOA,KAAK;AACd,CAAC","names":["value"],"ignoreList":[],"sources":["expressions/null-literal.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -19,7 +18,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 // `null` written in the script itself — bare, compared against, and as an

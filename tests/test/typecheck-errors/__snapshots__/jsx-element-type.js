@@ -12,7 +12,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAasB,MAAAA,MAAA,EAAiB","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -21,7 +20,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAiB6B,MAAAA,MAAA,EAAS","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -30,7 +28,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAwB4BA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$NotATag","_$createComponent"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -39,7 +36,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA2B4B,MAAAA,MAAA,EAI3B","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module4 = {
@@ -48,7 +44,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAiCuBA,QAAA,KAAAC,IAAA,IAAAC,yBAAA,EAACD,IAAI;IAACE,IAAI,EAAE,EAAc;IAAAC,QAAA,EAAIC,CAAC;QAAA,IAAAC,IAAA,GAAAC,MAAA;QAAAC,gBAAA,EAAAF,IAAA,EAASD,CAAC;QAAA,OAAAC,IAAA;IAAA;CAAK,CAAQ,EAArDN,QAAA,EAAI,CAAiD","names":["$splice0","$For","_$createComponent","each","children","n","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module5 = {
@@ -57,7 +52,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA0C4B,MAAAA,MAAA,EAAkB","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module6 = {
@@ -66,7 +60,6 @@ const $module6 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA8C4B,MAAAA,MAAA,EAAiB","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module7 = {
@@ -75,7 +68,6 @@ const $module7 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAmDwBA,QAAA,KAAAC,SAAA,IAAAC,yBAAA,EAACD,SAAS,KAAG,EAAZD,QAAA,EAAS,CAAG","names":["$splice0","$Fragment","_$createComponent"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "module",
 };
 const $module8 = {
@@ -84,7 +76,6 @@ const $module8 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAsDuB,MAAAA,MAAA,EAAgB","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module9 = {
@@ -93,7 +84,6 @@ const $module9 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAuDyB,MAAAA,MAAA,EAAc","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 const $module10 = {
@@ -102,7 +92,6 @@ const $module10 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAwDyB,MAAAA,MAAA,EAIxB","names":["_tmpl$"],"ignoreList":[],"sources":["typecheck-errors/jsx-element-type.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "expression",
   scope: "module",
 };
 // What the JSX namespace admits, and what it refuses, in a script.

@@ -13,7 +13,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;;;kBASgBA,QAAA;IACd,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGF,QAAA,EAAa,CAAC,IAAI,CAAC;IAI7C,MAAMG,GAAG,GAAIC,IAAY;QACvB,MAAMC,GAAG,GAAG,aAAa,GAAGD,IAAI,GAAG,IAAI;QACvC,MAAME,KAAK,GAAGA,GAAA,GAAMJ,QAAQ,CAAC,MAAM,CAAC;QACpC;YAAA,IAAAK,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAC,WAAA;YAAAH,KAAA,CAAAK,OAAA,GAE+B,MAAMZ,QAAQ,CAAC,SAAS,CAAC;YAAAa,gBAAA,EAAAN,KAAA,EACjDR,KAAK;YAAAY,KAAA,CAAAC,OAAA,GAGmBR,KAAK;YAAAU,gBAAA,EAAAC,GAAA;gBAAA,IAAAC,GAAA,GALtBb,GAAG,EAAAc,IAAA,GACAd,GAAG,EAAAe,IAAA,GAIHf,GAAG;gBAAAY,GAAA,CAAAI,CAAA,GAAAC,eAAA,EAAAf,IAAA,EAAAW,GAAA,EAAAD,GAAA,CAAAI,CAAA;gBAAAJ,GAAA,CAAAM,CAAA,GAAAD,eAAA,EAAAb,KAAA,EAAAU,IAAA,EAAAF,GAAA,CAAAM,CAAA;gBAAAN,GAAA,CAAAO,CAAA,GAAAF,eAAA,EAAAT,KAAA,EAAAO,IAAA,EAAAH,GAAA,CAAAO,CAAA;gBAAA,OAAAP,GAAA;YAAA;gBAAAI,CAAA,EAAAI,SAAA;gBAAAF,CAAA,EAAAE,SAAA;gBAAAD,CAAA,EAAAC;aAAA;YAAA,OAAAlB,IAAA;QAAA;IAKtB,CAAC;IAED;QAAA,IAAAmB,KAAA,GAAAC,OAAA;QAAAZ,gBAAA,EAAAW,KAAA,QAAgCvB,GAAG,CAAC,EAAE,CAAC;QAAA,OAAAuB,KAAA;IAAA;AACzC,CAAC","names":["$splice0","label","setLabel","row","size","css","press","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","_el$4","$$click","_$insert","_$effect","_p$","_v$","_v$2","_v$3","e","_$style","t","a","undefined","_el$5","_tmpl$2"],"ignoreList":[],"sources":["jsx/script-element.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -22,7 +21,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAkCmCA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Card","_$createComponent"],"ignoreList":[],"sources":["jsx/script-element.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // An element a script writes, rather than one the host wrote and the script

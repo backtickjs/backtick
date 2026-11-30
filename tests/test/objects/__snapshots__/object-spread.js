@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYwB;IACtB,MAAMA,IAAI,GAAG;QAAEC,CAAC,EAAE,CAAC;QAAEC,CAAC,EAAE;KAAG;IAC3B,MAAMC,IAAI,GAAG;QAAED,CAAC,EAAE;KAAG;IACrB,OAAO;QACL,GAAGF,IAAI;QACP,GAAGG,IAAI;QACPC,CAAC,EAAE;KACJ;AACH,CAAC","names":["base","a","b","over","c"],"ignoreList":[],"sources":["objects/object-spread.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuB2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/object-spread.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A spread in an object literal, which the format cannot ship as the data it

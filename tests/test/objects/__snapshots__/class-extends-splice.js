@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMgB,YAAMA,IAAI;IACHC,KAAA;IAArBC,YAAqBD,KAAQ;QAAR,KAAAA,KAAK,GAALA,KAAK;IAAM;IAChCE,KAAKA;QACH,OAAO,KAAK,GAAGC,MAAM,CAAC,IAAI,CAACH,KAAK,CAAC;IACnC;CACD","names":["Base","value","constructor","greet","String"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "class",
   scope: "module",
 };
 const $module1 = {
@@ -17,7 +16,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAawBA,QAAA;IACtB,MAAMC,IAAK,SAAQD,QAAA,EAAK;QACtBE,KAAKA;YACH,OAAO,KAAK,CAACA,KAAK,EAAE,GAAG,GAAG;QAC5B;;IAEF,OAAO,IAAID,IAAI,CAAC,KAAK,CAAC,CAACC,KAAK,EAAE;AAChC,CAAC","names":["$splice0","Loud","greet"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -26,7 +24,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsB2BA,QAAA;IACzB,MAAMC,OAAQ,SAAQD,QAAA,EAAa;QACjCE,KAAKA;YACH,OAAO,KAAK,CAACA,KAAK,EAAE,GAAG,QAAQ;QACjC;;IAEF,OAAO,IAAID,OAAO,CAAC,CAAC,CAAC,CAACC,KAAK,EAAE;AAC/B,CAAC","names":["$splice0","Counted","greet"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -35,7 +32,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiCuCA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -44,7 +40,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsCuCA,QAAA,IAAAA,QAAA,EAAgB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A class, for scripts to extend.

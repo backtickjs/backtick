@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAKiB,YAAMA,KAAK;IACLC,CAAA;IAArBC,YAAqBD,CAAS;QAAT,KAAAA,CAAC,GAADA,CAAC;IAAW;CAClC","names":["Point","x","constructor"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "class",
   scope: "module",
 };
 const $module1 = {
@@ -17,7 +16,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAS2B,YAAMA,IAAI;CAAG","names":["Made"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "class",
   scope: "function",
 };
 const $module2 = {
@@ -26,7 +24,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAW6CA,QAAA,UAAMC,MAAM;IACvDC,KAAK,GAAGF,QAAA,EAAM;CACf","names":["$splice0","Holder","value"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "class",
   scope: "function",
 };
 const $module3 = {
@@ -35,7 +32,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAe2BA,QAAA;IACzB,MAAMC,IAAI,GAAIC,KAAa,IACzBF,QAAA,CAAAE,KAAA,CAEG;IACL,MAAMC,CAAC,GAAGF,IAAI,CAAC,GAAG,CAAC;IACnB,OAAO,CAACE,CAAC,KAAKF,IAAI,CAAC,GAAG,CAAC,EAAE,IAAIE,CAAC,EAAE,CAACC,IAAI,CAAC;AACxC,CAAC","names":["$splice0","make","label","A","name"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: ["label$1jrltlotu1ti3$4"] }],
-  kind: "function",
   scope: "module",
 };
 const $module4 = {
@@ -44,7 +40,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBSA,SAAA,UAAMC,QAAQ;IACjBC,IAAI,GAAGF,SAAK;CACb","names":["$capture0","Labelled","name"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "label$1jrltlotu1ti3$4" }],
-  kind: "class",
   scope: "module",
 };
 const $module5 = {
@@ -53,7 +48,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwBqBA,QAAA;IACnB,MAAMC,CAAC,GAAG,CAAC;IACX,OAAO,KAAID,QAAA,CAAAC,CAAA,CAAgB,GAAE,CAACC,KAAK;AACrC,CAAC","names":["$splice0","n","value"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: ["n$1jrltlotu1ti3$7"] }],
-  kind: "function",
   scope: "module",
 };
 const $module6 = {
@@ -62,7 +56,6 @@ const $module6 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0ByBA,SAAA,IAAAA,SAAC","names":["$capture0"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "n$1jrltlotu1ti3$7" }],
-  kind: "expression",
   scope: "module",
 };
 const $module7 = {
@@ -74,7 +67,6 @@ const $module7 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module8 = {
@@ -86,7 +78,6 @@ const $module8 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module9 = {
@@ -95,7 +86,6 @@ const $module9 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwCmCA,QAAA,IAAAA,QAAA,EAAgB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module10 = {
@@ -104,7 +94,6 @@ const $module10 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6CoCA,QAAA,IAAAA,QAAA,EAAU,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/class-identity.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const Point = cs.create($module0, []);

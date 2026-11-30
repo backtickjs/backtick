@@ -26,7 +26,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -35,7 +34,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA2CuDA,QAAA,KAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO,KAAG,EAAVD,QAAA,EAAO,CAAG","names":["$splice0","$Labels","_$createComponent"],"ignoreList":[],"sources":["dom-writes/partial-update.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // js-framework-benchmark's "partial update": every other row's label grows,

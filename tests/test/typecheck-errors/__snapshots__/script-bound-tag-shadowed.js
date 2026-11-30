@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAIkBA,QAAA;IAChB,MAAMC,KAAK,GAAIC,CAAgB;QAAA,IAAAC,IAAA,GAAAC,MAAA;QAAAC,gBAAA,EAAAF,IAAA,QAAS,IAAI,GAAGD,CAAC,CAACI,CAAC;QAAA,OAAAH,IAAA;IAAA,IAAK;IACvD,OAAOH,QAAA,EAIJ;AACL,CAAC","names":["$splice0","Badge","p","_el$","_tmpl$","_$insert","n"],"ignoreList":[],"sources":["typecheck-errors/script-bound-tag-shadowed.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -14,7 +13,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMcA,QAAA;IACV,MAAMC,KAAK,GAAG,CAAC;IAEf,OAAOD,QAAA,CAAAC,KAAA,CAAsB;AAC/B,CAAC","names":["$splice0","Badge"],"ignoreList":[],"sources":["typecheck-errors/script-bound-tag-shadowed.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: ["Badge$12u8cpcvu1agz$2"] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -23,7 +21,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBASgBA,SAAA,IAAAC,yBAAA,EAACD,SAAK;IAACE,CAAC,EAAE;CAAC,CAAI","names":["$capture0","_$createComponent","n"],"ignoreList":[],"sources":["typecheck-errors/script-bound-tag-shadowed.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "capture", key: "Badge$12u8cpcvu1agz$2" }],
-  kind: "expression",
   scope: "module",
 };
 // The script between them binds `Badge` to a number, and the nearest binding is

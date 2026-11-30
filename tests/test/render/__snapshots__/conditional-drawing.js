@@ -16,7 +16,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA6BgBA,QAAA,IAACC,KAA+B;IAC9C,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGH,QAAA,EAAa,CAAC,KAAK,CAAC;IAE9C,MAAMI,OAAO,GAAGC,MAAM,CAACC,UAAU,CAAC;QAChC,IAAIL,KAAK,CAACM,KAAK,EAAE,EAAE;YACjBJ,QAAQ,CAAC,IAAI,CAAC;QAChB;IACF,CAAC,EAAE,CAAC,CAAC;IAEL,OAAAK,cAAA,QAAUA,cAAA,UAAAN,KAAK,EAAE,MAAAO,MAAA,KAAAC,OAAA,EAAkC;AACrD,CAAC","names":["$splice0","props","shown","setShown","started","window","setTimeout","again","_$memo","_tmpl$","_tmpl$2"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -28,7 +27,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -37,7 +35,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA6DmCA,QAAA,KAAAC,mBAAA,IAAAC,yBAAA,EAACD,mBAAmB,KAAG,EAAtBD,QAAA,EAAmB,CAAG","names":["$splice0","$ConditionalDrawing","_$createComponent"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -46,7 +43,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsFmDA,QAAA,KAAAC,mBAAA,IAAAC,yBAAA,EAACD,mBAAmB,KAAG,EAAtBD,QAAA,EAAmB,CAAG","names":["$splice0","$ConditionalDrawing","_$createComponent"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A block whose drawing is a conditional, and a write that answers it.

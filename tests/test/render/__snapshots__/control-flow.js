@@ -49,7 +49,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "module",
 };
 const $module1 = {
@@ -62,7 +61,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -71,7 +69,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCmB;IACjB,MAAM,aAAa;AACrB,CAAC","names":[],"ignoreList":[],"sources":["render/control-flow.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -83,7 +80,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module4 = {
@@ -92,7 +88,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA8CqBA,QAAA,UACnB,CAAAC,SAAA,IAAAC,yBAAA,EAACD,SAAS;IAAA,IAACE,QAAQA;QAAA,OAAAC,OAAA;IAAA;IAAA,IAAAC;QAAA,OAAAC,MAAA;IAAA;CAAA,CAEP,EAFXN,QAAA,EAAS,CAGX","names":["$splice0","$Suspense","_$createComponent","fallback","_tmpl$2","children","_tmpl$"],"ignoreList":[],"sources":["render/control-flow.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module5 = {
@@ -101,7 +96,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAoDoBA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA;IAAAC,gBAAA,EAAAJ,IAAA,QAGhB,CAAAK,OAAA,IAAAC,yBAAA,EAACD,OAAO;QAAA,IAAAE;YAAA,OAAAC,OAAA;QAAA;KAAA,CAEE,EAFTT,QAAA,EAAO,CAGV;IAAA,OAAAC,IAAA;AAAA,IACD","names":["$splice0","_el$","_tmpl$","_el$2","firstChild","_$insert","$Portal","_$createComponent","children","_tmpl$2"],"ignoreList":[],"sources":["render/control-flow.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 // Solid's control flow in a script, as Solid types and draws it.

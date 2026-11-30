@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAKgB,MAAKA,KAAQ,IAAa,CAACA,KAAK,EAAEA,KAAK,CAAC","names":["value"],"ignoreList":[],"sources":["expressions/instantiation-expression.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -17,7 +16,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOmB;IACjB,SAASA,IAAIA,CAAIC,KAAQ;QACvB,OAAO,CAACA,KAAK,CAAC;IAChB;IACA,MAAMC,UAAU,GAAGF,IAAY;IAC/B,OAAOE,UAAU,CAAC,CAAC,CAAC;AACtB,CAAC","names":["wrap","value","wrapNumber"],"ignoreList":[],"sources":["expressions/instantiation-expression.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -26,7 +24,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeyBA,QAAA;IACvB,MAAMC,UAAU,GAAGD,QAAA,EAAa;IAChC,OAAOC,UAAU,CAAC,GAAG,CAAC;AACxB,CAAC","names":["$splice0","pairString"],"ignoreList":[],"sources":["expressions/instantiation-expression.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -35,7 +32,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuBoCA,QAAA,IAAAA,QAAA,EAAQ,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/instantiation-expression.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -44,7 +40,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4BoCA,QAAA,IAAAA,QAAA,EAAc,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/instantiation-expression.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const pair = cs.create($module0, []);

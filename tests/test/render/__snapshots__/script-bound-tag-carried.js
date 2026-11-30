@@ -18,7 +18,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAcqBA,QAAA;IACjB,MAAMC,KAAK,GAAIC,CAAgB;QAAA,IAAAC,IAAA,GAAAC,MAAA;QAAAC,gBAAA,EAAAF,IAAA,QAAS,QAAQ,GAAGD,CAAC,CAACI,CAAC;QAAA,OAAAH,IAAA;IAAA,IAAK;IAC3D;QAAA,IAAAI,KAAA,GAAAC,OAAA;QAAAH,gBAAA,EAAAE,KAAA,EAAAE,yBAAA,EAEKR,KAAK;YAACK,CAAC,EAAE;SAAC;QAAAD,gBAAA,EAAAE,KAAA,QACVP,QAAA,EAAM,CAACU,IAAI;QAAA,OAAAH,KAAA;IAAA;AAGlB,CAAC","names":["$splice0","Badge","p","_el$","_tmpl$","_$insert","n","_el$2","_tmpl$2","_$createComponent","body"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -27,7 +26,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAuBYA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Section","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -42,7 +40,6 @@ const $module2 = {
       bindings: ["count$1y54n1s8dtwkl$2", "Badge$1y54n1s8dtwkl$4"],
     },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -54,7 +51,6 @@ const $module3 = {
     { kind: "capture", key: "Badge$1y54n1s8dtwkl$4" },
     { kind: "capture", key: "count$1y54n1s8dtwkl$2" },
   ],
-  kind: "expression",
   scope: "module",
 };
 const $module4 = {
@@ -63,7 +59,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA6DOA,QAAA,KAAAC,sBAAA,IAAAC,yBAAA,EAACD,sBAAsB,KAAG,EAAzBD,QAAA,EAAsB,CAAG","names":["$splice0","$ScriptBoundTagCarried","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -72,7 +67,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAmEmCA,QAAA,KAAAC,sBAAA,IAAAC,yBAAA,EAACD,sBAAsB,KAAG,EAAzBD,QAAA,EAAsB,CAAG","names":["$splice0","$ScriptBoundTagCarried","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A host component whose script declares its own `Badge`, and draws what it was

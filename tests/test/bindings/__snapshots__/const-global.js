@@ -14,7 +14,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBiCA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAMC,WAAW,CAAC","names":["$splice0","CLIENT_FLAG"],"ignoreList":[],"sources":["bindings/const-global.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 Object.assign(globalThis, { CLIENT_FLAG: true });

@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBYA,QAAA;IACR,MAAMC,IAAI,GAAG,GAAG;IAChB,OAAOD,QAAA,CAAAC,IAAA,CAAsB;AAC/B,CAAC","names":["$splice0","base"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: ["base$3edfah3nbeqnm$0"] }],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -19,7 +18,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "capture", key: "base$3edfah3nbeqnm$0" },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -28,7 +26,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuBgCA,QAAA;IAC9B,MAAMC,IAAI,GAAG,CAAC;IACd,OAAOD,QAAA,CAAAC,IAAA,CAAsB,EAAE;AACjC,CAAC","names":["$splice0","base"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: ["base$3edfah3nbeqnm$1"] }],
-  kind: "function",
   scope: "module",
 };
 const $module3 = {
@@ -37,7 +34,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyBwBA,SAAA,IAAAA,SAAI","names":["$capture0"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "base$3edfah3nbeqnm$1" }],
-  kind: "expression",
   scope: "module",
 };
 const $module4 = {
@@ -46,7 +42,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6BmDA,QAAA,IAAAA,QAAA,EAAqB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // Two distinct captures of one entry that want the same name.

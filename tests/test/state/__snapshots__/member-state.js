@@ -23,7 +23,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -32,7 +31,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAyCyCA,QAAA,KAAAC,WAAA,IAAAC,yBAAA,EAACD,WAAW,KAAG,EAAdD,QAAA,EAAW,CAAG","names":["$splice0","$MemberRows","_$createComponent"],"ignoreList":[],"sources":["state/member-state.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A list whose members carry storage of their own: `build` declares a signal per

@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAO8B;IAC5B,IAAIA,CAAC,GAAG,EAAE;IACVA,CAAC,IAAI,CAAC;IACNA,CAAC,IAAI,CAAC;IACNA,CAAC,IAAI,CAAC;IACNA,CAAC,IAAI,CAAC;IACNA,CAAC,IAAI,CAAC;IACN,IAAIC,IAAI,GAAG,GAAG;IACdA,IAAI,IAAI,GAAG;IACX,IAAIC,KAAK,GAAG,CAAC;IACb,MAAMC,QAAQ,GAAID,KAAK,IAAI,CAAE;IAC7B,IAAIE,CAAC,GAAG,CAAC;IACTA,CAAC,IAAIA,CAAC,GAAG,CAAC;IACV,OAAO,CAACJ,CAAC,EAAEC,IAAI,EAAEE,QAAQ,EAAED,KAAK,EAAEE,CAAC,CAAC;AACtC,CAAC","names":["n","text","total","answered","x"],"ignoreList":[],"sources":["expressions/compound-assignment.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwBiDA,QAAA,IAAAA,QAAA,EAAmB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/compound-assignment.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // `x += y` assigns what `x + y` answers and answers it: a string concatenates

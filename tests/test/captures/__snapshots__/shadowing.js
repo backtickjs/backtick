@@ -10,7 +10,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -19,7 +18,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcqBA,QAAA;IACnB,MAAMC,KAAK,GAAG,CAAC;IACf,OAAOD,QAAA,CAAAC,KAAA,CAA8B,EAAE;AACzC,CAAC","names":["$splice0","total"],"ignoreList":[],"sources":["captures/shadowing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: ["total$2igdv25p60noh$1"] }],
-  kind: "function",
   scope: "module",
 };
 const $module2 = {
@@ -28,7 +26,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgB0BA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["captures/shadowing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "total$2igdv25p60noh$1" }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -37,7 +34,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBwCA,QAAA,IAAAA,QAAA,EAAU,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/shadowing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 function addOwnTotal(lhs, rhs) {

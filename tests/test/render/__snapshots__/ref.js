@@ -22,7 +22,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAaWA,QAAA;IACD,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGF,QAAA,EAAa,CACrC,IAAI,CACL;IACD;QAAA,IAAAG,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA;QAAAC,aAAA,EAEmCC,OAAO,IAAKR,QAAQ,CAACQ,OAAO,CAAC,EAAAL,KAAA;QAAAE,KAAA,CAAAI,OAAA,GAC3C,MAAMV,KAAK,EAAE,EAAEW,KAAK,EAAE;QAAA,OAAAT,IAAA;IAAA;AAG7C,CAAC","names":["$splice0","field","setField","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","_$use","element","$$click","focus"],"ignoreList":[],"sources":["render/ref.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -31,7 +30,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAiCWA,QAAA;IACD;QAAA,IAAAC,IAAA,GAAAC,MAAA;QAAAC,aAAA,EAGUC,OAAO,IAAKJ,QAAA,EAAQ,CAAC,MAAMI,OAAO,CAACC,KAAK,EAAE,CAAC,EAAAJ,IAAA;QAAA,OAAAA,IAAA;IAAA;AAGvD,CAAC","names":["$splice0","_el$","_tmpl$","_$use","element","focus"],"ignoreList":[],"sources":["render/ref.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 const $module2 = {
@@ -40,7 +38,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAgDwB;IAAA,IAAAA,IAAA,GAAAC,MAAA;IAAAC,aAAA,EAAoC,QAAO,CAAC,EAAAF,IAAA;IAAA,OAAAA,IAAA;AAAA,IAAI","names":["_el$","_tmpl$","_$use"],"ignoreList":[],"sources":["render/ref.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [],
-  kind: "function",
   scope: "function",
 };
 const $module3 = {
@@ -52,7 +49,6 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "function",
 };
 // `ref` hands a script the element it is written on.

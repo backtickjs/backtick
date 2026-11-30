@@ -5,7 +5,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUqBA,QAAA,IAAAA,QAAA,EAAK,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["typecheck-errors/splice-before-declaration.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A splice is read when the `cs` line runs, so reading a `const` declared

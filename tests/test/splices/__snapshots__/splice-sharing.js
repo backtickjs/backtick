@@ -10,7 +10,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module1 = {
@@ -22,7 +21,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -31,7 +29,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAakB,OAAC","names":[],"ignoreList":[],"sources":["splices/splice-sharing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -40,7 +37,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAayB,OAAC","names":[],"ignoreList":[],"sources":["splices/splice-sharing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -49,7 +45,6 @@ const $module4 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAckB,OAAC","names":[],"ignoreList":[],"sources":["splices/splice-sharing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -58,7 +53,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcyB,OAAC","names":[],"ignoreList":[],"sources":["splices/splice-sharing.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 function add(lhs, rhs) {

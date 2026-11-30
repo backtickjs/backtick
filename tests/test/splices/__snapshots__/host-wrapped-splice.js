@@ -10,7 +10,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["outer$10b50l16ofw4d$0"] },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -22,7 +21,6 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "capture", key: "outer$10b50l16ofw4d$0" },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module2 = {
@@ -31,7 +29,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgCA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "capture", key: "outer$10b50l16ofw4d$0" }],
-  kind: "expression",
   scope: "function",
 };
 const $module3 = {
@@ -40,7 +37,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BYA,QAAA,IAAAA,QAAA,EAAM,EAAE,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module4 = {
@@ -52,7 +48,6 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
   scope: "function",
 };
 const $module5 = {
@@ -61,7 +56,6 @@ const $module5 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCiB,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 const $module6 = {
@@ -70,7 +64,6 @@ const $module6 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCoC,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
   scope: "function",
 };
 // Splices that arrive through host code — the case a hole can never be resolved

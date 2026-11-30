@@ -18,8 +18,6 @@ import { tagRoot } from "./tagRoot.js";
 /** What `cs.create` is handed for a script: which it is, and what it runs. */
 export interface RuntimeScript {
   id: string;
-  // the module's `kind`
-  kind: "function" | "class" | "expression";
   // the module's `scope`
   scope: "module" | "function";
   // the module's `params`, an array literal of literals
@@ -36,7 +34,7 @@ export interface RuntimeScript {
 export function moduleDeclaration(
   ts: typeof import("typescript"),
   name: string,
-  { id, kind, scope, params }: RuntimeScript,
+  { id, scope, params }: RuntimeScript,
   { code, map, dependencies }: CompiledScript,
 ): ts.VariableStatement {
   const f = ts.factory;
@@ -59,7 +57,6 @@ export function moduleDeclaration(
                 f.createArrayLiteralExpression(dependencies.map(string)),
               ),
               f.createPropertyAssignment("params", params),
-              f.createPropertyAssignment("kind", string(kind)),
               f.createPropertyAssignment("scope", string(scope)),
             ],
             true,
@@ -178,16 +175,6 @@ export function rewriteScript(
     ]);
   }
 
-  const expression = ts.isExpressionStatement(statement!)
-    ? skipParentheses(ts, statement.expression)
-    : undefined;
-  const kind =
-    expression === undefined || ts.isClassExpression(expression)
-      ? "class"
-      : ts.isArrowFunction(expression) || ts.isFunctionExpression(expression)
-        ? "function"
-        : "expression";
-
   // A `${…}` written where the script has text rather than code is no splice.
   const unspliced = unsplicedSpans(ts, clientScript);
   if (unspliced.length > 0) {
@@ -278,7 +265,6 @@ export function rewriteScript(
   return {
     runtime: {
       id,
-      kind,
       scope,
       params: paramsLiteral,
       args: argsLiteral,
@@ -487,14 +473,4 @@ function strictReason(name: string): string | null {
 function parseDiagnostics(file: ts.SourceFile): readonly ts.Diagnostic[] {
   return (file as unknown as { parseDiagnostics: ts.Diagnostic[] })
     .parseDiagnostics;
-}
-
-function skipParentheses(
-  ts: typeof import("typescript"),
-  node: ts.Expression,
-): ts.Expression {
-  while (ts.isParenthesizedExpression(node)) {
-    node = node.expression;
-  }
-  return node;
 }

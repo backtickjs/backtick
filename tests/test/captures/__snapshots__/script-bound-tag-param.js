@@ -10,7 +10,6 @@ const $module0 = {
     { kind: "splice", bindings: ["Row$1eaiddutgok1i$1"] },
     { kind: "splice", bindings: ["Row$1eaiddutgok1i$1"] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -19,7 +18,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAWYA,SAAA,IAAAC,yBAAA,EAACD,SAAG;IAACE,CAAC,EAAE;CAAC,CAAI","names":["$capture0","_$createComponent","n"],"ignoreList":[],"sources":["captures/script-bound-tag-param.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "capture", key: "Row$1eaiddutgok1i$1" }],
-  kind: "expression",
   scope: "module",
 };
 const $module2 = {
@@ -28,7 +26,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAYYA,SAAA,IAAAC,yBAAA,EAACD,SAAG;IAACE,CAAC,EAAE;CAAC,CAAI","names":["$capture0","_$createComponent","n"],"ignoreList":[],"sources":["captures/script-bound-tag-param.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "capture", key: "Row$1eaiddutgok1i$1" }],
-  kind: "expression",
   scope: "module",
 };
 const $module3 = {
@@ -37,7 +34,6 @@ const $module3 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBkDA,QAAA,IAAAA,QAAA,EAAoB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/script-bound-tag-param.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A tag naming a parameter of an arrow in the enclosing script. The nested

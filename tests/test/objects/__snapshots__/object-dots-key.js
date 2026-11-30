@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOyB;IACvB,MAAMA,IAAI,GAAG;QAAEC,CAAC,EAAE;KAAG;IACrB,OAAO;QAAE,GAAGD,IAAI;QAAE,KAAK,EAAE;KAAG;AAC9B,CAAC","names":["base","a"],"ignoreList":[],"sources":["objects/object-dots-key.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAa4CA,QAAA,IAAAA,QAAA,EAAc,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/object-dots-key.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A property literally named `...`, in a literal a spread also runs through —

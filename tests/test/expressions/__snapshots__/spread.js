@@ -7,7 +7,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOkB;IAChB,MAAMA,KAAK,GAAG,CAAC,CAAC,EAAE,CAAC,CAAC;IACpB,MAAMC,IAAI,GAAG,CAAC,CAAC,CAAC;IAChB,MAAMC,IAAI,GAAa,EAAE;IACzB,MAAMC,GAAG,GAAG,CAAC,CAAC,EAAE,GAAGH,KAAK,EAAE,GAAGE,IAAI,EAAE,GAAGD,IAAI,EAAE,CAAC,CAAC;IAC9C,MAAMG,KAAK,GAAG,CAAC,GAAGD,GAAG,EAAE,GAAGA,GAAG,CAAC;IAC9B,OAAOA,GAAG,CAACE,IAAI,CAAC,GAAG,CAAC,GAAG,GAAG,GAAGD,KAAK,CAACE,MAAM;AAC3C,CAAC","names":["front","back","none","all","twice","join","length"],"ignoreList":[],"sources":["expressions/spread.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -16,7 +15,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBqCA,QAAA,IAAAA,QAAA,EAAO,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/spread.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // `...xs` where an element goes: it has no value of its own, it contributes

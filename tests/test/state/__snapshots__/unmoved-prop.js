@@ -32,7 +32,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "module",
 };
 const $module1 = {
@@ -41,7 +40,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsCgCA,QAAA,KAAAC,eAAA,IAAAC,yBAAA,EAACD,eAAe,KAAG,EAAlBD,QAAA,EAAe,CAAG","names":["$splice0","$SelectableRows","_$createComponent"],"ignoreList":[],"sources":["state/unmoved-prop.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const $module2 = {
@@ -50,7 +48,6 @@ const $module2 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA0E6CA,QAAA,KAAAC,eAAA,IAAAC,yBAAA,EAACD,eAAe,KAAG,EAAlBD,QAAA,EAAe,CAAG","names":["$splice0","$SelectableRows","_$createComponent"],"ignoreList":[],"sources":["state/unmoved-prop.test.tsx"]}',
   dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 // A list whose rows ask a selector whether they are the one selected. A write

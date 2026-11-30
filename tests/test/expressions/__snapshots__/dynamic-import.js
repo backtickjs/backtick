@@ -8,7 +8,6 @@ const $module0 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWOA,QAAA,KAAC,YAAY,CAAC,MAAM,MAAM,CAACA,QAAA,EAAI,CAAC,EAAEC,OAAO,GAAG","names":["$splice0","default"],"ignoreList":[],"sources":["expressions/dynamic-import.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
   scope: "function",
 };
 const url = "data:text/javascript,export default 42";

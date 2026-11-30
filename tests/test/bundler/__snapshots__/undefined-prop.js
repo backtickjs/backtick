@@ -19,7 +19,6 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "function",
   scope: "function",
 };
 const $module1 = {
@@ -28,7 +27,6 @@ const $module1 = {
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8BsCA,QAAA,IAACC,EAAE,IAAKD,QAAA,EAAQ,CAAC,MAAMC,EAAE,CAACC,KAAK,EAAE,CAAC","names":["$splice0","el","focus"],"ignoreList":[],"sources":["bundler/undefined-prop.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "function",
   scope: "function",
 };
 // A component forwarding an optional prop it wasn't given: `undefined` reaches
