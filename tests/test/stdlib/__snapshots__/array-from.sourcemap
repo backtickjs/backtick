@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_doubled     → doubled
@@ -43,7 +42,7 @@ __cs_index       → index
 2                → 2
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_empty       → empty
@@ -76,7 +75,7 @@ __cs_index       → index
 __cs_index       → index
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_absent      → absent
@@ -105,7 +104,7 @@ __cs_index       → index
 )                → )
                  →  
 =>               → =>
-\n               → \n        
+\n               → \n    
 __cs_value       → value
                  →  
 ===              → ===
@@ -121,10 +120,10 @@ __cs_index       → index
 -                → -
 1                → 1
 ,                → ,
-\n               → \n      
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_doubled     → doubled
@@ -157,9 +156,13 @@ join             → join
 ","              → ","
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(arrayFrom)      → $arrayFrom
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

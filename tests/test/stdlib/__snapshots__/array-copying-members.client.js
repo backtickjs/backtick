@@ -1,8 +1,8 @@
-// 13:5
+// 9:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => (() => {
+exports.default = (() => () => {
     const rows = [3, 1, 2];
     const sorted = rows.toSorted((a, b) => a - b);
     const reversed = rows.toReversed();
@@ -17,5 +17,12 @@ exports.default = (() => (() => {
         inserted.join(",") +
         "|" +
         rows.join(","));
-})());
+});
+}
+
+// 29:48
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

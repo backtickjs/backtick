@@ -10,36 +10,34 @@ import { drawn, fontSize } from "./dom.ts";
 // owns the storage, so the display and the handler are two readers of one
 // binding and share one signal: its getter is an input — a value that
 // re-evaluates when the signal changes — and its setter an effect.
-async function Stepper() {
-  return cs`(() => {
-    const [size, setSize] = $createSignal(16);
-    return (
-      <span
-        style={"font-size: " + size() + "px"}
-        onclick={() => {
-          setSize(size() + 1);
-        }}
-      >
-        press
-      </span>
-    );
-  })()`;
-}
+const Stepper = cs`() => {
+  const [size, setSize] = $createSignal(16);
+  return (
+    <span
+      style={"font-size: " + size() + "px"}
+      onclick={() => {
+        setSize(size() + 1);
+      }}
+    >
+      press
+    </span>
+  );
+}`;
 
 describe("local state", () => {
   it("renders the cell's initial value", async () => {
-    const text = await drawn(<Stepper />);
+    const text = await drawn(cs`<$Stepper />`);
     assert.equal(fontSize(text), 16);
   });
 
   it("a write persists and re-renders the instance", async () => {
-    const text = await drawn(<Stepper />);
+    const text = await drawn(cs`<$Stepper />`);
     await userEvent.click(text);
     assert.equal(fontSize(text), 17);
   });
 
   it("the display and the handler share one cell", async () => {
-    const text = await drawn(<Stepper />);
+    const text = await drawn(cs`<$Stepper />`);
     // Each write reads the value the previous one stored — the handler's
     // `read()` and the display's are the same cell, not two snapshots.
     await userEvent.click(text);
@@ -49,7 +47,7 @@ describe("local state", () => {
   });
 
   it("a handle captured before a write keeps working after it", async () => {
-    const text = await drawn(<Stepper />);
+    const text = await drawn(cs`<$Stepper />`);
     // The host holds the handler across re-renders; the handle resolves its
     // cell by name at call time, so the stale closure still writes the
     // instance's live storage. One registration per event, reading whatever
@@ -62,5 +60,5 @@ describe("local state", () => {
 });
 
 it("Stepper", async (t) => {
-  await snapshotCase(t, "Stepper", <Stepper />);
+  await snapshotCase(t, "Stepper", cs`<$Stepper />`);
 });

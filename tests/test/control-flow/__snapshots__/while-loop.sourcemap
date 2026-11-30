@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 let              → let
                  →  
 __cs_i           → i
@@ -15,7 +14,7 @@ __cs_i           → i
                  →  
 0                → 0
 ;                → ;
-\n               → \n      
+\n               → \n  
 let              → let
                  →  
 __cs_total       → total
@@ -24,7 +23,7 @@ __cs_total       → total
                  →  
 0                → 0
 ;                → ;
-\n               → \n      
+\n               → \n  
 while            → while
                  →  
 (                → (
@@ -36,7 +35,7 @@ __cs_i           → i
 )                → )
                  →  
 {                → {
-\n               → \n        
+\n               → \n    
 __cs_total       → total
                  →  
 =                → =
@@ -47,7 +46,7 @@ __cs_total       → total
                  →  
 __cs_i           → i
 ;                → ;
-\n               → \n        
+\n               → \n    
 if               → if
                  →  
 (                → (
@@ -59,14 +58,14 @@ __cs_i           → i
 )                → )
                  →  
 {                → {
-\n               → \n          
+\n               → \n      
 return           → return
                  →  
 __cs_total       → total
 ;                → ;
-\n               → \n        
+\n               → \n    
 }                → }
-\n               → \n        
+\n               → \n    
 __cs_i           → i
                  →  
 =                → =
@@ -77,16 +76,20 @@ __cs_i           → i
                  →  
 1                → 1
 ;                → ;
-\n               → \n      
+\n               → \n  
 }                → }
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_total       → total
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(whileLoop)      → $whileLoop
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

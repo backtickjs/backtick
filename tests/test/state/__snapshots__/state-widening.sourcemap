@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 [                → [
@@ -25,7 +24,7 @@ __cs_setFlag     → setFlag
 true             → true
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 [                → [
@@ -48,7 +47,7 @@ Warm             → Warm
 ))               →  [-semantic -navigation]
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 [                → [
@@ -80,14 +79,14 @@ number           → number
 0                → 0
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 return           → return
                  →  
 (                → (
-\n               → \n      
+\n               → \n    
 <                → <
 span             → span
-\n               → \n        
+\n               → \n      
 onclick          → onclick
 =                → =
 {                → {
@@ -97,13 +96,13 @@ onclick          → onclick
 =>               → =>
                  →  
 {                → {
-\n               → \n          
+\n               → \n        
 __cs_setFlag     → setFlag
 (                → (
 false            → false
 )                → )
 ;                → ;
-\n               → \n          
+\n               → \n        
 __cs_setTone     → setTone
 (                → (
 (cs.splice(      →  [-semantic -navigation]
@@ -113,7 +112,7 @@ Cool             → Cool
 ))               →  [-semantic -navigation]
 )                → )
 ;                → ;
-\n               → \n          
+\n               → \n        
 __cs_setStep     → setStep
 (                → (
 (                → (
@@ -129,12 +128,12 @@ __cs_setStep     → setStep
 1                → 1
 )                → )
 ;                → ;
-\n               → \n        
-}                → }
-}                → }
 \n               → \n      
+}                → }
+}                → }
+\n               → \n    
 >                → >
-\n               → \n        
+\n               → \n      
 {                → {
 __cs_flag        → flag
 (                → (
@@ -162,17 +161,20 @@ __cs_step        → step
 (                → (
 )                → )
 }                → }
-\n               → \n      
+\n               → \n    
 <                → <
 /                → /
 span             → span
 >                → >
-\n               → \n    
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n  
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Widened         → $Widened [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Widened)        → $Widened [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

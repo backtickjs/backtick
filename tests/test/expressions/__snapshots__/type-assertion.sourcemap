@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_page        → page
@@ -41,7 +40,7 @@ number           → number
                  →  
 }                → }
 ;                → ;
-\n\n             → \n\n      
+\n\n             → \n\n  
 return           → return
                  →  
 __cs_page        → page
@@ -61,9 +60,13 @@ __cs_page        → page
 .                → .
 count            → count
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(typeAssertion)  → $typeAssertion
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

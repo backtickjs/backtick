@@ -10,14 +10,12 @@ type Maybe = string | undefined;
 
 const lying: Client<() => Maybe> = cs.lift((() => () => "hi")());
 
+const undefinedReturn = cs.lift((() => () => {
+  const __cs_stored = (cs.splice((lying)));
+  const __cs_caught = (cs.splice((lying)))();
+  return 1;
+})());
+
 it("undefinedReturn", async (t) => {
-  await snapshotCase(
-    t,
-    "undefinedReturn",
-    cs.lift((() => (() => {
-      const __cs_stored = (cs.splice((lying)));
-      const __cs_caught = (cs.splice((lying)))();
-      return 1;
-    })())()),
-  );
+  await snapshotCase(t, "undefinedReturn", cs.lift((() => (cs.splice((undefinedReturn)))())()));
 });

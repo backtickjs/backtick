@@ -1,37 +1,41 @@
 // (carries sourcesContent)
-() => (   → expressions/typeof.test.tsx 35:8 (()…
-() => {   → expressions/typeof.test.tsx 35:9 () => {
-const     → expressions/typeof.test.tsx 36:7 const 
-measure   → expressions/typeof.test.tsx 36:13 measure
- =        → expressions/typeof.test.tsx 36:20  = 
-v         → expressions/typeof.test.tsx 36:24 v
- =>       → expressions/typeof.test.tsx 36:42 )…
-typeof    → expressions/typeof.test.tsx 37:9 typeof 
-v         → expressions/typeof.test.tsx 37:16 v
- ===      → expressions/typeof.test.tsx 37:17  === 
-"string"  → expressions/typeof.test.tsx 37:22 "string"
- ?        → expressions/typeof.test.tsx 37:30  ? 
-v         → expressions/typeof.test.tsx 37:33 v
-.         → expressions/typeof.test.tsx 37:34 .
-length    → expressions/typeof.test.tsx 37:35 length
- :        → expressions/typeof.test.tsx 37:41  : 
-v         → expressions/typeof.test.tsx 37:44 v
- *        → expressions/typeof.test.tsx 37:45  * 
-2         → expressions/typeof.test.tsx 37:48 2
-;         → expressions/typeof.test.tsx 37:49 ;
-return    → expressions/typeof.test.tsx 38:7 return 
-[         → expressions/typeof.test.tsx 38:14 [
-measure   → expressions/typeof.test.tsx 38:15 measure
-(         → expressions/typeof.test.tsx 38:22 (
-"abc"     → expressions/typeof.test.tsx 38:23 "abc"
-)         → expressions/typeof.test.tsx 38:28 )
-,         → expressions/typeof.test.tsx 38:29 , 
-measure   → expressions/typeof.test.tsx 38:31 measure
-(         → expressions/typeof.test.tsx 38:38 (
-4         → expressions/typeof.test.tsx 38:39 4
-)         → expressions/typeof.test.tsx 38:40 )
-]         → expressions/typeof.test.tsx 38:41 ]
-;         → expressions/typeof.test.tsx 38:42 ;
-}         → expressions/typeof.test.tsx 39:5 }
-)()       → expressions/typeof.test.tsx 39:6 )()
-;         → expressions/typeof.test.tsx 39:9 `,…
+$splice0       → expressions/typeof.test.tsx 36:45 $typeofNarrows()`);…
+ =>            → expressions/typeof.test.tsx 36:45 $typeofNarrows()`);…
+$splice0       → expressions/typeof.test.tsx 36:45 $typeofNarrows()`);…
+()             → expressions/typeof.test.tsx 36:45 $typeofNarrows()`);…
+()             → expressions/typeof.test.tsx 36:59 ()
+;              → expressions/typeof.test.tsx 36:61 `);…
+() => () => {  → expressions/typeof.test.tsx 29:26 ()…
+const          → expressions/typeof.test.tsx 30:3 const 
+measure        → expressions/typeof.test.tsx 30:9 measure
+ =             → expressions/typeof.test.tsx 30:16  = 
+v              → expressions/typeof.test.tsx 30:20 v
+ =>            → expressions/typeof.test.tsx 30:38 )…
+typeof         → expressions/typeof.test.tsx 31:5 typeof 
+v              → expressions/typeof.test.tsx 31:12 v
+ ===           → expressions/typeof.test.tsx 31:13  === 
+"string"       → expressions/typeof.test.tsx 31:18 "string"
+ ?             → expressions/typeof.test.tsx 31:26  ? 
+v              → expressions/typeof.test.tsx 31:29 v
+.              → expressions/typeof.test.tsx 31:30 .
+length         → expressions/typeof.test.tsx 31:31 length
+ :             → expressions/typeof.test.tsx 31:37  : 
+v              → expressions/typeof.test.tsx 31:40 v
+ *             → expressions/typeof.test.tsx 31:41  * 
+2              → expressions/typeof.test.tsx 31:44 2
+;              → expressions/typeof.test.tsx 31:45 ;
+return         → expressions/typeof.test.tsx 32:3 return 
+[              → expressions/typeof.test.tsx 32:10 [
+measure        → expressions/typeof.test.tsx 32:11 measure
+(              → expressions/typeof.test.tsx 32:18 (
+"abc"          → expressions/typeof.test.tsx 32:19 "abc"
+)              → expressions/typeof.test.tsx 32:24 )
+,              → expressions/typeof.test.tsx 32:25 , 
+measure        → expressions/typeof.test.tsx 32:27 measure
+(              → expressions/typeof.test.tsx 32:34 (
+4              → expressions/typeof.test.tsx 32:35 4
+)              → expressions/typeof.test.tsx 32:36 )
+]              → expressions/typeof.test.tsx 32:37 ]
+;              → expressions/typeof.test.tsx 32:38 ;
+}              → expressions/typeof.test.tsx 33:1 }
+;              → expressions/typeof.test.tsx 33:2 `;…

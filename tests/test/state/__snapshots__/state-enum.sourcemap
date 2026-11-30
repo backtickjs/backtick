@@ -35,13 +35,12 @@ Blue             → Blue
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 [                → [
@@ -64,11 +63,11 @@ Red              → Red
 ))               →  [-semantic -navigation]
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 return           → return
                  →  
 (                → (
-\n               → \n      
+\n               → \n    
 <                → <
 span             → span
                  →  
@@ -104,12 +103,15 @@ __cs_held        → held
 /                → /
 span             → span
 >                → >
-\n               → \n    
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n  
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Swatch          → $Swatch [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Swatch)         → $Swatch [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

@@ -1,241 +1,249 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-__cs_props       → props
-:                → :
-                 →  
-{                → {
-                 →  
-again            → again
-:                → :
-                 →  
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-boolean          → boolean
-                 →  
-}                → }
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-const            → const
-                 →  
-[                → [
-__cs_shown       → shown
-,                → ,
-                 →  
-__cs_setShown    → setShown
-]                → ]
-                 →  
-=                → =
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(createSignal)   → $createSignal
-))               →  [-semantic -navigation]
-(                → (
-false            → false
-)                → )
-;                → ;
-\n\n             → \n\n  
-const            → const
-                 →  
-__cs_started     → started
-                 →  
-=                → =
-                 →  
-window           → window
-.                → .
-setTimeout       → setTimeout
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n    
-if               → if
-                 →  
-(                → (
-__cs_props       → props
-.                → .
-again            → again
-(                → (
-)                → )
-)                → )
-                 →  
-{                → {
-\n               → \n      
-__cs_setShown    → setShown
-(                → (
-true             → true
-)                → )
-;                → ;
-\n               → \n    
-}                → }
-\n               → \n  
-}                → }
-,                → ,
-                 →  
-0                → 0
-)                → )
-;                → ;
-\n\n             → \n\n  
-return           → return
-                 →  
-<                → <
->                → >
-{                → {
-__cs_shown       → shown
-(                → (
-)                → )
-                 →  
-?                → ?
-                 →  
-<                → <
-em               → em
->                → >
-shown            → shown
-<                → <
-/                → /
-em               → em
->                → >
-                 →  
-:                → :
-                 →  
-<                → <
-i                → i
->                → >
-waiting          → waiting
-<                → <
-/                → /
-i                → i
->                → >
-}                → }
-<                → <
-/                → /
->                → >
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-const            → const
-                 →  
-[                → [
-__cs_builds      → builds
-,                → ,
-                 →  
-__cs_setBuilds   → setBuilds
-]                → ]
-                 →  
-=                → =
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(createSignal)   → $createSignal
-))               →  [-semantic -navigation]
-(                → (
-0                → 0
-)                → )
-;                → ;
-\n\n             → \n\n  
-return           → return
-                 →  
-(                → (
-\n               → \n    
-<                → <
-div              → div
->                → >
-\n               → \n      
-<                → <
-span             → span
->                → >
-{                → {
-"builds "        → "builds "
-                 →  
-+                → +
-                 →  
-__cs_builds      → builds
-(                → (
-)                → )
-}                → }
-<                → <
-/                → /
-span             → span
->                → >
-\n               → \n      
-<                → <
-section          → section
->                → >
-\n               → \n        
-$Held            → $Held [-semantic -navigation]
-again            → again
-=                → =
-{                → {
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n            
-__cs_setBuilds   → setBuilds
-(                → (
-__cs_builds      → builds
-(                → (
-)                → )
-                 →  
-+                → +
-                 →  
-1                → 1
-)                → )
-;                → ;
-\n               → \n            
-return           → return
-                 →  
-__cs_builds      → builds
-(                → (
-)                → )
-                 →  
-<                → <
-                 →  
-5                → 5
-;                → ;
-\n               → \n          
-}                → }
-}                → }
-\n        />     → \n        />
-)(cs.splice(     →  [-semantic -navigation]
-(Held)           → $Held [-highlight]
-))               →  [-semantic -navigation]
-\n               → \n      
-<                → <
-/                → /
-section          → section
->                → >
-\n               → \n    
-<                → <
-/                → /
-div              → div
->                → >
-\n               → \n  
-)                → )
-;                → ;
-\n               → \n
-}                → }
-)                → )
-(                → (
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift((() =>        → cs` [-semantic -navigation]
+(                     → (
+__cs_props            → props
+:                     → :
+                      →  
+{                     → {
+                      →  
+again                 → again
+:                     → :
+                      →  
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+boolean               → boolean
+                      →  
+}                     → }
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+const                 → const
+                      →  
+[                     → [
+__cs_shown            → shown
+,                     → ,
+                      →  
+__cs_setShown         → setShown
+]                     → ]
+                      →  
+=                     → =
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(createSignal)        → $createSignal
+))                    →  [-semantic -navigation]
+(                     → (
+false                 → false
+)                     → )
+;                     → ;
+\n\n                  → \n\n  
+const                 → const
+                      →  
+__cs_started          → started
+                      →  
+=                     → =
+                      →  
+window                → window
+.                     → .
+setTimeout            → setTimeout
+(                     → (
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n    
+if                    → if
+                      →  
+(                     → (
+__cs_props            → props
+.                     → .
+again                 → again
+(                     → (
+)                     → )
+)                     → )
+                      →  
+{                     → {
+\n                    → \n      
+__cs_setShown         → setShown
+(                     → (
+true                  → true
+)                     → )
+;                     → ;
+\n                    → \n    
+}                     → }
+\n                    → \n  
+}                     → }
+,                     → ,
+                      →  
+0                     → 0
+)                     → )
+;                     → ;
+\n\n                  → \n\n  
+return                → return
+                      →  
+<                     → <
+>                     → >
+{                     → {
+__cs_shown            → shown
+(                     → (
+)                     → )
+                      →  
+?                     → ?
+                      →  
+<                     → <
+em                    → em
+>                     → >
+shown                 → shown
+<                     → <
+/                     → /
+em                    → em
+>                     → >
+                      →  
+:                     → :
+                      →  
+<                     → <
+i                     → i
+>                     → >
+waiting               → waiting
+<                     → <
+/                     → /
+i                     → i
+>                     → >
+}                     → }
+<                     → <
+/                     → /
+>                     → >
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift((() =>        → cs` [-semantic -navigation]
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+const                 → const
+                      →  
+[                     → [
+__cs_builds           → builds
+,                     → ,
+                      →  
+__cs_setBuilds        → setBuilds
+]                     → ]
+                      →  
+=                     → =
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(createSignal)        → $createSignal
+))                    →  [-semantic -navigation]
+(                     → (
+0                     → 0
+)                     → )
+;                     → ;
+\n\n                  → \n\n  
+return                → return
+                      →  
+(                     → (
+\n                    → \n    
+<                     → <
+div                   → div
+>                     → >
+\n                    → \n      
+<                     → <
+span                  → span
+>                     → >
+{                     → {
+"builds "             → "builds "
+                      →  
++                     → +
+                      →  
+__cs_builds           → builds
+(                     → (
+)                     → )
+}                     → }
+<                     → <
+/                     → /
+span                  → span
+>                     → >
+\n                    → \n      
+<                     → <
+section               → section
+>                     → >
+\n                    → \n        
+$Held                 → $Held [-semantic -navigation]
+again                 → again
+=                     → =
+{                     → {
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n            
+__cs_setBuilds        → setBuilds
+(                     → (
+__cs_builds           → builds
+(                     → (
+)                     → )
+                      →  
++                     → +
+                      →  
+1                     → 1
+)                     → )
+;                     → ;
+\n                    → \n            
+return                → return
+                      →  
+__cs_builds           → builds
+(                     → (
+)                     → )
+                      →  
+<                     → <
+                      →  
+5                     → 5
+;                     → ;
+\n                    → \n          
+}                     → }
+}                     → }
+\n        />          → \n        />
+)(cs.splice(          →  [-semantic -navigation]
+(Held)                → $Held [-highlight]
+))                    →  [-semantic -navigation]
+\n                    → \n      
+<                     → <
+/                     → /
+section               → section
+>                     → >
+\n                    → \n    
+<                     → <
+/                     → /
+div                   → div
+>                     → >
+\n                    → \n  
+)                     → )
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift((() =>        → cs` [-semantic -navigation]
+$ConditionalDrawing   → $ConditionalDrawing [-semantic -navigation]
+)(cs.splice(          →  [-semantic -navigation]
+(ConditionalDrawing)  → $ConditionalDrawing [-highlight]
+))                    →  [-semantic -navigation]
+)())                  → ` [-semantic -navigation]
+cs.lift((() =>        → cs` [-semantic -navigation]
+$ConditionalDrawing   → $ConditionalDrawing [-semantic -navigation]
+)(cs.splice(          →  [-semantic -navigation]
+(ConditionalDrawing)  → $ConditionalDrawing [-highlight]
+))                    →  [-semantic -navigation]
+)())                  → ` [-semantic -navigation]

@@ -1,63 +1,65 @@
 cs.lift((() =>            → cs` [-semantic -navigation]
 (                         → (
-(                         → (
 )                         → )
                           →  
 =>                        → =>
                           →  
 {                         → {
-\n                        → \n    
+\n                        → \n  
 return                    → return
                           →  
 (                         → (
-\n                        → \n      
+\n                        → \n    
 <                         → <
 span                      → span
 >                         → >
-\n                        → \n        
+\n                        → \n      
 {                         → {
 "/at?q="                  → "/at?q="
                           →  
 +                         → +
-\n                        → \n          
+\n                        → \n        
 encodeURIComponent        → encodeURIComponent
 (                         → (
 "a b+c&d#é"               → "a b+c&d#é"
 )                         → )
                           →  
 +                         → +
-\n                        → \n          
+\n                        → \n        
 "&page="                  → "&page="
                           →  
 +                         → +
-\n                        → \n          
+\n                        → \n        
 encodeURIComponent        → encodeURIComponent
 (                         → (
 2.5                       → 2.5
 )                         → )
                           →  
 +                         → +
-\n                        → \n          
+\n                        → \n        
 " "                       → " "
                           →  
 +                         → +
-\n                        → \n          
+\n                        → \n        
 decodeURIComponent        → decodeURIComponent
 (                         → (
 "a%20b%2Bc%26d%23%C3%A9"  → "a%20b%2Bc%26d%23%C3%A9"
 )                         → )
 }                         → }
-\n                        → \n      
+\n                        → \n    
 <                         → <
 /                         → /
 span                      → span
 >                         → >
-\n                        → \n    
+\n                        → \n  
 )                         → )
 ;                         → ;
-\n                        → \n  
+\n                        → \n
 }                         → }
-)                         → )
-(                         → (
-)                         → )
+)())                      → ` [-semantic -navigation]
+cs.lift((() =>            → cs` [-semantic -navigation]
+$Encoded                  → $Encoded [-semantic -navigation]
+)(cs.splice(              →  [-semantic -navigation]
+(Encoded)                 → $Encoded [-highlight]
+))                        →  [-semantic -navigation]
 )())                      → ` [-semantic -navigation]

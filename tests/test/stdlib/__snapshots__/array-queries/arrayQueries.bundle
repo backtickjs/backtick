@@ -1,22 +1,26 @@
 "use strict";
 const $modules = {
-  "167t5f5cbxdgs:12:4": (module, exports, require) => {
+  "255wywce5pmxs:23:40": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const coins = [1, 2, 3, 4];
-        return {
-          at: [coins.at(0), coins.at(-1), coins.at(9)],
-          every: coins.every((n) => n > 0),
-          some: coins.some((n) => n > 3),
-          findLast: coins.findLast((n) => n < 3),
-          findLastIndex: coins.findLastIndex((n) => n < 3),
-          flatMap: coins.flatMap((n) => [n, n * 10]),
-          reduceRight: coins.reduceRight((text, n) => text + n, ""),
-          unchanged: coins,
-        };
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "255wywce5pmxs:8:21": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const coins = [1, 2, 3, 4];
+      return {
+        at: [coins.at(0), coins.at(-1), coins.at(9)],
+        every: coins.every((n) => n > 0),
+        some: coins.some((n) => n > 3),
+        findLast: coins.findLast((n) => n < 3),
+        findLastIndex: coins.findLastIndex((n) => n < 3),
+        flatMap: coins.flatMap((n) => [n, n * 10]),
+        reduceRight: coins.reduceRight((text, n) => text + n, ""),
+        unchanged: coins,
+      };
+    };
   },
 };
 const $exports = {};
@@ -36,6 +40,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("167t5f5cbxdgs:12:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("255wywce5pmxs:23:40").default;
+const $cs1 = $require("255wywce5pmxs:8:21").default;
+const $value0 = $cached("255wywce5pmxs:8:21", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

@@ -9,11 +9,18 @@ exports.default = (() => (count) => {
 });
 }
 
-// 27:5
+// 23:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => (() => {
+exports.default = (() => () => {
     return 1 / -0;
-})());
+});
+}
+
+// 28:41
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

@@ -1,20 +1,24 @@
 "use strict";
 const $modules = {
-  "251v86zrwap54:12:4": (module, exports, require) => {
+  "bg60wbiwj07m:22:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) =>
-      (() => {
-        const counter = {
-          count: 0,
-        };
-        const bump = $splice0(counter);
-        bump();
-        bump();
-        return counter.count;
-      })();
+    exports.default = ($splice0) => $splice0()();
   },
-  "251v86zrwap54:14:21": (module, exports, require) => {
+  "bg60wbiwj07m:8:33": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = ($splice0) => () => {
+      const counter = {
+        count: 0,
+      };
+      const bump = $splice0(counter);
+      bump();
+      bump();
+      return counter.count;
+    };
+  },
+  "bg60wbiwj07m:10:17": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => () => {
@@ -39,8 +43,11 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("251v86zrwap54:12:4").default;
-const $cs1 = $require("251v86zrwap54:14:21").default;
-const $thunk0 = (counter) => $cs1(counter);
-const $value1 = $cs0($thunk0);
-module.exports = $value1;
+const $cs0 = $require("bg60wbiwj07m:22:4").default;
+const $cs1 = $require("bg60wbiwj07m:8:33").default;
+const $cs2 = $require("bg60wbiwj07m:10:17").default;
+const $thunk0 = (counter) => $cs2(counter);
+const $value1 = $cached("bg60wbiwj07m:8:33", () => $cs1($thunk0));
+const $thunk2 = () => $value1;
+const $value3 = $cs0($thunk2);
+module.exports = $value3;

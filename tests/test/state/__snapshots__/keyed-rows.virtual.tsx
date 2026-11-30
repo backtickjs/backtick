@@ -9,27 +9,25 @@ import { children, drawn, text } from "./dom.ts";
 // A keyed list driven by a signal. Every write hands back a new array of new
 // rows, so nothing about the list is the object it was — the keys are the only
 // thing saying which row is which.
-async function SwappableRows() {
-  return cs.lift((() => (() => {
-    const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
-    const __cs_swap = () => {
-      const __cs_held = __cs_ids();
-      __cs_setIds(__cs_held.with(0, __cs_held[2]).with(2, __cs_held[0]));
-    };
-    const __cs_drop = () => {
-      __cs_setIds(__cs_ids().filter((__cs_id) => __cs_id !== 2));
-    };
-    return (
+const SwappableRows = cs.lift((() => () => {
+  const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
+  const __cs_swap = () => {
+    const __cs_held = __cs_ids();
+    __cs_setIds(__cs_held.with(0, __cs_held[2]).with(2, __cs_held[0]));
+  };
+  const __cs_drop = () => {
+    __cs_setIds(__cs_ids().filter((__cs_id) => __cs_id !== 2));
+  };
+  return (
+    <div>
+      <span onclick={__cs_swap}>swap</span>
+      <span onclick={__cs_drop}>drop</span>
       <div>
-        <span onclick={__cs_swap}>swap</span>
-        <span onclick={__cs_drop}>drop</span>
-        <div>
-          {(void (For), (($For) => <$For each={__cs_ids()}>{(__cs_id: number) => <span>{"row " + __cs_id}</span>}</$For>)(cs.splice((For))))}
-        </div>
+        {(void (For), (($For) => <$For each={__cs_ids()}>{(__cs_id: number) => <span>{"row " + __cs_id}</span>}</$For>)(cs.splice((For))))}
       </div>
-    );
-  })())());
-}
+    </div>
+  );
+})());
 
 describe("local state", () => {
   // A list is declared, so the client walks the array itself and a member is
@@ -38,7 +36,7 @@ describe("local state", () => {
   // it — neither is anything a snapshot of the drawn markup can see, so both
   // are asserted on the nodes these hold across the write.
   it("a reordered list moves the rows it already built", async () => {
-    const view = await drawn(<SwappableRows />);
+    const view = await drawn(cs.lift((() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
     const [swap, , list] = children(view);
     assert.ok(swap !== undefined && list !== undefined);
     assert.deepEqual([...list.children].map(text), ["row 1", "row 2", "row 3"]);
@@ -51,7 +49,7 @@ describe("local state", () => {
   });
 
   it("a list a row was dropped from draws the rest", async () => {
-    const view = await drawn(<SwappableRows />);
+    const view = await drawn(cs.lift((() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
     const [, drop, list] = children(view);
     assert.ok(drop !== undefined && list !== undefined);
     const [first, , third] = [...list.children];
@@ -63,5 +61,5 @@ describe("local state", () => {
 });
 
 it("SwappableRows", async (t) => {
-  await snapshotCase(t, "SwappableRows", <SwappableRows />);
+  await snapshotCase(t, "SwappableRows", cs.lift((() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
 });

@@ -1,32 +1,36 @@
 "use strict";
 const $modules = {
-  "2k37i7hx4a4pe:12:4": (module, exports, require) => {
+  "29kztrjcp9vg8:30:41": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const numbers = JSON.stringify([1, 2, 3]);
-        const text = JSON.stringify("hi");
-        const flag = JSON.stringify(true);
-        const held = JSON.stringify({
-          a: 1,
-          b: "two",
-        });
-        const back = JSON.parse(numbers);
-        return (
-          numbers +
-          "|" +
-          text +
-          "|" +
-          flag +
-          "|" +
-          held +
-          "|" +
-          JSON.stringify(back) +
-          "|" +
-          JSON.stringify(JSON.parse(held))
-        );
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "29kztrjcp9vg8:8:22": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const numbers = JSON.stringify([1, 2, 3]);
+      const text = JSON.stringify("hi");
+      const flag = JSON.stringify(true);
+      const held = JSON.stringify({
+        a: 1,
+        b: "two",
+      });
+      const back = JSON.parse(numbers);
+      return (
+        numbers +
+        "|" +
+        text +
+        "|" +
+        flag +
+        "|" +
+        held +
+        "|" +
+        JSON.stringify(back) +
+        "|" +
+        JSON.stringify(JSON.parse(held))
+      );
+    };
   },
 };
 const $exports = {};
@@ -46,6 +50,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("2k37i7hx4a4pe:12:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("29kztrjcp9vg8:30:41").default;
+const $cs1 = $require("29kztrjcp9vg8:8:22").default;
+const $value0 = $cached("29kztrjcp9vg8:8:22", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

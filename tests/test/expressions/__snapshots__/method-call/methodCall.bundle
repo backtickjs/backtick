@@ -1,13 +1,17 @@
 "use strict";
 const $modules = {
-  "2go27q9nqcg7n:9:4": (module, exports, require) => {
+  "deg5wgtymxct:11:38": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const greeting = "Hello";
-        return greeting.concat(", ", "World").toUpperCase();
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "deg5wgtymxct:5:19": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const greeting = "Hello";
+      return greeting.concat(", ", "World").toUpperCase();
+    };
   },
 };
 const $exports = {};
@@ -27,6 +31,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("2go27q9nqcg7n:9:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("deg5wgtymxct:11:38").default;
+const $cs1 = $require("deg5wgtymxct:5:19").default;
+const $value0 = $cached("deg5wgtymxct:5:19", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

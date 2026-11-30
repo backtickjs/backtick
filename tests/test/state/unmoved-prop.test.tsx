@@ -12,24 +12,22 @@ import { children, drawn } from "./dom.ts";
 // re-runs the `href` of only the two rows whose answer changed — the row
 // selected, and the row that no longer is. The third is not asked again, and
 // the host hears nothing about it.
-async function SelectableRows() {
-  return cs`(() => {
-    const [selected, setSelected] = $createSignal(0);
-    const isSelected = $createSelector(selected);
-    return (
+const SelectableRows = cs`() => {
+  const [selected, setSelected] = $createSignal(0);
+  const isSelected = $createSelector(selected);
+  return (
+    <div>
+      <span onclick={() => setSelected(1)}>select</span>
       <div>
-        <span onclick={() => setSelected(1)}>select</span>
-        <div>
-          <$For each={[0, 1, 2]}>
-            {(id: number) => (
-              <a href={isSelected(id) ? "#open" : "#closed"}>{"row " + id}</a>
-            )}
-          </$For>
-        </div>
+        <$For each={[0, 1, 2]}>
+          {(id: number) => (
+            <a href={isSelected(id) ? "#open" : "#closed"}>{"row " + id}</a>
+          )}
+        </$For>
       </div>
-    );
-  })()`;
-}
+    </div>
+  );
+}`;
 
 describe("local state", () => {
   // A signal a whole list reads would re-run every row's prop, and Solid writes
@@ -38,7 +36,7 @@ describe("local state", () => {
   // about the two that moved and nothing else — a write per row per selection
   // is what a list of any size would otherwise cost.
   it("a prop that recomputed to what it held is not set again", async () => {
-    const view = await drawn(<SelectableRows />);
+    const view = await drawn(cs`<$SelectableRows />`);
     const [select, list] = children(view);
     assert.ok(select !== undefined && list !== undefined);
 
@@ -74,5 +72,5 @@ describe("local state", () => {
 });
 
 it("SelectableRows", async (t) => {
-  await snapshotCase(t, "SelectableRows", <SelectableRows />);
+  await snapshotCase(t, "SelectableRows", cs`<$SelectableRows />`);
 });

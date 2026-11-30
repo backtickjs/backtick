@@ -1,38 +1,42 @@
 // (carries sourcesContent)
-() => (  → control-flow/for-loop.test.tsx 11:8 (()…
-() => {  → control-flow/for-loop.test.tsx 11:9 () => {
-let      → control-flow/for-loop.test.tsx 12:7 let 
-total    → control-flow/for-loop.test.tsx 12:11 total
- =       → control-flow/for-loop.test.tsx 12:16  = 
-0        → control-flow/for-loop.test.tsx 12:19 0
-;        → control-flow/for-loop.test.tsx 12:20 ;
-for (    → control-flow/for-loop.test.tsx 13:7 for (
-let      → control-flow/for-loop.test.tsx 13:12 let 
-i        → control-flow/for-loop.test.tsx 13:16 i
- =       → control-flow/for-loop.test.tsx 13:17  = 
-0        → control-flow/for-loop.test.tsx 13:20 0
-;        → control-flow/for-loop.test.tsx 13:21 ; 
-i        → control-flow/for-loop.test.tsx 13:23 i
- <       → control-flow/for-loop.test.tsx 13:24  < 
-5        → control-flow/for-loop.test.tsx 13:27 5
-;        → control-flow/for-loop.test.tsx 13:28 ; 
-i        → control-flow/for-loop.test.tsx 13:30 i
- =       → control-flow/for-loop.test.tsx 13:31  = 
-i        → control-flow/for-loop.test.tsx 13:34 i
- +       → control-flow/for-loop.test.tsx 13:35  + 
-1        → control-flow/for-loop.test.tsx 13:38 1
-)        → control-flow/for-loop.test.tsx 13:39 ) 
-{        → control-flow/for-loop.test.tsx 13:41 {
-total    → control-flow/for-loop.test.tsx 14:9 total
- =       → control-flow/for-loop.test.tsx 14:14  = 
-total    → control-flow/for-loop.test.tsx 14:17 total
- +       → control-flow/for-loop.test.tsx 14:22  + 
-i        → control-flow/for-loop.test.tsx 14:25 i
-;        → control-flow/for-loop.test.tsx 14:26 ;
-}        → control-flow/for-loop.test.tsx 15:7 }
-return   → control-flow/for-loop.test.tsx 16:7 return 
-total    → control-flow/for-loop.test.tsx 16:14 total
-;        → control-flow/for-loop.test.tsx 16:19 ;
-}        → control-flow/for-loop.test.tsx 17:5 }
-)()      → control-flow/for-loop.test.tsx 17:6 )()
-;        → control-flow/for-loop.test.tsx 17:9 `,…
+$splice0       → control-flow/for-loop.test.tsx 16:39 $forLoop()`);…
+ =>            → control-flow/for-loop.test.tsx 16:39 $forLoop()`);…
+$splice0       → control-flow/for-loop.test.tsx 16:39 $forLoop()`);…
+()             → control-flow/for-loop.test.tsx 16:39 $forLoop()`);…
+()             → control-flow/for-loop.test.tsx 16:47 ()
+;              → control-flow/for-loop.test.tsx 16:49 `);…
+() => () => {  → control-flow/for-loop.test.tsx 7:20 ()…
+let            → control-flow/for-loop.test.tsx 8:3 let 
+total          → control-flow/for-loop.test.tsx 8:7 total
+ =             → control-flow/for-loop.test.tsx 8:12  = 
+0              → control-flow/for-loop.test.tsx 8:15 0
+;              → control-flow/for-loop.test.tsx 8:16 ;
+for (          → control-flow/for-loop.test.tsx 9:3 for (
+let            → control-flow/for-loop.test.tsx 9:8 let 
+i              → control-flow/for-loop.test.tsx 9:12 i
+ =             → control-flow/for-loop.test.tsx 9:13  = 
+0              → control-flow/for-loop.test.tsx 9:16 0
+;              → control-flow/for-loop.test.tsx 9:17 ; 
+i              → control-flow/for-loop.test.tsx 9:19 i
+ <             → control-flow/for-loop.test.tsx 9:20  < 
+5              → control-flow/for-loop.test.tsx 9:23 5
+;              → control-flow/for-loop.test.tsx 9:24 ; 
+i              → control-flow/for-loop.test.tsx 9:26 i
+ =             → control-flow/for-loop.test.tsx 9:27  = 
+i              → control-flow/for-loop.test.tsx 9:30 i
+ +             → control-flow/for-loop.test.tsx 9:31  + 
+1              → control-flow/for-loop.test.tsx 9:34 1
+)              → control-flow/for-loop.test.tsx 9:35 ) 
+{              → control-flow/for-loop.test.tsx 9:37 {
+total          → control-flow/for-loop.test.tsx 10:5 total
+ =             → control-flow/for-loop.test.tsx 10:10  = 
+total          → control-flow/for-loop.test.tsx 10:13 total
+ +             → control-flow/for-loop.test.tsx 10:18  + 
+i              → control-flow/for-loop.test.tsx 10:21 i
+;              → control-flow/for-loop.test.tsx 10:22 ;
+}              → control-flow/for-loop.test.tsx 11:3 }
+return         → control-flow/for-loop.test.tsx 12:3 return 
+total          → control-flow/for-loop.test.tsx 12:10 total
+;              → control-flow/for-loop.test.tsx 12:15 ;
+}              → control-flow/for-loop.test.tsx 13:1 }
+;              → control-flow/for-loop.test.tsx 13:2 `;…

@@ -24,21 +24,19 @@ const SharedCounter = async ({ size }: { size: Client<Signal<number>> }) =>
     </span>
   ))());
 
-async function SharingPanel() {
-  return cs.lift((() => (() => {
-    const __cs_size = (cs.splice((createSignal)))(16);
-    return (
-      <div>
-        {(cs.splice((<SharedCounter size={cs.lift((() => __cs_size)())} />)))}
-        {(cs.splice((<SharedCounter size={cs.lift((() => __cs_size)())} />)))}
-      </div>
-    );
-  })())());
-}
+const SharingPanel = cs.lift((() => () => {
+  const __cs_size = (cs.splice((createSignal)))(16);
+  return (
+    <div>
+      {(cs.splice((<SharedCounter size={cs.lift((() => __cs_size)())} />)))}
+      {(cs.splice((<SharedCounter size={cs.lift((() => __cs_size)())} />)))}
+    </div>
+  );
+})());
 
 describe("local state", () => {
   it("a signal passed as a prop is one storage, shared by both children", async () => {
-    const view = await drawn(<SharingPanel />);
+    const view = await drawn(cs.lift((() => (($SharingPanel) => <$SharingPanel />)(cs.splice((SharingPanel))))()));
     const [first, second] = children(view);
     assert.ok(first !== undefined && second !== undefined);
     assert.equal(fontSize(first), 16);
@@ -52,5 +50,5 @@ describe("local state", () => {
 });
 
 it("SharingPanel", async (t) => {
-  await snapshotCase(t, "SharingPanel", <SharingPanel />);
+  await snapshotCase(t, "SharingPanel", cs.lift((() => (($SharingPanel) => <$SharingPanel />)(cs.splice((SharingPanel))))()));
 });

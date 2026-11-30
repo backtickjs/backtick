@@ -1,107 +1,113 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n      
-let              → let
-                 →  
-__cs_n           → n
-                 →  
-=                → =
-                 →  
-1                → 1
-;                → ;
-\n               → \n      
-if               → if
-                 →  
-(                → (
-__cs_n           → n
-                 →  
-===              → ===
-                 →  
-2                → 2
-)                → )
-                 →  
-{                → {
-\n               → \n        
-return           → return
-                 →  
-"some"           → "some"
-;                → ;
-\n               → \n      
-}                → }
-\n               → \n    
-}                → }
-)                → )
-(                → (
-)                → )
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n      
-const            → const
-                 →  
-__cs_pick        → pick
-                 →  
-=                → =
-                 →  
-(                → (
-__cs_b           → b
-:                → :
-                 →  
-boolean          → boolean
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n        
-if               → if
-                 →  
-(                → (
-__cs_b           → b
-)                → )
-                 →  
-{                → {
-\n               → \n          
-return           → return
-                 →  
-"taken"          → "taken"
-;                → ;
-\n               → \n        
-}                → }
-\n               → \n      
-}                → }
-;                → ;
-\n               → \n      
-return           → return
-                 →  
-[                → [
-__cs_pick        → pick
-(                → (
-true             → true
-)                → )
-,                → ,
-                 →  
-__cs_pick        → pick
-(                → (
-false            → false
-)                → )
-]                → ]
-;                → ;
-\n               → \n    
-}                → }
-)                → )
-(                → (
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift((() =>         → cs` [-semantic -navigation]
+(                      → (
+)                      → )
+                       →  
+=>                     → =>
+                       →  
+{                      → {
+\n                     → \n  
+let                    → let
+                       →  
+__cs_n                 → n
+                       →  
+=                      → =
+                       →  
+1                      → 1
+;                      → ;
+\n                     → \n  
+if                     → if
+                       →  
+(                      → (
+__cs_n                 → n
+                       →  
+===                    → ===
+                       →  
+2                      → 2
+)                      → )
+                       →  
+{                      → {
+\n                     → \n    
+return                 → return
+                       →  
+"some"                 → "some"
+;                      → ;
+\n                     → \n  
+}                      → }
+\n                     → \n
+}                      → }
+)())                   → ` [-semantic -navigation]
+cs.lift((() =>         → cs` [-semantic -navigation]
+(cs.splice(            →  [-semantic -navigation]
+(partialReturnScript)  → $partialReturnScript
+))                     →  [-semantic -navigation]
+(                      → (
+)                      → )
+)())                   → ` [-semantic -navigation]
+cs.lift((() =>         → cs` [-semantic -navigation]
+(                      → (
+)                      → )
+                       →  
+=>                     → =>
+                       →  
+{                      → {
+\n                     → \n  
+const                  → const
+                       →  
+__cs_pick              → pick
+                       →  
+=                      → =
+                       →  
+(                      → (
+__cs_b                 → b
+:                      → :
+                       →  
+boolean                → boolean
+)                      → )
+                       →  
+=>                     → =>
+                       →  
+{                      → {
+\n                     → \n    
+if                     → if
+                       →  
+(                      → (
+__cs_b                 → b
+)                      → )
+                       →  
+{                      → {
+\n                     → \n      
+return                 → return
+                       →  
+"taken"                → "taken"
+;                      → ;
+\n                     → \n    
+}                      → }
+\n                     → \n  
+}                      → }
+;                      → ;
+\n                     → \n  
+return                 → return
+                       →  
+[                      → [
+__cs_pick              → pick
+(                      → (
+true                   → true
+)                      → )
+,                      → ,
+                       →  
+__cs_pick              → pick
+(                      → (
+false                  → false
+)                      → )
+]                      → ]
+;                      → ;
+\n                     → \n
+}                      → }
+)())                   → ` [-semantic -navigation]
+cs.lift((() =>         → cs` [-semantic -navigation]
+(cs.splice(            →  [-semantic -navigation]
+(partialReturnArrow)   → $partialReturnArrow
+))                     →  [-semantic -navigation]
+(                      → (
+)                      → )
+)())                   → ` [-semantic -navigation]

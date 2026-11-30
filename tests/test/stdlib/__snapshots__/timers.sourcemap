@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_stop        → stop
@@ -17,7 +16,7 @@ window           → window
 .                → .
 clearInterval    → clearInterval
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_repeating   → repeating
@@ -39,13 +38,13 @@ setInterval      → setInterval
 1000             → 1000
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 __cs_stop        → stop
 (                → (
 __cs_repeating   → repeating
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 window           → window
 .                → .
 clearTimeout     → clearTimeout
@@ -66,14 +65,18 @@ setTimeout       → setTimeout
 )                → )
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 "cleared"        → "cleared"
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(timers)         → $timers
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

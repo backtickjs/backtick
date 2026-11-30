@@ -14,16 +14,14 @@ const onTap: Client<(id: number) => void> = cs`(id: number) => {
   $beep();
 }`;
 
+const handlerObject = cs`() => {
+  const handlers = {
+    tap: $onTap,
+    hold: $onTap,
+  };
+  return handlers;
+}`;
+
 it("handlerObject", async (t) => {
-  await snapshotCase(
-    t,
-    "handlerObject",
-    cs`(() => {
-      const handlers = {
-        tap: $onTap,
-        hold: $onTap,
-      };
-      return handlers;
-    })()`,
-  );
+  await snapshotCase(t, "handlerObject", cs`$handlerObject()`);
 });

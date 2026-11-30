@@ -1,131 +1,137 @@
-// 9:10
-() => (           → 9:13 (()…
-()                → 9:14 () 
-=>                → 9:17 =>
- {                → 9:19  {
-const             → 10:5 const 
-positive          → 10:11 positive
- =                → 10:19  = 
-Number            → 10:22 Number
-.                 → 10:28 .
-EPSILON           → 10:29 EPSILON
- >                → 10:36  > 
-0                 → 10:39 0
-;                 → 10:40 ;
-const             → 11:5 const 
-largest           → 11:11 largest
- =                → 11:18  = 
-Number            → 11:21 Number
-.                 → 11:27 .
-MAX_VALUE         → 11:28 MAX_VALUE
- >                → 11:37  > 
-1e308             → 11:40 1e308
-;                 → 11:45 ;
-const             → 12:5 const 
-safe              → 12:11 safe
- =                → 12:15  =…
-Number            → 13:7 Number
-.                 → 13:13 .
-MAX_SAFE_INTEGER  → 13:14 MAX_SAFE_INTEGER
- ===              → 13:30  === 
-9007199254740991  → 13:35 9007199254740991
- &&               → 13:51  &&
-Number            → 14:7 Number
-.                 → 14:13 .
-MIN_SAFE_INTEGER  → 14:14 MIN_SAFE_INTEGER
- ===              → 14:30  === 
--                 → 14:35 -
-9007199254740991  → 14:36 9007199254740991
- &&               → 14:52  &&
-Number            → 15:7 Number
-.                 → 15:13 .
-MIN_VALUE         → 15:14 MIN_VALUE
- >                → 15:23  > 
-0                 → 15:26 0
- &&               → 15:27  &&
-Number            → 16:7 Number
-.                 → 16:13 .
-isSafeInteger     → 16:14 isSafeInteger
-(                 → 16:27 (
-3                 → 16:28 3
-)                 → 16:29 )
- &&               → 16:30  &&
-!                 → 17:7 !
-Number            → 17:8 Number
-.                 → 17:14 .
-isSafeInteger     → 17:15 isSafeInteger
-(                 → 17:28 (
-Number            → 17:29 Number
-.                 → 17:35 .
-MAX_SAFE_INTEGER  → 17:36 MAX_SAFE_INTEGER
- +                → 17:52  + 
-1                 → 17:55 1
-)                 → 17:56 )
-;                 → 17:57 ;
-const             → 18:5 const 
-whole             → 18:11 whole
- =                → 18:16  = 
-Number            → 18:19 Number
-.                 → 18:25 .
-isInteger         → 18:26 isInteger
-(                 → 18:35 (
-2                 → 18:36 2
-)                 → 18:37 )
-;                 → 18:38 ;
-const             → 19:5 const 
-fractional        → 19:11 fractional
- =                → 19:21  = 
-Number            → 19:24 Number
-.                 → 19:30 .
-isInteger         → 19:31 isInteger
-(                 → 19:40 (
-2.5               → 19:41 2.5
-)                 → 19:44 )
-;                 → 19:45 ;
-const             → 21:5 const 
-written           → 21:11 written
- =                → 21:18  = 
-Number            → 21:21 Number
-.                 → 21:27 .
-isFinite          → 21:28 isFinite
-(                 → 21:36 (
-"2"               → 21:37 "2"
-)                 → 21:40 )
-;                 → 21:41 ;
-return            → 22:5 return 
-(                 → 22:12 (
-<                 → 23:7 <
-span              → 23:8 span
->                 → 23:12 >
-{                 → 24:9 {
-whole             → 24:10 whole
- +                → 24:15  +
-" "               → 25:11 " "
- +                → 25:14  +
-fractional        → 26:11 fractional
- +                → 26:21  +
-" "               → 27:11 " "
- +                → 27:14  +
-written           → 28:11 written
- +                → 28:18  +
-" "               → 29:11 " "
- +                → 29:14  +
-positive          → 30:11 positive
- +                → 30:19  +
-" "               → 31:11 " "
- +                → 31:14  +
-largest           → 32:11 largest
- +                → 32:18  +
-" "               → 33:11 " "
- +                → 33:14  +
-safe              → 34:11 safe
-}                 → 34:15 }
-</                → 35:7 </
-span              → 35:9 span
->                 → 35:13 >
-)                 → 35:14 …
-;                 → 36:6 ;
-}                 → 37:3 }
-)                 → 37:4 )
-()                → 37:5 ()
-);                → 37:7 `;…
+// 8:17
+() => ()          → 8:20 ()…
+=>                → 8:23 =>
+ {                → 8:25  {
+const             → 9:3 const 
+positive          → 9:9 positive
+ =                → 9:17  = 
+Number            → 9:20 Number
+.                 → 9:26 .
+EPSILON           → 9:27 EPSILON
+ >                → 9:34  > 
+0                 → 9:37 0
+;                 → 9:38 ;
+const             → 10:3 const 
+largest           → 10:9 largest
+ =                → 10:16  = 
+Number            → 10:19 Number
+.                 → 10:25 .
+MAX_VALUE         → 10:26 MAX_VALUE
+ >                → 10:35  > 
+1e308             → 10:38 1e308
+;                 → 10:43 ;
+const             → 11:3 const 
+safe              → 11:9 safe
+ =                → 11:13  =…
+Number            → 12:5 Number
+.                 → 12:11 .
+MAX_SAFE_INTEGER  → 12:12 MAX_SAFE_INTEGER
+ ===              → 12:28  === 
+9007199254740991  → 12:33 9007199254740991
+ &&               → 12:49  &&
+Number            → 13:5 Number
+.                 → 13:11 .
+MIN_SAFE_INTEGER  → 13:12 MIN_SAFE_INTEGER
+ ===              → 13:28  === 
+-                 → 13:33 -
+9007199254740991  → 13:34 9007199254740991
+ &&               → 13:50  &&
+Number            → 14:5 Number
+.                 → 14:11 .
+MIN_VALUE         → 14:12 MIN_VALUE
+ >                → 14:21  > 
+0                 → 14:24 0
+ &&               → 14:25  &&
+Number            → 15:5 Number
+.                 → 15:11 .
+isSafeInteger     → 15:12 isSafeInteger
+(                 → 15:25 (
+3                 → 15:26 3
+)                 → 15:27 )
+ &&               → 15:28  &&
+!                 → 16:5 !
+Number            → 16:6 Number
+.                 → 16:12 .
+isSafeInteger     → 16:13 isSafeInteger
+(                 → 16:26 (
+Number            → 16:27 Number
+.                 → 16:33 .
+MAX_SAFE_INTEGER  → 16:34 MAX_SAFE_INTEGER
+ +                → 16:50  + 
+1                 → 16:53 1
+)                 → 16:54 )
+;                 → 16:55 ;
+const             → 17:3 const 
+whole             → 17:9 whole
+ =                → 17:14  = 
+Number            → 17:17 Number
+.                 → 17:23 .
+isInteger         → 17:24 isInteger
+(                 → 17:33 (
+2                 → 17:34 2
+)                 → 17:35 )
+;                 → 17:36 ;
+const             → 18:3 const 
+fractional        → 18:9 fractional
+ =                → 18:19  = 
+Number            → 18:22 Number
+.                 → 18:28 .
+isInteger         → 18:29 isInteger
+(                 → 18:38 (
+2.5               → 18:39 2.5
+)                 → 18:42 )
+;                 → 18:43 ;
+const             → 20:3 const 
+written           → 20:9 written
+ =                → 20:16  = 
+Number            → 20:19 Number
+.                 → 20:25 .
+isFinite          → 20:26 isFinite
+(                 → 20:34 (
+"2"               → 20:35 "2"
+)                 → 20:38 )
+;                 → 20:39 ;
+return            → 21:3 return 
+(                 → 21:10 (
+<                 → 22:5 <
+span              → 22:6 span
+>                 → 22:10 >
+{                 → 23:7 {
+whole             → 23:8 whole
+ +                → 23:13  +
+" "               → 24:9 " "
+ +                → 24:12  +
+fractional        → 25:9 fractional
+ +                → 25:19  +
+" "               → 26:9 " "
+ +                → 26:12  +
+written           → 27:9 written
+ +                → 27:16  +
+" "               → 28:9 " "
+ +                → 28:12  +
+positive          → 29:9 positive
+ +                → 29:17  +
+" "               → 30:9 " "
+ +                → 30:12  +
+largest           → 31:9 largest
+ +                → 31:16  +
+" "               → 32:9 " "
+ +                → 32:12  +
+safe              → 33:9 safe
+}                 → 33:13 }
+</                → 34:5 </
+span              → 34:7 span
+>                 → 34:11 >
+)                 → 34:12 …
+;                 → 35:4 ;
+}                 → 36:1 }
+);                → 36:2 `;…
+
+// 39:36
+($splice0) => ($Checked => <  → 39:39 <$Checked…
+$Checked                      → 39:40 $Checked
+/>                            → 39:48  />`);…
+)(                            → 39:51 `);…
+$splice0()                    → 39:40 $Checked…
+)                             → 39:48  />`);…
+);                            → 39:51 `);…

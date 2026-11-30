@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_names       → names
@@ -20,7 +19,7 @@ __cs_names       → names
 "one"            → "one"
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_names       → names
@@ -28,9 +27,13 @@ __cs_names       → names
 9                → 9
 ]                → ]
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(indexPastEnd)   → $indexPastEnd
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

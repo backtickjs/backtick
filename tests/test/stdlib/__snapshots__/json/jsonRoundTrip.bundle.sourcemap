@@ -1,107 +1,111 @@
 // (carries sourcesContent)
-() => (    → stdlib/json.test.tsx 12:8 (()…
-() => {    → stdlib/json.test.tsx 12:9 () => {
-const      → stdlib/json.test.tsx 13:7 const 
-numbers    → stdlib/json.test.tsx 13:13 numbers
- =         → stdlib/json.test.tsx 13:20  = 
-JSON       → stdlib/json.test.tsx 13:23 JSON
-.          → stdlib/json.test.tsx 13:27 .
-stringify  → stdlib/json.test.tsx 13:28 stringify
-(          → stdlib/json.test.tsx 13:37 (
-[          → stdlib/json.test.tsx 13:38 [
-1          → stdlib/json.test.tsx 13:39 1
-,          → stdlib/json.test.tsx 13:40 , 
-2          → stdlib/json.test.tsx 13:42 2
-,          → stdlib/json.test.tsx 13:43 , 
-3          → stdlib/json.test.tsx 13:45 3
-]          → stdlib/json.test.tsx 13:46 ]
-)          → stdlib/json.test.tsx 13:47 )
-;          → stdlib/json.test.tsx 13:48 ;
-const      → stdlib/json.test.tsx 14:7 const 
-text       → stdlib/json.test.tsx 14:13 text
- =         → stdlib/json.test.tsx 14:17  = 
-JSON       → stdlib/json.test.tsx 14:20 JSON
-.          → stdlib/json.test.tsx 14:24 .
-stringify  → stdlib/json.test.tsx 14:25 stringify
-(          → stdlib/json.test.tsx 14:34 (
-"hi"       → stdlib/json.test.tsx 14:35 "hi"
-)          → stdlib/json.test.tsx 14:39 )
-;          → stdlib/json.test.tsx 14:40 ;
-const      → stdlib/json.test.tsx 15:7 const 
-flag       → stdlib/json.test.tsx 15:13 flag
- =         → stdlib/json.test.tsx 15:17  = 
-JSON       → stdlib/json.test.tsx 15:20 JSON
-.          → stdlib/json.test.tsx 15:24 .
-stringify  → stdlib/json.test.tsx 15:25 stringify
-(          → stdlib/json.test.tsx 15:34 (
-true       → stdlib/json.test.tsx 15:35 true
-)          → stdlib/json.test.tsx 15:39 )
-;          → stdlib/json.test.tsx 15:40 ;
-const      → stdlib/json.test.tsx 16:7 const 
-held       → stdlib/json.test.tsx 16:13 held
- =         → stdlib/json.test.tsx 16:17  = 
-JSON       → stdlib/json.test.tsx 16:20 JSON
-.          → stdlib/json.test.tsx 16:24 .
-stringify  → stdlib/json.test.tsx 16:25 stringify
-(          → stdlib/json.test.tsx 16:34 (
-{          → stdlib/json.test.tsx 16:35 {
-a          → stdlib/json.test.tsx 16:37 a
-:          → stdlib/json.test.tsx 16:38 : 
-1          → stdlib/json.test.tsx 16:40 1
-,          → stdlib/json.test.tsx 16:41 ,
-b          → stdlib/json.test.tsx 16:43 b
-:          → stdlib/json.test.tsx 16:44 : 
-"two"      → stdlib/json.test.tsx 16:46 "two"
-)          → stdlib/json.test.tsx 16:53 )
-;          → stdlib/json.test.tsx 16:54 ;
-const      → stdlib/json.test.tsx 17:7 const 
-back       → stdlib/json.test.tsx 17:13 back
- =         → stdlib/json.test.tsx 17:17  = 
-JSON       → stdlib/json.test.tsx 17:20 JSON
-.          → stdlib/json.test.tsx 17:24 .
-parse      → stdlib/json.test.tsx 17:25 parse
-(          → stdlib/json.test.tsx 17:30 (
-numbers    → stdlib/json.test.tsx 17:31 numbers
-)          → stdlib/json.test.tsx 17:38 )
-;          → stdlib/json.test.tsx 17:39 ;
-return     → stdlib/json.test.tsx 18:7 return 
-numbers    → stdlib/json.test.tsx 19:9 numbers
- +         → stdlib/json.test.tsx 19:16  +…
-"|"        → stdlib/json.test.tsx 20:9 "|"
- +         → stdlib/json.test.tsx 20:12  +…
-text       → stdlib/json.test.tsx 21:9 text
- +         → stdlib/json.test.tsx 21:13  +…
-"|"        → stdlib/json.test.tsx 22:9 "|"
- +         → stdlib/json.test.tsx 22:12  +…
-flag       → stdlib/json.test.tsx 23:9 flag
- +         → stdlib/json.test.tsx 23:13  +…
-"|"        → stdlib/json.test.tsx 24:9 "|"
- +         → stdlib/json.test.tsx 24:12  +…
-held       → stdlib/json.test.tsx 25:9 held
- +         → stdlib/json.test.tsx 25:13  +…
-"|"        → stdlib/json.test.tsx 26:9 "|"
- +         → stdlib/json.test.tsx 26:12  +…
-JSON       → stdlib/json.test.tsx 27:9 JSON
-.          → stdlib/json.test.tsx 27:13 .
-stringify  → stdlib/json.test.tsx 27:14 stringify
-(          → stdlib/json.test.tsx 27:23 (
-back       → stdlib/json.test.tsx 27:24 back
-)          → stdlib/json.test.tsx 27:28 )
- +         → stdlib/json.test.tsx 27:29  +…
-"|"        → stdlib/json.test.tsx 28:9 "|"
- +         → stdlib/json.test.tsx 28:12  +…
-JSON       → stdlib/json.test.tsx 29:9 JSON
-.          → stdlib/json.test.tsx 29:13 .
-stringify  → stdlib/json.test.tsx 29:14 stringify
-(          → stdlib/json.test.tsx 29:23 (
-JSON       → stdlib/json.test.tsx 29:24 JSON
-.          → stdlib/json.test.tsx 29:28 .
-parse      → stdlib/json.test.tsx 29:29 parse
-(          → stdlib/json.test.tsx 29:34 (
-held       → stdlib/json.test.tsx 29:35 held
-)          → stdlib/json.test.tsx 29:39 )
-)          → stdlib/json.test.tsx 29:40 )
-;          → stdlib/json.test.tsx 29:41 …
-}          → stdlib/json.test.tsx 31:5 }
-)()        → stdlib/json.test.tsx 31:6 )()
-;          → stdlib/json.test.tsx 31:9 `,…
+$splice0       → stdlib/json.test.tsx 30:45 $jsonRoundTrip()`);…
+ =>            → stdlib/json.test.tsx 30:45 $jsonRoundTrip()`);…
+$splice0       → stdlib/json.test.tsx 30:45 $jsonRoundTrip()`);…
+()             → stdlib/json.test.tsx 30:45 $jsonRoundTrip()`);…
+()             → stdlib/json.test.tsx 30:59 ()
+;              → stdlib/json.test.tsx 30:61 `);…
+() => () => {  → stdlib/json.test.tsx 8:26 ()…
+const          → stdlib/json.test.tsx 9:3 const 
+numbers        → stdlib/json.test.tsx 9:9 numbers
+ =             → stdlib/json.test.tsx 9:16  = 
+JSON           → stdlib/json.test.tsx 9:19 JSON
+.              → stdlib/json.test.tsx 9:23 .
+stringify      → stdlib/json.test.tsx 9:24 stringify
+(              → stdlib/json.test.tsx 9:33 (
+[              → stdlib/json.test.tsx 9:34 [
+1              → stdlib/json.test.tsx 9:35 1
+,              → stdlib/json.test.tsx 9:36 , 
+2              → stdlib/json.test.tsx 9:38 2
+,              → stdlib/json.test.tsx 9:39 , 
+3              → stdlib/json.test.tsx 9:41 3
+]              → stdlib/json.test.tsx 9:42 ]
+)              → stdlib/json.test.tsx 9:43 )
+;              → stdlib/json.test.tsx 9:44 ;
+const          → stdlib/json.test.tsx 10:3 const 
+text           → stdlib/json.test.tsx 10:9 text
+ =             → stdlib/json.test.tsx 10:13  = 
+JSON           → stdlib/json.test.tsx 10:16 JSON
+.              → stdlib/json.test.tsx 10:20 .
+stringify      → stdlib/json.test.tsx 10:21 stringify
+(              → stdlib/json.test.tsx 10:30 (
+"hi"           → stdlib/json.test.tsx 10:31 "hi"
+)              → stdlib/json.test.tsx 10:35 )
+;              → stdlib/json.test.tsx 10:36 ;
+const          → stdlib/json.test.tsx 11:3 const 
+flag           → stdlib/json.test.tsx 11:9 flag
+ =             → stdlib/json.test.tsx 11:13  = 
+JSON           → stdlib/json.test.tsx 11:16 JSON
+.              → stdlib/json.test.tsx 11:20 .
+stringify      → stdlib/json.test.tsx 11:21 stringify
+(              → stdlib/json.test.tsx 11:30 (
+true           → stdlib/json.test.tsx 11:31 true
+)              → stdlib/json.test.tsx 11:35 )
+;              → stdlib/json.test.tsx 11:36 ;
+const          → stdlib/json.test.tsx 12:3 const 
+held           → stdlib/json.test.tsx 12:9 held
+ =             → stdlib/json.test.tsx 12:13  = 
+JSON           → stdlib/json.test.tsx 12:16 JSON
+.              → stdlib/json.test.tsx 12:20 .
+stringify      → stdlib/json.test.tsx 12:21 stringify
+(              → stdlib/json.test.tsx 12:30 (
+{              → stdlib/json.test.tsx 12:31 {
+a              → stdlib/json.test.tsx 12:33 a
+:              → stdlib/json.test.tsx 12:34 : 
+1              → stdlib/json.test.tsx 12:36 1
+,              → stdlib/json.test.tsx 12:37 ,
+b              → stdlib/json.test.tsx 12:39 b
+:              → stdlib/json.test.tsx 12:40 : 
+"two"          → stdlib/json.test.tsx 12:42 "two"
+)              → stdlib/json.test.tsx 12:49 )
+;              → stdlib/json.test.tsx 12:50 ;
+const          → stdlib/json.test.tsx 13:3 const 
+back           → stdlib/json.test.tsx 13:9 back
+ =             → stdlib/json.test.tsx 13:13  = 
+JSON           → stdlib/json.test.tsx 13:16 JSON
+.              → stdlib/json.test.tsx 13:20 .
+parse          → stdlib/json.test.tsx 13:21 parse
+(              → stdlib/json.test.tsx 13:26 (
+numbers        → stdlib/json.test.tsx 13:27 numbers
+)              → stdlib/json.test.tsx 13:34 )
+;              → stdlib/json.test.tsx 13:35 ;
+return         → stdlib/json.test.tsx 14:3 return 
+numbers        → stdlib/json.test.tsx 15:5 numbers
+ +             → stdlib/json.test.tsx 15:12  +…
+"|"            → stdlib/json.test.tsx 16:5 "|"
+ +             → stdlib/json.test.tsx 16:8  +…
+text           → stdlib/json.test.tsx 17:5 text
+ +             → stdlib/json.test.tsx 17:9  +…
+"|"            → stdlib/json.test.tsx 18:5 "|"
+ +             → stdlib/json.test.tsx 18:8  +…
+flag           → stdlib/json.test.tsx 19:5 flag
+ +             → stdlib/json.test.tsx 19:9  +…
+"|"            → stdlib/json.test.tsx 20:5 "|"
+ +             → stdlib/json.test.tsx 20:8  +…
+held           → stdlib/json.test.tsx 21:5 held
+ +             → stdlib/json.test.tsx 21:9  +…
+"|"            → stdlib/json.test.tsx 22:5 "|"
+ +             → stdlib/json.test.tsx 22:8  +…
+JSON           → stdlib/json.test.tsx 23:5 JSON
+.              → stdlib/json.test.tsx 23:9 .
+stringify      → stdlib/json.test.tsx 23:10 stringify
+(              → stdlib/json.test.tsx 23:19 (
+back           → stdlib/json.test.tsx 23:20 back
+)              → stdlib/json.test.tsx 23:24 )
+ +             → stdlib/json.test.tsx 23:25  +…
+"|"            → stdlib/json.test.tsx 24:5 "|"
+ +             → stdlib/json.test.tsx 24:8  +…
+JSON           → stdlib/json.test.tsx 25:5 JSON
+.              → stdlib/json.test.tsx 25:9 .
+stringify      → stdlib/json.test.tsx 25:10 stringify
+(              → stdlib/json.test.tsx 25:19 (
+JSON           → stdlib/json.test.tsx 25:20 JSON
+.              → stdlib/json.test.tsx 25:24 .
+parse          → stdlib/json.test.tsx 25:25 parse
+(              → stdlib/json.test.tsx 25:30 (
+held           → stdlib/json.test.tsx 25:31 held
+)              → stdlib/json.test.tsx 25:35 )
+)              → stdlib/json.test.tsx 25:36 )
+;              → stdlib/json.test.tsx 25:37 …
+}              → stdlib/json.test.tsx 27:1 }
+;              → stdlib/json.test.tsx 27:2 `;…

@@ -52,22 +52,29 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div tabIndex={2}/>);
 }
 
-// 114:12
+// 113:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => (() => {
+exports.default = (($splice0, $splice1) => () => {
     const [text, setText] = $splice0()("first");
     const [isOn, setIsOn] = $splice1()(false);
     return (<div>
-          <input aria-label="text" value={text()}/>
-          <input type="checkbox" aria-label="on" checked={isOn()}/>
-          <button onclick={() => {
+        <input aria-label="text" value={text()}/>
+        <input type="checkbox" aria-label="on" checked={isOn()}/>
+        <button onclick={() => {
             setText("second");
             setIsOn(true);
         }}>
-            write
-          </button>
-        </div>);
-})());
+          write
+        </button>
+      </div>);
+});
+}
+
+// 133:33
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($Field => <$Field />)($splice0()));
 }

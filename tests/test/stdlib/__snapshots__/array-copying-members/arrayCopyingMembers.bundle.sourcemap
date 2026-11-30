@@ -1,112 +1,116 @@
 // (carries sourcesContent)
-() => (     → stdlib/array-copying-members.test.tsx 13:8 (()…
-() => {     → stdlib/array-copying-members.test.tsx 13:9 () => {
-const       → stdlib/array-copying-members.test.tsx 14:7 const 
-rows        → stdlib/array-copying-members.test.tsx 14:13 rows
- =          → stdlib/array-copying-members.test.tsx 14:17  = 
-[           → stdlib/array-copying-members.test.tsx 14:20 [
-3           → stdlib/array-copying-members.test.tsx 14:21 3
-,           → stdlib/array-copying-members.test.tsx 14:22 , 
-1           → stdlib/array-copying-members.test.tsx 14:24 1
-,           → stdlib/array-copying-members.test.tsx 14:25 , 
-2           → stdlib/array-copying-members.test.tsx 14:27 2
-]           → stdlib/array-copying-members.test.tsx 14:28 ]
-;           → stdlib/array-copying-members.test.tsx 14:29 ;
-const       → stdlib/array-copying-members.test.tsx 15:7 const 
-sorted      → stdlib/array-copying-members.test.tsx 15:13 sorted
- =          → stdlib/array-copying-members.test.tsx 15:19  = 
-rows        → stdlib/array-copying-members.test.tsx 15:22 rows
-.           → stdlib/array-copying-members.test.tsx 15:26 .
-toSorted    → stdlib/array-copying-members.test.tsx 15:27 toSorted
-(           → stdlib/array-copying-members.test.tsx 15:35 (
-(           → stdlib/array-copying-members.test.tsx 15:36 (
-a           → stdlib/array-copying-members.test.tsx 15:37 a
-,           → stdlib/array-copying-members.test.tsx 15:38 , 
-b           → stdlib/array-copying-members.test.tsx 15:40 b
-) =>        → stdlib/array-copying-members.test.tsx 15:41 ) => 
-a           → stdlib/array-copying-members.test.tsx 15:46 a
- -          → stdlib/array-copying-members.test.tsx 15:47  - 
-b           → stdlib/array-copying-members.test.tsx 15:50 b
-)           → stdlib/array-copying-members.test.tsx 15:51 )
-;           → stdlib/array-copying-members.test.tsx 15:52 ;
-const       → stdlib/array-copying-members.test.tsx 16:7 const 
-reversed    → stdlib/array-copying-members.test.tsx 16:13 reversed
- =          → stdlib/array-copying-members.test.tsx 16:21  = 
-rows        → stdlib/array-copying-members.test.tsx 16:24 rows
-.           → stdlib/array-copying-members.test.tsx 16:28 .
-toReversed  → stdlib/array-copying-members.test.tsx 16:29 toReversed
-()          → stdlib/array-copying-members.test.tsx 16:39 ()
-;           → stdlib/array-copying-members.test.tsx 16:41 ;
-const       → stdlib/array-copying-members.test.tsx 17:7 const 
-spliced     → stdlib/array-copying-members.test.tsx 17:13 spliced
- =          → stdlib/array-copying-members.test.tsx 17:20  = 
-rows        → stdlib/array-copying-members.test.tsx 17:23 rows
-.           → stdlib/array-copying-members.test.tsx 17:27 .
-toSpliced   → stdlib/array-copying-members.test.tsx 17:28 toSpliced
-(           → stdlib/array-copying-members.test.tsx 17:37 (
-1           → stdlib/array-copying-members.test.tsx 17:38 1
-,           → stdlib/array-copying-members.test.tsx 17:39 , 
-1           → stdlib/array-copying-members.test.tsx 17:41 1
-)           → stdlib/array-copying-members.test.tsx 17:42 )
-;           → stdlib/array-copying-members.test.tsx 17:43 ;
-const       → stdlib/array-copying-members.test.tsx 18:7 const 
-inserted    → stdlib/array-copying-members.test.tsx 18:13 inserted
- =          → stdlib/array-copying-members.test.tsx 18:21  = 
-rows        → stdlib/array-copying-members.test.tsx 18:24 rows
-.           → stdlib/array-copying-members.test.tsx 18:28 .
-toSpliced   → stdlib/array-copying-members.test.tsx 18:29 toSpliced
-(           → stdlib/array-copying-members.test.tsx 18:38 (
-1           → stdlib/array-copying-members.test.tsx 18:39 1
-,           → stdlib/array-copying-members.test.tsx 18:40 , 
-0           → stdlib/array-copying-members.test.tsx 18:42 0
-,           → stdlib/array-copying-members.test.tsx 18:43 , 
-9           → stdlib/array-copying-members.test.tsx 18:45 9
-)           → stdlib/array-copying-members.test.tsx 18:46 )
-;           → stdlib/array-copying-members.test.tsx 18:47 ;
-return      → stdlib/array-copying-members.test.tsx 19:7 return 
-sorted      → stdlib/array-copying-members.test.tsx 20:9 sorted
-.           → stdlib/array-copying-members.test.tsx 20:15 .
-join        → stdlib/array-copying-members.test.tsx 20:16 join
-(           → stdlib/array-copying-members.test.tsx 20:20 (
-","         → stdlib/array-copying-members.test.tsx 20:21 ","
-)           → stdlib/array-copying-members.test.tsx 20:24 )
- +          → stdlib/array-copying-members.test.tsx 20:25  +…
-"|"         → stdlib/array-copying-members.test.tsx 21:9 "|"
- +          → stdlib/array-copying-members.test.tsx 21:12  +…
-reversed    → stdlib/array-copying-members.test.tsx 22:9 reversed
-.           → stdlib/array-copying-members.test.tsx 22:17 .
-join        → stdlib/array-copying-members.test.tsx 22:18 join
-(           → stdlib/array-copying-members.test.tsx 22:22 (
-","         → stdlib/array-copying-members.test.tsx 22:23 ","
-)           → stdlib/array-copying-members.test.tsx 22:26 )
- +          → stdlib/array-copying-members.test.tsx 22:27  +…
-"|"         → stdlib/array-copying-members.test.tsx 23:9 "|"
- +          → stdlib/array-copying-members.test.tsx 23:12  +…
-spliced     → stdlib/array-copying-members.test.tsx 24:9 spliced
-.           → stdlib/array-copying-members.test.tsx 24:16 .
-join        → stdlib/array-copying-members.test.tsx 24:17 join
-(           → stdlib/array-copying-members.test.tsx 24:21 (
-","         → stdlib/array-copying-members.test.tsx 24:22 ","
-)           → stdlib/array-copying-members.test.tsx 24:25 )
- +          → stdlib/array-copying-members.test.tsx 24:26  +…
-"|"         → stdlib/array-copying-members.test.tsx 25:9 "|"
- +          → stdlib/array-copying-members.test.tsx 25:12  +…
-inserted    → stdlib/array-copying-members.test.tsx 26:9 inserted
-.           → stdlib/array-copying-members.test.tsx 26:17 .
-join        → stdlib/array-copying-members.test.tsx 26:18 join
-(           → stdlib/array-copying-members.test.tsx 26:22 (
-","         → stdlib/array-copying-members.test.tsx 26:23 ","
-)           → stdlib/array-copying-members.test.tsx 26:26 )
- +          → stdlib/array-copying-members.test.tsx 26:27  +…
-"|"         → stdlib/array-copying-members.test.tsx 27:9 "|"
- +          → stdlib/array-copying-members.test.tsx 27:12  +…
-rows        → stdlib/array-copying-members.test.tsx 28:9 rows
-.           → stdlib/array-copying-members.test.tsx 28:13 .
-join        → stdlib/array-copying-members.test.tsx 28:14 join
-(           → stdlib/array-copying-members.test.tsx 28:18 (
-","         → stdlib/array-copying-members.test.tsx 28:19 ","
-)           → stdlib/array-copying-members.test.tsx 28:22 )
-;           → stdlib/array-copying-members.test.tsx 28:23 …
-}           → stdlib/array-copying-members.test.tsx 30:5 }
-)()         → stdlib/array-copying-members.test.tsx 30:6 )()
-;           → stdlib/array-copying-members.test.tsx 30:9 `,…
+$splice0       → stdlib/array-copying-members.test.tsx 29:51 $arrayCopyingMembers()`);…
+ =>            → stdlib/array-copying-members.test.tsx 29:51 $arrayCopyingMembers()`);…
+$splice0       → stdlib/array-copying-members.test.tsx 29:51 $arrayCopyingMembers()`);…
+()             → stdlib/array-copying-members.test.tsx 29:51 $arrayCopyingMembers()`);…
+()             → stdlib/array-copying-members.test.tsx 29:71 ()
+;              → stdlib/array-copying-members.test.tsx 29:73 `);…
+() => () => {  → stdlib/array-copying-members.test.tsx 9:32 ()…
+const          → stdlib/array-copying-members.test.tsx 10:3 const 
+rows           → stdlib/array-copying-members.test.tsx 10:9 rows
+ =             → stdlib/array-copying-members.test.tsx 10:13  = 
+[              → stdlib/array-copying-members.test.tsx 10:16 [
+3              → stdlib/array-copying-members.test.tsx 10:17 3
+,              → stdlib/array-copying-members.test.tsx 10:18 , 
+1              → stdlib/array-copying-members.test.tsx 10:20 1
+,              → stdlib/array-copying-members.test.tsx 10:21 , 
+2              → stdlib/array-copying-members.test.tsx 10:23 2
+]              → stdlib/array-copying-members.test.tsx 10:24 ]
+;              → stdlib/array-copying-members.test.tsx 10:25 ;
+const          → stdlib/array-copying-members.test.tsx 11:3 const 
+sorted         → stdlib/array-copying-members.test.tsx 11:9 sorted
+ =             → stdlib/array-copying-members.test.tsx 11:15  = 
+rows           → stdlib/array-copying-members.test.tsx 11:18 rows
+.              → stdlib/array-copying-members.test.tsx 11:22 .
+toSorted       → stdlib/array-copying-members.test.tsx 11:23 toSorted
+(              → stdlib/array-copying-members.test.tsx 11:31 (
+(              → stdlib/array-copying-members.test.tsx 11:32 (
+a              → stdlib/array-copying-members.test.tsx 11:33 a
+,              → stdlib/array-copying-members.test.tsx 11:34 , 
+b              → stdlib/array-copying-members.test.tsx 11:36 b
+) =>           → stdlib/array-copying-members.test.tsx 11:37 ) => 
+a              → stdlib/array-copying-members.test.tsx 11:42 a
+ -             → stdlib/array-copying-members.test.tsx 11:43  - 
+b              → stdlib/array-copying-members.test.tsx 11:46 b
+)              → stdlib/array-copying-members.test.tsx 11:47 )
+;              → stdlib/array-copying-members.test.tsx 11:48 ;
+const          → stdlib/array-copying-members.test.tsx 12:3 const 
+reversed       → stdlib/array-copying-members.test.tsx 12:9 reversed
+ =             → stdlib/array-copying-members.test.tsx 12:17  = 
+rows           → stdlib/array-copying-members.test.tsx 12:20 rows
+.              → stdlib/array-copying-members.test.tsx 12:24 .
+toReversed     → stdlib/array-copying-members.test.tsx 12:25 toReversed
+()             → stdlib/array-copying-members.test.tsx 12:35 ()
+;              → stdlib/array-copying-members.test.tsx 12:37 ;
+const          → stdlib/array-copying-members.test.tsx 13:3 const 
+spliced        → stdlib/array-copying-members.test.tsx 13:9 spliced
+ =             → stdlib/array-copying-members.test.tsx 13:16  = 
+rows           → stdlib/array-copying-members.test.tsx 13:19 rows
+.              → stdlib/array-copying-members.test.tsx 13:23 .
+toSpliced      → stdlib/array-copying-members.test.tsx 13:24 toSpliced
+(              → stdlib/array-copying-members.test.tsx 13:33 (
+1              → stdlib/array-copying-members.test.tsx 13:34 1
+,              → stdlib/array-copying-members.test.tsx 13:35 , 
+1              → stdlib/array-copying-members.test.tsx 13:37 1
+)              → stdlib/array-copying-members.test.tsx 13:38 )
+;              → stdlib/array-copying-members.test.tsx 13:39 ;
+const          → stdlib/array-copying-members.test.tsx 14:3 const 
+inserted       → stdlib/array-copying-members.test.tsx 14:9 inserted
+ =             → stdlib/array-copying-members.test.tsx 14:17  = 
+rows           → stdlib/array-copying-members.test.tsx 14:20 rows
+.              → stdlib/array-copying-members.test.tsx 14:24 .
+toSpliced      → stdlib/array-copying-members.test.tsx 14:25 toSpliced
+(              → stdlib/array-copying-members.test.tsx 14:34 (
+1              → stdlib/array-copying-members.test.tsx 14:35 1
+,              → stdlib/array-copying-members.test.tsx 14:36 , 
+0              → stdlib/array-copying-members.test.tsx 14:38 0
+,              → stdlib/array-copying-members.test.tsx 14:39 , 
+9              → stdlib/array-copying-members.test.tsx 14:41 9
+)              → stdlib/array-copying-members.test.tsx 14:42 )
+;              → stdlib/array-copying-members.test.tsx 14:43 ;
+return         → stdlib/array-copying-members.test.tsx 15:3 return 
+sorted         → stdlib/array-copying-members.test.tsx 16:5 sorted
+.              → stdlib/array-copying-members.test.tsx 16:11 .
+join           → stdlib/array-copying-members.test.tsx 16:12 join
+(              → stdlib/array-copying-members.test.tsx 16:16 (
+","            → stdlib/array-copying-members.test.tsx 16:17 ","
+)              → stdlib/array-copying-members.test.tsx 16:20 )
+ +             → stdlib/array-copying-members.test.tsx 16:21  +…
+"|"            → stdlib/array-copying-members.test.tsx 17:5 "|"
+ +             → stdlib/array-copying-members.test.tsx 17:8  +…
+reversed       → stdlib/array-copying-members.test.tsx 18:5 reversed
+.              → stdlib/array-copying-members.test.tsx 18:13 .
+join           → stdlib/array-copying-members.test.tsx 18:14 join
+(              → stdlib/array-copying-members.test.tsx 18:18 (
+","            → stdlib/array-copying-members.test.tsx 18:19 ","
+)              → stdlib/array-copying-members.test.tsx 18:22 )
+ +             → stdlib/array-copying-members.test.tsx 18:23  +…
+"|"            → stdlib/array-copying-members.test.tsx 19:5 "|"
+ +             → stdlib/array-copying-members.test.tsx 19:8  +…
+spliced        → stdlib/array-copying-members.test.tsx 20:5 spliced
+.              → stdlib/array-copying-members.test.tsx 20:12 .
+join           → stdlib/array-copying-members.test.tsx 20:13 join
+(              → stdlib/array-copying-members.test.tsx 20:17 (
+","            → stdlib/array-copying-members.test.tsx 20:18 ","
+)              → stdlib/array-copying-members.test.tsx 20:21 )
+ +             → stdlib/array-copying-members.test.tsx 20:22  +…
+"|"            → stdlib/array-copying-members.test.tsx 21:5 "|"
+ +             → stdlib/array-copying-members.test.tsx 21:8  +…
+inserted       → stdlib/array-copying-members.test.tsx 22:5 inserted
+.              → stdlib/array-copying-members.test.tsx 22:13 .
+join           → stdlib/array-copying-members.test.tsx 22:14 join
+(              → stdlib/array-copying-members.test.tsx 22:18 (
+","            → stdlib/array-copying-members.test.tsx 22:19 ","
+)              → stdlib/array-copying-members.test.tsx 22:22 )
+ +             → stdlib/array-copying-members.test.tsx 22:23  +…
+"|"            → stdlib/array-copying-members.test.tsx 23:5 "|"
+ +             → stdlib/array-copying-members.test.tsx 23:8  +…
+rows           → stdlib/array-copying-members.test.tsx 24:5 rows
+.              → stdlib/array-copying-members.test.tsx 24:9 .
+join           → stdlib/array-copying-members.test.tsx 24:10 join
+(              → stdlib/array-copying-members.test.tsx 24:14 (
+","            → stdlib/array-copying-members.test.tsx 24:15 ","
+)              → stdlib/array-copying-members.test.tsx 24:18 )
+;              → stdlib/array-copying-members.test.tsx 24:19 …
+}              → stdlib/array-copying-members.test.tsx 26:1 }
+;              → stdlib/array-copying-members.test.tsx 26:2 `;…

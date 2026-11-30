@@ -22,7 +22,7 @@ exports.default = (($splice0, $splice1) => (<section>
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => (() => {
+exports.default = (($splice0, $splice1) => () => {
     const [count, setCount] = $splice0()(0);
     return (<div>
       <button onclick={() => setCount(count() + 1)}>
@@ -30,7 +30,7 @@ exports.default = (($splice0, $splice1) => (() => {
       </button>
       {$splice1(count)}
     </div>);
-})());
+});
 }
 
 // 36:27
@@ -38,4 +38,11 @@ exports.default = (($splice0, $splice1) => (() => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($capture0) => "Section " + $capture0());
+}
+
+// 42:31
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($Parent => <$Parent />)($splice0()));
 }

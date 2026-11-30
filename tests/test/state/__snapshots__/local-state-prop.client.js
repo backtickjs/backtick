@@ -9,29 +9,43 @@ exports.default = (($splice0, $splice1, $splice2) => (<span style={"font-size: "
     </span>));
 }
 
-// 28:10
+// 27:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => (() => {
+exports.default = (($splice0, $splice1, $splice2) => () => {
     const size = $splice0()(16);
     return (<div>
-        {$splice1(size)}
-        {$splice2(size)}
-      </div>);
-})());
+      {$splice1(size)}
+      {$splice2(size)}
+    </div>);
+});
 }
 
-// 32:34
+// 31:32
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($capture0) => $capture0);
 }
 
-// 33:34
+// 32:32
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($capture0) => $capture0);
+}
+
+// 39:30
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($SharingPanel => <$SharingPanel />)($splice0()));
+}
+
+// 53:41
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($SharingPanel => <$SharingPanel />)($splice0()));
 }

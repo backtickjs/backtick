@@ -12,31 +12,29 @@ import { children, drawn, text } from "./dom.ts";
 // changing any of them, so a row keeps the node it had and only what read
 // `index` runs again. Reading it eagerly — the number at the moment the row was
 // drawn — leaves all three stale.
-async function RotatingRows() {
-  return cs.lift((() => (() => {
-    const [__cs_names, __cs_setNames] = (cs.splice((createSignal)))<string[]>(["a", "b", "c"]);
-    const __cs_rotate = () => {
-      const __cs_held = __cs_names();
-      __cs_setNames([__cs_held[2], __cs_held[0], __cs_held[1]]);
-    };
-    return (
+const RotatingRows = cs.lift((() => () => {
+  const [__cs_names, __cs_setNames] = (cs.splice((createSignal)))<string[]>(["a", "b", "c"]);
+  const __cs_rotate = () => {
+    const __cs_held = __cs_names();
+    __cs_setNames([__cs_held[2], __cs_held[0], __cs_held[1]]);
+  };
+  return (
+    <div>
+      <span onclick={__cs_rotate}>rotate</span>
       <div>
-        <span onclick={__cs_rotate}>rotate</span>
-        <div>
-          {(void (For), (($For) => <$For each={__cs_names()}>
-            {(__cs_name: string, __cs_index: () => number) => (
-              <span>{__cs_name + " at " + __cs_index()}</span>
-            )}
-          </$For>)(cs.splice((For))))}
-        </div>
+        {(void (For), (($For) => <$For each={__cs_names()}>
+          {(__cs_name: string, __cs_index: () => number) => (
+            <span>{__cs_name + " at " + __cs_index()}</span>
+          )}
+        </$For>)(cs.splice((For))))}
       </div>
-    );
-  })())());
-}
+    </div>
+  );
+})());
 
 describe("local state", () => {
   it("a moved row keeps its node and reads its new index", async () => {
-    const view = await drawn(<RotatingRows />);
+    const view = await drawn(cs.lift((() => (($RotatingRows) => <$RotatingRows />)(cs.splice((RotatingRows))))()));
     const [rotate, list] = children(view);
     assert.ok(rotate !== undefined && list !== undefined);
     assert.deepEqual([...list.children].map(text), [
@@ -58,5 +56,5 @@ describe("local state", () => {
 });
 
 it("RotatingRows", async (t) => {
-  await snapshotCase(t, "RotatingRows", <RotatingRows />);
+  await snapshotCase(t, "RotatingRows", cs.lift((() => (($RotatingRows) => <$RotatingRows />)(cs.splice((RotatingRows))))()));
 });

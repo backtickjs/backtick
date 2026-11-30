@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_coins       → coins
@@ -23,7 +22,7 @@ __cs_coins       → coins
 7                → 7
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 let              → let
                  →  
 __cs_total       → total
@@ -32,7 +31,7 @@ __cs_total       → total
                  →  
 0                → 0
 ;                → ;
-\n               → \n      
+\n               → \n  
 for              → for
                  →  
 (                → (
@@ -66,7 +65,7 @@ __cs_i           → i
 )                → )
                  →  
 {                → {
-\n               → \n        
+\n               → \n    
 __cs_total       → total
                  →  
 =                → =
@@ -80,16 +79,20 @@ __cs_coins       → coins
 __cs_i           → i
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 }                → }
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_total       → total
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(arrayIndex)     → $arrayIndex
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

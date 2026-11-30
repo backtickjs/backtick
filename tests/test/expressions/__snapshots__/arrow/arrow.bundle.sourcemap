@@ -1,23 +1,27 @@
 // (carries sourcesContent)
-() => (  → expressions/arrow.test.tsx 9:8 (()…
-() => {  → expressions/arrow.test.tsx 9:9 () => {
-const    → expressions/arrow.test.tsx 10:7 const 
-base     → expressions/arrow.test.tsx 10:13 base
- =       → expressions/arrow.test.tsx 10:17  = 
-10       → expressions/arrow.test.tsx 10:20 10
-;        → expressions/arrow.test.tsx 10:22 ;
-return   → expressions/arrow.test.tsx 11:7 return 
-(        → expressions/arrow.test.tsx 11:14 (
-one      → expressions/arrow.test.tsx 11:15 one
-,        → expressions/arrow.test.tsx 11:26 , 
-two      → expressions/arrow.test.tsx 11:28 two
-) =>     → expressions/arrow.test.tsx 11:39 ) => 
-one      → expressions/arrow.test.tsx 11:44 one
- +       → expressions/arrow.test.tsx 11:47  + 
-two      → expressions/arrow.test.tsx 11:50 two
- +       → expressions/arrow.test.tsx 11:53  + 
-base     → expressions/arrow.test.tsx 11:56 base
-;        → expressions/arrow.test.tsx 11:60 ;
-}        → expressions/arrow.test.tsx 12:5 }
-)()      → expressions/arrow.test.tsx 12:6 )()
-;        → expressions/arrow.test.tsx 12:9 `,…
+$splice0       → expressions/arrow.test.tsx 11:37 $arrow()`);…
+ =>            → expressions/arrow.test.tsx 11:37 $arrow()`);…
+$splice0       → expressions/arrow.test.tsx 11:37 $arrow()`);…
+()             → expressions/arrow.test.tsx 11:37 $arrow()`);…
+()             → expressions/arrow.test.tsx 11:43 ()
+;              → expressions/arrow.test.tsx 11:45 `);…
+() => () => {  → expressions/arrow.test.tsx 5:18 ()…
+const          → expressions/arrow.test.tsx 6:3 const 
+base           → expressions/arrow.test.tsx 6:9 base
+ =             → expressions/arrow.test.tsx 6:13  = 
+10             → expressions/arrow.test.tsx 6:16 10
+;              → expressions/arrow.test.tsx 6:18 ;
+return         → expressions/arrow.test.tsx 7:3 return 
+(              → expressions/arrow.test.tsx 7:10 (
+one            → expressions/arrow.test.tsx 7:11 one
+,              → expressions/arrow.test.tsx 7:22 , 
+two            → expressions/arrow.test.tsx 7:24 two
+) =>           → expressions/arrow.test.tsx 7:35 ) => 
+one            → expressions/arrow.test.tsx 7:40 one
+ +             → expressions/arrow.test.tsx 7:43  + 
+two            → expressions/arrow.test.tsx 7:46 two
+ +             → expressions/arrow.test.tsx 7:49  + 
+base           → expressions/arrow.test.tsx 7:52 base
+;              → expressions/arrow.test.tsx 7:56 ;
+}              → expressions/arrow.test.tsx 8:1 }
+;              → expressions/arrow.test.tsx 8:2 `;…

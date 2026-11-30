@@ -1,11 +1,11 @@
 import { cs } from "@backtickjs/core";
 
 // A script is one value, made at load, so one that makes no value is refused
-// where it's written, a block or an expression: code that only does something
-// is a function, called where it runs.
+// where it's written, a function called in place or an expression: code that
+// only does something is a function, called where it runs.
 
 // @ts-expect-error: a script that makes no value
-export const block = cs`(() => {
+export const calledInPlace = cs`(() => {
   window.console.log("logged");
 })()`;
 

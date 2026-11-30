@@ -1,36 +1,39 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n      
-try              → try
-                 →  
-{                → {
-\n               → \n        
-throw            → throw
-                 →  
-"boom"           → "boom"
-;                → ;
-\n               → \n      
-}                → }
-                 →  
-catch            → catch
-                 →  
-{                → {
-\n               → \n        
-return           → return
-                 →  
-"caught"         → "caught"
-;                → ;
-\n               → \n      
-}                → }
-\n               → \n    
-}                → }
-)                → )
-(                → (
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift((() =>      → cs` [-semantic -navigation]
+(                   → (
+)                   → )
+                    →  
+=>                  → =>
+                    →  
+{                   → {
+\n                  → \n  
+try                 → try
+                    →  
+{                   → {
+\n                  → \n    
+throw               → throw
+                    →  
+"boom"              → "boom"
+;                   → ;
+\n                  → \n  
+}                   → }
+                    →  
+catch               → catch
+                    →  
+{                   → {
+\n                  → \n    
+return              → return
+                    →  
+"caught"            → "caught"
+;                   → ;
+\n                  → \n  
+}                   → }
+\n                  → \n
+}                   → }
+)())                → ` [-semantic -navigation]
+cs.lift((() =>      → cs` [-semantic -navigation]
+(cs.splice(         →  [-semantic -navigation]
+(bindinglessCatch)  → $bindinglessCatch
+))                  →  [-semantic -navigation]
+(                   → (
+)                   → )
+)())                → ` [-semantic -navigation]

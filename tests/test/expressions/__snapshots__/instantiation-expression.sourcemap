@@ -29,13 +29,12 @@ __cs_value       → value
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 function         → function
                  →  
 __cs_wrap        → wrap
@@ -55,16 +54,16 @@ T                → T
 ]                → ]
                  →  
 {                → {
-\n               → \n        
+\n               → \n    
 return           → return
                  →  
 [                → [
 __cs_value       → value
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 }                → }
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_wrapNumber  → wrapNumber
@@ -76,7 +75,7 @@ __cs_wrap        → wrap
 number           → number
 >                → >
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_wrapNumber  → wrapNumber
@@ -84,21 +83,17 @@ __cs_wrapNumber  → wrapNumber
 1                → 1
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
 (                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_pairString  → pairString
@@ -112,7 +107,7 @@ __cs_pairString  → pairString
 string           → string
 >                → >
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_pairString  → pairString
@@ -120,9 +115,20 @@ __cs_pairString  → pairString
 "a"              → "a"
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(wrapOwn)        → $wrapOwn
+))               →  [-semantic -navigation]
+(                → (
 )                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(pairOfStrings)  → $pairOfStrings
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

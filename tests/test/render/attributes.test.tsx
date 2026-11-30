@@ -110,29 +110,27 @@ describe("an attribute's case", () => {
 describe("a field's value", () => {
   // Once a field is edited, its `value` and `checked` attributes are only its
   // defaults, so a write that reaches the attribute changes nothing shown.
-  async function Field() {
-    return cs`(() => {
-      const [text, setText] = $createSignal("first");
-      const [isOn, setIsOn] = $createSignal(false);
-      return (
-        <div>
-          <input aria-label="text" value={text()} />
-          <input type="checkbox" aria-label="on" checked={isOn()} />
-          <button
-            onclick={() => {
-              setText("second");
-              setIsOn(true);
-            }}
-          >
-            write
-          </button>
-        </div>
-      );
-    })()`;
-  }
+  const Field = cs`() => {
+    const [text, setText] = $createSignal("first");
+    const [isOn, setIsOn] = $createSignal(false);
+    return (
+      <div>
+        <input aria-label="text" value={text()} />
+        <input type="checkbox" aria-label="on" checked={isOn()} />
+        <button
+          onclick={() => {
+            setText("second");
+            setIsOn(true);
+          }}
+        >
+          write
+        </button>
+      </div>
+    );
+  }`;
 
   it("follows a write after the field was edited", async () => {
-    render(await evaluate(() => <Field />));
+    render(await evaluate(() => cs`<$Field />`));
     const text = screen.getByLabelText<HTMLInputElement>("text");
     const on = screen.getByLabelText<HTMLInputElement>("on");
     fireEvent.input(text, { target: { value: "typed" } });

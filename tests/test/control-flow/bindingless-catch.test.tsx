@@ -4,16 +4,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // A `catch` without a binding: the try node's `param` is null and the
 // handler runs with no new binding in scope.
+const bindinglessCatch = cs`() => {
+  try {
+    throw "boom";
+  } catch {
+    return "caught";
+  }
+}`;
+
 it("bindinglessCatch", async (t) => {
-  await snapshotCase(
-    t,
-    "bindinglessCatch",
-    cs`(() => {
-      try {
-        throw "boom";
-      } catch {
-        return "caught";
-      }
-    })()`,
-  );
+  await snapshotCase(t, "bindinglessCatch", cs`$bindinglessCatch()`);
 });

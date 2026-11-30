@@ -12,19 +12,19 @@ import { snapshotCase } from "../snapshotCase.ts";
 // what makes passing every declaration safe, rather than working out which are
 // in scope. A fragment cannot reference them anyway; it is written out here,
 // where they do not exist.
-function sandwich(fragment: Client<number>): Client<number> {
-  return cs.lift((() => (() => {
+function sandwich(fragment: Client<number>): Client<() => number> {
+  return cs.lift((() => () => {
     const __cs_before = 1;
     const __cs_spliced = (cs.splice((fragment)));
     const __cs_after = 2;
     return __cs_before + __cs_spliced + __cs_after;
-  })())());
+  })());
 }
 
 it("spliceBeforeDeclaration", async (t) => {
   await snapshotCase(
     t,
     "spliceBeforeDeclaration",
-    cs.lift((() => (cs.splice(sandwich(cs.lift((() => 10)())))) + (cs.splice(sandwich(cs.lift((() => 20)())))))()),
+    cs.lift((() => (cs.splice(sandwich(cs.lift((() => 10)()))))() + (cs.splice(sandwich(cs.lift((() => 20)()))))())()),
   );
 });

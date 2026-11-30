@@ -1,38 +1,40 @@
-// 9:5
-() => (                  → 9:8 (()…
-()                       → 9:9 () 
-=>                       → 9:12 =>
- {                       → 9:14  {
-const                    → 10:7 const 
-message                  → 10:13 message
- =                       → 10:20  = 
-"boom"                   → 10:23 "boom"
-;                        → 10:29 ;
-try                      → 11:7 try 
-{                        → 11:11 {
-throw                    → 12:9 throw 
-message                  → 12:15 message
-;                        → 12:22 ;
-}                        → 13:7 }
-catch (                  → 13:9 catch (
-error                    → 13:16 error
-)                        → 13:21 ) 
-{                        → 13:23 {
-if (                     → 14:9 if (
-error                    → 14:13 error
- ===                     → 14:18  === 
-message                  → 14:23 message
-)                        → 14:30 ) 
-{                        → 14:32 {
-return                   → 15:11 return 
-"caught boom"            → 15:18 "caught boom"
-;                        → 15:31 ;
-}                        → 16:9 }
-return                   → 17:9 return 
-"caught something else"  → 17:16 "caught something else"
-;                        → 17:39 ;
-}                        → 18:7 }
-}                        → 19:5 }
-)                        → 19:6 )
-()                       → 19:7 ()
-);                       → 19:9 `,…
+// 5:18
+() => ()                 → 5:21 ()…
+=>                       → 5:24 =>
+ {                       → 5:26  {
+const                    → 6:3 const 
+message                  → 6:9 message
+ =                       → 6:16  = 
+"boom"                   → 6:19 "boom"
+;                        → 6:25 ;
+try                      → 7:3 try 
+{                        → 7:7 {
+throw                    → 8:5 throw 
+message                  → 8:11 message
+;                        → 8:18 ;
+}                        → 9:3 }
+catch (                  → 9:5 catch (
+error                    → 9:12 error
+)                        → 9:17 ) 
+{                        → 9:19 {
+if (                     → 10:5 if (
+error                    → 10:9 error
+ ===                     → 10:14  === 
+message                  → 10:19 message
+)                        → 10:26 ) 
+{                        → 10:28 {
+return                   → 11:7 return 
+"caught boom"            → 11:14 "caught boom"
+;                        → 11:27 ;
+}                        → 12:5 }
+return                   → 13:5 return 
+"caught something else"  → 13:12 "caught something else"
+;                        → 13:35 ;
+}                        → 14:3 }
+}                        → 15:1 }
+);                       → 15:2 `;…
+
+// 18:37
+($splice0) => $splice0()  → 18:40 $tryCatch()`);…
+()                        → 18:49 ()
+);                        → 18:51 `);…

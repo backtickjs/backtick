@@ -1,36 +1,40 @@
 // (carries sourcesContent)
-() => (  → expressions/non-null-assertion.test.tsx 12:8 (()…
-() => {  → expressions/non-null-assertion.test.tsx 12:9 () => {
-const    → expressions/non-null-assertion.test.tsx 13:7 const 
-rows     → expressions/non-null-assertion.test.tsx 13:13 rows
- =       → expressions/non-null-assertion.test.tsx 13:17  = 
-[        → expressions/non-null-assertion.test.tsx 13:20 [
-1        → expressions/non-null-assertion.test.tsx 13:21 1
-,        → expressions/non-null-assertion.test.tsx 13:22 , 
-2        → expressions/non-null-assertion.test.tsx 13:24 2
-,        → expressions/non-null-assertion.test.tsx 13:25 , 
-3        → expressions/non-null-assertion.test.tsx 13:27 3
-]        → expressions/non-null-assertion.test.tsx 13:28 ]
-;        → expressions/non-null-assertion.test.tsx 13:29 ;
-const    → expressions/non-null-assertion.test.tsx 14:7 const 
-first    → expressions/non-null-assertion.test.tsx 14:13 first
- =       → expressions/non-null-assertion.test.tsx 14:18  = 
-rows     → expressions/non-null-assertion.test.tsx 14:21 rows
-.        → expressions/non-null-assertion.test.tsx 14:25 .
-find     → expressions/non-null-assertion.test.tsx 14:26 find
-(        → expressions/non-null-assertion.test.tsx 14:30 (
-row      → expressions/non-null-assertion.test.tsx 14:32 row
- =>      → expressions/non-null-assertion.test.tsx 14:35 )…
-row      → expressions/non-null-assertion.test.tsx 14:40 row
- >       → expressions/non-null-assertion.test.tsx 14:43  > 
-1        → expressions/non-null-assertion.test.tsx 14:46 1
-)        → expressions/non-null-assertion.test.tsx 14:47 )
-;        → expressions/non-null-assertion.test.tsx 14:49 ;
-return   → expressions/non-null-assertion.test.tsx 16:7 return 
-first    → expressions/non-null-assertion.test.tsx 16:14 first
- *       → expressions/non-null-assertion.test.tsx 16:19  * 
-10       → expressions/non-null-assertion.test.tsx 16:22 10
-;        → expressions/non-null-assertion.test.tsx 16:24 ;
-}        → expressions/non-null-assertion.test.tsx 17:5 }
-)()      → expressions/non-null-assertion.test.tsx 17:6 )()
-;        → expressions/non-null-assertion.test.tsx 17:9 `,…
+$splice0       → expressions/non-null-assertion.test.tsx 16:48 $nonNullAssertion()`);…
+ =>            → expressions/non-null-assertion.test.tsx 16:48 $nonNullAssertion()`);…
+$splice0       → expressions/non-null-assertion.test.tsx 16:48 $nonNullAssertion()`);…
+()             → expressions/non-null-assertion.test.tsx 16:48 $nonNullAssertion()`);…
+()             → expressions/non-null-assertion.test.tsx 16:65 ()
+;              → expressions/non-null-assertion.test.tsx 16:67 `);…
+() => () => {  → expressions/non-null-assertion.test.tsx 8:29 ()…
+const          → expressions/non-null-assertion.test.tsx 9:3 const 
+rows           → expressions/non-null-assertion.test.tsx 9:9 rows
+ =             → expressions/non-null-assertion.test.tsx 9:13  = 
+[              → expressions/non-null-assertion.test.tsx 9:16 [
+1              → expressions/non-null-assertion.test.tsx 9:17 1
+,              → expressions/non-null-assertion.test.tsx 9:18 , 
+2              → expressions/non-null-assertion.test.tsx 9:20 2
+,              → expressions/non-null-assertion.test.tsx 9:21 , 
+3              → expressions/non-null-assertion.test.tsx 9:23 3
+]              → expressions/non-null-assertion.test.tsx 9:24 ]
+;              → expressions/non-null-assertion.test.tsx 9:25 ;
+const          → expressions/non-null-assertion.test.tsx 10:3 const 
+first          → expressions/non-null-assertion.test.tsx 10:9 first
+ =             → expressions/non-null-assertion.test.tsx 10:14  = 
+rows           → expressions/non-null-assertion.test.tsx 10:17 rows
+.              → expressions/non-null-assertion.test.tsx 10:21 .
+find           → expressions/non-null-assertion.test.tsx 10:22 find
+(              → expressions/non-null-assertion.test.tsx 10:26 (
+row            → expressions/non-null-assertion.test.tsx 10:28 row
+ =>            → expressions/non-null-assertion.test.tsx 10:31 )…
+row            → expressions/non-null-assertion.test.tsx 10:36 row
+ >             → expressions/non-null-assertion.test.tsx 10:39  > 
+1              → expressions/non-null-assertion.test.tsx 10:42 1
+)              → expressions/non-null-assertion.test.tsx 10:43 )
+;              → expressions/non-null-assertion.test.tsx 10:45 ;
+return         → expressions/non-null-assertion.test.tsx 12:3 return 
+first          → expressions/non-null-assertion.test.tsx 12:10 first
+ *             → expressions/non-null-assertion.test.tsx 12:15  * 
+10             → expressions/non-null-assertion.test.tsx 12:18 10
+;              → expressions/non-null-assertion.test.tsx 12:20 ;
+}              → expressions/non-null-assertion.test.tsx 13:1 }
+;              → expressions/non-null-assertion.test.tsx 13:2 `;…

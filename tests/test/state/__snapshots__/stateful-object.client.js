@@ -13,16 +13,23 @@ exports.default = (($splice0) => (initial) => {
 });
 }
 
-// 24:5
+// 20:24
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (() => {
+exports.default = (($splice0) => () => {
     const c = $splice0()(10);
     return (<button onclick={() => {
             c.add(5);
         }}>
-          {c.get()}
-        </button>);
-})());
+      {c.get()}
+    </button>);
+});
+}
+
+// 34:43
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

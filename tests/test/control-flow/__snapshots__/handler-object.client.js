@@ -17,15 +17,22 @@ exports.default = (($splice0) => (id) => {
 });
 }
 
-// 21:5
+// 17:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => (() => {
+exports.default = (($splice0, $splice1) => () => {
     const handlers = {
         tap: $splice0(),
         hold: $splice1(),
     };
     return handlers;
-})());
+});
+}
+
+// 26:42
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

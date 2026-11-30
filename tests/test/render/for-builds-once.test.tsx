@@ -29,7 +29,7 @@ const WaitingList = cs`(props: { more: () => boolean }) => {
   return <$For each={items()}>{(item: string) => <em>{item}</em>}</$For>;
 }`;
 
-const forBuildsOnce = cs`(() => {
+const ForBuildsOnce = cs`() => {
   const [asked, setAsked] = $createSignal(0);
 
   return (
@@ -43,17 +43,17 @@ const forBuildsOnce = cs`(() => {
       />
     </div>
   );
-})()`;
+}`;
 
 it("forBuildsOnce", async (t) => {
-  await snapshotCase(t, "forBuildsOnce", forBuildsOnce);
+  await snapshotCase(t, "forBuildsOnce", cs`<$ForBuildsOnce />`);
 });
 
 describe("a component that draws a list", () => {
   // The same claim with no bundle in it: `<For />` answers with a way of asking
   // too, so a fault in what draws a bundle would leave this alone.
   it("is built once, and draws what arrives", async () => {
-    const { container } = render(await evaluate(() => forBuildsOnce));
+    const { container } = render(await evaluate(() => cs`<$ForBuildsOnce />`));
 
     assert.ok(screen.getByText("asked 0"));
 

@@ -16,51 +16,57 @@ $splice0()       → 20:16 ${Color.Blue}…
 }                → 21:1 }
 );               → 21:2 `;…
 
-// 24:10
-($splice0, $splice1, $splice2, $splice3) => (  → 24:13 (()…
-()                                             → 24:14 () 
-=>                                             → 24:17 =>
- {                                             → 24:19  {
-const                                          → 25:5 const 
-[                                              → 25:11 [
-held                                           → 25:12 held
-,                                              → 25:16 , 
-setHeld                                        → 25:18 setHeld
-]                                              → 25:25 ]
- =                                             → 25:26  = 
-$splice0()                                     → 25:29 $createSignal(${Color.Red});…
-(                                              → 25:42 (
-$splice1()                                     → 25:43 ${Color.Red});…
-)                                              → 25:55 )
-;                                              → 25:56 ;
-return                                         → 26:5 return 
-(                                              → 26:12 (
-<                                              → 27:7 <
-span                                           → 27:8 span
-onclick                                        → 27:13 onclick
-=                                              → 27:20 =
-{                                              → 27:21 {
-()                                             → 27:22 () 
-=>                                             → 27:25 =>
-setHeld                                        → 27:28 setHeld
-(                                              → 27:35 (
-$splice2()                                     → 27:36 ${Color.Blue})}>{$colorName(held())}</span>…
-)                                              → 27:49 )
-}                                              → 27:50 }
->                                              → 27:51 >
-{                                              → 27:52 {
-$splice3()                                     → 27:53 $colorName(held())}</span>…
-(                                              → 27:63 (
-held                                           → 27:64 held
-()                                             → 27:68 ()
-)                                              → 27:70 )
-}                                              → 27:71 }
-</                                             → 27:72 </
-span                                           → 27:74 span
->                                              → 27:78 >
-)                                              → 27:79 …
-;                                              → 28:6 ;
-}                                              → 29:3 }
-)                                              → 29:4 )
-()                                             → 29:5 ()
-);                                             → 29:7 `;…
+// 23:16
+($splice0, $splice1, $splice2, $splice3) => ()   → 23:19 ()…
+=>                                               → 23:22 =>
+ {                                               → 23:24  {
+const                                            → 24:3 const 
+[                                                → 24:9 [
+held                                             → 24:10 held
+,                                                → 24:14 , 
+setHeld                                          → 24:16 setHeld
+]                                                → 24:23 ]
+ =                                               → 24:24  = 
+$splice0()                                       → 24:27 $createSignal(${Color.Red});…
+(                                                → 24:40 (
+$splice1()                                       → 24:41 ${Color.Red});…
+)                                                → 24:53 )
+;                                                → 24:54 ;
+return                                           → 25:3 return 
+(                                                → 25:10 (
+<                                                → 26:5 <
+span                                             → 26:6 span
+onclick                                          → 26:11 onclick
+=                                                → 26:18 =
+{                                                → 26:19 {
+()                                               → 26:20 () 
+=>                                               → 26:23 =>
+setHeld                                          → 26:26 setHeld
+(                                                → 26:33 (
+$splice2()                                       → 26:34 ${Color.Blue})}>{$colorName(held())}</span>…
+)                                                → 26:47 )
+}                                                → 26:48 }
+>                                                → 26:49 >
+{                                                → 26:50 {
+$splice3()                                       → 26:51 $colorName(held())}</span>…
+(                                                → 26:61 (
+held                                             → 26:62 held
+()                                               → 26:66 ()
+)                                                → 26:68 )
+}                                                → 26:69 }
+</                                               → 26:70 </
+span                                             → 26:72 span
+>                                                → 26:76 >
+)                                                → 26:77 …
+;                                                → 27:4 ;
+}                                                → 28:1 }
+);                                               → 28:2 `;…
+
+// 31:35
+($splice0) => ($Swatch => <  → 31:38 <$Swatch…
+$Swatch                      → 31:39 $Swatch
+/>                           → 31:46  />`);…
+)(                           → 31:49 `);…
+$splice0()                   → 31:39 $Swatch…
+)                            → 31:46  />`);…
+);                           → 31:49 `);…

@@ -5,31 +5,38 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0() + "!");
 }
 
-// 22:5
+// 18:33
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (() => {
+exports.default = (($splice0) => () => {
     const greeting = $splice0();
     return greeting + "!";
-})());
+});
 }
 
-// 31:15
+// 27:5
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
+}
+
+// 33:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (props) => <b>{props.children}</b>);
 }
 
-// 37:5
+// 39:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => ($Badge => <$Badge>{$splice1()}</$Badge>)($splice0()));
 }
 
-// 47:5
+// 49:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -39,42 +46,42 @@ exports.default = (($splice0, $splice1) => (<p>
       </p>));
 }
 
-// 65:5
+// 67:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => (() => $splice0() + "!")());
 }
 
-// 73:5
+// 75:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => (name) => $splice0() + ", " + name);
 }
 
-// 81:5
+// 83:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => [1, 2].map((n) => $splice0() + n));
 }
 
-// 86:18
+// 88:18
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0() + "?");
 }
 
-// 86:23
+// 88:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0() + "!");
 }
 
-// 94:47
+// 96:47
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

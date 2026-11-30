@@ -28,7 +28,6 @@ p                → p
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
@@ -91,7 +90,10 @@ div              → div
 ;                → ;
 \n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Parent          → $Parent [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Parent)         → $Parent [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

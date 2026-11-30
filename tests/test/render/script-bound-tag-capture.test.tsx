@@ -10,19 +10,17 @@ import { evaluate } from "../evaluate.ts";
 // A tag naming a function an enclosing script holds. The nested script captures
 // it the way it captures any binding, and calls it as a component: once, with
 // its props read on access.
-const scriptBoundTagCapture = cs`(() => {
+const ScriptBoundTagCapture = cs`() => {
   const [count, setCount] = $createSignal(0);
   const Badge = (props: { n: number }) => <b>{"n " + props.n}</b>;
 
   return (
     <div>
       {${cs`<Badge n={count()} />`}}
-      {
-        ${cs`(() => {
-          const skipped = 10;
-          return ${cs`<Badge n={count() + 100} />`};
-        })()`}
-      }
+      {${cs`() => {
+        const skipped = 10;
+        return ${cs`<Badge n={count() + 100} />`};
+      }`}()}
       {${cs`<section>{${cs`<Badge n={count() + 1000} />`}}</section>`}}
       {
         ${cs`(
@@ -32,15 +30,21 @@ const scriptBoundTagCapture = cs`(() => {
       <button onclick={() => setCount(count() + 1)}>more</button>
     </div>
   );
-})()`;
+}`;
 
 it("scriptBoundTagCapture", async (t) => {
-  await snapshotCase(t, "scriptBoundTagCapture", scriptBoundTagCapture);
+  await snapshotCase(
+    t,
+    "scriptBoundTagCapture",
+    cs`<$ScriptBoundTagCapture />`,
+  );
 });
 
 describe("a tag naming a function the script holds", () => {
   it("calls one an enclosing script holds, however the call is nested", async () => {
-    const { container } = render(await evaluate(() => scriptBoundTagCapture));
+    const { container } = render(
+      await evaluate(() => cs`<$ScriptBoundTagCapture />`),
+    );
     const badges = () => [...container.querySelectorAll("b")];
     const before = badges();
     const texts = () => badges().map((b) => b.textContent);

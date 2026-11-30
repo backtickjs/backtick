@@ -2,42 +2,42 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "3g1yt05553gsu:18:9",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => (() => {\n    const outer = $splice0();\n    return $splice1(outer);\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBY,CAAAA,QAAA,EAAAC,QAAA,MAAC;IACT,MAAMC,KAAK,GAAGF,QAAA,EAAM;IACpB,OAAOC,QAAA,CAAAC,KAAA,CAGD;AACR,CAAC,GAAG","names":["$splice0","$splice1","outer"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
+  id: "31o4hwvh0eddl:18:9",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => () => {\n    const outer = $splice0();\n    return $splice1(outer)();\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBY,CAAAA,QAAA,EAAAC,QAAA;IACR,MAAMC,KAAK,GAAGF,QAAA,EAAM;IACpB,OAAOC,QAAA,CAAAC,KAAA,CAGJ,EAAE;AACP,CAAC","names":["$splice0","$splice1","outer"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
-    { kind: "splice", bindings: ["outer$3g1yt05553gsu$0"] },
+    { kind: "splice", bindings: ["outer$31o4hwvh0eddl$0"] },
   ],
-  kind: "expression",
+  kind: "function",
   scope: "function",
 };
 const $module1 = {
-  id: "3g1yt05553gsu:20:13",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $capture1) => (() => {\n    const middle = 10;\n    return middle + $splice0($capture1);\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBgB,CAAAA,QAAA,EAAAC,SAAA,MAAC;IACX,MAAMC,MAAM,GAAG,EAAE;IACjB,OAAOA,MAAM,GAAGF,QAAA,CAAAC,SAAA,CAAY;AAC9B,CAAC,GAAG","names":["$splice0","$capture1","middle"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
+  id: "31o4hwvh0eddl:20:13",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $capture1) => () => {\n    const middle = 10;\n    return middle + $splice0($capture1);\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBgB,CAAAA,QAAA,EAAAC,SAAA;IACV,MAAMC,MAAM,GAAG,EAAE;IACjB,OAAOA,MAAM,GAAGF,QAAA,CAAAC,SAAA,CAAY;AAC9B,CAAC","names":["$splice0","$capture1","middle"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
-    { kind: "capture", key: "outer$3g1yt05553gsu$0" },
+    { kind: "capture", key: "outer$31o4hwvh0eddl$0" },
   ],
-  kind: "expression",
+  kind: "function",
   scope: "function",
 };
 const $module2 = {
-  id: "3g1yt05553gsu:22:24",
+  id: "31o4hwvh0eddl:22:24",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqB2BA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
-  params: [{ kind: "capture", key: "outer$3g1yt05553gsu$0" }],
+  params: [{ kind: "capture", key: "outer$31o4hwvh0eddl$0" }],
   kind: "expression",
   scope: "function",
 };
 const $module3 = {
-  id: "3g1yt05553gsu:28:39",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2B0C,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAc,GAAGC,QAAA,EAAc","names":["$splice0","$splice1"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
+  id: "31o4hwvh0eddl:28:39",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()() + $splice1()();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2B0C,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAc,EAAE,GAAGC,QAAA,EAAc,EAAE","names":["$splice0","$splice1"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
@@ -47,7 +47,7 @@ const $module3 = {
   scope: "function",
 };
 const $module4 = {
-  id: "3g1yt05553gsu:28:49",
+  id: "31o4hwvh0eddl:28:49",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BoD,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
@@ -56,9 +56,9 @@ const $module4 = {
   scope: "function",
 };
 const $module5 = {
-  id: "3g1yt05553gsu:28:66",
+  id: "31o4hwvh0eddl:28:68",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 2;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BqE,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BuE,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   dependencies: [],
   params: [],
   kind: "expression",

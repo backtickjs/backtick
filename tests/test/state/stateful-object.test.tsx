@@ -17,21 +17,19 @@ const counter = cs`(initial: number) => {
   };
 }`;
 
-it("statefulObject", async (t) => {
-  await snapshotCase(
-    t,
-    "statefulObject",
-    cs`(() => {
-      const c = $counter(10);
-      return (
-        <button
-          onclick={() => {
-            c.add(5);
-          }}
-        >
-          {c.get()}
-        </button>
-      );
-    })()`,
+const statefulObject = cs`() => {
+  const c = $counter(10);
+  return (
+    <button
+      onclick={() => {
+        c.add(5);
+      }}
+    >
+      {c.get()}
+    </button>
   );
+}`;
+
+it("statefulObject", async (t) => {
+  await snapshotCase(t, "statefulObject", cs`$statefulObject()`);
 });

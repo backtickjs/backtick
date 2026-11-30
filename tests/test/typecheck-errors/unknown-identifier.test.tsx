@@ -7,10 +7,10 @@ import { cs } from "@backtickjs/core";
 // written: it has to be spliced.
 const hostValue = 5;
 
-export const host = cs`(() => {
+export const host = cs`() => {
   // @ts-expect-error: Cannot find name 'hostValue'.
   return hostValue + 1;
-})()`;
+}`;
 
 export const assigned = cs`() => {
   // @ts-expect-error: Cannot find name 'count'.
@@ -18,9 +18,9 @@ export const assigned = cs`() => {
 }`;
 
 // However deep the host binding is declared, if the script is in its scope.
-export const scoped = (hostParam: number) => cs`(() => {
+export const scoped = (hostParam: number) => cs`() => {
   // @ts-expect-error: Cannot find name 'hostParam'.
   return hostParam;
-})()`;
+}`;
 
 export const global = cs`window.location.href`;

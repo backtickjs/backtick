@@ -26,28 +26,30 @@ $splice0()       → 14:3 $beep();…
 }                → 15:1 }
 );               → 15:2 `;…
 
-// 21:5
-($splice0, $splice1) => (  → 21:8 (()…
-()                         → 21:9 () 
-=>                         → 21:12 =>
- {                         → 21:14  {
-const                      → 22:7 const 
-handlers                   → 22:13 handlers
- =                         → 22:21  = 
-{                          → 22:24 {
-tap                        → 23:9 tap
-:                          → 23:12 : 
-$splice0()                 → 23:14 $onTap,…
-,                          → 23:20 ,
-hold                       → 24:9 hold
-:                          → 24:13 : 
-$splice1()                 → 24:15 $onTap,…
-,                          → 24:21 ,
-;                          → 25:8 ;
-return                     → 26:7 return 
-handlers                   → 26:14 handlers
-;                          → 26:22 ;
-}                          → 27:5 }
-)                          → 27:6 )
-()                         → 27:7 ()
-);                         → 27:9 `,…
+// 17:23
+($splice0, $splice1) => ()   → 17:26 ()…
+=>                           → 17:29 =>
+ {                           → 17:31  {
+const                        → 18:3 const 
+handlers                     → 18:9 handlers
+ =                           → 18:17  = 
+{                            → 18:20 {
+tap                          → 19:5 tap
+:                            → 19:8 : 
+$splice0()                   → 19:10 $onTap,…
+,                            → 19:16 ,
+hold                         → 20:5 hold
+:                            → 20:9 : 
+$splice1()                   → 20:11 $onTap,…
+,                            → 20:17 ,
+;                            → 21:4 ;
+return                       → 22:3 return 
+handlers                     → 22:10 handlers
+;                            → 22:18 ;
+}                            → 23:1 }
+);                           → 23:2 `;…
+
+// 26:42
+($splice0) => $splice0()  → 26:45 $handlerObject()`);…
+()                        → 26:59 ()
+);                        → 26:61 `);…

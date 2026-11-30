@@ -1,23 +1,27 @@
 // (carries sourcesContent)
-() => (  → objects/object-dots-key.test.tsx 12:8 (()…
-() => {  → objects/object-dots-key.test.tsx 12:9 () => {
-const    → objects/object-dots-key.test.tsx 13:7 const 
-base     → objects/object-dots-key.test.tsx 13:13 base
- =       → objects/object-dots-key.test.tsx 13:17  = 
-{        → objects/object-dots-key.test.tsx 13:20 {
-a        → objects/object-dots-key.test.tsx 13:22 a
-:        → objects/object-dots-key.test.tsx 13:23 : 
-1        → objects/object-dots-key.test.tsx 13:25 1
-;        → objects/object-dots-key.test.tsx 13:28 ;
-return   → objects/object-dots-key.test.tsx 14:7 return 
-{        → objects/object-dots-key.test.tsx 14:14 {
-...      → objects/object-dots-key.test.tsx 14:16 ...
-base     → objects/object-dots-key.test.tsx 14:19 base
-,        → objects/object-dots-key.test.tsx 14:23 ,
-"..."    → objects/object-dots-key.test.tsx 14:25 "..."
-:        → objects/object-dots-key.test.tsx 14:30 : 
-2        → objects/object-dots-key.test.tsx 14:32 2
-;        → objects/object-dots-key.test.tsx 14:35 ;
-}        → objects/object-dots-key.test.tsx 15:5 }
-)()      → objects/object-dots-key.test.tsx 15:6 )()
-;        → objects/object-dots-key.test.tsx 15:9 `,…
+$splice0       → objects/object-dots-key.test.tsx 14:45 $objectDotsKey()`);…
+ =>            → objects/object-dots-key.test.tsx 14:45 $objectDotsKey()`);…
+$splice0       → objects/object-dots-key.test.tsx 14:45 $objectDotsKey()`);…
+()             → objects/object-dots-key.test.tsx 14:45 $objectDotsKey()`);…
+()             → objects/object-dots-key.test.tsx 14:59 ()
+;              → objects/object-dots-key.test.tsx 14:61 `);…
+() => () => {  → objects/object-dots-key.test.tsx 8:26 ()…
+const          → objects/object-dots-key.test.tsx 9:3 const 
+base           → objects/object-dots-key.test.tsx 9:9 base
+ =             → objects/object-dots-key.test.tsx 9:13  = 
+{              → objects/object-dots-key.test.tsx 9:16 {
+a              → objects/object-dots-key.test.tsx 9:18 a
+:              → objects/object-dots-key.test.tsx 9:19 : 
+1              → objects/object-dots-key.test.tsx 9:21 1
+;              → objects/object-dots-key.test.tsx 9:24 ;
+return         → objects/object-dots-key.test.tsx 10:3 return 
+{              → objects/object-dots-key.test.tsx 10:10 {
+...            → objects/object-dots-key.test.tsx 10:12 ...
+base           → objects/object-dots-key.test.tsx 10:15 base
+,              → objects/object-dots-key.test.tsx 10:19 ,
+"..."          → objects/object-dots-key.test.tsx 10:21 "..."
+:              → objects/object-dots-key.test.tsx 10:26 : 
+2              → objects/object-dots-key.test.tsx 10:28 2
+;              → objects/object-dots-key.test.tsx 10:31 ;
+}              → objects/object-dots-key.test.tsx 11:1 }
+;              → objects/object-dots-key.test.tsx 11:2 `;…

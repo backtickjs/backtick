@@ -1,24 +1,28 @@
 "use strict";
 const $modules = {
-  "1y5mtoudd7w8o:11:4": (module, exports, require) => {
+  "18nap0f7b4is2:24:40": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const coins = [1, 2, 3];
-        const four = 4;
-        return {
-          count: coins.length,
-          all: coins.concat([four]),
-          part: coins.slice(0, 2),
-          where: coins.indexOf(2),
-          lastWhere: coins.concat([2]).lastIndexOf(2),
-          has: coins.includes(3),
-          text: coins.join("-"),
-          doubled: coins.map((n) => n * 2),
-          small: coins.filter((n) => n < 3),
-        };
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "18nap0f7b4is2:7:21": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const coins = [1, 2, 3];
+      const four = 4;
+      return {
+        count: coins.length,
+        all: coins.concat([four]),
+        part: coins.slice(0, 2),
+        where: coins.indexOf(2),
+        lastWhere: coins.concat([2]).lastIndexOf(2),
+        has: coins.includes(3),
+        text: coins.join("-"),
+        doubled: coins.map((n) => n * 2),
+        small: coins.filter((n) => n < 3),
+      };
+    };
   },
 };
 const $exports = {};
@@ -38,6 +42,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("1y5mtoudd7w8o:11:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("18nap0f7b4is2:24:40").default;
+const $cs1 = $require("18nap0f7b4is2:7:21").default;
+const $value0 = $cached("18nap0f7b4is2:7:21", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

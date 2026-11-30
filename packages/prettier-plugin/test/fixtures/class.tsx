@@ -9,7 +9,7 @@ const Empty = cs`class Empty {   }`;
 
 const Holder = cs`class Holder { value = ${cs`1`}; other = $Point }`;
 
-const loud = cs`(() => {
+const loud = cs`() => {
   class Loud extends $Point<number> { greet() { return 1 } }
   return new Loud(1)
-})()`;
+}`;

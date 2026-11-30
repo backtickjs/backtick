@@ -15,14 +15,16 @@ it("awaitInSplice", async (t) => {
   await snapshotCase(t, "awaitInSplice", cs`${await fetchGreeting()} + "!"`);
 });
 
+const awaitInStatementsSplice = cs`() => {
+  const greeting = ${await fetchGreeting()};
+  return greeting + "!";
+}`;
+
 it("awaitInStatementsSplice", async (t) => {
   await snapshotCase(
     t,
     "awaitInStatementsSplice",
-    cs`(() => {
-      const greeting = ${await fetchGreeting()};
-      return greeting + "!";
-    })()`,
+    cs`$awaitInStatementsSplice()`,
   );
 });
 

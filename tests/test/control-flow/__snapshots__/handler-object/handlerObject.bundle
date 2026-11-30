@@ -1,25 +1,29 @@
 "use strict";
 const $modules = {
-  "1cp58ghr0osap:21:4": (module, exports, require) => {
+  "2tb4ual5x3dx5:26:41": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) =>
-      (() => {
-        const handlers = {
-          tap: $splice0(),
-          hold: $splice1(),
-        };
-        return handlers;
-      })();
+    exports.default = ($splice0) => $splice0()();
   },
-  "1cp58ghr0osap:13:44": (module, exports, require) => {
+  "2tb4ual5x3dx5:17:22": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = ($splice0, $splice1) => () => {
+      const handlers = {
+        tap: $splice0(),
+        hold: $splice1(),
+      };
+      return handlers;
+    };
+  },
+  "2tb4ual5x3dx5:13:44": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => (id) => {
       $splice0()();
     };
   },
-  "1cp58ghr0osap:8:33": (module, exports, require) => {
+  "2tb4ual5x3dx5:8:33": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => () => {
@@ -45,12 +49,15 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("1cp58ghr0osap:21:4").default;
-const $cs1 = $require("1cp58ghr0osap:13:44").default;
-const $cs2 = $require("1cp58ghr0osap:8:33").default;
-const $value0 = $cached("1cp58ghr0osap:8:33", () => $cs2());
+const $cs0 = $require("2tb4ual5x3dx5:26:41").default;
+const $cs1 = $require("2tb4ual5x3dx5:17:22").default;
+const $cs2 = $require("2tb4ual5x3dx5:13:44").default;
+const $cs3 = $require("2tb4ual5x3dx5:8:33").default;
+const $value0 = $cached("2tb4ual5x3dx5:8:33", () => $cs3());
 const $thunk1 = () => $value0;
-const $value2 = $cached("1cp58ghr0osap:13:44", () => $cs1($thunk1));
+const $value2 = $cached("2tb4ual5x3dx5:13:44", () => $cs2($thunk1));
 const $thunk3 = () => $value2;
-const $value4 = $cs0($thunk3, $thunk3);
-module.exports = $value4;
+const $value4 = $cached("2tb4ual5x3dx5:17:22", () => $cs1($thunk3, $thunk3));
+const $thunk5 = () => $value4;
+const $value6 = $cs0($thunk5);
+module.exports = $value6;

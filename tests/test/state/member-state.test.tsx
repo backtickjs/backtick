@@ -16,30 +16,28 @@ type Row = {
 //
 // What a signal starts at is the other half of this: the initial is a call
 // here, not data, which is what a signal declared where it is evaluated allows.
-async function MemberRows() {
-  return cs`(() => {
-    const build = (from: number) => {
-      return Array.from({ length: 3 }, (_, at) => {
-        return { id: from + at, label: $createSignal("row " + (from + at)) };
-      });
-    };
+const MemberRows = cs`() => {
+  const build = (from: number) => {
+    return Array.from({ length: 3 }, (_, at) => {
+      return { id: from + at, label: $createSignal("row " + (from + at)) };
+    });
+  };
 
-    const [held, setHeld] = $createSignal(build(1));
+  const [held, setHeld] = $createSignal(build(1));
 
-    return (
-      <div>
-        <ul class="rows">
-          <$For each={held()}>
-            {(row: Row) => (
-              <li onclick={() => row.label[1]("pressed")}>{row.label[0]()}</li>
-            )}
-          </$For>
-        </ul>
-      </div>
-    );
-  })()`;
-}
+  return (
+    <div>
+      <ul class="rows">
+        <$For each={held()}>
+          {(row: Row) => (
+            <li onclick={() => row.label[1]("pressed")}>{row.label[0]()}</li>
+          )}
+        </$For>
+      </ul>
+    </div>
+  );
+}`;
 
 it("MemberRows", async (t) => {
-  await snapshotCase(t, "MemberRows", <MemberRows />);
+  await snapshotCase(t, "MemberRows", cs`<$MemberRows />`);
 });

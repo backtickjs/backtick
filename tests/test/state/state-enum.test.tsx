@@ -20,15 +20,13 @@ const colorName: Client<(c: Color) => string> = cs`(c: Color) => {
   return c === ${Color.Blue} ? "blue" : "red";
 }`;
 
-async function Swatch() {
-  return cs`(() => {
-    const [held, setHeld] = $createSignal(${Color.Red});
-    return (
-      <span onclick={() => setHeld(${Color.Blue})}>{$colorName(held())}</span>
-    );
-  })()`;
-}
+const Swatch = cs`() => {
+  const [held, setHeld] = $createSignal(${Color.Red});
+  return (
+    <span onclick={() => setHeld(${Color.Blue})}>{$colorName(held())}</span>
+  );
+}`;
 
 it("Swatch", async (t) => {
-  await snapshotCase(t, "Swatch", <Swatch />);
+  await snapshotCase(t, "Swatch", cs`<$Swatch />`);
 });

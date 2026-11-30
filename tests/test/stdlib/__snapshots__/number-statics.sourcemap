@@ -1,12 +1,11 @@
 cs.lift((() =>                            → cs` [-semantic -navigation]
 (                                         → (
-(                                         → (
 )                                         → )
                                           →  
 =>                                        → =>
                                           →  
 {                                         → {
-\n                                        → \n    
+\n                                        → \n  
 const                                     → const
                                           →  
 __cs_positive                             → positive
@@ -21,7 +20,7 @@ EPSILON                                   → EPSILON
                                           →  
 0                                         → 0
 ;                                         → ;
-\n                                        → \n    
+\n                                        → \n  
 const                                     → const
                                           →  
 __cs_largest                              → largest
@@ -36,13 +35,13 @@ MAX_VALUE                                 → MAX_VALUE
                                           →  
 1e308                                     → 1e308
 ;                                         → ;
-\n                                        → \n    
+\n                                        → \n  
 const                                     → const
                                           →  
 __cs_safe                                 → safe
                                           →  
 =                                         → =
-\n                                        → \n      
+\n                                        → \n    
 Number                                    → Number
 .                                         → .
 MAX_SAFE_INTEGER                          → MAX_SAFE_INTEGER
@@ -52,7 +51,7 @@ MAX_SAFE_INTEGER                          → MAX_SAFE_INTEGER
 9007199254740991                          → 9007199254740991
                                           →  
 &&                                        → &&
-\n                                        → \n      
+\n                                        → \n    
 Number                                    → Number
 .                                         → .
 MIN_SAFE_INTEGER                          → MIN_SAFE_INTEGER
@@ -63,7 +62,7 @@ MIN_SAFE_INTEGER                          → MIN_SAFE_INTEGER
 9007199254740991                          → 9007199254740991
                                           →  
 &&                                        → &&
-\n                                        → \n      
+\n                                        → \n    
 Number                                    → Number
 .                                         → .
 MIN_VALUE                                 → MIN_VALUE
@@ -73,7 +72,7 @@ MIN_VALUE                                 → MIN_VALUE
 0                                         → 0
                                           →  
 &&                                        → &&
-\n                                        → \n      
+\n                                        → \n    
 Number                                    → Number
 .                                         → .
 isSafeInteger                             → isSafeInteger
@@ -82,7 +81,7 @@ isSafeInteger                             → isSafeInteger
 )                                         → )
                                           →  
 &&                                        → &&
-\n                                        → \n      
+\n                                        → \n    
 !                                         → !
 Number                                    → Number
 .                                         → .
@@ -97,7 +96,7 @@ MAX_SAFE_INTEGER                          → MAX_SAFE_INTEGER
 1                                         → 1
 )                                         → )
 ;                                         → ;
-\n                                        → \n    
+\n                                        → \n  
 const                                     → const
                                           →  
 __cs_whole                                → whole
@@ -111,7 +110,7 @@ isInteger                                 → isInteger
 2                                         → 2
 )                                         → )
 ;                                         → ;
-\n                                        → \n    
+\n                                        → \n  
 const                                     → const
                                           →  
 __cs_fractional                           → fractional
@@ -125,7 +124,7 @@ isInteger                                 → isInteger
 2.5                                       → 2.5
 )                                         → )
 ;                                         → ;
-\n    // Unconverted, so a string that reads as a number is still not one.\n    → \n    // Unconverted, so a string that reads as a number is still not one.\n    
+\n  // Unconverted, so a string that reads as a number is still not one.\n  → \n  // Unconverted, so a string that reads as a number is still not one.\n  
 const                                     → const
                                           →  
 __cs_written                              → written
@@ -139,69 +138,72 @@ isFinite                                  → isFinite
 "2"                                       → "2"
 )                                         → )
 ;                                         → ;
-\n                                        → \n    
+\n                                        → \n  
 return                                    → return
                                           →  
 (                                         → (
-\n                                        → \n      
+\n                                        → \n    
 <                                         → <
 span                                      → span
 >                                         → >
-\n                                        → \n        
+\n                                        → \n      
 {                                         → {
 __cs_whole                                → whole
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 " "                                       → " "
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 __cs_fractional                           → fractional
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 " "                                       → " "
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 __cs_written                              → written
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 " "                                       → " "
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 __cs_positive                             → positive
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 " "                                       → " "
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 __cs_largest                              → largest
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 " "                                       → " "
                                           →  
 +                                         → +
-\n                                        → \n          
+\n                                        → \n        
 __cs_safe                                 → safe
 }                                         → }
-\n                                        → \n      
+\n                                        → \n    
 <                                         → <
 /                                         → /
 span                                      → span
 >                                         → >
-\n                                        → \n    
+\n                                        → \n  
 )                                         → )
 ;                                         → ;
-\n                                        → \n  
+\n                                        → \n
 }                                         → }
-)                                         → )
-(                                         → (
-)                                         → )
+)())                                      → ` [-semantic -navigation]
+cs.lift((() =>                            → cs` [-semantic -navigation]
+$Checked                                  → $Checked [-semantic -navigation]
+)(cs.splice(                              →  [-semantic -navigation]
+(Checked)                                 → $Checked [-highlight]
+))                                        →  [-semantic -navigation]
 )())                                      → ` [-semantic -navigation]

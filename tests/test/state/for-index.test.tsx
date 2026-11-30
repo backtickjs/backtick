@@ -12,31 +12,29 @@ import { children, drawn, text } from "./dom.ts";
 // changing any of them, so a row keeps the node it had and only what read
 // `index` runs again. Reading it eagerly — the number at the moment the row was
 // drawn — leaves all three stale.
-async function RotatingRows() {
-  return cs`(() => {
-    const [names, setNames] = $createSignal<string[]>(["a", "b", "c"]);
-    const rotate = () => {
-      const held = names();
-      setNames([held[2], held[0], held[1]]);
-    };
-    return (
+const RotatingRows = cs`() => {
+  const [names, setNames] = $createSignal<string[]>(["a", "b", "c"]);
+  const rotate = () => {
+    const held = names();
+    setNames([held[2], held[0], held[1]]);
+  };
+  return (
+    <div>
+      <span onclick={rotate}>rotate</span>
       <div>
-        <span onclick={rotate}>rotate</span>
-        <div>
-          <$For each={names()}>
-            {(name: string, index: () => number) => (
-              <span>{name + " at " + index()}</span>
-            )}
-          </$For>
-        </div>
+        <$For each={names()}>
+          {(name: string, index: () => number) => (
+            <span>{name + " at " + index()}</span>
+          )}
+        </$For>
       </div>
-    );
-  })()`;
-}
+    </div>
+  );
+}`;
 
 describe("local state", () => {
   it("a moved row keeps its node and reads its new index", async () => {
-    const view = await drawn(<RotatingRows />);
+    const view = await drawn(cs`<$RotatingRows />`);
     const [rotate, list] = children(view);
     assert.ok(rotate !== undefined && list !== undefined);
     assert.deepEqual([...list.children].map(text), [
@@ -58,5 +56,5 @@ describe("local state", () => {
 });
 
 it("RotatingRows", async (t) => {
-  await snapshotCase(t, "RotatingRows", <RotatingRows />);
+  await snapshotCase(t, "RotatingRows", cs`<$RotatingRows />`);
 });

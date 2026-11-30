@@ -1,11 +1,11 @@
 import { cs } from "@backtickjs/core";
 const $module0 = {
-  id: "3sff90e307rg:7:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => (() => {\n    const a = $splice0();\n    return "" + a;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMoBA,QAAA,KAAC;IAEnB,MAAMC,CAAC,GAAGD,QAAA,EAAY;IACtB,OAAO,EAAE,GAAGC,CAAC;AACf,CAAC,GAAG","names":["$splice0","a"],"ignoreList":[],"sources":["typecheck-errors/void-assertion.test.tsx"]}',
+  id: "54mvy31lytyw:7:17",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const a = $splice0();\n    return "" + a;\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMoBA,QAAA;IAElB,MAAMC,CAAC,GAAGD,QAAA,EAAY;IACtB,OAAO,EAAE,GAAGC,CAAC;AACf,CAAC","names":["$splice0","a"],"ignoreList":[],"sources":["typecheck-errors/void-assertion.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
+  kind: "function",
   scope: "module",
 };
 const one = 1;

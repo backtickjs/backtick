@@ -9,14 +9,12 @@ import { snapshotCase } from "../snapshotCase.ts";
 //
 // The `math` case reads `Math.PI` as a value too, but a constant is the easy
 // half of this. What a builtin *function* is read as has to arrive callable.
+const builtinAsValue = cs`() => {
+  const floor = Math.floor;
+  const apply = (f: (n: number) => number, n: number) => f(n);
+  return floor(3.5) + apply(Math.ceil, 3.5);
+}`;
+
 it("builtinAsValue", async (t) => {
-  await snapshotCase(
-    t,
-    "builtinAsValue",
-    cs`(() => {
-      const floor = Math.floor;
-      const apply = (f: (n: number) => number, n: number) => f(n);
-      return floor(3.5) + apply(Math.ceil, 3.5);
-    })()`,
-  );
+  await snapshotCase(t, "builtinAsValue", cs`$builtinAsValue()`);
 });

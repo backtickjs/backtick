@@ -2,16 +2,6 @@ cs.lift((() =>   → cs` [-semantic -navigation]
 1                → 1
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-return           → return
-                 →  
 (cs.splice(      →  [-semantic -navigation]
 (d0)             → $d0
 ))               →  [-semantic -navigation]
@@ -21,24 +11,8 @@ return           → return
 (cs.splice(      →  [-semantic -navigation]
 (d0)             → $d0
 ))               →  [-semantic -navigation]
-;                → ;
-\n               → \n
-}                → }
-)                → )
-(                → (
-)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-return           → return
-                 →  
 (cs.splice(      →  [-semantic -navigation]
 (d1)             → $d1
 ))               →  [-semantic -navigation]
@@ -48,24 +22,8 @@ return           → return
 (cs.splice(      →  [-semantic -navigation]
 (d1)             → $d1
 ))               →  [-semantic -navigation]
-;                → ;
-\n               → \n
-}                → }
-)                → )
-(                → (
-)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-return           → return
-                 →  
 (cs.splice(      →  [-semantic -navigation]
 (d2)             → $d2
 ))               →  [-semantic -navigation]
@@ -75,24 +33,8 @@ return           → return
 (cs.splice(      →  [-semantic -navigation]
 (d2)             → $d2
 ))               →  [-semantic -navigation]
-;                → ;
-\n               → \n
-}                → }
-)                → )
-(                → (
-)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-return           → return
-                 →  
 (cs.splice(      →  [-semantic -navigation]
 (d3)             → $d3
 ))               →  [-semantic -navigation]
@@ -102,10 +44,4 @@ return           → return
 (cs.splice(      →  [-semantic -navigation]
 (d3)             → $d3
 ))               →  [-semantic -navigation]
-;                → ;
-\n               → \n
-}                → }
-)                → )
-(                → (
-)                → )
 )())             → ` [-semantic -navigation]

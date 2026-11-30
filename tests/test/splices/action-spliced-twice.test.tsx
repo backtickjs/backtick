@@ -9,6 +9,12 @@ const log = cs`() => {
   window.console.log("logged");
 }`;
 
+const logTwice = cs`() => {
+  $log();
+  $log();
+  return "logged";
+}`;
+
 it("a function spliced twice and called twice runs twice", async () => {
   const seen: unknown[] = [];
   const consoleLog = window.console.log;
@@ -16,11 +22,7 @@ it("a function spliced twice and called twice runs twice", async () => {
     seen.push(args[0]);
   };
   try {
-    await evaluate(cs`(() => {
-      $log();
-      $log();
-      return "logged";
-    })()`);
+    await evaluate(cs`$logTwice()`);
   } finally {
     window.console.log = consoleLog;
   }

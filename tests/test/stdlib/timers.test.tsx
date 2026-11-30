@@ -18,16 +18,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 // is evaluated: what it pins is the lowering and the names, not the waiting.
 // And either clear cancels either kind, which is why one of them is reached
 // through the other's id.
+const timers = cs`() => {
+  const stop = window.clearInterval;
+  const repeating = window.setInterval(() => 0, 1000);
+  stop(repeating);
+  window.clearTimeout(window.setTimeout(() => 0, 1000));
+  return "cleared";
+}`;
+
 it("timers", async (t) => {
-  await snapshotCase(
-    t,
-    "timers",
-    cs`(() => {
-      const stop = window.clearInterval;
-      const repeating = window.setInterval(() => 0, 1000);
-      stop(repeating);
-      window.clearTimeout(window.setTimeout(() => 0, 1000));
-      return "cleared";
-    })()`,
-  );
+  await snapshotCase(t, "timers", cs`$timers()`);
 });

@@ -13,6 +13,20 @@ const holder = (value: Client<number>) => cs.lift((() => class __cs_Holder {
   value = (cs.splice((value)));
 })());
 
+const labelledClasses = cs.lift((() => () => {
+  const __cs_make = (__cs_label: string) =>
+    (cs.splice(cs.lift((() => class __cs_Labelled {
+      name = __cs_label;
+    })())));
+  const __cs_A = __cs_make("a");
+  return [__cs_A === __cs_make("b"), new __cs_A().name];
+})());
+
+const heldValue = cs.lift((() => () => {
+  const __cs_n = 2;
+  return new (cs.splice(holder(cs.lift((() => __cs_n)()))))().value;
+})());
+
 // A class is one class for the bundle, as a module-level class is.
 describe("a class script", () => {
   it("is the same class at every read", async () => {
@@ -24,22 +38,12 @@ describe("a class script", () => {
   });
 
   it("is made at each run where it captures", async () => {
-    const same = await evaluate(cs.lift((() => (() => {
-      const __cs_make = (__cs_label: string) =>
-        (cs.splice(cs.lift((() => class __cs_Labelled {
-          name = __cs_label;
-        })())));
-      const __cs_A = __cs_make("a");
-      return [__cs_A === __cs_make("b"), new __cs_A().name];
-    })())()));
+    const same = await evaluate(cs.lift((() => (cs.splice((labelledClasses)))())()));
     assert.deepEqual(same, [false, "a"]);
   });
 
   it("is made where it's read when it's handed a capture", async () => {
-    const value = await evaluate(cs.lift((() => (() => {
-      const __cs_n = 2;
-      return new (cs.splice(holder(cs.lift((() => __cs_n)()))))().value;
-    })())()));
+    const value = await evaluate(cs.lift((() => (cs.splice((heldValue)))())()));
     assert.equal(value, 2);
   });
 });

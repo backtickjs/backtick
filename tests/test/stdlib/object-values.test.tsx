@@ -4,16 +4,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // An object's values in key order, and whether it holds a key: the check a
 // script would otherwise write as `Object.keys(o).includes(k)`.
+const objectValues = cs`() => {
+  const prices = { apple: 1, pear: 2 };
+  return {
+    values: Object.values(prices),
+    holds: [Object.hasOwn(prices, "pear"), Object.hasOwn(prices, "plum")],
+  };
+}`;
+
 it("objectValues", async (t) => {
-  await snapshotCase(
-    t,
-    "objectValues",
-    cs`(() => {
-      const prices = { apple: 1, pear: 2 };
-      return {
-        values: Object.values(prices),
-        holds: [Object.hasOwn(prices, "pear"), Object.hasOwn(prices, "plum")],
-      };
-    })()`,
-  );
+  await snapshotCase(t, "objectValues", cs`$objectValues()`);
 });

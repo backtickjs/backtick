@@ -1,30 +1,34 @@
 "use strict";
 const $modules = {
-  "3fzmuayueqnou:16:4": (module, exports, require) => {
+  "184esrhkxlm7i:22:37": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const doubled = Array.from(
-          {
-            length: 4,
-          },
-          (_, index) => index * 2,
-        );
-        const empty = Array.from(
-          {
-            length: 0,
-          },
-          (_, index) => index,
-        );
-        const absent = Array.from(
-          {
-            length: 2,
-          },
-          (value, index) => (value === undefined ? index : -1),
-        );
-        return doubled.join(",") + "|" + empty.length + "|" + absent.join(",");
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "184esrhkxlm7i:12:18": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const doubled = Array.from(
+        {
+          length: 4,
+        },
+        (_, index) => index * 2,
+      );
+      const empty = Array.from(
+        {
+          length: 0,
+        },
+        (_, index) => index,
+      );
+      const absent = Array.from(
+        {
+          length: 2,
+        },
+        (value, index) => (value === undefined ? index : -1),
+      );
+      return doubled.join(",") + "|" + empty.length + "|" + absent.join(",");
+    };
   },
 };
 const $exports = {};
@@ -44,6 +48,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3fzmuayueqnou:16:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("184esrhkxlm7i:22:37").default;
+const $cs1 = $require("184esrhkxlm7i:12:18").default;
+const $value0 = $cached("184esrhkxlm7i:12:18", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

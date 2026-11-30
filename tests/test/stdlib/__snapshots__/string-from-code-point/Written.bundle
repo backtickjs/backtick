@@ -1,21 +1,21 @@
 "use strict";
-const { untrack: $i0 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "mh6adv6p7utx:14:35": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    const web_1 = require("solid-js/web");
+    exports.default = ($splice0) =>
+      (($Written) => (0, web_1.createComponent)($Written, {}))($splice0());
   },
-  "3b3cbwni282cx:10:9": (module, exports, require) => {
+  "mh6adv6p7utx:9:16": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>Hi`);
-    exports.default = () =>
-      (() => {
-        return _tmpl$();
-      })();
+    exports.default = () => () => {
+      return _tmpl$();
+    };
   },
 };
 const $exports = {
@@ -37,10 +37,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("3b3cbwni282cx:10:9").default;
-const $thunk0 = () => $i0;
-const $value1 = $cs1();
-const $thunk2 = () => $value1;
-const $value3 = $cs0($thunk0, $thunk2);
-module.exports = $value3;
+const $cs0 = $require("mh6adv6p7utx:14:35").default;
+const $cs1 = $require("mh6adv6p7utx:9:16").default;
+const $value0 = $cached("mh6adv6p7utx:9:16", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

@@ -1,35 +1,39 @@
 // (carries sourcesContent)
-() => (                  → control-flow/try-catch.test.tsx 9:8 (()…
-() => {                  → control-flow/try-catch.test.tsx 9:9 () => {
-const                    → control-flow/try-catch.test.tsx 10:7 const 
-message                  → control-flow/try-catch.test.tsx 10:13 message
- =                       → control-flow/try-catch.test.tsx 10:20  = 
-"boom"                   → control-flow/try-catch.test.tsx 10:23 "boom"
-;                        → control-flow/try-catch.test.tsx 10:29 ;
-try                      → control-flow/try-catch.test.tsx 11:7 try 
-{                        → control-flow/try-catch.test.tsx 11:11 {
-throw                    → control-flow/try-catch.test.tsx 12:9 throw 
-message                  → control-flow/try-catch.test.tsx 12:15 message
-;                        → control-flow/try-catch.test.tsx 12:22 ;
-}                        → control-flow/try-catch.test.tsx 13:7 }
-catch (                  → control-flow/try-catch.test.tsx 13:9 catch (
-error                    → control-flow/try-catch.test.tsx 13:16 error
-)                        → control-flow/try-catch.test.tsx 13:21 ) 
-{                        → control-flow/try-catch.test.tsx 13:23 {
-if (                     → control-flow/try-catch.test.tsx 14:9 if (
-error                    → control-flow/try-catch.test.tsx 14:13 error
- ===                     → control-flow/try-catch.test.tsx 14:18  === 
-message                  → control-flow/try-catch.test.tsx 14:23 message
-)                        → control-flow/try-catch.test.tsx 14:30 ) 
-{                        → control-flow/try-catch.test.tsx 14:32 {
-return                   → control-flow/try-catch.test.tsx 15:11 return 
-"caught boom"            → control-flow/try-catch.test.tsx 15:18 "caught boom"
-;                        → control-flow/try-catch.test.tsx 15:31 ;
-}                        → control-flow/try-catch.test.tsx 16:9 }
-return                   → control-flow/try-catch.test.tsx 17:9 return 
-"caught something else"  → control-flow/try-catch.test.tsx 17:16 "caught something else"
-;                        → control-flow/try-catch.test.tsx 17:39 ;
-}                        → control-flow/try-catch.test.tsx 18:7 }
-}                        → control-flow/try-catch.test.tsx 19:5 }
-)()                      → control-flow/try-catch.test.tsx 19:6 )()
-;                        → control-flow/try-catch.test.tsx 19:9 `,…
+$splice0                 → control-flow/try-catch.test.tsx 18:40 $tryCatch()`);…
+ =>                      → control-flow/try-catch.test.tsx 18:40 $tryCatch()`);…
+$splice0                 → control-flow/try-catch.test.tsx 18:40 $tryCatch()`);…
+()                       → control-flow/try-catch.test.tsx 18:40 $tryCatch()`);…
+()                       → control-flow/try-catch.test.tsx 18:49 ()
+;                        → control-flow/try-catch.test.tsx 18:51 `);…
+() => () => {            → control-flow/try-catch.test.tsx 5:21 ()…
+const                    → control-flow/try-catch.test.tsx 6:3 const 
+message                  → control-flow/try-catch.test.tsx 6:9 message
+ =                       → control-flow/try-catch.test.tsx 6:16  = 
+"boom"                   → control-flow/try-catch.test.tsx 6:19 "boom"
+;                        → control-flow/try-catch.test.tsx 6:25 ;
+try                      → control-flow/try-catch.test.tsx 7:3 try 
+{                        → control-flow/try-catch.test.tsx 7:7 {
+throw                    → control-flow/try-catch.test.tsx 8:5 throw 
+message                  → control-flow/try-catch.test.tsx 8:11 message
+;                        → control-flow/try-catch.test.tsx 8:18 ;
+}                        → control-flow/try-catch.test.tsx 9:3 }
+catch (                  → control-flow/try-catch.test.tsx 9:5 catch (
+error                    → control-flow/try-catch.test.tsx 9:12 error
+)                        → control-flow/try-catch.test.tsx 9:17 ) 
+{                        → control-flow/try-catch.test.tsx 9:19 {
+if (                     → control-flow/try-catch.test.tsx 10:5 if (
+error                    → control-flow/try-catch.test.tsx 10:9 error
+ ===                     → control-flow/try-catch.test.tsx 10:14  === 
+message                  → control-flow/try-catch.test.tsx 10:19 message
+)                        → control-flow/try-catch.test.tsx 10:26 ) 
+{                        → control-flow/try-catch.test.tsx 10:28 {
+return                   → control-flow/try-catch.test.tsx 11:7 return 
+"caught boom"            → control-flow/try-catch.test.tsx 11:14 "caught boom"
+;                        → control-flow/try-catch.test.tsx 11:27 ;
+}                        → control-flow/try-catch.test.tsx 12:5 }
+return                   → control-flow/try-catch.test.tsx 13:5 return 
+"caught something else"  → control-flow/try-catch.test.tsx 13:12 "caught something else"
+;                        → control-flow/try-catch.test.tsx 13:35 ;
+}                        → control-flow/try-catch.test.tsx 14:3 }
+}                        → control-flow/try-catch.test.tsx 15:1 }
+;                        → control-flow/try-catch.test.tsx 15:2 `;…

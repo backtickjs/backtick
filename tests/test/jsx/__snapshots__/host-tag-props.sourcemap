@@ -93,13 +93,12 @@ span             → span
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n          
+\n               → \n  
 const            → const
                  →  
 __cs_rest        → rest
@@ -115,7 +114,7 @@ label            → label
                  →  
 }                → }
 ;                → ;
-\n               → \n          
+\n               → \n  
 return           → return
                  →  
 $Badge           → $Badge [-semantic -navigation]
@@ -145,9 +144,12 @@ b                → b
 (Badge)          → $Badge [-highlight]
 ))               →  [-semantic -navigation]
 ;                → ;
-\n               → \n        
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$SpreadBadge     → $SpreadBadge [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(SpreadBadge)    → $SpreadBadge [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

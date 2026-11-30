@@ -1,35 +1,43 @@
 "use strict";
-const { untrack: $i0 } = require("solid-js");
-const { createSignal: $i1 } = require("solid-js");
+const { createSignal: $i0 } = require("solid-js");
+const { untrack: $i1 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "3k064jaj24ii1:83:40": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    const web_1 = require("solid-js/web");
+    exports.default = ($splice0) =>
+      (($ReadingPanel) => (0, web_1.createComponent)($ReadingPanel, {}))(
+        $splice0(),
+      );
   },
-  "365tw19la7xee:36:9": (module, exports, require) => {
+  "3k064jaj24ii1:35:21": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span>select`);
-    exports.default = ($splice0, $splice1, $splice2) =>
-      (() => {
-        const selected = $splice0()(0);
-        return (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild;
-          _el$2.$$click = () => selected[1](1);
-          (0, web_3.insert)(_el$, () => $splice1(selected), null);
-          (0, web_3.insert)(_el$, () => $splice2(selected), null);
-          return _el$;
-        })();
+    exports.default = ($splice0, $splice1, $splice2) => () => {
+      const selected = $splice0()(0);
+      return (() => {
+        var _el$ = _tmpl$(),
+          _el$2 = _el$.firstChild;
+        _el$2.$$click = () => selected[1](1);
+        (0, web_3.insert)(_el$, () => $splice1(selected), null);
+        (0, web_3.insert)(_el$, () => $splice2(selected), null);
+        return _el$;
       })();
+    };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "365tw19la7xee:26:6": (module, exports, require) => {
+  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+  },
+  "3k064jaj24ii1:26:6": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -72,22 +80,22 @@ const $modules = {
         return _el$;
       })();
   },
-  "365tw19la7xee:41:45": (module, exports, require) => {
+  "3k064jaj24ii1:40:43": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
   },
-  "365tw19la7xee:41:28": (module, exports, require) => {
+  "3k064jaj24ii1:40:26": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 0;
   },
-  "365tw19la7xee:42:45": (module, exports, require) => {
+  "3k064jaj24ii1:41:43": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
   },
-  "365tw19la7xee:42:28": (module, exports, require) => {
+  "3k064jaj24ii1:41:26": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 1;
@@ -112,42 +120,45 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("365tw19la7xee:36:9").default;
-const $cs2 = $require("365tw19la7xee:26:6").default;
-const $cs3 = $require("365tw19la7xee:41:45").default;
-const $cs4 = $require("365tw19la7xee:41:28").default;
-const $cs5 = $require("365tw19la7xee:42:45").default;
-const $cs6 = $require("365tw19la7xee:42:28").default;
+const $cs0 = $require("3k064jaj24ii1:83:40").default;
+const $cs1 = $require("3k064jaj24ii1:35:21").default;
+const $cs2 = $require("o9e7zz7zzcul:356:9").default;
+const $cs3 = $require("3k064jaj24ii1:26:6").default;
+const $cs4 = $require("3k064jaj24ii1:40:43").default;
+const $cs5 = $require("3k064jaj24ii1:40:26").default;
+const $cs6 = $require("3k064jaj24ii1:41:43").default;
+const $cs7 = $require("3k064jaj24ii1:41:26").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
-const $value2 = $cs4();
+const $value2 = $cached("3k064jaj24ii1:40:26", () => $cs5());
 const $thunk3 = () => $value2;
 const $thunk4 = (selected) =>
-  $cs0($thunk0, () =>
-    $cs2(
-      () => $cs3(selected),
+  $cs2($thunk1, () =>
+    $cs3(
+      () => $cs4(selected),
       $thunk3,
       $thunk3,
-      () => $cs3(selected),
-      () => $cs3(selected),
+      () => $cs4(selected),
+      () => $cs4(selected),
       $thunk3,
     ),
   );
-const $value5 = $cs6();
+const $value5 = $cached("3k064jaj24ii1:41:26", () => $cs7());
 const $thunk6 = () => $value5;
 const $thunk7 = (selected) =>
-  $cs0($thunk0, () =>
-    $cs2(
-      () => $cs5(selected),
+  $cs2($thunk1, () =>
+    $cs3(
+      () => $cs6(selected),
       $thunk6,
       $thunk6,
-      () => $cs5(selected),
-      () => $cs5(selected),
+      () => $cs6(selected),
+      () => $cs6(selected),
       $thunk6,
     ),
   );
-const $value8 = $cs1($thunk1, $thunk4, $thunk7);
+const $value8 = $cached("3k064jaj24ii1:35:21", () =>
+  $cs1($thunk0, $thunk4, $thunk7),
+);
 const $thunk9 = () => $value8;
-const $value10 = $cs0($thunk0, $thunk9);
+const $value10 = $cs0($thunk9);
 module.exports = $value10;

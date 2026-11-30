@@ -1,70 +1,74 @@
 // (carries sourcesContent)
-() => (  → expressions/spread.test.tsx 12:8 (()…
-() => {  → expressions/spread.test.tsx 12:9 () => {
-const    → expressions/spread.test.tsx 13:7 const 
-front    → expressions/spread.test.tsx 13:13 front
- =       → expressions/spread.test.tsx 13:18  = 
-[        → expressions/spread.test.tsx 13:21 [
-1        → expressions/spread.test.tsx 13:22 1
-,        → expressions/spread.test.tsx 13:23 , 
-2        → expressions/spread.test.tsx 13:25 2
-]        → expressions/spread.test.tsx 13:26 ]
-;        → expressions/spread.test.tsx 13:27 ;
-const    → expressions/spread.test.tsx 14:7 const 
-back     → expressions/spread.test.tsx 14:13 back
- =       → expressions/spread.test.tsx 14:17  = 
-[        → expressions/spread.test.tsx 14:20 [
-3        → expressions/spread.test.tsx 14:21 3
-]        → expressions/spread.test.tsx 14:22 ]
-;        → expressions/spread.test.tsx 14:23 ;
-const    → expressions/spread.test.tsx 15:7 const 
-none     → expressions/spread.test.tsx 15:13 none
- =       → expressions/spread.test.tsx 15:17 :…
-[]       → expressions/spread.test.tsx 15:30 []
-;        → expressions/spread.test.tsx 15:32 ;
-const    → expressions/spread.test.tsx 16:7 const 
-all      → expressions/spread.test.tsx 16:13 all
- =       → expressions/spread.test.tsx 16:16  = 
-[        → expressions/spread.test.tsx 16:19 [
-0        → expressions/spread.test.tsx 16:20 0
-,        → expressions/spread.test.tsx 16:21 , 
-...      → expressions/spread.test.tsx 16:23 ...
-front    → expressions/spread.test.tsx 16:26 front
-,        → expressions/spread.test.tsx 16:31 , 
-...      → expressions/spread.test.tsx 16:33 ...
-none     → expressions/spread.test.tsx 16:36 none
-,        → expressions/spread.test.tsx 16:40 , 
-...      → expressions/spread.test.tsx 16:42 ...
-back     → expressions/spread.test.tsx 16:45 back
-,        → expressions/spread.test.tsx 16:49 , 
-4        → expressions/spread.test.tsx 16:51 4
-]        → expressions/spread.test.tsx 16:52 ]
-;        → expressions/spread.test.tsx 16:53 ;
-const    → expressions/spread.test.tsx 17:7 const 
-twice    → expressions/spread.test.tsx 17:13 twice
- =       → expressions/spread.test.tsx 17:18  = 
-[        → expressions/spread.test.tsx 17:21 [
-...      → expressions/spread.test.tsx 17:22 ...
-all      → expressions/spread.test.tsx 17:25 all
-,        → expressions/spread.test.tsx 17:28 , 
-...      → expressions/spread.test.tsx 17:30 ...
-all      → expressions/spread.test.tsx 17:33 all
-]        → expressions/spread.test.tsx 17:36 ]
-;        → expressions/spread.test.tsx 17:37 ;
-return   → expressions/spread.test.tsx 18:7 return 
-all      → expressions/spread.test.tsx 18:14 all
-.        → expressions/spread.test.tsx 18:17 .
-join     → expressions/spread.test.tsx 18:18 join
-(        → expressions/spread.test.tsx 18:22 (
-","      → expressions/spread.test.tsx 18:23 ","
-)        → expressions/spread.test.tsx 18:26 )
- +       → expressions/spread.test.tsx 18:27  + 
-"|"      → expressions/spread.test.tsx 18:30 "|"
- +       → expressions/spread.test.tsx 18:33  + 
-twice    → expressions/spread.test.tsx 18:36 twice
-.        → expressions/spread.test.tsx 18:41 .
-length   → expressions/spread.test.tsx 18:42 length
-;        → expressions/spread.test.tsx 18:48 ;
-}        → expressions/spread.test.tsx 19:5 }
-)()      → expressions/spread.test.tsx 19:6 )()
-;        → expressions/spread.test.tsx 19:9 `,…
+$splice0       → expressions/spread.test.tsx 18:38 $spread()`);…
+ =>            → expressions/spread.test.tsx 18:38 $spread()`);…
+$splice0       → expressions/spread.test.tsx 18:38 $spread()`);…
+()             → expressions/spread.test.tsx 18:38 $spread()`);…
+()             → expressions/spread.test.tsx 18:45 ()
+;              → expressions/spread.test.tsx 18:47 `);…
+() => () => {  → expressions/spread.test.tsx 8:19 ()…
+const          → expressions/spread.test.tsx 9:3 const 
+front          → expressions/spread.test.tsx 9:9 front
+ =             → expressions/spread.test.tsx 9:14  = 
+[              → expressions/spread.test.tsx 9:17 [
+1              → expressions/spread.test.tsx 9:18 1
+,              → expressions/spread.test.tsx 9:19 , 
+2              → expressions/spread.test.tsx 9:21 2
+]              → expressions/spread.test.tsx 9:22 ]
+;              → expressions/spread.test.tsx 9:23 ;
+const          → expressions/spread.test.tsx 10:3 const 
+back           → expressions/spread.test.tsx 10:9 back
+ =             → expressions/spread.test.tsx 10:13  = 
+[              → expressions/spread.test.tsx 10:16 [
+3              → expressions/spread.test.tsx 10:17 3
+]              → expressions/spread.test.tsx 10:18 ]
+;              → expressions/spread.test.tsx 10:19 ;
+const          → expressions/spread.test.tsx 11:3 const 
+none           → expressions/spread.test.tsx 11:9 none
+ =             → expressions/spread.test.tsx 11:13 :…
+[]             → expressions/spread.test.tsx 11:26 []
+;              → expressions/spread.test.tsx 11:28 ;
+const          → expressions/spread.test.tsx 12:3 const 
+all            → expressions/spread.test.tsx 12:9 all
+ =             → expressions/spread.test.tsx 12:12  = 
+[              → expressions/spread.test.tsx 12:15 [
+0              → expressions/spread.test.tsx 12:16 0
+,              → expressions/spread.test.tsx 12:17 , 
+...            → expressions/spread.test.tsx 12:19 ...
+front          → expressions/spread.test.tsx 12:22 front
+,              → expressions/spread.test.tsx 12:27 , 
+...            → expressions/spread.test.tsx 12:29 ...
+none           → expressions/spread.test.tsx 12:32 none
+,              → expressions/spread.test.tsx 12:36 , 
+...            → expressions/spread.test.tsx 12:38 ...
+back           → expressions/spread.test.tsx 12:41 back
+,              → expressions/spread.test.tsx 12:45 , 
+4              → expressions/spread.test.tsx 12:47 4
+]              → expressions/spread.test.tsx 12:48 ]
+;              → expressions/spread.test.tsx 12:49 ;
+const          → expressions/spread.test.tsx 13:3 const 
+twice          → expressions/spread.test.tsx 13:9 twice
+ =             → expressions/spread.test.tsx 13:14  = 
+[              → expressions/spread.test.tsx 13:17 [
+...            → expressions/spread.test.tsx 13:18 ...
+all            → expressions/spread.test.tsx 13:21 all
+,              → expressions/spread.test.tsx 13:24 , 
+...            → expressions/spread.test.tsx 13:26 ...
+all            → expressions/spread.test.tsx 13:29 all
+]              → expressions/spread.test.tsx 13:32 ]
+;              → expressions/spread.test.tsx 13:33 ;
+return         → expressions/spread.test.tsx 14:3 return 
+all            → expressions/spread.test.tsx 14:10 all
+.              → expressions/spread.test.tsx 14:13 .
+join           → expressions/spread.test.tsx 14:14 join
+(              → expressions/spread.test.tsx 14:18 (
+","            → expressions/spread.test.tsx 14:19 ","
+)              → expressions/spread.test.tsx 14:22 )
+ +             → expressions/spread.test.tsx 14:23  + 
+"|"            → expressions/spread.test.tsx 14:26 "|"
+ +             → expressions/spread.test.tsx 14:29  + 
+twice          → expressions/spread.test.tsx 14:32 twice
+.              → expressions/spread.test.tsx 14:37 .
+length         → expressions/spread.test.tsx 14:38 length
+;              → expressions/spread.test.tsx 14:44 ;
+}              → expressions/spread.test.tsx 15:1 }
+;              → expressions/spread.test.tsx 15:2 `;…

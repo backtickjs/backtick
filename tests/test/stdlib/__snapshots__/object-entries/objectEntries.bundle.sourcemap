@@ -1,66 +1,70 @@
 // (carries sourcesContent)
-() => (      → stdlib/object-entries.test.tsx 11:8 (()…
-() => {      → stdlib/object-entries.test.tsx 11:9 () => {
-const        → stdlib/object-entries.test.tsx 12:7 const 
-held         → stdlib/object-entries.test.tsx 12:13 held
- =           → stdlib/object-entries.test.tsx 12:17  = 
-{            → stdlib/object-entries.test.tsx 12:20 {
-n            → stdlib/object-entries.test.tsx 12:22 n
-:            → stdlib/object-entries.test.tsx 12:23 : 
-1            → stdlib/object-entries.test.tsx 12:25 1
-,            → stdlib/object-entries.test.tsx 12:26 ,
-q            → stdlib/object-entries.test.tsx 12:28 q
-:            → stdlib/object-entries.test.tsx 12:29 : 
-"ada"        → stdlib/object-entries.test.tsx 12:31 "ada"
-;            → stdlib/object-entries.test.tsx 12:38 ;
-const        → stdlib/object-entries.test.tsx 13:7 const 
-written      → stdlib/object-entries.test.tsx 13:13 written
- =           → stdlib/object-entries.test.tsx 13:20  = 
-Object       → stdlib/object-entries.test.tsx 13:23 Object
-.            → stdlib/object-entries.test.tsx 13:29 .
-fromEntries  → stdlib/object-entries.test.tsx 13:30 fromEntries
-(            → stdlib/object-entries.test.tsx 13:41 (
-Object       → stdlib/object-entries.test.tsx 14:9 Object
-.            → stdlib/object-entries.test.tsx 14:15 .
-entries      → stdlib/object-entries.test.tsx 14:16 entries
-(            → stdlib/object-entries.test.tsx 14:23 (
-held         → stdlib/object-entries.test.tsx 14:24 held
-)            → stdlib/object-entries.test.tsx 14:28 )
-.            → stdlib/object-entries.test.tsx 14:29 .
-map          → stdlib/object-entries.test.tsx 14:30 map
-(            → stdlib/object-entries.test.tsx 14:33 (
-pair         → stdlib/object-entries.test.tsx 14:35 pair
- =>          → stdlib/object-entries.test.tsx 14:39 )…
-[            → stdlib/object-entries.test.tsx 14:44 [
-pair         → stdlib/object-entries.test.tsx 14:45 pair
-[            → stdlib/object-entries.test.tsx 14:49 [
-0            → stdlib/object-entries.test.tsx 14:50 0
-]            → stdlib/object-entries.test.tsx 14:51 ]
-,            → stdlib/object-entries.test.tsx 14:52 , 
-JSON         → stdlib/object-entries.test.tsx 14:54 JSON
-.            → stdlib/object-entries.test.tsx 14:58 .
-stringify    → stdlib/object-entries.test.tsx 14:59 stringify
-(            → stdlib/object-entries.test.tsx 14:68 (
-pair         → stdlib/object-entries.test.tsx 14:69 pair
-[            → stdlib/object-entries.test.tsx 14:73 [
-1            → stdlib/object-entries.test.tsx 14:74 1
-]            → stdlib/object-entries.test.tsx 14:75 ]
-)            → stdlib/object-entries.test.tsx 14:76 )
-]            → stdlib/object-entries.test.tsx 14:77 ]
-)            → stdlib/object-entries.test.tsx 14:78 )
-)            → stdlib/object-entries.test.tsx 14:79 ,…
-;            → stdlib/object-entries.test.tsx 15:8 ;
-return       → stdlib/object-entries.test.tsx 16:7 return 
-written      → stdlib/object-entries.test.tsx 16:14 written
-.            → stdlib/object-entries.test.tsx 16:21 .
-n            → stdlib/object-entries.test.tsx 16:22 n
- +           → stdlib/object-entries.test.tsx 16:23  + 
-" "          → stdlib/object-entries.test.tsx 16:26 " "
- +           → stdlib/object-entries.test.tsx 16:29  + 
-written      → stdlib/object-entries.test.tsx 16:32 written
-.            → stdlib/object-entries.test.tsx 16:39 .
-q            → stdlib/object-entries.test.tsx 16:40 q
-;            → stdlib/object-entries.test.tsx 16:41 ;
-}            → stdlib/object-entries.test.tsx 17:5 }
-)()          → stdlib/object-entries.test.tsx 17:6 )()
-;            → stdlib/object-entries.test.tsx 17:9 `,…
+$splice0       → stdlib/object-entries.test.tsx 16:45 $objectEntries()`);…
+ =>            → stdlib/object-entries.test.tsx 16:45 $objectEntries()`);…
+$splice0       → stdlib/object-entries.test.tsx 16:45 $objectEntries()`);…
+()             → stdlib/object-entries.test.tsx 16:45 $objectEntries()`);…
+()             → stdlib/object-entries.test.tsx 16:59 ()
+;              → stdlib/object-entries.test.tsx 16:61 `);…
+() => () => {  → stdlib/object-entries.test.tsx 7:26 ()…
+const          → stdlib/object-entries.test.tsx 8:3 const 
+held           → stdlib/object-entries.test.tsx 8:9 held
+ =             → stdlib/object-entries.test.tsx 8:13  = 
+{              → stdlib/object-entries.test.tsx 8:16 {
+n              → stdlib/object-entries.test.tsx 8:18 n
+:              → stdlib/object-entries.test.tsx 8:19 : 
+1              → stdlib/object-entries.test.tsx 8:21 1
+,              → stdlib/object-entries.test.tsx 8:22 ,
+q              → stdlib/object-entries.test.tsx 8:24 q
+:              → stdlib/object-entries.test.tsx 8:25 : 
+"ada"          → stdlib/object-entries.test.tsx 8:27 "ada"
+;              → stdlib/object-entries.test.tsx 8:34 ;
+const          → stdlib/object-entries.test.tsx 9:3 const 
+written        → stdlib/object-entries.test.tsx 9:9 written
+ =             → stdlib/object-entries.test.tsx 9:16  = 
+Object         → stdlib/object-entries.test.tsx 9:19 Object
+.              → stdlib/object-entries.test.tsx 9:25 .
+fromEntries    → stdlib/object-entries.test.tsx 9:26 fromEntries
+(              → stdlib/object-entries.test.tsx 9:37 (
+Object         → stdlib/object-entries.test.tsx 10:5 Object
+.              → stdlib/object-entries.test.tsx 10:11 .
+entries        → stdlib/object-entries.test.tsx 10:12 entries
+(              → stdlib/object-entries.test.tsx 10:19 (
+held           → stdlib/object-entries.test.tsx 10:20 held
+)              → stdlib/object-entries.test.tsx 10:24 )
+.              → stdlib/object-entries.test.tsx 10:25 .
+map            → stdlib/object-entries.test.tsx 10:26 map
+(              → stdlib/object-entries.test.tsx 10:29 (
+pair           → stdlib/object-entries.test.tsx 10:31 pair
+ =>            → stdlib/object-entries.test.tsx 10:35 )…
+[              → stdlib/object-entries.test.tsx 10:40 [
+pair           → stdlib/object-entries.test.tsx 10:41 pair
+[              → stdlib/object-entries.test.tsx 10:45 [
+0              → stdlib/object-entries.test.tsx 10:46 0
+]              → stdlib/object-entries.test.tsx 10:47 ]
+,              → stdlib/object-entries.test.tsx 10:48 , 
+JSON           → stdlib/object-entries.test.tsx 10:50 JSON
+.              → stdlib/object-entries.test.tsx 10:54 .
+stringify      → stdlib/object-entries.test.tsx 10:55 stringify
+(              → stdlib/object-entries.test.tsx 10:64 (
+pair           → stdlib/object-entries.test.tsx 10:65 pair
+[              → stdlib/object-entries.test.tsx 10:69 [
+1              → stdlib/object-entries.test.tsx 10:70 1
+]              → stdlib/object-entries.test.tsx 10:71 ]
+)              → stdlib/object-entries.test.tsx 10:72 )
+]              → stdlib/object-entries.test.tsx 10:73 ]
+)              → stdlib/object-entries.test.tsx 10:74 )
+)              → stdlib/object-entries.test.tsx 10:75 ,…
+;              → stdlib/object-entries.test.tsx 11:4 ;
+return         → stdlib/object-entries.test.tsx 12:3 return 
+written        → stdlib/object-entries.test.tsx 12:10 written
+.              → stdlib/object-entries.test.tsx 12:17 .
+n              → stdlib/object-entries.test.tsx 12:18 n
+ +             → stdlib/object-entries.test.tsx 12:19  + 
+" "            → stdlib/object-entries.test.tsx 12:22 " "
+ +             → stdlib/object-entries.test.tsx 12:25  + 
+written        → stdlib/object-entries.test.tsx 12:28 written
+.              → stdlib/object-entries.test.tsx 12:35 .
+q              → stdlib/object-entries.test.tsx 12:36 q
+;              → stdlib/object-entries.test.tsx 12:37 ;
+}              → stdlib/object-entries.test.tsx 13:1 }
+;              → stdlib/object-entries.test.tsx 13:2 `;…

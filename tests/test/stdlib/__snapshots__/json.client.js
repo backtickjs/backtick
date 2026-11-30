@@ -1,8 +1,8 @@
-// 12:5
+// 8:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => (() => {
+exports.default = (() => () => {
     const numbers = JSON.stringify([1, 2, 3]);
     const text = JSON.stringify("hi");
     const flag = JSON.stringify(true);
@@ -19,5 +19,12 @@ exports.default = (() => (() => {
         JSON.stringify(back) +
         "|" +
         JSON.stringify(JSON.parse(held)));
-})());
+});
+}
+
+// 30:42
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

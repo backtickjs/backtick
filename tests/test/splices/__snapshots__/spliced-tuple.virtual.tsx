@@ -6,13 +6,11 @@ import { snapshotCase } from "../snapshotCase.ts";
 // host did. A script member arrives as what it computes, in its position.
 const position = [3, cs.lift((() => 4)())] as const;
 
+const splicedTuple = cs.lift((() => () => {
+  const [__cs_x, __cs_z]: readonly [x: number, z: number] = (cs.splice((position)));
+  return __cs_x + __cs_z;
+})());
+
 it("splicedTuple", async (t) => {
-  await snapshotCase(
-    t,
-    "splicedTuple",
-    cs.lift((() => (() => {
-      const [__cs_x, __cs_z]: readonly [x: number, z: number] = (cs.splice((position)));
-      return __cs_x + __cs_z;
-    })())()),
-  );
+  await snapshotCase(t, "splicedTuple", cs.lift((() => (cs.splice((splicedTuple)))())()));
 });

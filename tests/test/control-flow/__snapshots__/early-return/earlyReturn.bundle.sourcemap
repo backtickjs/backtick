@@ -1,26 +1,30 @@
 // (carries sourcesContent)
-() => (  → control-flow/early-return.test.tsx 10:8 (()…
-() => {  → control-flow/early-return.test.tsx 10:9 () => {
-let      → control-flow/early-return.test.tsx 11:7 let 
-n        → control-flow/early-return.test.tsx 11:11 n
- =       → control-flow/early-return.test.tsx 11:12  = 
-0        → control-flow/early-return.test.tsx 11:15 0
-;        → control-flow/early-return.test.tsx 11:16 ;
-if (     → control-flow/early-return.test.tsx 12:7 if (
-n        → control-flow/early-return.test.tsx 12:11 n
- ===     → control-flow/early-return.test.tsx 12:12  === 
-0        → control-flow/early-return.test.tsx 12:17 0
-)        → control-flow/early-return.test.tsx 12:18 ) 
-{        → control-flow/early-return.test.tsx 12:20 {
-return;  → control-flow/early-return.test.tsx 13:9 return;
-}        → control-flow/early-return.test.tsx 14:7 }
-n        → control-flow/early-return.test.tsx 15:7 n
- =       → control-flow/early-return.test.tsx 15:8  = 
-1        → control-flow/early-return.test.tsx 15:11 1
-;        → control-flow/early-return.test.tsx 15:12 ;
-return   → control-flow/early-return.test.tsx 16:7 return 
-n        → control-flow/early-return.test.tsx 16:14 n
-;        → control-flow/early-return.test.tsx 16:15 ;
-}        → control-flow/early-return.test.tsx 17:5 }
-)()      → control-flow/early-return.test.tsx 17:6 )()
-;        → control-flow/early-return.test.tsx 17:9 `,…
+$splice0       → control-flow/early-return.test.tsx 16:43 $earlyReturn()`);…
+ =>            → control-flow/early-return.test.tsx 16:43 $earlyReturn()`);…
+$splice0       → control-flow/early-return.test.tsx 16:43 $earlyReturn()`);…
+()             → control-flow/early-return.test.tsx 16:43 $earlyReturn()`);…
+()             → control-flow/early-return.test.tsx 16:55 ()
+;              → control-flow/early-return.test.tsx 16:57 `);…
+() => () => {  → control-flow/early-return.test.tsx 6:24 ()…
+let            → control-flow/early-return.test.tsx 7:3 let 
+n              → control-flow/early-return.test.tsx 7:7 n
+ =             → control-flow/early-return.test.tsx 7:8  = 
+0              → control-flow/early-return.test.tsx 7:11 0
+;              → control-flow/early-return.test.tsx 7:12 ;
+if (           → control-flow/early-return.test.tsx 8:3 if (
+n              → control-flow/early-return.test.tsx 8:7 n
+ ===           → control-flow/early-return.test.tsx 8:8  === 
+0              → control-flow/early-return.test.tsx 8:13 0
+)              → control-flow/early-return.test.tsx 8:14 ) 
+{              → control-flow/early-return.test.tsx 8:16 {
+return;        → control-flow/early-return.test.tsx 9:5 return;
+}              → control-flow/early-return.test.tsx 10:3 }
+n              → control-flow/early-return.test.tsx 11:3 n
+ =             → control-flow/early-return.test.tsx 11:4  = 
+1              → control-flow/early-return.test.tsx 11:7 1
+;              → control-flow/early-return.test.tsx 11:8 ;
+return         → control-flow/early-return.test.tsx 12:3 return 
+n              → control-flow/early-return.test.tsx 12:10 n
+;              → control-flow/early-return.test.tsx 12:11 ;
+}              → control-flow/early-return.test.tsx 13:1 }
+;              → control-flow/early-return.test.tsx 13:2 `;…

@@ -10,24 +10,22 @@ import { children, drawn } from "./dom.ts";
 // re-runs the `href` of only the two rows whose answer changed — the row
 // selected, and the row that no longer is. The third is not asked again, and
 // the host hears nothing about it.
-async function SelectableRows() {
-  return cs.lift((() => (() => {
-    const [__cs_selected, __cs_setSelected] = (cs.splice((createSignal)))(0);
-    const __cs_isSelected = (cs.splice((createSelector)))(__cs_selected);
-    return (
+const SelectableRows = cs.lift((() => () => {
+  const [__cs_selected, __cs_setSelected] = (cs.splice((createSignal)))(0);
+  const __cs_isSelected = (cs.splice((createSelector)))(__cs_selected);
+  return (
+    <div>
+      <span onclick={() => __cs_setSelected(1)}>select</span>
       <div>
-        <span onclick={() => __cs_setSelected(1)}>select</span>
-        <div>
-          {(void (For), (($For) => <$For each={[0, 1, 2]}>
-            {(__cs_id: number) => (
-              <a href={__cs_isSelected(__cs_id) ? "#open" : "#closed"}>{"row " + __cs_id}</a>
-            )}
-          </$For>)(cs.splice((For))))}
-        </div>
+        {(void (For), (($For) => <$For each={[0, 1, 2]}>
+          {(__cs_id: number) => (
+            <a href={__cs_isSelected(__cs_id) ? "#open" : "#closed"}>{"row " + __cs_id}</a>
+          )}
+        </$For>)(cs.splice((For))))}
       </div>
-    );
-  })())());
-}
+    </div>
+  );
+})());
 
 describe("local state", () => {
   // A signal a whole list reads would re-run every row's prop, and Solid writes
@@ -36,7 +34,7 @@ describe("local state", () => {
   // about the two that moved and nothing else — a write per row per selection
   // is what a list of any size would otherwise cost.
   it("a prop that recomputed to what it held is not set again", async () => {
-    const view = await drawn(<SelectableRows />);
+    const view = await drawn(cs.lift((() => (($SelectableRows) => <$SelectableRows />)(cs.splice((SelectableRows))))()));
     const [select, list] = children(view);
     assert.ok(select !== undefined && list !== undefined);
 
@@ -72,5 +70,5 @@ describe("local state", () => {
 });
 
 it("SelectableRows", async (t) => {
-  await snapshotCase(t, "SelectableRows", <SelectableRows />);
+  await snapshotCase(t, "SelectableRows", cs.lift((() => (($SelectableRows) => <$SelectableRows />)(cs.splice((SelectableRows))))()));
 });

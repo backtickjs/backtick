@@ -1,27 +1,29 @@
-// 9:5
-() => (      → 9:8 (()…
-()           → 9:9 () 
-=>           → 9:12 =>
- {           → 9:14  {
-const        → 10:7 const 
-greeting     → 10:13 greeting
- =           → 10:21  = 
-"Hello"      → 10:24 "Hello"
-;            → 10:31 ;
-return       → 11:7 return 
-greeting     → 11:14 greeting
-.            → 11:22 .
-concat       → 11:23 concat
-(            → 11:29 (
-", "         → 11:30 ", "
-,            → 11:34 , 
-"World"      → 11:36 "World"
-)            → 11:43 )
-.            → 11:44 .
-toUpperCase  → 11:45 toUpperCase
-()           → 11:56 ()
-;            → 11:58 ;
-}            → 12:5 }
-)            → 12:6 )
-()           → 12:7 ()
-);           → 12:9 `,…
+// 5:20
+() => ()     → 5:23 ()…
+=>           → 5:26 =>
+ {           → 5:28  {
+const        → 6:3 const 
+greeting     → 6:9 greeting
+ =           → 6:17  = 
+"Hello"      → 6:20 "Hello"
+;            → 6:27 ;
+return       → 7:3 return 
+greeting     → 7:10 greeting
+.            → 7:18 .
+concat       → 7:19 concat
+(            → 7:25 (
+", "         → 7:26 ", "
+,            → 7:30 , 
+"World"      → 7:32 "World"
+)            → 7:39 )
+.            → 7:40 .
+toUpperCase  → 7:41 toUpperCase
+()           → 7:52 ()
+;            → 7:54 ;
+}            → 8:1 }
+);           → 8:2 `;…
+
+// 11:39
+($splice0) => $splice0()  → 11:42 $methodCall()`);…
+()                        → 11:53 ()
+);                        → 11:55 `);…

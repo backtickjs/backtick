@@ -9,27 +9,25 @@ import { children, drawn, text } from "./dom.ts";
 // A keyed list driven by a signal. Every write hands back a new array of new
 // rows, so nothing about the list is the object it was — the keys are the only
 // thing saying which row is which.
-async function SwappableRows() {
-  return cs`(() => {
-    const [ids, setIds] = $createSignal<number[]>([1, 2, 3]);
-    const swap = () => {
-      const held = ids();
-      setIds(held.with(0, held[2]).with(2, held[0]));
-    };
-    const drop = () => {
-      setIds(ids().filter((id) => id !== 2));
-    };
-    return (
+const SwappableRows = cs`() => {
+  const [ids, setIds] = $createSignal<number[]>([1, 2, 3]);
+  const swap = () => {
+    const held = ids();
+    setIds(held.with(0, held[2]).with(2, held[0]));
+  };
+  const drop = () => {
+    setIds(ids().filter((id) => id !== 2));
+  };
+  return (
+    <div>
+      <span onclick={swap}>swap</span>
+      <span onclick={drop}>drop</span>
       <div>
-        <span onclick={swap}>swap</span>
-        <span onclick={drop}>drop</span>
-        <div>
-          <$For each={ids()}>{(id: number) => <span>{"row " + id}</span>}</$For>
-        </div>
+        <$For each={ids()}>{(id: number) => <span>{"row " + id}</span>}</$For>
       </div>
-    );
-  })()`;
-}
+    </div>
+  );
+}`;
 
 describe("local state", () => {
   // A list is declared, so the client walks the array itself and a member is
@@ -38,7 +36,7 @@ describe("local state", () => {
   // it — neither is anything a snapshot of the drawn markup can see, so both
   // are asserted on the nodes these hold across the write.
   it("a reordered list moves the rows it already built", async () => {
-    const view = await drawn(<SwappableRows />);
+    const view = await drawn(cs`<$SwappableRows />`);
     const [swap, , list] = children(view);
     assert.ok(swap !== undefined && list !== undefined);
     assert.deepEqual([...list.children].map(text), ["row 1", "row 2", "row 3"]);
@@ -51,7 +49,7 @@ describe("local state", () => {
   });
 
   it("a list a row was dropped from draws the rest", async () => {
-    const view = await drawn(<SwappableRows />);
+    const view = await drawn(cs`<$SwappableRows />`);
     const [, drop, list] = children(view);
     assert.ok(drop !== undefined && list !== undefined);
     const [first, , third] = [...list.children];
@@ -63,5 +61,5 @@ describe("local state", () => {
 });
 
 it("SwappableRows", async (t) => {
-  await snapshotCase(t, "SwappableRows", <SwappableRows />);
+  await snapshotCase(t, "SwappableRows", cs`<$SwappableRows />`);
 });

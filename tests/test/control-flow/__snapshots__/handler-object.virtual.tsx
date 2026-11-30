@@ -14,16 +14,14 @@ const onTap: Client<(id: number) => void> = cs.lift((() => (__cs_id: number) => 
   (cs.splice((beep)))();
 })());
 
+const handlerObject = cs.lift((() => () => {
+  const __cs_handlers = {
+    tap: (cs.splice((onTap))),
+    hold: (cs.splice((onTap))),
+  };
+  return __cs_handlers;
+})());
+
 it("handlerObject", async (t) => {
-  await snapshotCase(
-    t,
-    "handlerObject",
-    cs.lift((() => (() => {
-      const __cs_handlers = {
-        tap: (cs.splice((onTap))),
-        hold: (cs.splice((onTap))),
-      };
-      return __cs_handlers;
-    })())()),
-  );
+  await snapshotCase(t, "handlerObject", cs.lift((() => (cs.splice((handlerObject)))())()));
 });

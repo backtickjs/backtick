@@ -12,14 +12,12 @@ const answered = '{"rows":["one","two"],"count":2}';
 // `ClientValue`, the union of everything a client can hold, and a script that
 // means to read `.rows` off what came back has no other way to say what it is
 // looking at.
-it("typeAssertion", async (t) => {
-  await snapshotCase(
-    t,
-    "typeAssertion",
-    cs`(() => {
-      const page = JSON.parse($answered) as { rows: string[]; count: number };
+const typeAssertion = cs`() => {
+  const page = JSON.parse($answered) as { rows: string[]; count: number };
 
-      return page.rows[0] + " of " + page.count;
-    })()`,
-  );
+  return page.rows[0] + " of " + page.count;
+}`;
+
+it("typeAssertion", async (t) => {
+  await snapshotCase(t, "typeAssertion", cs`$typeAssertion()`);
 });

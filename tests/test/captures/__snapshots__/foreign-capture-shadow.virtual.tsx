@@ -14,20 +14,18 @@ import { snapshotCase } from "../snapshotCase.ts";
 // Everything stays nested so both bindings are actually in scope where they are
 // threaded to — carrying the fragment somewhere the outer `base` does not
 // enclose is a different error.
-function innerBase(carried: Client<number>): Client<number> {
-  return cs.lift((() => (() => {
+function innerBase(carried: Client<number>): Client<() => number> {
+  return cs.lift((() => () => {
     const __cs_base = 100;
     return (cs.splice(cs.lift((() => __cs_base + (cs.splice((carried))))())));
-  })())());
+  })());
 }
 
+const foreignCaptureShadow = cs.lift((() => () => {
+  const __cs_base = 1;
+  return (cs.splice(innerBase(cs.lift((() => __cs_base)()))))();
+})());
+
 it("foreignCaptureShadow", async (t) => {
-  await snapshotCase(
-    t,
-    "foreignCaptureShadow",
-    cs.lift((() => (() => {
-      const __cs_base = 1;
-      return (cs.splice(innerBase(cs.lift((() => __cs_base)()))));
-    })())()),
-  );
+  await snapshotCase(t, "foreignCaptureShadow", cs.lift((() => (cs.splice((foreignCaptureShadow)))())()));
 });

@@ -11,28 +11,32 @@ const Base = cs`class Base<T = string> {
   }
 }`;
 
+const loudGreeting = cs`() => {
+  class Loud extends $Base {
+    greet() {
+      return super.greet() + "!";
+    }
+  }
+  return new Loud("Ada").greet();
+}`;
+
+const countedGreeting = cs`() => {
+  class Counted extends $Base<number> {
+    greet() {
+      return super.greet() + " times";
+    }
+  }
+  return new Counted(3).greet();
+}`;
+
 describe("a class extending a spliced class", () => {
   it("extends it", async () => {
-    const greeting = await evaluate(cs`(() => {
-      class Loud extends $Base {
-        greet() {
-          return super.greet() + "!";
-        }
-      }
-      return new Loud("Ada").greet();
-    })()`);
+    const greeting = await evaluate(cs`$loudGreeting()`);
     assert.equal(greeting, "hi Ada!");
   });
 
   it("extends it with type arguments", async () => {
-    const greeting = await evaluate(cs`(() => {
-      class Counted extends $Base<number> {
-        greet() {
-          return super.greet() + " times";
-        }
-      }
-      return new Counted(3).greet();
-    })()`);
+    const greeting = await evaluate(cs`$countedGreeting()`);
     assert.equal(greeting, "hi 3 times");
   });
 });

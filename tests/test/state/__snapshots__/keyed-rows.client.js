@@ -1,8 +1,8 @@
-// 13:10
+// 12:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => (() => {
+exports.default = (($splice0, $splice1) => () => {
     const [ids, setIds] = $splice0()([1, 2, 3]);
     const swap = () => {
         const held = ids();
@@ -12,11 +12,32 @@ exports.default = (($splice0, $splice1) => (() => {
         setIds(ids().filter((id) => id !== 2));
     };
     return (<div>
-        <span onclick={swap}>swap</span>
-        <span onclick={drop}>drop</span>
-        <div>
-          {($For => <$For each={ids()}>{(id) => <span>{"row " + id}</span>}</$For>)($splice1())}
-        </div>
-      </div>);
-})());
+      <span onclick={swap}>swap</span>
+      <span onclick={drop}>drop</span>
+      <div>
+        {($For => <$For each={ids()}>{(id) => <span>{"row " + id}</span>}</$For>)($splice1())}
+      </div>
+    </div>);
+});
+}
+
+// 39:30
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($SwappableRows => <$SwappableRows />)($splice0()));
+}
+
+// 52:30
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($SwappableRows => <$SwappableRows />)($splice0()));
+}
+
+// 64:42
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($SwappableRows => <$SwappableRows />)($splice0()));
 }

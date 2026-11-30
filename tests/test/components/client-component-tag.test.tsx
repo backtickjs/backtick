@@ -11,7 +11,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // another: typed by its own signature, and drawn by the client.
 const Badge = cs`(props: { n: number }) => <b>{"badge " + props.n}</b>`;
 
-const badges = cs`(() => {
+const Badges = cs`() => {
   const [scale, setScale] = $createSignal(1);
   return (
     <div>
@@ -19,15 +19,15 @@ const badges = cs`(() => {
       <button onclick={() => setScale(scale() * 2)}>double</button>
     </div>
   );
-})()`;
+}`;
 
 it("clientComponentTag", async (t) => {
-  await snapshotCase(t, "clientComponentTag", badges);
+  await snapshotCase(t, "clientComponentTag", cs`<$Badges />`);
 });
 
 describe("a client component defined as a script", () => {
   it("is drawn as a tag, with what the script hands it", async () => {
-    render(await evaluate(() => badges));
+    render(await evaluate(() => cs`<$Badges />`));
     assert.ok(screen.getByText("badge 1"));
     assert.ok(screen.getByText("badge 2"));
     await userEvent.click(screen.getByText("double"));

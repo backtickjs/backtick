@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { bundle, evaluate } from "../evaluate.ts";
 const $module0 = {
-  id: "3bkt3damt0c1c:13:18",
+  id: "2it721c44wmtq:13:18",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYqBA,QAAA,UAAMA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
@@ -12,16 +12,16 @@ const $module0 = {
   scope: "function",
 };
 const $module1 = {
-  id: "3bkt3damt0c1c:21:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => (() => {\n    const get = () => $splice0();\n    return get;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBoBA,QAAA,KAAC;IACf,MAAMC,GAAG,GAAGA,GAAA,GAAMD,QAAA,EAAE;IACpB,OAAOC,GAAG;AACZ,CAAC,GAAG","names":["$splice0","get"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
+  id: "2it721c44wmtq:21:17",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const get = () => $splice0();\n    return get;\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBoBA,QAAA;IACd,MAAMC,GAAG,GAAGA,GAAA,GAAMD,QAAA,EAAE;IACpB,OAAOC,GAAG;AACZ,CAAC","names":["$splice0","get"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
-  kind: "expression",
+  kind: "function",
   scope: "function",
 };
 const $module2 = {
-  id: "3bkt3damt0c1c:32:20",
+  id: "2it721c44wmtq:32:20",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() * 10;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+BuBA,QAAA,IAAAA,QAAA,EAAE,GAAG,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
@@ -30,19 +30,19 @@ const $module2 = {
   scope: "function",
 };
 const $module3 = {
-  id: "3bkt3damt0c1c:39:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => (() => {\n    const now = $splice0();\n    const later = () => $splice1();\n    return [now, later()];\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsCoB,CAAAA,QAAA,EAAAC,QAAA,MAAC;IACf,MAAMC,GAAG,GAAGF,QAAA,EAAK;IACjB,MAAMG,KAAK,GAAGA,GAAA,GAAMF,QAAA,EAAK;IACzB,OAAO,CAACC,GAAG,EAAEC,KAAK,EAAE,CAAC;AACvB,CAAC,GAAG","names":["$splice0","$splice1","now","later"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
+  id: "2it721c44wmtq:39:17",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => () => {\n    const now = $splice0();\n    const later = () => $splice1();\n    return [now, later()];\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsCoB,CAAAA,QAAA,EAAAC,QAAA;IACd,MAAMC,GAAG,GAAGF,QAAA,EAAK;IACjB,MAAMG,KAAK,GAAGA,GAAA,GAAMF,QAAA,EAAK;IACzB,OAAO,CAACC,GAAG,EAAEC,KAAK,EAAE,CAAC;AACvB,CAAC","names":["$splice0","$splice1","now","later"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
-  kind: "expression",
+  kind: "function",
   scope: "function",
 };
 const $module4 = {
-  id: "3bkt3damt0c1c:51:19",
+  id: "2it721c44wmtq:51:19",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().map(item => item * $splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkDsB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,GAAG,CAAEC,IAAY,IAAKA,IAAI,GAAGF,QAAA,EAAO,CAAC","names":["$splice0","$splice1","map","item"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
@@ -54,7 +54,7 @@ const $module4 = {
   scope: "function",
 };
 const $module5 = {
-  id: "3bkt3damt0c1c:59:17",
+  id: "2it721c44wmtq:59:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0DoBA,QAAA,UAAMA,QAAA,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
@@ -63,7 +63,7 @@ const $module5 = {
   scope: "function",
 };
 const $module6 = {
-  id: "3bkt3damt0c1c:67:15",
+  id: "2it721c44wmtq:67:15",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkEkBA,QAAA,IAAAA,QAAA,EAAS","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   dependencies: [],
@@ -83,12 +83,12 @@ describe("a splice is read when the `cs` line runs", () => {
     const read = await evaluate(label);
     assert.equal(read(), "light");
   });
-  it("in a function inside a block, a let assigned after", async () => {
+  it("in a nested function, a let assigned after", async () => {
     let x = "a";
     const read = cs.create($module1, [x]);
     x = "b";
     const get = await evaluate(read);
-    assert.equal(get(), "a");
+    assert.equal(get()(), "a");
   });
   it("in an expression, a let assigned after", async () => {
     let n = 1;
@@ -100,7 +100,7 @@ describe("a splice is read when the `cs` line runs", () => {
     let size = 1;
     const pair = cs.create($module3, [size, size]);
     size = 2;
-    assert.deepEqual(await evaluate(pair), [1, 1]);
+    assert.deepEqual((await evaluate(pair))(), [1, 1]);
   });
   it("in a function called at once, a let assigned after", async () => {
     let factor = 1;

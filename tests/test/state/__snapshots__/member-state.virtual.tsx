@@ -16,30 +16,28 @@ type Row = {
 //
 // What a signal starts at is the other half of this: the initial is a call
 // here, not data, which is what a signal declared where it is evaluated allows.
-async function MemberRows() {
-  return cs.lift((() => (() => {
-    const __cs_build = (__cs_from: number) => {
-      return Array.from({ length: 3 }, (__cs__, __cs_at) => {
-        return { id: __cs_from + __cs_at, label: (cs.splice((createSignal)))("row " + (__cs_from + __cs_at)) };
-      });
-    };
+const MemberRows = cs.lift((() => () => {
+  const __cs_build = (__cs_from: number) => {
+    return Array.from({ length: 3 }, (__cs__, __cs_at) => {
+      return { id: __cs_from + __cs_at, label: (cs.splice((createSignal)))("row " + (__cs_from + __cs_at)) };
+    });
+  };
 
-    const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))(__cs_build(1));
+  const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))(__cs_build(1));
 
-    return (
-      <div>
-        <ul class="rows">
-          {(void (For), (($For) => <$For each={__cs_held()}>
-            {(__cs_row: Row) => (
-              <li onclick={() => __cs_row.label[1]("pressed")}>{__cs_row.label[0]()}</li>
-            )}
-          </$For>)(cs.splice((For))))}
-        </ul>
-      </div>
-    );
-  })())());
-}
+  return (
+    <div>
+      <ul class="rows">
+        {(void (For), (($For) => <$For each={__cs_held()}>
+          {(__cs_row: Row) => (
+            <li onclick={() => __cs_row.label[1]("pressed")}>{__cs_row.label[0]()}</li>
+          )}
+        </$For>)(cs.splice((For))))}
+      </ul>
+    </div>
+  );
+})());
 
 it("MemberRows", async (t) => {
-  await snapshotCase(t, "MemberRows", <MemberRows />);
+  await snapshotCase(t, "MemberRows", cs.lift((() => (($MemberRows) => <$MemberRows />)(cs.splice((MemberRows))))()));
 });

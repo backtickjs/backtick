@@ -26,7 +26,7 @@ async function Section({ title }: { title: Client<string> }) {
   ))());
 }
 
-const parent = cs.lift((() => (() => {
+const Parent = cs.lift((() => () => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
   return (
     <div>
@@ -36,10 +36,10 @@ const parent = cs.lift((() => (() => {
       {(cs.splice((<Section title={cs.lift((() => "Section " + __cs_count())())} />)))}
     </div>
   );
-})())());
+})());
 
 it("a server component's client child keeps its state", async () => {
-  render(await evaluate(() => parent));
+  render(await evaluate(() => cs.lift((() => (($Parent) => <$Parent />)(cs.splice((Parent))))())));
   await userEvent.click(screen.getByText("child 0"));
   await userEvent.click(screen.getByText("parent 0"));
   assert.ok(screen.getByText("parent 1"));

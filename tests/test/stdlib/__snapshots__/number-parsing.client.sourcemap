@@ -1,58 +1,64 @@
-// 9:10
-() => (     → 9:13 (()…
-()          → 9:14 () 
-=>          → 9:17 =>
- {          → 9:19  {
-const       → 10:5 const 
-whole       → 10:11 whole
- =          → 10:16  = 
-Number      → 10:19 Number
-.           → 10:25 .
-parseInt    → 10:26 parseInt
-(           → 10:34 (
-"42px"      → 10:35 "42px"
+// 8:16
+() => ()    → 8:19 ()…
+=>          → 8:22 =>
+ {          → 8:24  {
+const       → 9:3 const 
+whole       → 9:9 whole
+ =          → 9:14  = 
+Number      → 9:17 Number
+.           → 9:23 .
+parseInt    → 9:24 parseInt
+(           → 9:32 (
+"42px"      → 9:33 "42px"
+)           → 9:39 )
+;           → 9:40 ;
+const       → 10:3 const 
+based       → 10:9 based
+ =          → 10:14  = 
+Number      → 10:17 Number
+.           → 10:23 .
+parseInt    → 10:24 parseInt
+(           → 10:32 (
+"ff"        → 10:33 "ff"
+,           → 10:37 , 
+16          → 10:39 16
 )           → 10:41 )
 ;           → 10:42 ;
-const       → 11:5 const 
-based       → 11:11 based
- =          → 11:16  = 
-Number      → 11:19 Number
-.           → 11:25 .
-parseInt    → 11:26 parseInt
-(           → 11:34 (
-"ff"        → 11:35 "ff"
-,           → 11:39 , 
-16          → 11:41 16
-)           → 11:43 )
-;           → 11:44 ;
-const       → 12:5 const 
-fractional  → 12:11 fractional
- =          → 12:21  = 
-Number      → 12:24 Number
-.           → 12:30 .
-parseFloat  → 12:31 parseFloat
-(           → 12:41 (
-"1.5"       → 12:42 "1.5"
-)           → 12:47 )
-;           → 12:48 ;
-return      → 13:5 return 
-<           → 13:12 <
-span        → 13:13 span
->           → 13:17 >
-{           → 13:18 {
-whole       → 13:19 whole
- +          → 13:24  + 
-based       → 13:27 based
- +          → 13:32  + 
-fractional  → 13:35 fractional
- +          → 13:45  + 
-""          → 13:48 ""
-}           → 13:50 }
-</          → 13:51 </
-span        → 13:53 span
->           → 13:57 >
-;           → 13:58 ;
-}           → 14:3 }
-)           → 14:4 )
-()          → 14:5 ()
-);          → 14:7 `;…
+const       → 11:3 const 
+fractional  → 11:9 fractional
+ =          → 11:19  = 
+Number      → 11:22 Number
+.           → 11:28 .
+parseFloat  → 11:29 parseFloat
+(           → 11:39 (
+"1.5"       → 11:40 "1.5"
+)           → 11:45 )
+;           → 11:46 ;
+return      → 12:3 return 
+<           → 12:10 <
+span        → 12:11 span
+>           → 12:15 >
+{           → 12:16 {
+whole       → 12:17 whole
+ +          → 12:22  + 
+based       → 12:25 based
+ +          → 12:30  + 
+fractional  → 12:33 fractional
+ +          → 12:43  + 
+""          → 12:46 ""
+}           → 12:48 }
+</          → 12:49 </
+span        → 12:51 span
+>           → 12:55 >
+;           → 12:56 ;
+}           → 13:1 }
+);          → 13:2 `;…
+
+// 16:35
+($splice0) => ($Parsed => <  → 16:38 <$Parsed…
+$Parsed                      → 16:39 $Parsed
+/>                           → 16:46  />`);…
+)(                           → 16:49 `);…
+$splice0()                   → 16:39 $Parsed…
+)                            → 16:46  />`);…
+);                           → 16:49 `);…

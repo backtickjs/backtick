@@ -1,6 +1,5 @@
 cs.lift((() =>                            → cs` [-semantic -navigation]
 (                                         → (
-(                                         → (
 )                                         → )
                                           →  
 =>                                        → =>
@@ -32,7 +31,4 @@ __cs_a                                    → a
 ;                                         → ;
 \n                                        → \n
 }                                         → }
-)                                         → )
-(                                         → (
-)                                         → )
 )())                                      → ` [-semantic -navigation]

@@ -10,19 +10,17 @@ import { evaluate } from "../evaluate.ts";
 // A tag naming a function an enclosing script holds. The nested script captures
 // it the way it captures any binding, and calls it as a component: once, with
 // its props read on access.
-const scriptBoundTagCapture = cs.lift((() => (() => {
+const ScriptBoundTagCapture = cs.lift((() => () => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
   const __cs_Badge = (__cs_props: { n: number }) => <b>{"n " + __cs_props.n}</b>;
 
   return (
     <div>
       {(cs.splice(cs.lift((() => <__cs_Badge n={__cs_count()} />)())))}
-      {
-        (cs.splice(cs.lift((() => (() => {
-          const __cs_skipped = 10;
-          return (cs.splice(cs.lift((() => <__cs_Badge n={__cs_count() + 100} />)())));
-        })())())))
-      }
+      {(cs.splice(cs.lift((() => () => {
+        const __cs_skipped = 10;
+        return (cs.splice(cs.lift((() => <__cs_Badge n={__cs_count() + 100} />)())));
+      })())))()}
       {(cs.splice(cs.lift((() => <section>{(cs.splice(cs.lift((() => <__cs_Badge n={__cs_count() + 1000} />)())))}</section>)())))}
       {
         (cs.splice(cs.lift((() => (
@@ -32,15 +30,21 @@ const scriptBoundTagCapture = cs.lift((() => (() => {
       <button onclick={() => __cs_setCount(__cs_count() + 1)}>more</button>
     </div>
   );
-})())());
+})());
 
 it("scriptBoundTagCapture", async (t) => {
-  await snapshotCase(t, "scriptBoundTagCapture", scriptBoundTagCapture);
+  await snapshotCase(
+    t,
+    "scriptBoundTagCapture",
+    cs.lift((() => (($ScriptBoundTagCapture) => <$ScriptBoundTagCapture />)(cs.splice((ScriptBoundTagCapture))))()),
+  );
 });
 
 describe("a tag naming a function the script holds", () => {
   it("calls one an enclosing script holds, however the call is nested", async () => {
-    const { container } = render(await evaluate(() => scriptBoundTagCapture));
+    const { container } = render(
+      await evaluate(() => cs.lift((() => (($ScriptBoundTagCapture) => <$ScriptBoundTagCapture />)(cs.splice((ScriptBoundTagCapture))))())),
+    );
     const badges = () => [...container.querySelectorAll("b")];
     const before = badges();
     const texts = () => badges().map((b) => b.textContent);

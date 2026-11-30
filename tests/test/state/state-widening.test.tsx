@@ -20,25 +20,23 @@ enum Tone {
   Cool = "cool",
 }
 
-async function Widened() {
-  return cs`(() => {
-    const [flag, setFlag] = $createSignal(true);
-    const [tone, setTone] = $createSignal(${Tone.Warm});
-    const [step, setStep] = $createSignal<() => number>(() => 0);
-    return (
-      <span
-        onclick={() => {
-          setFlag(false);
-          setTone(${Tone.Cool});
-          setStep(() => () => 1);
-        }}
-      >
-        {flag() + " " + tone() + " " + step()()}
-      </span>
-    );
-  })()`;
-}
+const Widened = cs`() => {
+  const [flag, setFlag] = $createSignal(true);
+  const [tone, setTone] = $createSignal(${Tone.Warm});
+  const [step, setStep] = $createSignal<() => number>(() => 0);
+  return (
+    <span
+      onclick={() => {
+        setFlag(false);
+        setTone(${Tone.Cool});
+        setStep(() => () => 1);
+      }}
+    >
+      {flag() + " " + tone() + " " + step()()}
+    </span>
+  );
+}`;
 
 it("Widened", async (t) => {
-  await snapshotCase(t, "Widened", <Widened />);
+  await snapshotCase(t, "Widened", cs`<$Widened />`);
 });

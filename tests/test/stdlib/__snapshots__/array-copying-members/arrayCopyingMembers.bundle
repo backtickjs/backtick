@@ -1,27 +1,31 @@
 "use strict";
 const $modules = {
-  "31j2eqdqqz565:13:4": (module, exports, require) => {
+  "256rvzfpozfa3:29:47": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const rows = [3, 1, 2];
-        const sorted = rows.toSorted((a, b) => a - b);
-        const reversed = rows.toReversed();
-        const spliced = rows.toSpliced(1, 1);
-        const inserted = rows.toSpliced(1, 0, 9);
-        return (
-          sorted.join(",") +
-          "|" +
-          reversed.join(",") +
-          "|" +
-          spliced.join(",") +
-          "|" +
-          inserted.join(",") +
-          "|" +
-          rows.join(",")
-        );
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "256rvzfpozfa3:9:28": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const rows = [3, 1, 2];
+      const sorted = rows.toSorted((a, b) => a - b);
+      const reversed = rows.toReversed();
+      const spliced = rows.toSpliced(1, 1);
+      const inserted = rows.toSpliced(1, 0, 9);
+      return (
+        sorted.join(",") +
+        "|" +
+        reversed.join(",") +
+        "|" +
+        spliced.join(",") +
+        "|" +
+        inserted.join(",") +
+        "|" +
+        rows.join(",")
+      );
+    };
   },
 };
 const $exports = {};
@@ -41,6 +45,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("31j2eqdqqz565:13:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("256rvzfpozfa3:29:47").default;
+const $cs1 = $require("256rvzfpozfa3:9:28").default;
+const $value0 = $cached("256rvzfpozfa3:9:28", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

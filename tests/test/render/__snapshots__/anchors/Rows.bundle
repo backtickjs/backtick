@@ -1,15 +1,16 @@
 "use strict";
-const { untrack: $i0 } = require("solid-js");
-const { createSignal: $i1 } = require("solid-js");
-const { For: $i2 } = require("solid-js");
+const { createSignal: $i0 } = require("solid-js");
+const { For: $i1 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "1m9ixlj3hewej:47:32": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    const web_1 = require("solid-js/web");
+    exports.default = ($splice0) =>
+      (($Rows) => (0, web_1.createComponent)($Rows, {}))($splice0());
   },
-  "1du15vl136qki:34:9": (module, exports, require) => {
+  "1m9ixlj3hewej:33:13": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -19,34 +20,33 @@ const $modules = {
     const web_5 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>clear`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($splice0, $splice1) =>
-      (() => {
-        const [ids, setIds] = $splice0()([1, 2, 3]);
-        const clear = () => {
-          setIds([]);
-        };
-        return [
-          (() => {
-            var _el$ = _tmpl$();
-            _el$.$$click = clear;
-            return _el$;
-          })(),
-          (0, web_5.memo)(() =>
-            (($For) =>
-              (0, web_4.createComponent)($For, {
-                get each() {
-                  return ids();
-                },
-                children: (id) =>
-                  (() => {
-                    var _el$2 = _tmpl$2();
-                    (0, web_3.insert)(_el$2, "row " + id);
-                    return _el$2;
-                  })(),
-              }))($splice1()),
-          ),
-        ];
-      })();
+    exports.default = ($splice0, $splice1) => () => {
+      const [ids, setIds] = $splice0()([1, 2, 3]);
+      const clear = () => {
+        setIds([]);
+      };
+      return [
+        (() => {
+          var _el$ = _tmpl$();
+          _el$.$$click = clear;
+          return _el$;
+        })(),
+        (0, web_5.memo)(() =>
+          (($For) =>
+            (0, web_4.createComponent)($For, {
+              get each() {
+                return ids();
+              },
+              children: (id) =>
+                (() => {
+                  var _el$2 = _tmpl$2();
+                  (0, web_3.insert)(_el$2, "row " + id);
+                  return _el$2;
+                })(),
+            }))($splice1()),
+        ),
+      ];
+    };
     (0, web_2.delegateEvents)(["click"]);
   },
 };
@@ -69,12 +69,11 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("1du15vl136qki:34:9").default;
+const $cs0 = $require("1m9ixlj3hewej:47:32").default;
+const $cs1 = $require("1m9ixlj3hewej:33:13").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
-const $thunk2 = () => $i2;
-const $value3 = $cs1($thunk1, $thunk2);
-const $thunk4 = () => $value3;
-const $value5 = $cs0($thunk0, $thunk4);
-module.exports = $value5;
+const $value2 = $cached("1m9ixlj3hewej:33:13", () => $cs1($thunk0, $thunk1));
+const $thunk3 = () => $value2;
+const $value4 = $cs0($thunk3);
+module.exports = $value4;

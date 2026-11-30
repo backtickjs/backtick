@@ -1,34 +1,38 @@
 "use strict";
 const $modules = {
-  "17y6ddd4aqmxs:12:4": (module, exports, require) => {
+  "1r6njmeopmzhe:35:32": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const rounded =
-          Math.round(2.5) + "," + Math.round(-2.5) + "," + Math.round(-0.5);
-        const edges =
-          Math.floor(-1.5) + "," + Math.ceil(-1.5) + "," + Math.trunc(-1.5);
-        const picks =
-          Math.min(3, 1, 2) + "," + Math.max(3, 1, 2) + "," + Math.abs(-4);
-        return (
-          rounded +
-          "|" +
-          edges +
-          "|" +
-          picks +
-          "|" +
-          Math.sqrt(9) +
-          "," +
-          Math.sign(-8) +
-          "," +
-          Math.fround(1.5) +
-          "|" +
-          (Math.PI > 3.14) +
-          "," +
-          (Math.E > 2.71)
-        );
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "1r6njmeopmzhe:8:13": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const rounded =
+        Math.round(2.5) + "," + Math.round(-2.5) + "," + Math.round(-0.5);
+      const edges =
+        Math.floor(-1.5) + "," + Math.ceil(-1.5) + "," + Math.trunc(-1.5);
+      const picks =
+        Math.min(3, 1, 2) + "," + Math.max(3, 1, 2) + "," + Math.abs(-4);
+      return (
+        rounded +
+        "|" +
+        edges +
+        "|" +
+        picks +
+        "|" +
+        Math.sqrt(9) +
+        "," +
+        Math.sign(-8) +
+        "," +
+        Math.fround(1.5) +
+        "|" +
+        (Math.PI > 3.14) +
+        "," +
+        (Math.E > 2.71)
+      );
+    };
   },
 };
 const $exports = {};
@@ -48,6 +52,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("17y6ddd4aqmxs:12:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("1r6njmeopmzhe:35:32").default;
+const $cs1 = $require("1r6njmeopmzhe:8:13").default;
+const $value0 = $cached("1r6njmeopmzhe:8:13", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

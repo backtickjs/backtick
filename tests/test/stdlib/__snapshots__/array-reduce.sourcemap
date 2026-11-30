@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_prices      → prices
@@ -23,7 +22,7 @@ __cs_prices      → prices
 2                → 2
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_total       → total
@@ -53,7 +52,7 @@ __cs_price       → price
 0                → 0
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_names       → names
@@ -70,7 +69,7 @@ __cs_names       → names
 "c"              → "c"
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_joined      → joined
@@ -107,7 +106,7 @@ __cs_one         → one
 ""               → ""
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_empty       → empty
@@ -122,11 +121,11 @@ number           → number
 [                → [
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 (                → (
-\n               → \n        
+\n               → \n    
 __cs_total       → total
 .                → .
 toFixed          → toFixed
@@ -135,19 +134,19 @@ toFixed          → toFixed
 )                → )
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 "|"              → "|"
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 __cs_joined      → joined
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 "|"              → "|"
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 __cs_empty       → empty
 .                → .
 reduce           → reduce
@@ -170,12 +169,16 @@ __cs_one         → one
                  →  
 0                → 0
 )                → )
-\n               → \n      
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(arrayReduce)    → $arrayReduce
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

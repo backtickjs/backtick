@@ -1,60 +1,64 @@
 // (carries sourcesContent)
-() => (    → control-flow/loop-jumps.test.tsx 12:8 (()…
-() => {    → control-flow/loop-jumps.test.tsx 12:9 () => {
-let        → control-flow/loop-jumps.test.tsx 13:7 let 
-out        → control-flow/loop-jumps.test.tsx 13:11 out
- =         → control-flow/loop-jumps.test.tsx 13:14  = 
-""         → control-flow/loop-jumps.test.tsx 13:17 ""
-;          → control-flow/loop-jumps.test.tsx 13:19 ;
-for (      → control-flow/loop-jumps.test.tsx 14:7 for (
-let        → control-flow/loop-jumps.test.tsx 14:12 let 
-i          → control-flow/loop-jumps.test.tsx 14:16 i
- =         → control-flow/loop-jumps.test.tsx 14:17  = 
-0          → control-flow/loop-jumps.test.tsx 14:20 0
-;          → control-flow/loop-jumps.test.tsx 14:21 ; 
-i          → control-flow/loop-jumps.test.tsx 14:23 i
- <         → control-flow/loop-jumps.test.tsx 14:24  < 
-5          → control-flow/loop-jumps.test.tsx 14:27 5
-;          → control-flow/loop-jumps.test.tsx 14:28 ; 
-i          → control-flow/loop-jumps.test.tsx 14:30 i
- =         → control-flow/loop-jumps.test.tsx 14:31  = 
-i          → control-flow/loop-jumps.test.tsx 14:34 i
- +         → control-flow/loop-jumps.test.tsx 14:35  + 
-1          → control-flow/loop-jumps.test.tsx 14:38 1
-)          → control-flow/loop-jumps.test.tsx 14:39 ) 
-{          → control-flow/loop-jumps.test.tsx 14:41 {
-if (       → control-flow/loop-jumps.test.tsx 15:9 if (
-i          → control-flow/loop-jumps.test.tsx 15:13 i
- ===       → control-flow/loop-jumps.test.tsx 15:14  === 
-1          → control-flow/loop-jumps.test.tsx 15:19 1
-)          → control-flow/loop-jumps.test.tsx 15:20 ) 
-{          → control-flow/loop-jumps.test.tsx 15:22 {
-continue;  → control-flow/loop-jumps.test.tsx 16:11 continue;
-}          → control-flow/loop-jumps.test.tsx 17:9 }
-while (    → control-flow/loop-jumps.test.tsx 18:9 while (
-true       → control-flow/loop-jumps.test.tsx 18:16 true
-)          → control-flow/loop-jumps.test.tsx 18:20 ) 
-{          → control-flow/loop-jumps.test.tsx 18:22 {
-out        → control-flow/loop-jumps.test.tsx 19:11 out
- =         → control-flow/loop-jumps.test.tsx 19:14  = 
-out        → control-flow/loop-jumps.test.tsx 19:17 out
- +         → control-flow/loop-jumps.test.tsx 19:20  + 
-i          → control-flow/loop-jumps.test.tsx 19:23 i
-;          → control-flow/loop-jumps.test.tsx 19:24 ;
-break;     → control-flow/loop-jumps.test.tsx 20:11 break;
-}          → control-flow/loop-jumps.test.tsx 21:9 }
-if (       → control-flow/loop-jumps.test.tsx 22:9 if (
-i          → control-flow/loop-jumps.test.tsx 22:13 i
- ===       → control-flow/loop-jumps.test.tsx 22:14  === 
-3          → control-flow/loop-jumps.test.tsx 22:19 3
-)          → control-flow/loop-jumps.test.tsx 22:20 ) 
-{          → control-flow/loop-jumps.test.tsx 22:22 {
-break;     → control-flow/loop-jumps.test.tsx 23:11 break;
-}          → control-flow/loop-jumps.test.tsx 24:9 }
-}          → control-flow/loop-jumps.test.tsx 25:7 }
-return     → control-flow/loop-jumps.test.tsx 26:7 return 
-out        → control-flow/loop-jumps.test.tsx 26:14 out
-;          → control-flow/loop-jumps.test.tsx 26:17 ;
-}          → control-flow/loop-jumps.test.tsx 27:5 }
-)()        → control-flow/loop-jumps.test.tsx 27:6 )()
-;          → control-flow/loop-jumps.test.tsx 27:9 `,…
+$splice0       → control-flow/loop-jumps.test.tsx 26:41 $loopJumps()`);…
+ =>            → control-flow/loop-jumps.test.tsx 26:41 $loopJumps()`);…
+$splice0       → control-flow/loop-jumps.test.tsx 26:41 $loopJumps()`);…
+()             → control-flow/loop-jumps.test.tsx 26:41 $loopJumps()`);…
+()             → control-flow/loop-jumps.test.tsx 26:51 ()
+;              → control-flow/loop-jumps.test.tsx 26:53 `);…
+() => () => {  → control-flow/loop-jumps.test.tsx 8:22 ()…
+let            → control-flow/loop-jumps.test.tsx 9:3 let 
+out            → control-flow/loop-jumps.test.tsx 9:7 out
+ =             → control-flow/loop-jumps.test.tsx 9:10  = 
+""             → control-flow/loop-jumps.test.tsx 9:13 ""
+;              → control-flow/loop-jumps.test.tsx 9:15 ;
+for (          → control-flow/loop-jumps.test.tsx 10:3 for (
+let            → control-flow/loop-jumps.test.tsx 10:8 let 
+i              → control-flow/loop-jumps.test.tsx 10:12 i
+ =             → control-flow/loop-jumps.test.tsx 10:13  = 
+0              → control-flow/loop-jumps.test.tsx 10:16 0
+;              → control-flow/loop-jumps.test.tsx 10:17 ; 
+i              → control-flow/loop-jumps.test.tsx 10:19 i
+ <             → control-flow/loop-jumps.test.tsx 10:20  < 
+5              → control-flow/loop-jumps.test.tsx 10:23 5
+;              → control-flow/loop-jumps.test.tsx 10:24 ; 
+i              → control-flow/loop-jumps.test.tsx 10:26 i
+ =             → control-flow/loop-jumps.test.tsx 10:27  = 
+i              → control-flow/loop-jumps.test.tsx 10:30 i
+ +             → control-flow/loop-jumps.test.tsx 10:31  + 
+1              → control-flow/loop-jumps.test.tsx 10:34 1
+)              → control-flow/loop-jumps.test.tsx 10:35 ) 
+{              → control-flow/loop-jumps.test.tsx 10:37 {
+if (           → control-flow/loop-jumps.test.tsx 11:5 if (
+i              → control-flow/loop-jumps.test.tsx 11:9 i
+ ===           → control-flow/loop-jumps.test.tsx 11:10  === 
+1              → control-flow/loop-jumps.test.tsx 11:15 1
+)              → control-flow/loop-jumps.test.tsx 11:16 ) 
+{              → control-flow/loop-jumps.test.tsx 11:18 {
+continue;      → control-flow/loop-jumps.test.tsx 12:7 continue;
+}              → control-flow/loop-jumps.test.tsx 13:5 }
+while (        → control-flow/loop-jumps.test.tsx 14:5 while (
+true           → control-flow/loop-jumps.test.tsx 14:12 true
+)              → control-flow/loop-jumps.test.tsx 14:16 ) 
+{              → control-flow/loop-jumps.test.tsx 14:18 {
+out            → control-flow/loop-jumps.test.tsx 15:7 out
+ =             → control-flow/loop-jumps.test.tsx 15:10  = 
+out            → control-flow/loop-jumps.test.tsx 15:13 out
+ +             → control-flow/loop-jumps.test.tsx 15:16  + 
+i              → control-flow/loop-jumps.test.tsx 15:19 i
+;              → control-flow/loop-jumps.test.tsx 15:20 ;
+break;         → control-flow/loop-jumps.test.tsx 16:7 break;
+}              → control-flow/loop-jumps.test.tsx 17:5 }
+if (           → control-flow/loop-jumps.test.tsx 18:5 if (
+i              → control-flow/loop-jumps.test.tsx 18:9 i
+ ===           → control-flow/loop-jumps.test.tsx 18:10  === 
+3              → control-flow/loop-jumps.test.tsx 18:15 3
+)              → control-flow/loop-jumps.test.tsx 18:16 ) 
+{              → control-flow/loop-jumps.test.tsx 18:18 {
+break;         → control-flow/loop-jumps.test.tsx 19:7 break;
+}              → control-flow/loop-jumps.test.tsx 20:5 }
+}              → control-flow/loop-jumps.test.tsx 21:3 }
+return         → control-flow/loop-jumps.test.tsx 22:3 return 
+out            → control-flow/loop-jumps.test.tsx 22:10 out
+;              → control-flow/loop-jumps.test.tsx 22:13 ;
+}              → control-flow/loop-jumps.test.tsx 23:1 }
+;              → control-flow/loop-jumps.test.tsx 23:2 `;…

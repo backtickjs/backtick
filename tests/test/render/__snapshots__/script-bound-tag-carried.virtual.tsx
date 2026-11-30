@@ -12,7 +12,7 @@ import { evaluate } from "../evaluate.ts";
 // A host component whose script declares its own `Badge`, and draws what it was
 // handed beside it.
 async function Panel(props: { body: Client<JSXElement> }) {
-  return cs.lift((() => (() => {
+  const Section = cs.lift((() => () => {
     const __cs_Badge = (__cs_p: { n: number }) => <i>{"panel " + __cs_p.n}</i>;
     return (
       <section>
@@ -20,14 +20,15 @@ async function Panel(props: { body: Client<JSXElement> }) {
         {(cs.splice((props))).body}
       </section>
     );
-  })())());
+  })());
+  return cs.lift((() => (($Section) => <$Section />)(cs.splice((Section))))());
 }
 
 // A script handed to `Panel` as a prop, naming a function the script around it
 // holds. It lands inside `Panel`'s script, whose own `Badge` is in scope there
 // — and still calls the one it was written under, since that is the binding it
 // carries. The tag holds children too, read through the same record.
-const scriptBoundTagCarried = cs.lift((() => (() => {
+const ScriptBoundTagCarried = cs.lift((() => () => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
   const __cs_Badge = (__cs_p: { n: number; children: JSX.Element }) => (
     <b>
@@ -52,15 +53,19 @@ const scriptBoundTagCarried = cs.lift((() => (() => {
       <button onclick={() => __cs_setCount(__cs_count() + 1)}>more</button>
     </div>
   );
-})())());
+})());
 
 it("scriptBoundTagCarried", async (t) => {
-  await snapshotCase(t, "scriptBoundTagCarried", scriptBoundTagCarried);
+  await snapshotCase(
+    t,
+    "scriptBoundTagCarried",
+    cs.lift((() => (($ScriptBoundTagCarried) => <$ScriptBoundTagCarried />)(cs.splice((ScriptBoundTagCarried))))()),
+  );
 });
 
 describe("a tag naming a function the script holds", () => {
   it("calls the one it was written under, drawn where another is in scope", async () => {
-    render(await evaluate(() => scriptBoundTagCarried));
+    render(await evaluate(() => cs.lift((() => (($ScriptBoundTagCarried) => <$ScriptBoundTagCarried />)(cs.splice((ScriptBoundTagCarried))))())));
     const panel = screen.getByText("panel 0");
     const badge = screen.getByText("outer 0");
     assert.equal(badge.tagName.toLowerCase(), "b");

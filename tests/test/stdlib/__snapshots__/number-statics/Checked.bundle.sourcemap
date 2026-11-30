@@ -1,138 +1,142 @@
 // (carries sourcesContent)
-($splice0, $splice1) => $splice0()  → @backtickjs/jsx-solid/src/jsx-runtime.ts 356:13 $untrack(()…
-(                                   → @backtickjs/jsx-solid/src/jsx-runtime.ts 356:21 (
-()                                  → @backtickjs/jsx-solid/src/jsx-runtime.ts 356:22 () 
-=>                                  → @backtickjs/jsx-solid/src/jsx-runtime.ts 356:25 =>
-$splice1()                          → @backtickjs/jsx-solid/src/jsx-runtime.ts 356:28 $element)`;…
-)                                   → @backtickjs/jsx-solid/src/jsx-runtime.ts 356:36 )
-);                                  → @backtickjs/jsx-solid/src/jsx-runtime.ts 356:37 `;…
-() => (                             → stdlib/number-statics.test.tsx 9:13 (()…
-() => {                             → stdlib/number-statics.test.tsx 9:14 () => {
-const                               → stdlib/number-statics.test.tsx 10:5 const 
-positive                            → stdlib/number-statics.test.tsx 10:11 positive
- =                                  → stdlib/number-statics.test.tsx 10:19  = 
-Number                              → stdlib/number-statics.test.tsx 10:22 Number
-.                                   → stdlib/number-statics.test.tsx 10:28 .
-EPSILON                             → stdlib/number-statics.test.tsx 10:29 EPSILON
- >                                  → stdlib/number-statics.test.tsx 10:36  > 
-0                                   → stdlib/number-statics.test.tsx 10:39 0
-;                                   → stdlib/number-statics.test.tsx 10:40 ;
-const                               → stdlib/number-statics.test.tsx 11:5 const 
-largest                             → stdlib/number-statics.test.tsx 11:11 largest
- =                                  → stdlib/number-statics.test.tsx 11:18  = 
-Number                              → stdlib/number-statics.test.tsx 11:21 Number
-.                                   → stdlib/number-statics.test.tsx 11:27 .
-MAX_VALUE                           → stdlib/number-statics.test.tsx 11:28 MAX_VALUE
- >                                  → stdlib/number-statics.test.tsx 11:37  > 
-1e308                               → stdlib/number-statics.test.tsx 11:40 1e308
-;                                   → stdlib/number-statics.test.tsx 11:45 ;
-const                               → stdlib/number-statics.test.tsx 12:5 const 
-safe                                → stdlib/number-statics.test.tsx 12:11 safe
- =                                  → stdlib/number-statics.test.tsx 12:15  =…
-Number                              → stdlib/number-statics.test.tsx 13:7 Number
-.                                   → stdlib/number-statics.test.tsx 13:13 .
-MAX_SAFE_INTEGER                    → stdlib/number-statics.test.tsx 13:14 MAX_SAFE_INTEGER
- ===                                → stdlib/number-statics.test.tsx 13:30  === 
-9007199254740991                    → stdlib/number-statics.test.tsx 13:35 9007199254740991
- &&                                 → stdlib/number-statics.test.tsx 13:51  &&…
-Number                              → stdlib/number-statics.test.tsx 14:7 Number
-.                                   → stdlib/number-statics.test.tsx 14:13 .
-MIN_SAFE_INTEGER                    → stdlib/number-statics.test.tsx 14:14 MIN_SAFE_INTEGER
- ===                                → stdlib/number-statics.test.tsx 14:30  === 
--                                   → stdlib/number-statics.test.tsx 14:35 -
-9007199254740991                    → stdlib/number-statics.test.tsx 14:36 9007199254740991
- &&                                 → stdlib/number-statics.test.tsx 14:52  &&…
-Number                              → stdlib/number-statics.test.tsx 15:7 Number
-.                                   → stdlib/number-statics.test.tsx 15:13 .
-MIN_VALUE                           → stdlib/number-statics.test.tsx 15:14 MIN_VALUE
- >                                  → stdlib/number-statics.test.tsx 15:23  > 
-0                                   → stdlib/number-statics.test.tsx 15:26 0
- &&                                 → stdlib/number-statics.test.tsx 15:27  &&…
-Number                              → stdlib/number-statics.test.tsx 16:7 Number
-.                                   → stdlib/number-statics.test.tsx 16:13 .
-isSafeInteger                       → stdlib/number-statics.test.tsx 16:14 isSafeInteger
-(                                   → stdlib/number-statics.test.tsx 16:27 (
-3                                   → stdlib/number-statics.test.tsx 16:28 3
-)                                   → stdlib/number-statics.test.tsx 16:29 )
- &&                                 → stdlib/number-statics.test.tsx 16:30  &&…
-!                                   → stdlib/number-statics.test.tsx 17:7 !
-Number                              → stdlib/number-statics.test.tsx 17:8 Number
-.                                   → stdlib/number-statics.test.tsx 17:14 .
-isSafeInteger                       → stdlib/number-statics.test.tsx 17:15 isSafeInteger
-(                                   → stdlib/number-statics.test.tsx 17:28 (
-Number                              → stdlib/number-statics.test.tsx 17:29 Number
-.                                   → stdlib/number-statics.test.tsx 17:35 .
-MAX_SAFE_INTEGER                    → stdlib/number-statics.test.tsx 17:36 MAX_SAFE_INTEGER
- +                                  → stdlib/number-statics.test.tsx 17:52  + 
-1                                   → stdlib/number-statics.test.tsx 17:55 1
-)                                   → stdlib/number-statics.test.tsx 17:56 )
-;                                   → stdlib/number-statics.test.tsx 17:57 ;
-const                               → stdlib/number-statics.test.tsx 18:5 const 
-whole                               → stdlib/number-statics.test.tsx 18:11 whole
- =                                  → stdlib/number-statics.test.tsx 18:16  = 
-Number                              → stdlib/number-statics.test.tsx 18:19 Number
-.                                   → stdlib/number-statics.test.tsx 18:25 .
-isInteger                           → stdlib/number-statics.test.tsx 18:26 isInteger
-(                                   → stdlib/number-statics.test.tsx 18:35 (
-2                                   → stdlib/number-statics.test.tsx 18:36 2
-)                                   → stdlib/number-statics.test.tsx 18:37 )
-;                                   → stdlib/number-statics.test.tsx 18:38 ;
-const                               → stdlib/number-statics.test.tsx 19:5 const 
-fractional                          → stdlib/number-statics.test.tsx 19:11 fractional
- =                                  → stdlib/number-statics.test.tsx 19:21  = 
-Number                              → stdlib/number-statics.test.tsx 19:24 Number
-.                                   → stdlib/number-statics.test.tsx 19:30 .
-isInteger                           → stdlib/number-statics.test.tsx 19:31 isInteger
-(                                   → stdlib/number-statics.test.tsx 19:40 (
-2.5                                 → stdlib/number-statics.test.tsx 19:41 2.5
-)                                   → stdlib/number-statics.test.tsx 19:44 )
-;                                   → stdlib/number-statics.test.tsx 19:45 ;
-const                               → stdlib/number-statics.test.tsx 21:5 const 
-written                             → stdlib/number-statics.test.tsx 21:11 written
- =                                  → stdlib/number-statics.test.tsx 21:18  = 
-Number                              → stdlib/number-statics.test.tsx 21:21 Number
-.                                   → stdlib/number-statics.test.tsx 21:27 .
-isFinite                            → stdlib/number-statics.test.tsx 21:28 isFinite
-(                                   → stdlib/number-statics.test.tsx 21:36 (
-"2"                                 → stdlib/number-statics.test.tsx 21:37 "2"
-)                                   → stdlib/number-statics.test.tsx 21:40 )
-;                                   → stdlib/number-statics.test.tsx 21:41 ;
-return (() => {                     → stdlib/number-statics.test.tsx 22:5 return…
-var                                 → stdlib/number-statics.test.tsx 22:5 return…
-_el$                                → stdlib/number-statics.test.tsx 22:5 return…
- =                                  → stdlib/number-statics.test.tsx 22:5 return…
-_tmpl$                              → stdlib/number-statics.test.tsx 22:5 return…
-();                                 → stdlib/number-statics.test.tsx 22:5 return…
-(0, web_2.insert                    → stdlib/number-statics.test.tsx 22:5 return…
-)(                                  → stdlib/number-statics.test.tsx 22:5 return…
-_el$                                → stdlib/number-statics.test.tsx 22:5 return…
-,                                   → stdlib/number-statics.test.tsx 22:5 return…
-whole                               → stdlib/number-statics.test.tsx 24:10 whole
- +                                  → stdlib/number-statics.test.tsx 24:15  +…
-" "                                 → stdlib/number-statics.test.tsx 25:11 " "
- +                                  → stdlib/number-statics.test.tsx 25:14  +…
-fractional                          → stdlib/number-statics.test.tsx 26:11 fractional
- +                                  → stdlib/number-statics.test.tsx 26:21  +…
-" "                                 → stdlib/number-statics.test.tsx 27:11 " "
- +                                  → stdlib/number-statics.test.tsx 27:14  +…
-written                             → stdlib/number-statics.test.tsx 28:11 written
- +                                  → stdlib/number-statics.test.tsx 28:18  +…
-" "                                 → stdlib/number-statics.test.tsx 29:11 " "
- +                                  → stdlib/number-statics.test.tsx 29:14  +…
-positive                            → stdlib/number-statics.test.tsx 30:11 positive
- +                                  → stdlib/number-statics.test.tsx 30:19  +…
-" "                                 → stdlib/number-statics.test.tsx 31:11 " "
- +                                  → stdlib/number-statics.test.tsx 31:14  +…
-largest                             → stdlib/number-statics.test.tsx 32:11 largest
- +                                  → stdlib/number-statics.test.tsx 32:18  +…
-" "                                 → stdlib/number-statics.test.tsx 33:11 " "
- +                                  → stdlib/number-statics.test.tsx 33:14  +…
-safe                                → stdlib/number-statics.test.tsx 34:11 safe
-);                                  → stdlib/number-statics.test.tsx 34:15 }…
-return                              → stdlib/number-statics.test.tsx 34:15 }…
-_el$                                → stdlib/number-statics.test.tsx 34:15 }…
-;                                   → stdlib/number-statics.test.tsx 34:15 }…
-})();                               → stdlib/number-statics.test.tsx 34:15 }…
-}                                   → stdlib/number-statics.test.tsx 37:3 }
-)()                                 → stdlib/number-statics.test.tsx 37:4 )()
-;                                   → stdlib/number-statics.test.tsx 37:7 `;…
+$splice0                   → stdlib/number-statics.test.tsx 39:39 <$Checked…
+ => (                      → stdlib/number-statics.test.tsx 39:39 <$Checked…
+$Checked                   → stdlib/number-statics.test.tsx 39:39 <$Checked…
+ =>                        → stdlib/number-statics.test.tsx 39:39 <$Checked…
+(0, web_1.createComponent  → stdlib/number-statics.test.tsx 39:39 <$Checked…
+)(                         → stdlib/number-statics.test.tsx 39:39 <$Checked…
+$Checked                   → stdlib/number-statics.test.tsx 39:40 $Checked
+, {})                      → stdlib/number-statics.test.tsx 39:48  />`);…
+)(                         → stdlib/number-statics.test.tsx 39:51 `);…
+$splice0                   → stdlib/number-statics.test.tsx 39:40 $Checked…
+()                         → stdlib/number-statics.test.tsx 39:40 $Checked…
+)                          → stdlib/number-statics.test.tsx 39:48  />`);…
+;                          → stdlib/number-statics.test.tsx 39:51 `);…
+() => () => {              → stdlib/number-statics.test.tsx 8:20 ()…
+const                      → stdlib/number-statics.test.tsx 9:3 const 
+positive                   → stdlib/number-statics.test.tsx 9:9 positive
+ =                         → stdlib/number-statics.test.tsx 9:17  = 
+Number                     → stdlib/number-statics.test.tsx 9:20 Number
+.                          → stdlib/number-statics.test.tsx 9:26 .
+EPSILON                    → stdlib/number-statics.test.tsx 9:27 EPSILON
+ >                         → stdlib/number-statics.test.tsx 9:34  > 
+0                          → stdlib/number-statics.test.tsx 9:37 0
+;                          → stdlib/number-statics.test.tsx 9:38 ;
+const                      → stdlib/number-statics.test.tsx 10:3 const 
+largest                    → stdlib/number-statics.test.tsx 10:9 largest
+ =                         → stdlib/number-statics.test.tsx 10:16  = 
+Number                     → stdlib/number-statics.test.tsx 10:19 Number
+.                          → stdlib/number-statics.test.tsx 10:25 .
+MAX_VALUE                  → stdlib/number-statics.test.tsx 10:26 MAX_VALUE
+ >                         → stdlib/number-statics.test.tsx 10:35  > 
+1e308                      → stdlib/number-statics.test.tsx 10:38 1e308
+;                          → stdlib/number-statics.test.tsx 10:43 ;
+const                      → stdlib/number-statics.test.tsx 11:3 const 
+safe                       → stdlib/number-statics.test.tsx 11:9 safe
+ =                         → stdlib/number-statics.test.tsx 11:13  =…
+Number                     → stdlib/number-statics.test.tsx 12:5 Number
+.                          → stdlib/number-statics.test.tsx 12:11 .
+MAX_SAFE_INTEGER           → stdlib/number-statics.test.tsx 12:12 MAX_SAFE_INTEGER
+ ===                       → stdlib/number-statics.test.tsx 12:28  === 
+9007199254740991           → stdlib/number-statics.test.tsx 12:33 9007199254740991
+ &&                        → stdlib/number-statics.test.tsx 12:49  &&…
+Number                     → stdlib/number-statics.test.tsx 13:5 Number
+.                          → stdlib/number-statics.test.tsx 13:11 .
+MIN_SAFE_INTEGER           → stdlib/number-statics.test.tsx 13:12 MIN_SAFE_INTEGER
+ ===                       → stdlib/number-statics.test.tsx 13:28  === 
+-                          → stdlib/number-statics.test.tsx 13:33 -
+9007199254740991           → stdlib/number-statics.test.tsx 13:34 9007199254740991
+ &&                        → stdlib/number-statics.test.tsx 13:50  &&…
+Number                     → stdlib/number-statics.test.tsx 14:5 Number
+.                          → stdlib/number-statics.test.tsx 14:11 .
+MIN_VALUE                  → stdlib/number-statics.test.tsx 14:12 MIN_VALUE
+ >                         → stdlib/number-statics.test.tsx 14:21  > 
+0                          → stdlib/number-statics.test.tsx 14:24 0
+ &&                        → stdlib/number-statics.test.tsx 14:25  &&…
+Number                     → stdlib/number-statics.test.tsx 15:5 Number
+.                          → stdlib/number-statics.test.tsx 15:11 .
+isSafeInteger              → stdlib/number-statics.test.tsx 15:12 isSafeInteger
+(                          → stdlib/number-statics.test.tsx 15:25 (
+3                          → stdlib/number-statics.test.tsx 15:26 3
+)                          → stdlib/number-statics.test.tsx 15:27 )
+ &&                        → stdlib/number-statics.test.tsx 15:28  &&…
+!                          → stdlib/number-statics.test.tsx 16:5 !
+Number                     → stdlib/number-statics.test.tsx 16:6 Number
+.                          → stdlib/number-statics.test.tsx 16:12 .
+isSafeInteger              → stdlib/number-statics.test.tsx 16:13 isSafeInteger
+(                          → stdlib/number-statics.test.tsx 16:26 (
+Number                     → stdlib/number-statics.test.tsx 16:27 Number
+.                          → stdlib/number-statics.test.tsx 16:33 .
+MAX_SAFE_INTEGER           → stdlib/number-statics.test.tsx 16:34 MAX_SAFE_INTEGER
+ +                         → stdlib/number-statics.test.tsx 16:50  + 
+1                          → stdlib/number-statics.test.tsx 16:53 1
+)                          → stdlib/number-statics.test.tsx 16:54 )
+;                          → stdlib/number-statics.test.tsx 16:55 ;
+const                      → stdlib/number-statics.test.tsx 17:3 const 
+whole                      → stdlib/number-statics.test.tsx 17:9 whole
+ =                         → stdlib/number-statics.test.tsx 17:14  = 
+Number                     → stdlib/number-statics.test.tsx 17:17 Number
+.                          → stdlib/number-statics.test.tsx 17:23 .
+isInteger                  → stdlib/number-statics.test.tsx 17:24 isInteger
+(                          → stdlib/number-statics.test.tsx 17:33 (
+2                          → stdlib/number-statics.test.tsx 17:34 2
+)                          → stdlib/number-statics.test.tsx 17:35 )
+;                          → stdlib/number-statics.test.tsx 17:36 ;
+const                      → stdlib/number-statics.test.tsx 18:3 const 
+fractional                 → stdlib/number-statics.test.tsx 18:9 fractional
+ =                         → stdlib/number-statics.test.tsx 18:19  = 
+Number                     → stdlib/number-statics.test.tsx 18:22 Number
+.                          → stdlib/number-statics.test.tsx 18:28 .
+isInteger                  → stdlib/number-statics.test.tsx 18:29 isInteger
+(                          → stdlib/number-statics.test.tsx 18:38 (
+2.5                        → stdlib/number-statics.test.tsx 18:39 2.5
+)                          → stdlib/number-statics.test.tsx 18:42 )
+;                          → stdlib/number-statics.test.tsx 18:43 ;
+const                      → stdlib/number-statics.test.tsx 20:3 const 
+written                    → stdlib/number-statics.test.tsx 20:9 written
+ =                         → stdlib/number-statics.test.tsx 20:16  = 
+Number                     → stdlib/number-statics.test.tsx 20:19 Number
+.                          → stdlib/number-statics.test.tsx 20:25 .
+isFinite                   → stdlib/number-statics.test.tsx 20:26 isFinite
+(                          → stdlib/number-statics.test.tsx 20:34 (
+"2"                        → stdlib/number-statics.test.tsx 20:35 "2"
+)                          → stdlib/number-statics.test.tsx 20:38 )
+;                          → stdlib/number-statics.test.tsx 20:39 ;
+return (() => {            → stdlib/number-statics.test.tsx 21:3 return…
+var                        → stdlib/number-statics.test.tsx 21:3 return…
+_el$                       → stdlib/number-statics.test.tsx 21:3 return…
+ =                         → stdlib/number-statics.test.tsx 21:3 return…
+_tmpl$                     → stdlib/number-statics.test.tsx 21:3 return…
+();                        → stdlib/number-statics.test.tsx 21:3 return…
+(0, web_2.insert           → stdlib/number-statics.test.tsx 21:3 return…
+)(                         → stdlib/number-statics.test.tsx 21:3 return…
+_el$                       → stdlib/number-statics.test.tsx 21:3 return…
+,                          → stdlib/number-statics.test.tsx 21:3 return…
+whole                      → stdlib/number-statics.test.tsx 23:8 whole
+ +                         → stdlib/number-statics.test.tsx 23:13  +…
+" "                        → stdlib/number-statics.test.tsx 24:9 " "
+ +                         → stdlib/number-statics.test.tsx 24:12  +…
+fractional                 → stdlib/number-statics.test.tsx 25:9 fractional
+ +                         → stdlib/number-statics.test.tsx 25:19  +…
+" "                        → stdlib/number-statics.test.tsx 26:9 " "
+ +                         → stdlib/number-statics.test.tsx 26:12  +…
+written                    → stdlib/number-statics.test.tsx 27:9 written
+ +                         → stdlib/number-statics.test.tsx 27:16  +…
+" "                        → stdlib/number-statics.test.tsx 28:9 " "
+ +                         → stdlib/number-statics.test.tsx 28:12  +…
+positive                   → stdlib/number-statics.test.tsx 29:9 positive
+ +                         → stdlib/number-statics.test.tsx 29:17  +…
+" "                        → stdlib/number-statics.test.tsx 30:9 " "
+ +                         → stdlib/number-statics.test.tsx 30:12  +…
+largest                    → stdlib/number-statics.test.tsx 31:9 largest
+ +                         → stdlib/number-statics.test.tsx 31:16  +…
+" "                        → stdlib/number-statics.test.tsx 32:9 " "
+ +                         → stdlib/number-statics.test.tsx 32:12  +…
+safe                       → stdlib/number-statics.test.tsx 33:9 safe
+);                         → stdlib/number-statics.test.tsx 33:13 }…
+return                     → stdlib/number-statics.test.tsx 33:13 }…
+_el$                       → stdlib/number-statics.test.tsx 33:13 }…
+;                          → stdlib/number-statics.test.tsx 33:13 }…
+})();                      → stdlib/number-statics.test.tsx 33:13 }…
+}                          → stdlib/number-statics.test.tsx 36:1 }
+;                          → stdlib/number-statics.test.tsx 36:2 `;…

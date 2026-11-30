@@ -12,10 +12,10 @@ exports.default = (() => () => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (() => {
+exports.default = (($splice0) => () => {
     const x = $splice0()();
     return 1;
-})());
+});
 }
 
 // 17:15
@@ -31,8 +31,8 @@ exports.default = (() => (text) => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (() => {
+exports.default = (($splice0) => () => {
     const x = $splice0()(true);
     return 1;
-})());
+});
 }

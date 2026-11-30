@@ -21,16 +21,14 @@ enum Color {
 
 const five = 5;
 
+const splicedLiteralWidens = cs`() => {
+  const [n, setN] = $createSignal($five);
+  setN(6);
+  const [c, setC] = $createSignal(${Color.Red});
+  setC(${Color.Blue});
+  return [n(), c()];
+}`;
+
 it("splicedLiteralWidens", async (t) => {
-  await snapshotCase(
-    t,
-    "splicedLiteralWidens",
-    cs`(() => {
-      const [n, setN] = $createSignal($five);
-      setN(6);
-      const [c, setC] = $createSignal(${Color.Red});
-      setC(${Color.Blue});
-      return [n(), c()];
-    })()`,
-  );
+  await snapshotCase(t, "splicedLiteralWidens", cs`$splicedLiteralWidens()`);
 });

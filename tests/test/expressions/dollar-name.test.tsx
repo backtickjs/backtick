@@ -10,13 +10,11 @@ function add(lhs: Client<number>): Client<number> {
   return cs`$lhs + 2`;
 }
 
+const dollarName = cs`() => {
+  const foo$ = 1;
+  return ${add(cs`foo$`)};
+}`;
+
 it("dollarName", async (t) => {
-  await snapshotCase(
-    t,
-    "dollarName",
-    cs`(() => {
-      const foo$ = 1;
-      return ${add(cs`foo$`)};
-    })()`,
-  );
+  await snapshotCase(t, "dollarName", cs`$dollarName()`);
 });

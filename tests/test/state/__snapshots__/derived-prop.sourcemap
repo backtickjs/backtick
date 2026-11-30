@@ -14,7 +14,6 @@ span             → span
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
@@ -110,7 +109,10 @@ div              → div
 ;                → ;
 \n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Counter         → $Counter [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Counter)        → $Counter [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

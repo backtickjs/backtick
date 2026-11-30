@@ -1,28 +1,32 @@
 "use strict";
 const $modules = {
-  "3b1kbw85mcu0t:12:4": (module, exports, require) => {
+  "xz73qjvlbvj5:26:40": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const xs = [3, 8, 12, 5];
-        const word = "backtick";
-        return {
-          found: xs.find((x) => x > 7),
-          missing: xs.find((x) => x > 100) === undefined,
-          at: xs.findIndex((x) => x > 7),
-          nowhere: xs.findIndex((x) => x > 100),
-          includes: word.includes("tick"),
-          startsWith: word.startsWith("back"),
-          endsWith: word.endsWith("tick", 4),
-          repeated: "ab".repeat(3),
-          codePoint: "\u{1F600}".codePointAt(0),
-          keys: Object.keys({
-            a: 1,
-            b: 2,
-          }),
-        };
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "xz73qjvlbvj5:8:21": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const xs = [3, 8, 12, 5];
+      const word = "backtick";
+      return {
+        found: xs.find((x) => x > 7),
+        missing: xs.find((x) => x > 100) === undefined,
+        at: xs.findIndex((x) => x > 7),
+        nowhere: xs.findIndex((x) => x > 100),
+        includes: word.includes("tick"),
+        startsWith: word.startsWith("back"),
+        endsWith: word.endsWith("tick", 4),
+        repeated: "ab".repeat(3),
+        codePoint: "\u{1F600}".codePointAt(0),
+        keys: Object.keys({
+          a: 1,
+          b: 2,
+        }),
+      };
+    };
   },
 };
 const $exports = {};
@@ -42,6 +46,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3b1kbw85mcu0t:12:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("xz73qjvlbvj5:26:40").default;
+const $cs1 = $require("xz73qjvlbvj5:8:21").default;
+const $value0 = $cached("xz73qjvlbvj5:8:21", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

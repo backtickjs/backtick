@@ -1,44 +1,42 @@
 "use strict";
 const $modules = {
-  "bkicuwary3vy:38:4": (module, exports, require) => {
+  "10b50l16ofw4d:38:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0() + $splice1();
+    exports.default = ($splice0, $splice1) => $splice0()() + $splice1()();
   },
-  "bkicuwary3vy:17:9": (module, exports, require) => {
+  "10b50l16ofw4d:17:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) =>
-      (() => {
-        const outer = $splice0();
-        return $splice1(outer);
-      })();
+    exports.default = ($splice0, $splice1) => () => {
+      const outer = $splice0();
+      return $splice1(outer);
+    };
   },
-  "bkicuwary3vy:38:14": (module, exports, require) => {
+  "10b50l16ofw4d:38:14": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 1;
   },
-  "bkicuwary3vy:27:9": (module, exports, require) => {
+  "10b50l16ofw4d:27:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0() + 1;
+    exports.default = ($splice0) => $splice0()() + 1;
   },
-  "bkicuwary3vy:19:17": (module, exports, require) => {
+  "10b50l16ofw4d:19:17": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $capture1) =>
-      (() => {
-        const middle = 10;
-        return middle + $splice0($capture1);
-      })();
+    exports.default = ($splice0, $capture1) => () => {
+      const middle = 10;
+      return middle + $splice0($capture1);
+    };
   },
-  "bkicuwary3vy:21:29": (module, exports, require) => {
+  "10b50l16ofw4d:21:29": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($capture0) => $capture0;
   },
-  "bkicuwary3vy:38:31": (module, exports, require) => {
+  "10b50l16ofw4d:38:33": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 2;
@@ -61,13 +59,13 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("bkicuwary3vy:38:4").default;
-const $cs1 = $require("bkicuwary3vy:17:9").default;
-const $cs2 = $require("bkicuwary3vy:38:14").default;
-const $cs3 = $require("bkicuwary3vy:27:9").default;
-const $cs4 = $require("bkicuwary3vy:19:17").default;
-const $cs5 = $require("bkicuwary3vy:21:29").default;
-const $cs6 = $require("bkicuwary3vy:38:31").default;
+const $cs0 = $require("10b50l16ofw4d:38:4").default;
+const $cs1 = $require("10b50l16ofw4d:17:9").default;
+const $cs2 = $require("10b50l16ofw4d:38:14").default;
+const $cs3 = $require("10b50l16ofw4d:27:9").default;
+const $cs4 = $require("10b50l16ofw4d:19:17").default;
+const $cs5 = $require("10b50l16ofw4d:21:29").default;
+const $cs6 = $require("10b50l16ofw4d:38:33").default;
 const $value0 = $cs2();
 const $thunk1 = () => $value0;
 const $thunk2 = (outer) => $cs5(outer);

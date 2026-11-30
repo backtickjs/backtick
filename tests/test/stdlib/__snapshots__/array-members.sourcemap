@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_coins       → coins
@@ -23,7 +22,7 @@ __cs_coins       → coins
 3                → 3
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_four        → four
@@ -32,11 +31,11 @@ __cs_four        → four
                  →  
 4                → 4
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 {                → {
-\n               → \n        
+\n               → \n    
 count            → count
 :                → :
                  →  
@@ -44,7 +43,7 @@ __cs_coins       → coins
 .                → .
 length           → length
 ,                → ,
-\n               → \n        
+\n               → \n    
 all              → all
 :                → :
                  →  
@@ -57,7 +56,7 @@ __cs_four        → four
 ]                → ]
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 part             → part
 :                → :
                  →  
@@ -71,7 +70,7 @@ slice            → slice
 2                → 2
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 where            → where
 :                → :
                  →  
@@ -82,7 +81,7 @@ indexOf          → indexOf
 2                → 2
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 lastWhere        → lastWhere
 :                → :
                  →  
@@ -100,7 +99,7 @@ lastIndexOf      → lastIndexOf
 2                → 2
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 has              → has
 :                → :
                  →  
@@ -111,7 +110,7 @@ includes         → includes
 3                → 3
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 text             → text
 :                → :
                  →  
@@ -122,7 +121,7 @@ join             → join
 "-"              → "-"
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 doubled          → doubled
 :                → :
                  →  
@@ -143,7 +142,7 @@ __cs_n           → n
 2                → 2
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 small            → small
 :                → :
                  →  
@@ -164,12 +163,16 @@ __cs_n           → n
 3                → 3
 )                → )
 ,                → ,
-\n               → \n      
+\n               → \n  
 }                → }
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(arrayMembers)   → $arrayMembers
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

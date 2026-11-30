@@ -32,18 +32,16 @@ const ReadingRow = async ({
   </div>
 )`;
 
-async function ReadingPanel() {
-  return cs`(() => {
-    const selected = $createSignal(0);
-    return (
-      <div>
-        <span onclick={() => selected[1](1)}>select</span>
-        {${(<ReadingRow id={cs`0`} selected={cs`selected`} />)}}
-        {${(<ReadingRow id={cs`1`} selected={cs`selected`} />)}}
-      </div>
-    );
-  })()`;
-}
+const ReadingPanel = cs`() => {
+  const selected = $createSignal(0);
+  return (
+    <div>
+      <span onclick={() => selected[1](1)}>select</span>
+      {${(<ReadingRow id={cs`0`} selected={cs`selected`} />)}}
+      {${(<ReadingRow id={cs`1`} selected={cs`selected`} />)}}
+    </div>
+  );
+}`;
 
 // What one `ReadingRow` draws, in the three positions it read the signal from: a
 // prop, a text child, and a branch.
@@ -63,7 +61,7 @@ function readRow(row: Element): {
 
 describe("local state", () => {
   it("a child redraws everything it read of a signal it was handed", async () => {
-    const view = await drawn(<ReadingPanel />);
+    const view = await drawn(cs`<$ReadingPanel />`);
     const [button, ...rows] = children(view);
     assert.ok(button !== undefined && rows.length === 2);
     // Nothing either row was given changes across the write — the same handle
@@ -82,5 +80,5 @@ describe("local state", () => {
 });
 
 it("ReadingPanel", async (t) => {
-  await snapshotCase(t, "ReadingPanel", <ReadingPanel />);
+  await snapshotCase(t, "ReadingPanel", cs`<$ReadingPanel />`);
 });

@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_coins       → coins
@@ -26,11 +25,11 @@ __cs_coins       → coins
 4                → 4
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 {                → {
-\n               → \n        
+\n               → \n    
 at               → at
 :                → :
                  →  
@@ -60,7 +59,7 @@ at               → at
 )                → )
 ]                → ]
 ,                → ,
-\n               → \n        
+\n               → \n    
 every            → every
 :                → :
                  →  
@@ -81,7 +80,7 @@ __cs_n           → n
 0                → 0
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 some             → some
 :                → :
                  →  
@@ -102,7 +101,7 @@ __cs_n           → n
 3                → 3
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 findLast         → findLast
 :                → :
                  →  
@@ -123,7 +122,7 @@ __cs_n           → n
 3                → 3
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 findLastIndex    → findLastIndex
 :                → :
                  →  
@@ -144,7 +143,7 @@ __cs_n           → n
 3                → 3
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 flatMap          → flatMap
 :                → :
                  →  
@@ -170,7 +169,7 @@ __cs_n           → n
 ]                → ]
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 reduceRight      → reduceRight
 :                → :
                  →  
@@ -197,18 +196,22 @@ __cs_n           → n
 ""               → ""
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 unchanged        → unchanged
 :                → :
                  →  
 __cs_coins       → coins
 ,                → ,
-\n               → \n      
+\n               → \n  
 }                → }
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(arrayQueries)   → $arrayQueries
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

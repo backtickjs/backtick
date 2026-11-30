@@ -1,16 +1,20 @@
 "use strict";
 const $modules = {
-  "7n5gekp1njsb:11:4": (module, exports, require) => {
+  "3cekxdc91mm4n:22:36": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const count = 1;
-        if (count === 1) {
-          return "one";
-        }
-        return "many";
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "3cekxdc91mm4n:7:17": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const count = 1;
+      if (count === 1) {
+        return "one";
+      }
+      return "many";
+    };
   },
 };
 const $exports = {};
@@ -30,6 +34,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("7n5gekp1njsb:11:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("3cekxdc91mm4n:22:36").default;
+const $cs1 = $require("3cekxdc91mm4n:7:17").default;
+const $value0 = $cached("3cekxdc91mm4n:7:17", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

@@ -16,15 +16,15 @@ describe("a splice is read when the `cs` line runs", () => {
     assert.equal(read(), "light");
   });
 
-  it("in a function inside a block, a let assigned after", async () => {
+  it("in a nested function, a let assigned after", async () => {
     let x = "a";
-    const read = cs`(() => {
+    const read = cs`() => {
       const get = () => $x;
       return get;
-    })()`;
+    }`;
     x = "b";
     const get = await evaluate(read);
-    assert.equal(get(), "a");
+    assert.equal(get()(), "a");
   });
 
   it("in an expression, a let assigned after", async () => {
@@ -36,13 +36,13 @@ describe("a splice is read when the `cs` line runs", () => {
 
   it("in and out of a function, the same value", async () => {
     let size = 1;
-    const pair = cs`(() => {
+    const pair = cs`() => {
       const now = $size;
       const later = () => $size;
       return [now, later()];
-    })()`;
+    }`;
     size = 2;
-    assert.deepEqual(await evaluate(pair), [1, 1]);
+    assert.deepEqual((await evaluate(pair))(), [1, 1]);
   });
 
   it("in a function called at once, a let assigned after", async () => {

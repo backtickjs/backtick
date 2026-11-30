@@ -1,15 +1,15 @@
 import { cs } from "@backtickjs/core";
 const $module0 = {
-  id: "3vvksxe2n5gok:10:20",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => (() => {\n    return hostValue + 1;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBASuB,OAAC;IAEtB,OAAOA,SAAS,GAAG,CAAC;AACtB,CAAC,GAAG","names":["hostValue"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
+  id: "2u64rdlyrk8bo:10:20",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    return hostValue + 1;\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBASuB;IAErB,OAAOA,SAAS,GAAG,CAAC;AACtB,CAAC","names":["hostValue"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
+  kind: "function",
   scope: "module",
 };
 const $module1 = {
-  id: "3vvksxe2n5gok:15:24",
+  id: "2u64rdlyrk8bo:15:24",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    count = 1;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAc2B;IAEzBA,KAAK,GAAG,CAAC;AACX,CAAC","names":["count"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],
@@ -18,16 +18,16 @@ const $module1 = {
   scope: "module",
 };
 const $module2 = {
-  id: "3vvksxe2n5gok:21:45",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => (() => {\n    return hostParam;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgD,OAAC;IAE/C,OAAOA,SAAS;AAClB,CAAC,GAAG","names":["hostParam"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
+  id: "2u64rdlyrk8bo:21:45",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    return hostParam;\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgD;IAE9C,OAAOA,SAAS;AAClB,CAAC","names":["hostParam"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],
   params: [],
-  kind: "expression",
+  kind: "function",
   scope: "function",
 };
 const $module3 = {
-  id: "3vvksxe2n5gok:26:22",
+  id: "2u64rdlyrk8bo:26:22",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => window.location.href;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyByB,MAAAA,MAAM,CAACC,QAAQ,CAACC,IAAI","names":["window","location","href"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
   dependencies: [],

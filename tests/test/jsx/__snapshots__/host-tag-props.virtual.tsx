@@ -18,16 +18,14 @@ const Badge = cs.lift((() => (__cs_props: {
   </span>
 ))());
 
+const SpreadBadge = cs.lift((() => () => {
+  const __cs_rest = { label: "spread" };
+  return (($Badge) => <$Badge {...__cs_rest} disabled data-id="seven" icon=<b>!</b> />)(cs.splice((Badge)));
+})());
+
 describe("a host tag's props", () => {
   it("arrive spread, valueless, dashed and as an element", async () => {
-    render(
-      await evaluate(
-        () => cs.lift((() => (() => {
-          const __cs_rest = { label: "spread" };
-          return (($Badge) => <$Badge {...__cs_rest} disabled data-id="seven" icon=<b>!</b> />)(cs.splice((Badge)));
-        })())()),
-      ),
-    );
+    render(await evaluate(() => cs.lift((() => (($SpreadBadge) => <$SpreadBadge />)(cs.splice((SpreadBadge))))())));
     const badge = screen.getByText("spread");
     assert.equal(badge.getAttribute("data-id"), "seven");
     assert.equal(badge.getAttribute("title"), "off");

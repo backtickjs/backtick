@@ -1,8 +1,8 @@
-// 11:5
+// 7:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => (() => {
+exports.default = (() => () => {
     const coins = [1, 2, 3];
     const four = 4;
     return {
@@ -16,5 +16,12 @@ exports.default = (() => (() => {
         doubled: coins.map((n) => n * 2),
         small: coins.filter((n) => n < 3),
     };
-})());
+});
+}
+
+// 24:41
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

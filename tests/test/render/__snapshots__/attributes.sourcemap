@@ -152,13 +152,12 @@ tabIndex                     → tabIndex
 )())                         → ` [-semantic -navigation]
 cs.lift((() =>               → cs` [-semantic -navigation]
 (                            → (
-(                            → (
 )                            → )
                              →  
 =>                           → =>
                              →  
 {                            → {
-\n                           → \n      
+\n                           → \n    
 const                        → const
                              →  
 [                            → [
@@ -177,7 +176,7 @@ __cs_setText                 → setText
 "first"                      → "first"
 )                            → )
 ;                            → ;
-\n                           → \n      
+\n                           → \n    
 const                        → const
                              →  
 [                            → [
@@ -196,15 +195,15 @@ __cs_setIsOn                 → setIsOn
 false                        → false
 )                            → )
 ;                            → ;
-\n                           → \n      
+\n                           → \n    
 return                       → return
                              →  
 (                            → (
-\n                           → \n        
+\n                           → \n      
 <                            → <
 div                          → div
 >                            → >
-\n                           → \n          
+\n                           → \n        
 <                            → <
 input                        → input
                              →  
@@ -222,7 +221,7 @@ __cs_text                    → text
                              →  
 /                            → /
 >                            → >
-\n                           → \n          
+\n                           → \n        
 <                            → <
 input                        → input
                              →  
@@ -244,10 +243,10 @@ __cs_isOn                    → isOn
                              →  
 /                            → /
 >                            → >
-\n                           → \n          
+\n                           → \n        
 <                            → <
 button                       → button
-\n                           → \n            
+\n                           → \n          
 onclick                      → onclick
 =                            → =
 {                            → {
@@ -257,40 +256,43 @@ onclick                      → onclick
 =>                           → =>
                              →  
 {                            → {
-\n                           → \n              
+\n                           → \n            
 __cs_setText                 → setText
 (                            → (
 "second"                     → "second"
 )                            → )
 ;                            → ;
-\n                           → \n              
+\n                           → \n            
 __cs_setIsOn                 → setIsOn
 (                            → (
 true                         → true
 )                            → )
 ;                            → ;
-\n                           → \n            
-}                            → }
-}                            → }
 \n                           → \n          
+}                            → }
+}                            → }
+\n                           → \n        
 >                            → >
-\n                           → \n            
-write\n                      → write\n          
+\n                           → \n          
+write\n                      → write\n        
 <                            → <
 /                            → /
 button                       → button
 >                            → >
-\n                           → \n        
+\n                           → \n      
 <                            → <
 /                            → /
 div                          → div
 >                            → >
-\n                           → \n      
+\n                           → \n    
 )                            → )
 ;                            → ;
-\n                           → \n    
+\n                           → \n  
 }                            → }
-)                            → )
-(                            → (
-)                            → )
+)())                         → ` [-semantic -navigation]
+cs.lift((() =>               → cs` [-semantic -navigation]
+$Field                       → $Field [-semantic -navigation]
+)(cs.splice(                 →  [-semantic -navigation]
+(Field)                      → $Field [-highlight]
+))                           →  [-semantic -navigation]
 )())                         → ` [-semantic -navigation]

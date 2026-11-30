@@ -1,8 +1,8 @@
-// 12:5
+// 8:21
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (() => {
+exports.default = (($splice0) => () => {
     const count = $splice0()(0);
     return [
         typeof undefined,
@@ -16,15 +16,29 @@ exports.default = (($splice0) => (() => {
         typeof Math.floor,
         typeof count,
     ];
-})());
+});
 }
 
-// 35:5
+// 25:40
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => (() => {
+exports.default = (($splice0) => $splice0()());
+}
+
+// 29:23
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => () => {
     const measure = (v) => typeof v === "string" ? v.length : v * 2;
     return [measure("abc"), measure(4)];
-})());
+});
+}
+
+// 36:42
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

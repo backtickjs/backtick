@@ -1,24 +1,28 @@
 // (carries sourcesContent)
-() => (  → expressions/comments.test.tsx 11:8 (()…
-() => {  → expressions/comments.test.tsx 11:9 () => {
-const    → expressions/comments.test.tsx 13:7 const 
-count    → expressions/comments.test.tsx 13:13 count
- =       → expressions/comments.test.tsx 13:18  = 
-1        → expressions/comments.test.tsx 13:21 1
-;        → expressions/comments.test.tsx 13:22 ;
-if (     → expressions/comments.test.tsx 15:7 if (
-count    → expressions/comments.test.tsx 15:11 count
- ===     → expressions/comments.test.tsx 15:16  === 
-1        → expressions/comments.test.tsx 15:21 1
-)        → expressions/comments.test.tsx 15:22 ) 
-{        → expressions/comments.test.tsx 15:24 {
-return   → expressions/comments.test.tsx 17:9 return 
-"one"    → expressions/comments.test.tsx 17:16 "one"
-;        → expressions/comments.test.tsx 17:21 ;
-}        → expressions/comments.test.tsx 18:7 }
-return   → expressions/comments.test.tsx 22:7 return 
-"many"   → expressions/comments.test.tsx 22:14 "many"
-;        → expressions/comments.test.tsx 22:20 ;
-}        → expressions/comments.test.tsx 23:5 }
-)()      → expressions/comments.test.tsx 23:6 )()
-;        → expressions/comments.test.tsx 23:9 `,…
+$splice0       → expressions/comments.test.tsx 22:40 $comments()`);…
+ =>            → expressions/comments.test.tsx 22:40 $comments()`);…
+$splice0       → expressions/comments.test.tsx 22:40 $comments()`);…
+()             → expressions/comments.test.tsx 22:40 $comments()`);…
+()             → expressions/comments.test.tsx 22:49 ()
+;              → expressions/comments.test.tsx 22:51 `);…
+() => () => {  → expressions/comments.test.tsx 7:21 ()…
+const          → expressions/comments.test.tsx 9:3 const 
+count          → expressions/comments.test.tsx 9:9 count
+ =             → expressions/comments.test.tsx 9:14  = 
+1              → expressions/comments.test.tsx 9:17 1
+;              → expressions/comments.test.tsx 9:18 ;
+if (           → expressions/comments.test.tsx 11:3 if (
+count          → expressions/comments.test.tsx 11:7 count
+ ===           → expressions/comments.test.tsx 11:12  === 
+1              → expressions/comments.test.tsx 11:17 1
+)              → expressions/comments.test.tsx 11:18 ) 
+{              → expressions/comments.test.tsx 11:20 {
+return         → expressions/comments.test.tsx 13:5 return 
+"one"          → expressions/comments.test.tsx 13:12 "one"
+;              → expressions/comments.test.tsx 13:17 ;
+}              → expressions/comments.test.tsx 14:3 }
+return         → expressions/comments.test.tsx 18:3 return 
+"many"         → expressions/comments.test.tsx 18:10 "many"
+;              → expressions/comments.test.tsx 18:16 ;
+}              → expressions/comments.test.tsx 19:1 }
+;              → expressions/comments.test.tsx 19:2 `;…

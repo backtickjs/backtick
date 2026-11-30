@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_base        → base
@@ -22,7 +21,7 @@ a                → a
                  →  
 }                → }
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 {                → {
@@ -38,9 +37,13 @@ __cs_base        → base
                  →  
 }                → }
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(objectDotsKey)  → $objectDotsKey
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

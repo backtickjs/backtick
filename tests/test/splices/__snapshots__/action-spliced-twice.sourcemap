@@ -20,34 +20,37 @@ log              → log
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 (cs.splice(      →  [-semantic -navigation]
 (log)            → $log
 ))               →  [-semantic -navigation]
 (                → (
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 (cs.splice(      →  [-semantic -navigation]
 (log)            → $log
 ))               →  [-semantic -navigation]
 (                → (
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 "logged"         → "logged"
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(logTwice)       → $logTwice
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

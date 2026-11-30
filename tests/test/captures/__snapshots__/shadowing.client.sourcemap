@@ -1,51 +1,51 @@
 // 7:10
-($splice0, $splice1) => (  → 7:13 (()…
-()                         → 7:14 () 
-=>                         → 7:17 =>
- {                         → 7:19  {
-let                        → 8:5 let 
-total                      → 8:9 total
- =                         → 8:14  = 
-0                          → 8:17 0
-;                          → 8:18 ;
-total                      → 9:5 total
- =                         → 9:10  = 
-total                      → 9:13 total
- +                         → 9:18  + 
-$splice0()                 → 9:21 $lhs;…
-;                          → 9:25 ;
-total                      → 10:5 total
- =                         → 10:10  = 
-total                      → 10:13 total
- +                         → 10:18  + 
-$splice1()                 → 10:21 $rhs;…
-;                          → 10:25 ;
-return                     → 11:5 return 
-total                      → 11:12 total
-;                          → 11:17 ;
-}                          → 12:3 }
-)                          → 12:4 )
-()                         → 12:5 ()
-);                         → 12:7 `;…
+($splice0, $splice1) => ()   → 7:13 ()…
+=>                           → 7:16 =>
+ {                           → 7:18  {
+let                          → 8:5 let 
+total                        → 8:9 total
+ =                           → 8:14  = 
+0                            → 8:17 0
+;                            → 8:18 ;
+total                        → 9:5 total
+ =                           → 9:10  = 
+total                        → 9:13 total
+ +                           → 9:18  + 
+$splice0()                   → 9:21 $lhs;…
+;                            → 9:25 ;
+total                        → 10:5 total
+ =                           → 10:10  = 
+total                        → 10:13 total
+ +                           → 10:18  + 
+$splice1()                   → 10:21 $rhs;…
+;                            → 10:25 ;
+return                       → 11:5 return 
+total                        → 11:12 total
+;                            → 11:17 ;
+}                            → 12:3 }
+);                           → 12:4 `;…
 
-// 19:5
-($splice0) => (  → 19:8 (()…
-()               → 19:9 () 
-=>               → 19:12 =>
- {               → 19:14  {
-const            → 20:7 const 
-total            → 20:13 total
- =               → 20:18  = 
-1                → 20:21 1
-;                → 20:22 ;
-return           → 21:7 return 
-$splice0(total)  → 21:14 ${addOwnTotal(cs`total`,…
-;                → 21:44 ;
-}                → 22:5 }
-)                → 22:6 )
-()               → 22:7 ()
-);               → 22:9 `,…
+// 15:19
+($splice0) => ()   → 15:22 ()…
+=>                 → 15:25 =>
+ {                 → 15:27  {
+const              → 16:3 const 
+total              → 16:9 total
+ =                 → 16:14  = 
+1                  → 16:17 1
+;                  → 16:18 ;
+return             → 17:3 return 
+$splice0(total)    → 17:10 ${addOwnTotal(cs`total`,…
+()                 → 17:40 ()
+;                  → 17:42 ;
+}                  → 18:1 }
+);                 → 18:2 `;…
 
-// 21:28
-($capture0) => $capture0  → 21:31 total`,…
-);                        → 21:36 `,…
+// 17:24
+($capture0) => $capture0  → 17:27 total`,…
+);                        → 17:32 `,…
+
+// 21:38
+($splice0) => $splice0()  → 21:41 $shadowing()`);…
+()                        → 21:51 ()
+);                        → 21:53 `);…

@@ -14,12 +14,12 @@ async function Compare({ value }: { value: Client<{ count: number }> }) {
   return cs`<p>{$value === $value ? "same" : "different"}</p>`;
 }
 
-const parent = cs`(() => {
+const Parent = cs`() => {
   const [count] = $createSignal(0);
   return <div>{${(<Compare value={cs`({ count: count() })`} />)}}</div>;
-})()`;
+}`;
 
 it("a prop read twice is evaluated twice", async () => {
-  render(await evaluate(() => parent));
+  render(await evaluate(() => cs`<$Parent />`));
   assert.ok(screen.getByText("different"));
 });

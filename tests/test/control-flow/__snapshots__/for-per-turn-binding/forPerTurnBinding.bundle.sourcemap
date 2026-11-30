@@ -1,41 +1,45 @@
 // (carries sourcesContent)
-() => (  → control-flow/for-per-turn-binding.test.tsx 12:8 (()…
-() => {  → control-flow/for-per-turn-binding.test.tsx 12:9 () => {
-let      → control-flow/for-per-turn-binding.test.tsx 13:7 let 
-last     → control-flow/for-per-turn-binding.test.tsx 13:11 last
- =       → control-flow/for-per-turn-binding.test.tsx 13:15 :…
-()       → control-flow/for-per-turn-binding.test.tsx 13:32 () 
-=>       → control-flow/for-per-turn-binding.test.tsx 13:32 ()…
-0        → control-flow/for-per-turn-binding.test.tsx 13:38 0
-;        → control-flow/for-per-turn-binding.test.tsx 13:39 ;
-for (    → control-flow/for-per-turn-binding.test.tsx 14:7 for (
-let      → control-flow/for-per-turn-binding.test.tsx 14:12 let 
-i        → control-flow/for-per-turn-binding.test.tsx 14:16 i
- =       → control-flow/for-per-turn-binding.test.tsx 14:17  = 
-0        → control-flow/for-per-turn-binding.test.tsx 14:20 0
-;        → control-flow/for-per-turn-binding.test.tsx 14:21 ; 
-i        → control-flow/for-per-turn-binding.test.tsx 14:23 i
- <       → control-flow/for-per-turn-binding.test.tsx 14:24  < 
-3        → control-flow/for-per-turn-binding.test.tsx 14:27 3
-;        → control-flow/for-per-turn-binding.test.tsx 14:28 ; 
-i        → control-flow/for-per-turn-binding.test.tsx 14:30 i
- =       → control-flow/for-per-turn-binding.test.tsx 14:31  = 
-i        → control-flow/for-per-turn-binding.test.tsx 14:34 i
- +       → control-flow/for-per-turn-binding.test.tsx 14:35  + 
-1        → control-flow/for-per-turn-binding.test.tsx 14:38 1
-)        → control-flow/for-per-turn-binding.test.tsx 14:39 ) 
-{        → control-flow/for-per-turn-binding.test.tsx 14:41 {
-last     → control-flow/for-per-turn-binding.test.tsx 15:9 last
- =       → control-flow/for-per-turn-binding.test.tsx 15:13  = 
-()       → control-flow/for-per-turn-binding.test.tsx 15:16 () 
-=>       → control-flow/for-per-turn-binding.test.tsx 15:16 ()…
-i        → control-flow/for-per-turn-binding.test.tsx 15:22 i
-;        → control-flow/for-per-turn-binding.test.tsx 15:23 ;
-}        → control-flow/for-per-turn-binding.test.tsx 16:7 }
-return   → control-flow/for-per-turn-binding.test.tsx 17:7 return 
-last     → control-flow/for-per-turn-binding.test.tsx 17:14 last
-()       → control-flow/for-per-turn-binding.test.tsx 17:18 ()
-;        → control-flow/for-per-turn-binding.test.tsx 17:20 ;
-}        → control-flow/for-per-turn-binding.test.tsx 18:5 }
-)()      → control-flow/for-per-turn-binding.test.tsx 18:6 )()
-;        → control-flow/for-per-turn-binding.test.tsx 18:9 `,…
+$splice0       → control-flow/for-per-turn-binding.test.tsx 17:49 $forPerTurnBinding()`);…
+ =>            → control-flow/for-per-turn-binding.test.tsx 17:49 $forPerTurnBinding()`);…
+$splice0       → control-flow/for-per-turn-binding.test.tsx 17:49 $forPerTurnBinding()`);…
+()             → control-flow/for-per-turn-binding.test.tsx 17:49 $forPerTurnBinding()`);…
+()             → control-flow/for-per-turn-binding.test.tsx 17:67 ()
+;              → control-flow/for-per-turn-binding.test.tsx 17:69 `);…
+() => () => {  → control-flow/for-per-turn-binding.test.tsx 8:30 ()…
+let            → control-flow/for-per-turn-binding.test.tsx 9:3 let 
+last           → control-flow/for-per-turn-binding.test.tsx 9:7 last
+ =             → control-flow/for-per-turn-binding.test.tsx 9:11 :…
+()             → control-flow/for-per-turn-binding.test.tsx 9:28 () 
+=>             → control-flow/for-per-turn-binding.test.tsx 9:28 ()…
+0              → control-flow/for-per-turn-binding.test.tsx 9:34 0
+;              → control-flow/for-per-turn-binding.test.tsx 9:35 ;
+for (          → control-flow/for-per-turn-binding.test.tsx 10:3 for (
+let            → control-flow/for-per-turn-binding.test.tsx 10:8 let 
+i              → control-flow/for-per-turn-binding.test.tsx 10:12 i
+ =             → control-flow/for-per-turn-binding.test.tsx 10:13  = 
+0              → control-flow/for-per-turn-binding.test.tsx 10:16 0
+;              → control-flow/for-per-turn-binding.test.tsx 10:17 ; 
+i              → control-flow/for-per-turn-binding.test.tsx 10:19 i
+ <             → control-flow/for-per-turn-binding.test.tsx 10:20  < 
+3              → control-flow/for-per-turn-binding.test.tsx 10:23 3
+;              → control-flow/for-per-turn-binding.test.tsx 10:24 ; 
+i              → control-flow/for-per-turn-binding.test.tsx 10:26 i
+ =             → control-flow/for-per-turn-binding.test.tsx 10:27  = 
+i              → control-flow/for-per-turn-binding.test.tsx 10:30 i
+ +             → control-flow/for-per-turn-binding.test.tsx 10:31  + 
+1              → control-flow/for-per-turn-binding.test.tsx 10:34 1
+)              → control-flow/for-per-turn-binding.test.tsx 10:35 ) 
+{              → control-flow/for-per-turn-binding.test.tsx 10:37 {
+last           → control-flow/for-per-turn-binding.test.tsx 11:5 last
+ =             → control-flow/for-per-turn-binding.test.tsx 11:9  = 
+()             → control-flow/for-per-turn-binding.test.tsx 11:12 () 
+=>             → control-flow/for-per-turn-binding.test.tsx 11:12 ()…
+i              → control-flow/for-per-turn-binding.test.tsx 11:18 i
+;              → control-flow/for-per-turn-binding.test.tsx 11:19 ;
+}              → control-flow/for-per-turn-binding.test.tsx 12:3 }
+return         → control-flow/for-per-turn-binding.test.tsx 13:3 return 
+last           → control-flow/for-per-turn-binding.test.tsx 13:10 last
+()             → control-flow/for-per-turn-binding.test.tsx 13:14 ()
+;              → control-flow/for-per-turn-binding.test.tsx 13:16 ;
+}              → control-flow/for-per-turn-binding.test.tsx 14:1 }
+;              → control-flow/for-per-turn-binding.test.tsx 14:2 `;…

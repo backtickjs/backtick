@@ -5,7 +5,7 @@ import { cs } from "@backtickjs/core";
 // is an expression rather than a name, which formatting would shorten to `$name`.
 const inString = (name: string) => cs`"Hello, ${name.trim()}"`;
 const inAttribute = (name: string) => cs`<p title="${name.trim()}" />`;
-const inComment = (name: string) => cs`(() => {
+const inComment = (name: string) => cs`() => {
   // ${name.trim()}
   return 1;
-})()`;
+}`;

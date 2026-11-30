@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_held        → held
@@ -28,7 +27,7 @@ q                → q
                  →  
 }                → }
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_written     → written
@@ -39,7 +38,7 @@ Object           → Object
 .                → .
 fromEntries      → fromEntries
 (                → (
-\n               → \n        
+\n               → \n    
 Object           → Object
 .                → .
 entries          → entries
@@ -74,10 +73,10 @@ __cs_pair        → pair
 ]                → ]
 )                → )
 ,                → ,
-\n               → \n      
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_written     → written
@@ -94,9 +93,13 @@ __cs_written     → written
 .                → .
 q                → q
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(objectEntries)  → $objectEntries
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

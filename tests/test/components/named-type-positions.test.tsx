@@ -15,26 +15,24 @@ import { snapshotCase } from "../snapshotCase.ts";
 // bug wearing another hat.
 type Row = { id: number; label: string };
 
-async function Rows() {
-  return cs`(() => {
-    const [rows, setRows] = $createSignal<Row[]>([]);
-    const add = (row: Row) => {
-      setRows([row]);
-    };
-    const label = (row: Row) => {
-      return row.label;
-    };
-    return (
+const Rows = cs`() => {
+  const [rows, setRows] = $createSignal<Row[]>([]);
+  const add = (row: Row) => {
+    setRows([row]);
+  };
+  const label = (row: Row) => {
+    return row.label;
+  };
+  return (
+    <div>
+      <span onclick={() => add({ id: 1, label: "one" })}>add</span>
       <div>
-        <span onclick={() => add({ id: 1, label: "one" })}>add</span>
-        <div>
-          <$For each={rows()}>{(row: Row) => <span>{label(row)}</span>}</$For>
-        </div>
+        <$For each={rows()}>{(row: Row) => <span>{label(row)}</span>}</$For>
       </div>
-    );
-  })()`;
-}
+    </div>
+  );
+}`;
 
 it("Rows", async (t) => {
-  await snapshotCase(t, "Rows", <Rows />);
+  await snapshotCase(t, "Rows", cs`<$Rows />`);
 });

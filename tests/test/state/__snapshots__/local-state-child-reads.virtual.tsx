@@ -32,18 +32,16 @@ const ReadingRow = async ({
   </div>
 ))());
 
-async function ReadingPanel() {
-  return cs.lift((() => (() => {
-    const __cs_selected = (cs.splice((createSignal)))(0);
-    return (
-      <div>
-        <span onclick={() => __cs_selected[1](1)}>select</span>
-        {(cs.splice((<ReadingRow id={cs.lift((() => 0)())} selected={cs.lift((() => __cs_selected)())} />)))}
-        {(cs.splice((<ReadingRow id={cs.lift((() => 1)())} selected={cs.lift((() => __cs_selected)())} />)))}
-      </div>
-    );
-  })())());
-}
+const ReadingPanel = cs.lift((() => () => {
+  const __cs_selected = (cs.splice((createSignal)))(0);
+  return (
+    <div>
+      <span onclick={() => __cs_selected[1](1)}>select</span>
+      {(cs.splice((<ReadingRow id={cs.lift((() => 0)())} selected={cs.lift((() => __cs_selected)())} />)))}
+      {(cs.splice((<ReadingRow id={cs.lift((() => 1)())} selected={cs.lift((() => __cs_selected)())} />)))}
+    </div>
+  );
+})());
 
 // What one `ReadingRow` draws, in the three positions it read the signal from: a
 // prop, a text child, and a branch.
@@ -63,7 +61,7 @@ function readRow(row: Element): {
 
 describe("local state", () => {
   it("a child redraws everything it read of a signal it was handed", async () => {
-    const view = await drawn(<ReadingPanel />);
+    const view = await drawn(cs.lift((() => (($ReadingPanel) => <$ReadingPanel />)(cs.splice((ReadingPanel))))()));
     const [button, ...rows] = children(view);
     assert.ok(button !== undefined && rows.length === 2);
     // Nothing either row was given changes across the write — the same handle
@@ -82,5 +80,5 @@ describe("local state", () => {
 });
 
 it("ReadingPanel", async (t) => {
-  await snapshotCase(t, "ReadingPanel", <ReadingPanel />);
+  await snapshotCase(t, "ReadingPanel", cs.lift((() => (($ReadingPanel) => <$ReadingPanel />)(cs.splice((ReadingPanel))))()));
 });

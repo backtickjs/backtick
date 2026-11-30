@@ -4,16 +4,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // UTF-16 code units rather than code points: a surrogate pair is two
 // arguments, where `String.fromCodePoint` takes the one code point.
-async function Written() {
-  return cs.lift((() => (() => {
-    return (
-      <span>
-        {String.fromCharCode(72, 105) + String.fromCharCode(0xd83d, 0xde00)}
-      </span>
-    );
-  })())());
-}
+const Written = cs.lift((() => () => {
+  return (
+    <span>
+      {String.fromCharCode(72, 105) + String.fromCharCode(0xd83d, 0xde00)}
+    </span>
+  );
+})());
 
 it("Written", async (t) => {
-  await snapshotCase(t, "Written", <Written />);
+  await snapshotCase(t, "Written", cs.lift((() => (($Written) => <$Written />)(cs.splice((Written))))()));
 });

@@ -34,7 +34,6 @@ b                → b
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
@@ -148,7 +147,16 @@ div              → div
 ;                → ;
 \n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Badges          → $Badges [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Badges)         → $Badges [-highlight]
+))               →  [-semantic -navigation]
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Badges          → $Badges [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Badges)         → $Badges [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

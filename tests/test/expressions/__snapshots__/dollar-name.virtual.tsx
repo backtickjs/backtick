@@ -10,13 +10,11 @@ function add(lhs: Client<number>): Client<number> {
   return cs.lift((() => (cs.splice((lhs))) + 2)());
 }
 
+const dollarName = cs.lift((() => () => {
+  const __cs_foo$ = 1;
+  return (cs.splice(add(cs.lift((() => __cs_foo$)()))));
+})());
+
 it("dollarName", async (t) => {
-  await snapshotCase(
-    t,
-    "dollarName",
-    cs.lift((() => (() => {
-      const __cs_foo$ = 1;
-      return (cs.splice(add(cs.lift((() => __cs_foo$)()))));
-    })())()),
-  );
+  await snapshotCase(t, "dollarName", cs.lift((() => (cs.splice((dollarName)))())()));
 });

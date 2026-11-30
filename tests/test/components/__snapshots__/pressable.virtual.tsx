@@ -13,37 +13,35 @@ import { evaluate } from "../evaluate.ts";
 // `Pressable` is the row that responds as one thing: `View` lays children out
 // and `Text` takes a press, and this takes both — so a checkbox and a label are
 // one tap target while staying separately styled.
-async function Row() {
-  return cs.lift((() => (() => {
-    const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
-    return (
-      <button
-        id="row"
-        style="display: flex; gap: 8px"
-        onclick={() => __cs_setCount(__cs_count() + 1)}
-      >
-        <span style="font-weight: 700">{__cs_count() > 0 ? "☑" : "☐"}</span>
-        <span>{"pressed " + __cs_count() + " times"}</span>
-      </button>
-    );
-  })())());
-}
+const Row = cs.lift((() => () => {
+  const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
+  return (
+    <button
+      id="row"
+      style="display: flex; gap: 8px"
+      onclick={() => __cs_setCount(__cs_count() + 1)}
+    >
+      <span style="font-weight: 700">{__cs_count() > 0 ? "☑" : "☐"}</span>
+      <span>{"pressed " + __cs_count() + " times"}</span>
+    </button>
+  );
+})());
 
 describe("screen", () => {
   it("increments the counter", async () => {
-    render(await evaluate(() => <Row />));
+    render(await evaluate(() => cs.lift((() => (($Row) => <$Row />)(cs.splice((Row))))())));
     await userEvent.click(screen.getByRole("button", { name: /pressed/ }));
     assert.ok(screen.getByText("pressed 1 times"));
   });
 
   it("reads a fresh page in each test", async () => {
-    render(await evaluate(() => <Row />));
+    render(await evaluate(() => cs.lift((() => (($Row) => <$Row />)(cs.splice((Row))))())));
     assert.ok(screen.getByText("pressed 0 times"));
   });
 });
 
 describe("what each case compiles and bundles to", () => {
   it("Row", async (t) => {
-    await snapshotCase(t, "Row", <Row />);
+    await snapshotCase(t, "Row", cs.lift((() => (($Row) => <$Row />)(cs.splice((Row))))()));
   });
 });

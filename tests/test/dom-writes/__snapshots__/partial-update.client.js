@@ -1,8 +1,8 @@
-// 15:10
+// 14:16
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => (() => {
+exports.default = (($splice0, $splice1) => () => {
     const rows = [1, 2, 3, 4].map((id) => ({
         id: id,
         label: $splice0()("row " + id),
@@ -14,16 +14,23 @@ exports.default = (($splice0, $splice1) => (() => {
         }
     };
     return (<div>
-        <button onclick={update}>update</button>
-        <table>
-          <tbody>
-            {($For => <$For each={rows}>
-              {(row) => (<tr id={"row-" + row.id}>
-                  <td>{row.label[0]()}</td>
-                </tr>)}
-            </$For>)($splice1())}
-          </tbody>
-        </table>
-      </div>);
-})());
+      <button onclick={update}>update</button>
+      <table>
+        <tbody>
+          {($For => <$For each={rows}>
+            {(row) => (<tr id={"row-" + row.id}>
+                <td>{row.label[0]()}</td>
+              </tr>)}
+          </$For>)($splice1())}
+        </tbody>
+      </table>
+    </div>);
+});
+}
+
+// 44:53
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($Labels => <$Labels />)($splice0()));
 }

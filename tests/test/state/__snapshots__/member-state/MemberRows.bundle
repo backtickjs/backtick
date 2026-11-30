@@ -1,15 +1,18 @@
 "use strict";
-const { untrack: $i0 } = require("solid-js");
-const { createSignal: $i1 } = require("solid-js");
-const { For: $i2 } = require("solid-js");
+const { createSignal: $i0 } = require("solid-js");
+const { For: $i1 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "2ks3qgsgoydl8:42:38": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    const web_1 = require("solid-js/web");
+    exports.default = ($splice0) =>
+      (($MemberRows) => (0, web_1.createComponent)($MemberRows, {}))(
+        $splice0(),
+      );
   },
-  "3qyeq3sg35013:20:9": (module, exports, require) => {
+  "2ks3qgsgoydl8:19:19": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -18,43 +21,42 @@ const $modules = {
     const web_4 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><ul class=rows>`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<li>`);
-    exports.default = ($splice0, $splice1, $splice2) =>
-      (() => {
-        const build = (from) => {
-          return Array.from(
-            {
-              length: 3,
-            },
-            (_, at) => {
-              return {
-                id: from + at,
-                label: $splice0()("row " + (from + at)),
-              };
-            },
-          );
-        };
-        const [held, setHeld] = $splice1()(build(1));
-        return (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild;
-          (0, web_4.insert)(_el$2, () =>
-            (($For) =>
-              (0, web_3.createComponent)($For, {
-                get each() {
-                  return held();
-                },
-                children: (row) =>
-                  (() => {
-                    var _el$3 = _tmpl$2();
-                    _el$3.$$click = () => row.label[1]("pressed");
-                    (0, web_4.insert)(_el$3, () => row.label[0]());
-                    return _el$3;
-                  })(),
-              }))($splice2()),
-          );
-          return _el$;
-        })();
+    exports.default = ($splice0, $splice1, $splice2) => () => {
+      const build = (from) => {
+        return Array.from(
+          {
+            length: 3,
+          },
+          (_, at) => {
+            return {
+              id: from + at,
+              label: $splice0()("row " + (from + at)),
+            };
+          },
+        );
+      };
+      const [held, setHeld] = $splice1()(build(1));
+      return (() => {
+        var _el$ = _tmpl$(),
+          _el$2 = _el$.firstChild;
+        (0, web_4.insert)(_el$2, () =>
+          (($For) =>
+            (0, web_3.createComponent)($For, {
+              get each() {
+                return held();
+              },
+              children: (row) =>
+                (() => {
+                  var _el$3 = _tmpl$2();
+                  _el$3.$$click = () => row.label[1]("pressed");
+                  (0, web_4.insert)(_el$3, () => row.label[0]());
+                  return _el$3;
+                })(),
+            }))($splice2()),
+        );
+        return _el$;
       })();
+    };
     (0, web_2.delegateEvents)(["click"]);
   },
 };
@@ -77,12 +79,13 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("o9e7zz7zzcul:356:9").default;
-const $cs1 = $require("3qyeq3sg35013:20:9").default;
+const $cs0 = $require("2ks3qgsgoydl8:42:38").default;
+const $cs1 = $require("2ks3qgsgoydl8:19:19").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
-const $thunk2 = () => $i2;
-const $value3 = $cs1($thunk1, $thunk1, $thunk2);
-const $thunk4 = () => $value3;
-const $value5 = $cs0($thunk0, $thunk4);
-module.exports = $value5;
+const $value2 = $cached("2ks3qgsgoydl8:19:19", () =>
+  $cs1($thunk0, $thunk0, $thunk1),
+);
+const $thunk3 = () => $value2;
+const $value4 = $cs0($thunk3);
+module.exports = $value4;

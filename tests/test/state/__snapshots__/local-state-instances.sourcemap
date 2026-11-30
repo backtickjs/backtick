@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 [                → [
@@ -25,14 +24,14 @@ __cs_setSize     → setSize
 16               → 16
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 return           → return
                  →  
 (                → (
-\n               → \n      
+\n               → \n    
 <                → <
 span             → span
-\n               → \n        
+\n               → \n      
 style            → style
 =                → =
 {                → {
@@ -48,7 +47,7 @@ __cs_size        → size
                  →  
 "px"             → "px"
 }                → }
-\n               → \n        
+\n               → \n      
 onclick          → onclick
 =                → =
 {                → {
@@ -58,7 +57,7 @@ onclick          → onclick
 =>               → =>
                  →  
 {                → {
-\n               → \n          
+\n               → \n        
 __cs_setSize     → setSize
 (                → (
 __cs_size        → size
@@ -70,25 +69,22 @@ __cs_size        → size
 1                → 1
 )                → )
 ;                → ;
-\n               → \n        
-}                → }
-}                → }
 \n               → \n      
+}                → }
+}                → }
+\n               → \n    
 >                → >
-\n               → \n        
-press\n          → press\n      
+\n               → \n      
+press\n          → press\n    
 <                → <
 /                → /
 span             → span
 >                → >
-\n               → \n    
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n  
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
@@ -97,25 +93,15 @@ cs.lift((() =>   → cs` [-semantic -navigation]
 div              → div
 >                → >
 \n               → \n    
-{                → {
-(cs.splice(      →  [-semantic -navigation]
-(                → (
-<                → <
-OwnCounter       → OwnCounter
- />              →  />
-)                → )
+$OwnCounter      → $OwnCounter [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(OwnCounter)     → $OwnCounter [-highlight]
 ))               →  [-semantic -navigation]
-}                → }
 \n               → \n    
-{                → {
-(cs.splice(      →  [-semantic -navigation]
-(                → (
-<                → <
-OwnCounter       → OwnCounter
- />              →  />
-)                → )
+$OwnCounter      → $OwnCounter [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(OwnCounter)     → $OwnCounter [-highlight]
 ))               →  [-semantic -navigation]
-}                → }
 \n               → \n  
 <                → <
 /                → /

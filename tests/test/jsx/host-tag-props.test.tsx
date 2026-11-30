@@ -18,16 +18,14 @@ const Badge = cs`(props: {
   </span>
 )`;
 
+const SpreadBadge = cs`() => {
+  const rest = { label: "spread" };
+  return <$Badge {...rest} disabled data-id="seven" icon=<b>!</b> />;
+}`;
+
 describe("a host tag's props", () => {
   it("arrive spread, valueless, dashed and as an element", async () => {
-    render(
-      await evaluate(
-        () => cs`(() => {
-          const rest = { label: "spread" };
-          return <$Badge {...rest} disabled data-id="seven" icon=<b>!</b> />;
-        })()`,
-      ),
-    );
+    render(await evaluate(() => cs`<$SpreadBadge />`));
     const badge = screen.getByText("spread");
     assert.equal(badge.getAttribute("data-id"), "seven");
     assert.equal(badge.getAttribute("title"), "off");

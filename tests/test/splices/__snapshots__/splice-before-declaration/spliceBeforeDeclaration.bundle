@@ -1,27 +1,26 @@
 "use strict";
 const $modules = {
-  "bryrpinfo86t:28:4": (module, exports, require) => {
+  "1m3z2zuca1y8l:28:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0() + $splice1();
+    exports.default = ($splice0, $splice1) => $splice0()() + $splice1()();
   },
-  "bryrpinfo86t:16:9": (module, exports, require) => {
+  "1m3z2zuca1y8l:16:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) =>
-      (() => {
-        const before = 1;
-        const spliced = $splice0();
-        const after = 2;
-        return before + spliced + after;
-      })();
+    exports.default = ($splice0) => () => {
+      const before = 1;
+      const spliced = $splice0();
+      const after = 2;
+      return before + spliced + after;
+    };
   },
-  "bryrpinfo86t:28:18": (module, exports, require) => {
+  "1m3z2zuca1y8l:28:18": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 10;
   },
-  "bryrpinfo86t:28:40": (module, exports, require) => {
+  "1m3z2zuca1y8l:28:42": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => 20;
@@ -44,10 +43,10 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("bryrpinfo86t:28:4").default;
-const $cs1 = $require("bryrpinfo86t:16:9").default;
-const $cs2 = $require("bryrpinfo86t:28:18").default;
-const $cs3 = $require("bryrpinfo86t:28:40").default;
+const $cs0 = $require("1m3z2zuca1y8l:28:4").default;
+const $cs1 = $require("1m3z2zuca1y8l:16:9").default;
+const $cs2 = $require("1m3z2zuca1y8l:28:18").default;
+const $cs3 = $require("1m3z2zuca1y8l:28:42").default;
 const $value0 = $cs2();
 const $thunk1 = () => $value0;
 const $value2 = $cs1($thunk1);

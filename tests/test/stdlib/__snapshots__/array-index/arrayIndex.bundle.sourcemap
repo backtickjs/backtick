@@ -1,54 +1,58 @@
 // (carries sourcesContent)
-() => (  → stdlib/array-index.test.tsx 11:8 (()…
-() => {  → stdlib/array-index.test.tsx 11:9 () => {
-const    → stdlib/array-index.test.tsx 12:7 const 
-coins    → stdlib/array-index.test.tsx 12:13 coins
- =       → stdlib/array-index.test.tsx 12:18  = 
-[        → stdlib/array-index.test.tsx 12:21 [
-5        → stdlib/array-index.test.tsx 12:22 5
-,        → stdlib/array-index.test.tsx 12:23 , 
-31       → stdlib/array-index.test.tsx 12:25 31
-,        → stdlib/array-index.test.tsx 12:27 , 
-7        → stdlib/array-index.test.tsx 12:29 7
-]        → stdlib/array-index.test.tsx 12:30 ]
-;        → stdlib/array-index.test.tsx 12:31 ;
-let      → stdlib/array-index.test.tsx 13:7 let 
-total    → stdlib/array-index.test.tsx 13:11 total
- =       → stdlib/array-index.test.tsx 13:16  = 
-0        → stdlib/array-index.test.tsx 13:19 0
-;        → stdlib/array-index.test.tsx 13:20 ;
-for (    → stdlib/array-index.test.tsx 14:7 for (
-let      → stdlib/array-index.test.tsx 14:12 let 
-i        → stdlib/array-index.test.tsx 14:16 i
- =       → stdlib/array-index.test.tsx 14:17  = 
-0        → stdlib/array-index.test.tsx 14:20 0
-;        → stdlib/array-index.test.tsx 14:21 ; 
-i        → stdlib/array-index.test.tsx 14:23 i
- <       → stdlib/array-index.test.tsx 14:24  < 
-coins    → stdlib/array-index.test.tsx 14:27 coins
-.        → stdlib/array-index.test.tsx 14:32 .
-length   → stdlib/array-index.test.tsx 14:33 length
-;        → stdlib/array-index.test.tsx 14:39 ; 
-i        → stdlib/array-index.test.tsx 14:41 i
- =       → stdlib/array-index.test.tsx 14:42  = 
-i        → stdlib/array-index.test.tsx 14:45 i
- +       → stdlib/array-index.test.tsx 14:46  + 
-1        → stdlib/array-index.test.tsx 14:49 1
-)        → stdlib/array-index.test.tsx 14:50 ) 
-{        → stdlib/array-index.test.tsx 14:52 {
-total    → stdlib/array-index.test.tsx 15:9 total
- =       → stdlib/array-index.test.tsx 15:14  = 
-total    → stdlib/array-index.test.tsx 15:17 total
- +       → stdlib/array-index.test.tsx 15:22  + 
-coins    → stdlib/array-index.test.tsx 15:25 coins
-[        → stdlib/array-index.test.tsx 15:30 [
-i        → stdlib/array-index.test.tsx 15:31 i
-]        → stdlib/array-index.test.tsx 15:32 ]
-;        → stdlib/array-index.test.tsx 15:33 ;
-}        → stdlib/array-index.test.tsx 16:7 }
-return   → stdlib/array-index.test.tsx 17:7 return 
-total    → stdlib/array-index.test.tsx 17:14 total
-;        → stdlib/array-index.test.tsx 17:19 ;
-}        → stdlib/array-index.test.tsx 18:5 }
-)()      → stdlib/array-index.test.tsx 18:6 )()
-;        → stdlib/array-index.test.tsx 18:9 `,…
+$splice0       → stdlib/array-index.test.tsx 17:42 $arrayIndex()`);…
+ =>            → stdlib/array-index.test.tsx 17:42 $arrayIndex()`);…
+$splice0       → stdlib/array-index.test.tsx 17:42 $arrayIndex()`);…
+()             → stdlib/array-index.test.tsx 17:42 $arrayIndex()`);…
+()             → stdlib/array-index.test.tsx 17:53 ()
+;              → stdlib/array-index.test.tsx 17:55 `);…
+() => () => {  → stdlib/array-index.test.tsx 7:23 ()…
+const          → stdlib/array-index.test.tsx 8:3 const 
+coins          → stdlib/array-index.test.tsx 8:9 coins
+ =             → stdlib/array-index.test.tsx 8:14  = 
+[              → stdlib/array-index.test.tsx 8:17 [
+5              → stdlib/array-index.test.tsx 8:18 5
+,              → stdlib/array-index.test.tsx 8:19 , 
+31             → stdlib/array-index.test.tsx 8:21 31
+,              → stdlib/array-index.test.tsx 8:23 , 
+7              → stdlib/array-index.test.tsx 8:25 7
+]              → stdlib/array-index.test.tsx 8:26 ]
+;              → stdlib/array-index.test.tsx 8:27 ;
+let            → stdlib/array-index.test.tsx 9:3 let 
+total          → stdlib/array-index.test.tsx 9:7 total
+ =             → stdlib/array-index.test.tsx 9:12  = 
+0              → stdlib/array-index.test.tsx 9:15 0
+;              → stdlib/array-index.test.tsx 9:16 ;
+for (          → stdlib/array-index.test.tsx 10:3 for (
+let            → stdlib/array-index.test.tsx 10:8 let 
+i              → stdlib/array-index.test.tsx 10:12 i
+ =             → stdlib/array-index.test.tsx 10:13  = 
+0              → stdlib/array-index.test.tsx 10:16 0
+;              → stdlib/array-index.test.tsx 10:17 ; 
+i              → stdlib/array-index.test.tsx 10:19 i
+ <             → stdlib/array-index.test.tsx 10:20  < 
+coins          → stdlib/array-index.test.tsx 10:23 coins
+.              → stdlib/array-index.test.tsx 10:28 .
+length         → stdlib/array-index.test.tsx 10:29 length
+;              → stdlib/array-index.test.tsx 10:35 ; 
+i              → stdlib/array-index.test.tsx 10:37 i
+ =             → stdlib/array-index.test.tsx 10:38  = 
+i              → stdlib/array-index.test.tsx 10:41 i
+ +             → stdlib/array-index.test.tsx 10:42  + 
+1              → stdlib/array-index.test.tsx 10:45 1
+)              → stdlib/array-index.test.tsx 10:46 ) 
+{              → stdlib/array-index.test.tsx 10:48 {
+total          → stdlib/array-index.test.tsx 11:5 total
+ =             → stdlib/array-index.test.tsx 11:10  = 
+total          → stdlib/array-index.test.tsx 11:13 total
+ +             → stdlib/array-index.test.tsx 11:18  + 
+coins          → stdlib/array-index.test.tsx 11:21 coins
+[              → stdlib/array-index.test.tsx 11:26 [
+i              → stdlib/array-index.test.tsx 11:27 i
+]              → stdlib/array-index.test.tsx 11:28 ]
+;              → stdlib/array-index.test.tsx 11:29 ;
+}              → stdlib/array-index.test.tsx 12:3 }
+return         → stdlib/array-index.test.tsx 13:3 return 
+total          → stdlib/array-index.test.tsx 13:10 total
+;              → stdlib/array-index.test.tsx 13:15 ;
+}              → stdlib/array-index.test.tsx 14:1 }
+;              → stdlib/array-index.test.tsx 14:2 `;…

@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 __cs_whole       → whole
@@ -20,7 +19,7 @@ parseInt         → parseInt
 "42px"           → "42px"
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 __cs_based       → based
@@ -37,7 +36,7 @@ parseInt         → parseInt
 16               → 16
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 __cs_fractional  → fractional
@@ -51,7 +50,7 @@ parseFloat       → parseFloat
 "1.5"            → "1.5"
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 return           → return
                  →  
 <                → <
@@ -77,9 +76,12 @@ __cs_fractional  → fractional
 span             → span
 >                → >
 ;                → ;
-\n               → \n  
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Parsed          → $Parsed [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Parsed)         → $Parsed [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

@@ -1,34 +1,38 @@
 // (carries sourcesContent)
-() => (  → captures/captured-counter.test.tsx 11:8 (()…
-() => {  → captures/captured-counter.test.tsx 11:9 () => {
-let      → captures/captured-counter.test.tsx 12:7 let 
-count    → captures/captured-counter.test.tsx 12:11 count
- =       → captures/captured-counter.test.tsx 12:16  = 
-0        → captures/captured-counter.test.tsx 12:19 0
-;        → captures/captured-counter.test.tsx 12:20 ;
-const    → captures/captured-counter.test.tsx 13:7 const 
-bump     → captures/captured-counter.test.tsx 13:13 bump
- =       → captures/captured-counter.test.tsx 13:17  = 
-()       → captures/captured-counter.test.tsx 13:20 () 
-=> {     → captures/captured-counter.test.tsx 13:20 ()…
-count    → captures/captured-counter.test.tsx 14:9 count
- =       → captures/captured-counter.test.tsx 14:14  = 
-count    → captures/captured-counter.test.tsx 14:17 count
- +       → captures/captured-counter.test.tsx 14:22  + 
-1        → captures/captured-counter.test.tsx 14:25 1
-;        → captures/captured-counter.test.tsx 14:26 ;
-return   → captures/captured-counter.test.tsx 15:9 return 
-count    → captures/captured-counter.test.tsx 15:16 count
-;        → captures/captured-counter.test.tsx 15:21 ;
-}        → captures/captured-counter.test.tsx 16:7 }
-;        → captures/captured-counter.test.tsx 16:8 ;
-return   → captures/captured-counter.test.tsx 17:7 return 
-bump     → captures/captured-counter.test.tsx 17:14 bump
-()       → captures/captured-counter.test.tsx 17:18 ()
- +       → captures/captured-counter.test.tsx 17:20  + 
-bump     → captures/captured-counter.test.tsx 17:23 bump
-()       → captures/captured-counter.test.tsx 17:27 ()
-;        → captures/captured-counter.test.tsx 17:29 ;
-}        → captures/captured-counter.test.tsx 18:5 }
-)()      → captures/captured-counter.test.tsx 18:6 )()
-;        → captures/captured-counter.test.tsx 18:9 `,…
+$splice0       → captures/captured-counter.test.tsx 17:47 $capturedCounter()`);…
+ =>            → captures/captured-counter.test.tsx 17:47 $capturedCounter()`);…
+$splice0       → captures/captured-counter.test.tsx 17:47 $capturedCounter()`);…
+()             → captures/captured-counter.test.tsx 17:47 $capturedCounter()`);…
+()             → captures/captured-counter.test.tsx 17:63 ()
+;              → captures/captured-counter.test.tsx 17:65 `);…
+() => () => {  → captures/captured-counter.test.tsx 7:28 ()…
+let            → captures/captured-counter.test.tsx 8:3 let 
+count          → captures/captured-counter.test.tsx 8:7 count
+ =             → captures/captured-counter.test.tsx 8:12  = 
+0              → captures/captured-counter.test.tsx 8:15 0
+;              → captures/captured-counter.test.tsx 8:16 ;
+const          → captures/captured-counter.test.tsx 9:3 const 
+bump           → captures/captured-counter.test.tsx 9:9 bump
+ =             → captures/captured-counter.test.tsx 9:13  = 
+()             → captures/captured-counter.test.tsx 9:16 () 
+=> {           → captures/captured-counter.test.tsx 9:16 ()…
+count          → captures/captured-counter.test.tsx 10:5 count
+ =             → captures/captured-counter.test.tsx 10:10  = 
+count          → captures/captured-counter.test.tsx 10:13 count
+ +             → captures/captured-counter.test.tsx 10:18  + 
+1              → captures/captured-counter.test.tsx 10:21 1
+;              → captures/captured-counter.test.tsx 10:22 ;
+return         → captures/captured-counter.test.tsx 11:5 return 
+count          → captures/captured-counter.test.tsx 11:12 count
+;              → captures/captured-counter.test.tsx 11:17 ;
+}              → captures/captured-counter.test.tsx 12:3 }
+;              → captures/captured-counter.test.tsx 12:4 ;
+return         → captures/captured-counter.test.tsx 13:3 return 
+bump           → captures/captured-counter.test.tsx 13:10 bump
+()             → captures/captured-counter.test.tsx 13:14 ()
+ +             → captures/captured-counter.test.tsx 13:16  + 
+bump           → captures/captured-counter.test.tsx 13:19 bump
+()             → captures/captured-counter.test.tsx 13:23 ()
+;              → captures/captured-counter.test.tsx 13:25 ;
+}              → captures/captured-counter.test.tsx 14:1 }
+;              → captures/captured-counter.test.tsx 14:2 `;…

@@ -13,10 +13,10 @@ const Card = cs.lift((() => (__cs_props: { title: string }) => <h2>{__cs_props.t
 // Instantiated twice with different labels, so the enclosing script is
 // polymorphic and its nested script's captures arrive through a thunk.
 function labelled(label: Client<string>) {
-  return cs.lift((() => (() => {
+  return cs.lift((() => () => {
     const __cs_Card = (__cs_props: { n: number }) => <i>{(cs.splice((label))) + __cs_props.n}</i>;
     return <p>{(cs.splice(cs.lift((() => <__cs_Card n={1} />)())))}</p>;
-  })())());
+  })());
 }
 
 it("scriptBoundTagCaptureShadow", async (t) => {
@@ -26,8 +26,8 @@ it("scriptBoundTagCaptureShadow", async (t) => {
     cs.lift((() => (
       <div>
         {(($Card) => <$Card title="host" />)(cs.splice((Card)))}
-        {(cs.splice(labelled(cs.lift((() => "a")()))))}
-        {(cs.splice(labelled(cs.lift((() => "b")()))))}
+        {(cs.splice(labelled(cs.lift((() => "a")()))))()}
+        {(cs.splice(labelled(cs.lift((() => "b")()))))()}
       </div>
     ))()),
   );
@@ -36,26 +36,24 @@ it("scriptBoundTagCaptureShadow", async (t) => {
 // Which tag names a function the script holds is the scope rule every name
 // follows. Inside the arrow, `Card` is its parameter; outside it, the same
 // name is the host's component.
-it("scriptBoundTagScope", async (t) => {
-  await snapshotCase(
-    t,
-    "scriptBoundTagScope",
-    cs.lift((() => (() => {
-      const __cs_twice = (__cs_Card: (props: { n: number }) => JSX.Element) => (
-        <div>
-          <__cs_Card n={1} />
-          <__cs_Card n={2} />
-        </div>
-      );
-
-      return (
-        <section>
-          {(($Card) => <$Card title="host" />)(cs.splice((Card)))}
-          {__cs_twice((__cs_props: { n: number }) => (
-            <i>{"row " + __cs_props.n}</i>
-          ))}
-        </section>
-      );
-    })())()),
+const scriptBoundTagScope = cs.lift((() => () => {
+  const __cs_twice = (__cs_Card: (props: { n: number }) => JSX.Element) => (
+    <div>
+      <__cs_Card n={1} />
+      <__cs_Card n={2} />
+    </div>
   );
+
+  return (
+    <section>
+      {(($Card) => <$Card title="host" />)(cs.splice((Card)))}
+      {__cs_twice((__cs_props: { n: number }) => (
+        <i>{"row " + __cs_props.n}</i>
+      ))}
+    </section>
+  );
+})());
+
+it("scriptBoundTagScope", async (t) => {
+  await snapshotCase(t, "scriptBoundTagScope", cs.lift((() => (cs.splice((scriptBoundTagScope)))())()));
 });

@@ -17,7 +17,7 @@ async function Ring() {
   return cs`<circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" />`;
 }
 
-const svgNamespace = cs`(() => {
+const SvgNamespace = cs`() => {
   const Dot = (props: { x: number }) => (
     <circle cx={props.x} cy="5" r="2">
       <title>{"dot " + props.x}</title>
@@ -36,15 +36,15 @@ const svgNamespace = cs`(() => {
       </svg>
     </div>
   );
-})()`;
+}`;
 
 it("svgNamespace", async (t) => {
-  await snapshotCase(t, "svgNamespace", svgNamespace);
+  await snapshotCase(t, "svgNamespace", cs`<$SvgNamespace />`);
 });
 
 describe("an element's namespace", () => {
   it("is where the element is drawn", async () => {
-    const { container } = render(await evaluate(() => svgNamespace));
+    const { container } = render(await evaluate(() => cs`<$SvgNamespace />`));
 
     // Sorted: a list builds its rows after the elements beside it, and the
     // order they are made in is not the claim.

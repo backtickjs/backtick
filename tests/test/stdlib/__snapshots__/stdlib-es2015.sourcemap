@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_xs          → xs
@@ -26,7 +25,7 @@ __cs_xs          → xs
 5                → 5
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_word        → word
@@ -35,11 +34,11 @@ __cs_word        → word
                  →  
 "backtick"       → "backtick"
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 {                → {
-\n               → \n        
+\n               → \n    
 found            → found
 :                → :
                  →  
@@ -60,7 +59,7 @@ __cs_x           → x
 7                → 7
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 missing          → missing
 :                → :
                  →  
@@ -85,7 +84,7 @@ __cs_x           → x
                  →  
 undefined        → undefined
 ,                → ,
-\n               → \n        
+\n               → \n    
 at               → at
 :                → :
                  →  
@@ -106,7 +105,7 @@ __cs_x           → x
 7                → 7
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 nowhere          → nowhere
 :                → :
                  →  
@@ -127,7 +126,7 @@ __cs_x           → x
 100              → 100
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 includes         → includes
 :                → :
                  →  
@@ -138,7 +137,7 @@ includes         → includes
 "tick"           → "tick"
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 startsWith       → startsWith
 :                → :
                  →  
@@ -149,7 +148,7 @@ startsWith       → startsWith
 "back"           → "back"
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 endsWith         → endsWith
 :                → :
                  →  
@@ -163,7 +162,7 @@ endsWith         → endsWith
 4                → 4
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 repeated         → repeated
 :                → :
                  →  
@@ -174,7 +173,7 @@ repeat           → repeat
 3                → 3
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 codePoint        → codePoint
 :                → :
                  →  
@@ -185,7 +184,7 @@ codePointAt      → codePointAt
 0                → 0
 )                → )
 ,                → ,
-\n               → \n        
+\n               → \n    
 keys             → keys
 :                → :
                  →  
@@ -209,12 +208,16 @@ b                → b
 }                → }
 )                → )
 ,                → ,
-\n               → \n      
+\n               → \n  
 }                → }
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(stdlibEs2015)   → $stdlibEs2015
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

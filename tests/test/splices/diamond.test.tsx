@@ -8,21 +8,13 @@ import { snapshotCase } from "../snapshotCase.ts";
 // calls to the bottom level. Each script's module is still declared once.
 const d0 = cs`1`;
 
-const d1 = cs`(() => {
-  return $d0 + $d0;
-})()`;
+const d1 = cs`$d0 + $d0`;
 
-const d2 = cs`(() => {
-  return $d1 + $d1;
-})()`;
+const d2 = cs`$d1 + $d1`;
 
-const d3 = cs`(() => {
-  return $d2 + $d2;
-})()`;
+const d3 = cs`$d2 + $d2`;
 
-const d4 = cs`(() => {
-  return $d3 + $d3;
-})()`;
+const d4 = cs`$d3 + $d3`;
 
 it("diamond", async (t) => {
   await snapshotCase(t, "diamond", d4);

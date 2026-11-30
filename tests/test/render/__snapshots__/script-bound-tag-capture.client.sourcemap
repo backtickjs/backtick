@@ -1,87 +1,85 @@
 // 13:31
-($splice0, $splice1, $splice2, $splice3, $splice4) => (  → 13:34 (()…
-()                                                       → 13:35 () 
-=>                                                       → 13:38 =>
- {                                                       → 13:40  {
-const                                                    → 14:3 const 
-[                                                        → 14:9 [
-count                                                    → 14:10 count
-,                                                        → 14:15 , 
-setCount                                                 → 14:17 setCount
-]                                                        → 14:25 ]
- =                                                       → 14:26  = 
-$splice0()                                               → 14:29 $createSignal(0);…
-(                                                        → 14:42 (
-0                                                        → 14:43 0
-)                                                        → 14:44 )
-;                                                        → 14:45 ;
-const                                                    → 15:3 const 
-Badge                                                    → 15:9 Badge
- =                                                       → 15:14  = 
-(                                                        → 15:17 (
-props                                                    → 15:18 props
-)                                                        → 15:38 ) 
-=>                                                       → 15:40 =>
-<                                                        → 15:43 <
-b                                                        → 15:44 b
->                                                        → 15:45 >
-{                                                        → 15:46 {
-"n "                                                     → 15:47 "n "
- +                                                       → 15:51  + 
-props                                                    → 15:54 props
-.                                                        → 15:59 .
-n                                                        → 15:60 n
-}                                                        → 15:61 }
-</                                                       → 15:62 </
-b                                                        → 15:64 b
->                                                        → 15:65 >
-;                                                        → 15:66 ;
-return                                                   → 17:3 return 
-(                                                        → 17:10 (
-<                                                        → 18:5 <
-div                                                      → 18:6 div
->                                                        → 18:9 >
-{                                                        → 19:7 {
-$splice1(count, Badge)                                   → 19:8 ${cs`<Badge…
-}                                                        → 19:36 }
-{                                                        → 20:7 {
-$splice2(count, Badge)                                   → 21:9 ${cs`(()…
-}                                                        → 25:7 }
-{                                                        → 26:7 {
-$splice3(count, Badge)                                   → 26:8 ${cs`<section>{${cs`<Badge…
-}                                                        → 26:71 }
-{                                                        → 27:7 {
-$splice4(count, Badge)                                   → 28:9 ${cs`(…
-}                                                        → 31:7 }
-<                                                        → 32:7 <
-button                                                   → 32:8 button
-onclick                                                  → 32:15 onclick
-=                                                        → 32:22 =
-{                                                        → 32:23 {
-()                                                       → 32:24 () 
-=>                                                       → 32:27 =>
-setCount                                                 → 32:30 setCount
-(                                                        → 32:38 (
-count                                                    → 32:39 count
-()                                                       → 32:44 ()
- +                                                       → 32:46  + 
-1                                                        → 32:49 1
-)                                                        → 32:50 )
-}                                                        → 32:51 }
->                                                        → 32:52 >
-more                                                     → 32:53 more
-</                                                       → 32:57 </
-button                                                   → 32:59 button
->                                                        → 32:65 >
-</                                                       → 33:5 </
-div                                                      → 33:7 div
->                                                        → 33:10 >
-)                                                        → 33:11 …
-;                                                        → 34:4 ;
-}                                                        → 35:1 }
-)                                                        → 35:2 )
-()                                                       → 35:3 ()
-);                                                       → 35:5 `;…
+($splice0, $splice1, $splice2, $splice3, $splice4) => ()   → 13:34 ()…
+=>                                                         → 13:37 =>
+ {                                                         → 13:39  {
+const                                                      → 14:3 const 
+[                                                          → 14:9 [
+count                                                      → 14:10 count
+,                                                          → 14:15 , 
+setCount                                                   → 14:17 setCount
+]                                                          → 14:25 ]
+ =                                                         → 14:26  = 
+$splice0()                                                 → 14:29 $createSignal(0);…
+(                                                          → 14:42 (
+0                                                          → 14:43 0
+)                                                          → 14:44 )
+;                                                          → 14:45 ;
+const                                                      → 15:3 const 
+Badge                                                      → 15:9 Badge
+ =                                                         → 15:14  = 
+(                                                          → 15:17 (
+props                                                      → 15:18 props
+)                                                          → 15:38 ) 
+=>                                                         → 15:40 =>
+<                                                          → 15:43 <
+b                                                          → 15:44 b
+>                                                          → 15:45 >
+{                                                          → 15:46 {
+"n "                                                       → 15:47 "n "
+ +                                                         → 15:51  + 
+props                                                      → 15:54 props
+.                                                          → 15:59 .
+n                                                          → 15:60 n
+}                                                          → 15:61 }
+</                                                         → 15:62 </
+b                                                          → 15:64 b
+>                                                          → 15:65 >
+;                                                          → 15:66 ;
+return                                                     → 17:3 return 
+(                                                          → 17:10 (
+<                                                          → 18:5 <
+div                                                        → 18:6 div
+>                                                          → 18:9 >
+{                                                          → 19:7 {
+$splice1(count, Badge)                                     → 19:8 ${cs`<Badge…
+}                                                          → 19:36 }
+{                                                          → 20:7 {
+$splice2(count, Badge)                                     → 20:8 ${cs`()…
+()                                                         → 23:10 ()
+}                                                          → 23:12 }
+{                                                          → 24:7 {
+$splice3(count, Badge)                                     → 24:8 ${cs`<section>{${cs`<Badge…
+}                                                          → 24:71 }
+{                                                          → 25:7 {
+$splice4(count, Badge)                                     → 26:9 ${cs`(…
+}                                                          → 29:7 }
+<                                                          → 30:7 <
+button                                                     → 30:8 button
+onclick                                                    → 30:15 onclick
+=                                                          → 30:22 =
+{                                                          → 30:23 {
+()                                                         → 30:24 () 
+=>                                                         → 30:27 =>
+setCount                                                   → 30:30 setCount
+(                                                          → 30:38 (
+count                                                      → 30:39 count
+()                                                         → 30:44 ()
+ +                                                         → 30:46  + 
+1                                                          → 30:49 1
+)                                                          → 30:50 )
+}                                                          → 30:51 }
+>                                                          → 30:52 >
+more                                                       → 30:53 more
+</                                                         → 30:57 </
+button                                                     → 30:59 button
+>                                                          → 30:65 >
+</                                                         → 31:5 </
+div                                                        → 31:7 div
+>                                                          → 31:10 >
+)                                                          → 31:11 …
+;                                                          → 32:4 ;
+}                                                          → 33:1 }
+);                                                         → 33:2 `;…
 
 // 19:10
 ($capture0, $capture1) => <  → 19:13 <Badge…
@@ -95,100 +93,115 @@ $capture1                    → 19:23 count()}…
 />                           → 19:31  />`}}…
 );                           → 19:34 `}}…
 
-// 21:11
-($splice0, $capture1, $capture2) => (  → 21:14 (()…
-()                                     → 21:15 () 
-=>                                     → 21:18 =>
- {                                     → 21:20  {
-const                                  → 22:11 const 
-skipped                                → 22:17 skipped
- =                                     → 22:24  = 
-10                                     → 22:27 10
-;                                      → 22:29 ;
-return                                 → 23:11 return 
-$splice0($capture1, $capture2)         → 23:18 ${cs`<Badge…
-;                                      → 23:52 ;
-}                                      → 24:9 }
-)                                      → 24:10 )
-()                                     → 24:11 ()
-);                                     → 24:13 `}…
+// 20:10
+($splice0, $capture1, $capture2) => ()   → 20:13 ()…
+=>                                       → 20:16 =>
+ {                                       → 20:18  {
+const                                    → 21:9 const 
+skipped                                  → 21:15 skipped
+ =                                       → 21:22  = 
+10                                       → 21:25 10
+;                                        → 21:27 ;
+return                                   → 22:9 return 
+$splice0($capture1, $capture2)           → 22:16 ${cs`<Badge…
+;                                        → 22:50 ;
+}                                        → 23:7 }
+);                                       → 23:8 `}()}…
 
-// 23:20
-($capture0, $capture1) => <  → 23:23 <Badge…
-$capture0                    → 23:24 Badge…
-n                            → 23:30 n
-=                            → 23:31 =
-{                            → 23:32 {
-$capture1                    → 23:33 count()…
-()                           → 23:38 ()
- +                           → 23:40  + 
-100                          → 23:43 100
-}                            → 23:46 }
-/>                           → 23:47  />`};…
-);                           → 23:50 `};…
+// 22:18
+($capture0, $capture1) => <  → 22:21 <Badge…
+$capture0                    → 22:22 Badge…
+n                            → 22:28 n
+=                            → 22:29 =
+{                            → 22:30 {
+$capture1                    → 22:31 count()…
+()                           → 22:36 ()
+ +                           → 22:38  + 
+100                          → 22:41 100
+}                            → 22:44 }
+/>                           → 22:45  />`};…
+);                           → 22:48 `};…
 
-// 26:10
-($splice0, $capture1, $capture2) => <  → 26:13 <section>{${cs`<Badge…
-section                                → 26:14 section
->                                      → 26:21 >
-{                                      → 26:22 {
-$splice0($capture1, $capture2)         → 26:23 ${cs`<Badge…
-}                                      → 26:58 }
-</                                     → 26:59 </
-section                                → 26:61 section
->                                      → 26:68 >
-);                                     → 26:69 `}}…
+// 24:10
+($splice0, $capture1, $capture2) => <  → 24:13 <section>{${cs`<Badge…
+section                                → 24:14 section
+>                                      → 24:21 >
+{                                      → 24:22 {
+$splice0($capture1, $capture2)         → 24:23 ${cs`<Badge…
+}                                      → 24:58 }
+</                                     → 24:59 </
+section                                → 24:61 section
+>                                      → 24:68 >
+);                                     → 24:69 `}}…
 
-// 26:25
-($capture0, $capture1) => <  → 26:28 <Badge…
-$capture0                    → 26:29 Badge…
-n                            → 26:35 n
-=                            → 26:36 =
-{                            → 26:37 {
-$capture1                    → 26:38 count()…
-()                           → 26:43 ()
- +                           → 26:45  + 
-1000                         → 26:48 1000
-}                            → 26:52 }
-/>                           → 26:53  />`}}</section>`}}…
-);                           → 26:56 `}}</section>`}}…
+// 24:25
+($capture0, $capture1) => <  → 24:28 <Badge…
+$capture0                    → 24:29 Badge…
+n                            → 24:35 n
+=                            → 24:36 =
+{                            → 24:37 {
+$capture1                    → 24:38 count()…
+()                           → 24:43 ()
+ +                           → 24:45  + 
+1000                         → 24:48 1000
+}                            → 24:52 }
+/>                           → 24:53  />`}}</section>`}}…
+);                           → 24:56 `}}</section>`}}…
 
-// 28:11
-($splice0, $capture1, $capture2) => (  → 28:14 (…
-($For => <                             → 29:11 <$For…
-$For                                   → 29:12 $For
-each                                   → 29:17 each
-=                                      → 29:21 =
-{                                      → 29:22 {
-[                                      → 29:23 [
-1                                      → 29:24 1
-,                                      → 29:25 , 
-2                                      → 29:27 2
-]                                      → 29:28 ]
-}                                      → 29:29 }
->                                      → 29:30 >
-{                                      → 29:31 {
-(                                      → 29:32 (
-m                                      → 29:33 m
-)                                      → 29:42 ) 
-=>                                     → 29:44 =>
-<                                      → 29:47 <
-$capture1                              → 29:48 Badge…
-n                                      → 29:54 n
-=                                      → 29:55 =
-{                                      → 29:56 {
-m                                      → 29:57 m
- *                                     → 29:58  * 
-$capture2                              → 29:61 count()}…
-()                                     → 29:66 ()
-}                                      → 29:68 }
-/>                                     → 29:69  />}</$For>…
-}                                      → 29:72 }
-</                                     → 29:73 </
-$For                                   → 29:75 $For
->                                      → 29:79 >
-)(                                     → 29:80 …
-$splice0($capture1, $capture2)         → 29:12 $For…
-)                                      → 29:16  each={[1,…
-)                                      → 29:80 …
-);                                     → 30:10 `}…
+// 26:11
+($splice0, $capture1, $capture2) => (  → 26:14 (…
+($For => <                             → 27:11 <$For…
+$For                                   → 27:12 $For
+each                                   → 27:17 each
+=                                      → 27:21 =
+{                                      → 27:22 {
+[                                      → 27:23 [
+1                                      → 27:24 1
+,                                      → 27:25 , 
+2                                      → 27:27 2
+]                                      → 27:28 ]
+}                                      → 27:29 }
+>                                      → 27:30 >
+{                                      → 27:31 {
+(                                      → 27:32 (
+m                                      → 27:33 m
+)                                      → 27:42 ) 
+=>                                     → 27:44 =>
+<                                      → 27:47 <
+$capture1                              → 27:48 Badge…
+n                                      → 27:54 n
+=                                      → 27:55 =
+{                                      → 27:56 {
+m                                      → 27:57 m
+ *                                     → 27:58  * 
+$capture2                              → 27:61 count()}…
+()                                     → 27:66 ()
+}                                      → 27:68 }
+/>                                     → 27:69  />}</$For>…
+}                                      → 27:72 }
+</                                     → 27:73 </
+$For                                   → 27:75 $For
+>                                      → 27:79 >
+)(                                     → 27:80 …
+$splice0($capture1, $capture2)         → 27:12 $For…
+)                                      → 27:16  each={[1,…
+)                                      → 27:80 …
+);                                     → 28:10 `}…
+
+// 39:5
+($splice0) => ($ScriptBoundTagCapture => <  → 39:8 <$ScriptBoundTagCapture…
+$ScriptBoundTagCapture                      → 39:9 $ScriptBoundTagCapture
+/>                                          → 39:31  />`,…
+)(                                          → 39:34 `,…
+$splice0()                                  → 39:9 $ScriptBoundTagCapture…
+)                                           → 39:31  />`,…
+);                                          → 39:34 `,…
+
+// 46:28
+($splice0) => ($ScriptBoundTagCapture => <  → 46:31 <$ScriptBoundTagCapture…
+$ScriptBoundTagCapture                      → 46:32 $ScriptBoundTagCapture
+/>                                          → 46:54  />`),…
+)(                                          → 46:57 `),…
+$splice0()                                  → 46:32 $ScriptBoundTagCapture…
+)                                           → 46:54  />`),…
+);                                          → 46:57 `),…

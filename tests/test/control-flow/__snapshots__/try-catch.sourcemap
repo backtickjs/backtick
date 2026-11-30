@@ -1,12 +1,11 @@
 cs.lift((() =>           → cs` [-semantic -navigation]
 (                        → (
-(                        → (
 )                        → )
                          →  
 =>                       → =>
                          →  
 {                        → {
-\n                       → \n      
+\n                       → \n  
 const                    → const
                          →  
 __cs_message             → message
@@ -15,16 +14,16 @@ __cs_message             → message
                          →  
 "boom"                   → "boom"
 ;                        → ;
-\n                       → \n      
+\n                       → \n  
 try                      → try
                          →  
 {                        → {
-\n                       → \n        
+\n                       → \n    
 throw                    → throw
                          →  
 __cs_message             → message
 ;                        → ;
-\n                       → \n      
+\n                       → \n  
 }                        → }
                          →  
 catch                    → catch
@@ -34,7 +33,7 @@ __cs_error               → error
 )                        → )
                          →  
 {                        → {
-\n                       → \n        
+\n                       → \n    
 if                       → if
                          →  
 (                        → (
@@ -46,23 +45,27 @@ __cs_message             → message
 )                        → )
                          →  
 {                        → {
-\n                       → \n          
+\n                       → \n      
 return                   → return
                          →  
 "caught boom"            → "caught boom"
 ;                        → ;
-\n                       → \n        
+\n                       → \n    
 }                        → }
-\n                       → \n        
+\n                       → \n    
 return                   → return
                          →  
 "caught something else"  → "caught something else"
 ;                        → ;
-\n                       → \n      
+\n                       → \n  
 }                        → }
-\n                       → \n    
+\n                       → \n
 }                        → }
-)                        → )
+)())                     → ` [-semantic -navigation]
+cs.lift((() =>           → cs` [-semantic -navigation]
+(cs.splice(              →  [-semantic -navigation]
+(tryCatch)               → $tryCatch
+))                       →  [-semantic -navigation]
 (                        → (
 )                        → )
 )())                     → ` [-semantic -navigation]

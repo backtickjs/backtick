@@ -1,23 +1,27 @@
 "use strict";
 const $modules = {
-  "173f0qe0odibz:13:4": (module, exports, require) => {
+  "1ukcu2hx2kcud:25:39": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const prices = [4.5, 3.25, 2];
-        const total = prices.reduce((sum, price) => sum + price, 0);
-        const names = ["a", "b", "c"];
-        const joined = names.reduce((all, one, index) => all + index + one, "");
-        const empty = [];
-        return (
-          total.toFixed(2) +
-          "|" +
-          joined +
-          "|" +
-          empty.reduce((sum, one) => sum + one, 0)
-        );
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "1ukcu2hx2kcud:9:20": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const prices = [4.5, 3.25, 2];
+      const total = prices.reduce((sum, price) => sum + price, 0);
+      const names = ["a", "b", "c"];
+      const joined = names.reduce((all, one, index) => all + index + one, "");
+      const empty = [];
+      return (
+        total.toFixed(2) +
+        "|" +
+        joined +
+        "|" +
+        empty.reduce((sum, one) => sum + one, 0)
+      );
+    };
   },
 };
 const $exports = {};
@@ -37,6 +41,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("173f0qe0odibz:13:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("1ukcu2hx2kcud:25:39").default;
+const $cs1 = $require("1ukcu2hx2kcud:9:20").default;
+const $value0 = $cached("1ukcu2hx2kcud:9:20", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

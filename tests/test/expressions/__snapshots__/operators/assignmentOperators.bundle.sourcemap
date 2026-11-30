@@ -1,77 +1,81 @@
 // (carries sourcesContent)
-() => (  → expressions/operators.test.tsx 46:8 (()…
-() => {  → expressions/operators.test.tsx 46:9 () => {
-let      → expressions/operators.test.tsx 47:7 let 
-n        → expressions/operators.test.tsx 47:11 n
- =       → expressions/operators.test.tsx 47:12  = 
-3        → expressions/operators.test.tsx 47:15 3
-;        → expressions/operators.test.tsx 47:16 ;
-n        → expressions/operators.test.tsx 48:7 n
- **=     → expressions/operators.test.tsx 48:8  **= 
-2        → expressions/operators.test.tsx 48:13 2
-;        → expressions/operators.test.tsx 48:14 ;
-n        → expressions/operators.test.tsx 49:7 n
- <<=     → expressions/operators.test.tsx 49:8  <<= 
-1        → expressions/operators.test.tsx 49:13 1
-;        → expressions/operators.test.tsx 49:14 ;
-n        → expressions/operators.test.tsx 50:7 n
- >>=     → expressions/operators.test.tsx 50:8  >>= 
-2        → expressions/operators.test.tsx 50:13 2
-;        → expressions/operators.test.tsx 50:14 ;
-n        → expressions/operators.test.tsx 51:7 n
- >>>=    → expressions/operators.test.tsx 51:8  >>>= 
-1        → expressions/operators.test.tsx 51:14 1
-;        → expressions/operators.test.tsx 51:15 ;
-n        → expressions/operators.test.tsx 52:7 n
- &=      → expressions/operators.test.tsx 52:8  &= 
-7        → expressions/operators.test.tsx 52:12 7
-;        → expressions/operators.test.tsx 52:13 ;
-n        → expressions/operators.test.tsx 53:7 n
- |=      → expressions/operators.test.tsx 53:8  |= 
-8        → expressions/operators.test.tsx 53:12 8
-;        → expressions/operators.test.tsx 53:13 ;
-n        → expressions/operators.test.tsx 54:7 n
- ^=      → expressions/operators.test.tsx 54:8  ^= 
-1        → expressions/operators.test.tsx 54:12 1
-;        → expressions/operators.test.tsx 54:13 ;
-let      → expressions/operators.test.tsx 55:7 let 
-a        → expressions/operators.test.tsx 55:11 a
- =       → expressions/operators.test.tsx 55:12 :…
-null     → expressions/operators.test.tsx 55:30 null
-;        → expressions/operators.test.tsx 55:34 ;
-a        → expressions/operators.test.tsx 56:7 a
- ??=     → expressions/operators.test.tsx 56:8  ??= 
-4        → expressions/operators.test.tsx 56:13 4
-;        → expressions/operators.test.tsx 56:14 ;
-let      → expressions/operators.test.tsx 57:7 let 
-b        → expressions/operators.test.tsx 57:11 b
- =       → expressions/operators.test.tsx 57:12  = 
-false    → expressions/operators.test.tsx 57:15 false
-;        → expressions/operators.test.tsx 57:20 ;
-b        → expressions/operators.test.tsx 58:7 b
- ||=     → expressions/operators.test.tsx 58:8  ||= 
-true     → expressions/operators.test.tsx 58:13 true
-;        → expressions/operators.test.tsx 58:17 ;
-let      → expressions/operators.test.tsx 59:7 let 
-c        → expressions/operators.test.tsx 59:11 c
- =       → expressions/operators.test.tsx 59:12  = 
-true     → expressions/operators.test.tsx 59:15 true
-;        → expressions/operators.test.tsx 59:19 ;
-c        → expressions/operators.test.tsx 60:7 c
- &&=     → expressions/operators.test.tsx 60:8  &&= 
-false    → expressions/operators.test.tsx 60:13 false
-;        → expressions/operators.test.tsx 60:18 ;
-return   → expressions/operators.test.tsx 61:7 return 
-[        → expressions/operators.test.tsx 61:14 [
-n        → expressions/operators.test.tsx 61:15 n
-,        → expressions/operators.test.tsx 61:16 , 
-a        → expressions/operators.test.tsx 61:18 a
-,        → expressions/operators.test.tsx 61:19 , 
-b        → expressions/operators.test.tsx 61:21 b
-,        → expressions/operators.test.tsx 61:22 , 
-c        → expressions/operators.test.tsx 61:24 c
-]        → expressions/operators.test.tsx 61:25 ]
-;        → expressions/operators.test.tsx 61:26 ;
-}        → expressions/operators.test.tsx 62:5 }
-)()      → expressions/operators.test.tsx 62:6 )()
-;        → expressions/operators.test.tsx 62:9 `,…
+$splice0       → expressions/operators.test.tsx 57:51 $assignmentOperators()`);…
+ =>            → expressions/operators.test.tsx 57:51 $assignmentOperators()`);…
+$splice0       → expressions/operators.test.tsx 57:51 $assignmentOperators()`);…
+()             → expressions/operators.test.tsx 57:51 $assignmentOperators()`);…
+()             → expressions/operators.test.tsx 57:71 ()
+;              → expressions/operators.test.tsx 57:73 `);…
+() => () => {  → expressions/operators.test.tsx 38:32 ()…
+let            → expressions/operators.test.tsx 39:3 let 
+n              → expressions/operators.test.tsx 39:7 n
+ =             → expressions/operators.test.tsx 39:8  = 
+3              → expressions/operators.test.tsx 39:11 3
+;              → expressions/operators.test.tsx 39:12 ;
+n              → expressions/operators.test.tsx 40:3 n
+ **=           → expressions/operators.test.tsx 40:4  **= 
+2              → expressions/operators.test.tsx 40:9 2
+;              → expressions/operators.test.tsx 40:10 ;
+n              → expressions/operators.test.tsx 41:3 n
+ <<=           → expressions/operators.test.tsx 41:4  <<= 
+1              → expressions/operators.test.tsx 41:9 1
+;              → expressions/operators.test.tsx 41:10 ;
+n              → expressions/operators.test.tsx 42:3 n
+ >>=           → expressions/operators.test.tsx 42:4  >>= 
+2              → expressions/operators.test.tsx 42:9 2
+;              → expressions/operators.test.tsx 42:10 ;
+n              → expressions/operators.test.tsx 43:3 n
+ >>>=          → expressions/operators.test.tsx 43:4  >>>= 
+1              → expressions/operators.test.tsx 43:10 1
+;              → expressions/operators.test.tsx 43:11 ;
+n              → expressions/operators.test.tsx 44:3 n
+ &=            → expressions/operators.test.tsx 44:4  &= 
+7              → expressions/operators.test.tsx 44:8 7
+;              → expressions/operators.test.tsx 44:9 ;
+n              → expressions/operators.test.tsx 45:3 n
+ |=            → expressions/operators.test.tsx 45:4  |= 
+8              → expressions/operators.test.tsx 45:8 8
+;              → expressions/operators.test.tsx 45:9 ;
+n              → expressions/operators.test.tsx 46:3 n
+ ^=            → expressions/operators.test.tsx 46:4  ^= 
+1              → expressions/operators.test.tsx 46:8 1
+;              → expressions/operators.test.tsx 46:9 ;
+let            → expressions/operators.test.tsx 47:3 let 
+a              → expressions/operators.test.tsx 47:7 a
+ =             → expressions/operators.test.tsx 47:8 :…
+null           → expressions/operators.test.tsx 47:26 null
+;              → expressions/operators.test.tsx 47:30 ;
+a              → expressions/operators.test.tsx 48:3 a
+ ??=           → expressions/operators.test.tsx 48:4  ??= 
+4              → expressions/operators.test.tsx 48:9 4
+;              → expressions/operators.test.tsx 48:10 ;
+let            → expressions/operators.test.tsx 49:3 let 
+b              → expressions/operators.test.tsx 49:7 b
+ =             → expressions/operators.test.tsx 49:8  = 
+false          → expressions/operators.test.tsx 49:11 false
+;              → expressions/operators.test.tsx 49:16 ;
+b              → expressions/operators.test.tsx 50:3 b
+ ||=           → expressions/operators.test.tsx 50:4  ||= 
+true           → expressions/operators.test.tsx 50:9 true
+;              → expressions/operators.test.tsx 50:13 ;
+let            → expressions/operators.test.tsx 51:3 let 
+c              → expressions/operators.test.tsx 51:7 c
+ =             → expressions/operators.test.tsx 51:8  = 
+true           → expressions/operators.test.tsx 51:11 true
+;              → expressions/operators.test.tsx 51:15 ;
+c              → expressions/operators.test.tsx 52:3 c
+ &&=           → expressions/operators.test.tsx 52:4  &&= 
+false          → expressions/operators.test.tsx 52:9 false
+;              → expressions/operators.test.tsx 52:14 ;
+return         → expressions/operators.test.tsx 53:3 return 
+[              → expressions/operators.test.tsx 53:10 [
+n              → expressions/operators.test.tsx 53:11 n
+,              → expressions/operators.test.tsx 53:12 , 
+a              → expressions/operators.test.tsx 53:14 a
+,              → expressions/operators.test.tsx 53:15 , 
+b              → expressions/operators.test.tsx 53:17 b
+,              → expressions/operators.test.tsx 53:18 , 
+c              → expressions/operators.test.tsx 53:20 c
+]              → expressions/operators.test.tsx 53:21 ]
+;              → expressions/operators.test.tsx 53:22 ;
+}              → expressions/operators.test.tsx 54:1 }
+;              → expressions/operators.test.tsx 54:2 `;…

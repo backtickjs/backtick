@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_front       → front
@@ -20,7 +19,7 @@ __cs_front       → front
 2                → 2
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_back        → back
@@ -31,7 +30,7 @@ __cs_back        → back
 3                → 3
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_none        → none
@@ -46,7 +45,7 @@ number           → number
 [                → [
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_all         → all
@@ -72,7 +71,7 @@ __cs_back        → back
 4                → 4
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_twice       → twice
@@ -88,7 +87,7 @@ __cs_all         → all
 __cs_all         → all
 ]                → ]
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_all         → all
@@ -108,9 +107,13 @@ __cs_twice       → twice
 .                → .
 length           → length
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(spread)         → $spread
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

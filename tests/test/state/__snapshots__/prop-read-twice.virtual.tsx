@@ -14,12 +14,12 @@ async function Compare({ value }: { value: Client<{ count: number }> }) {
   return cs.lift((() => <p>{(cs.splice((value))) === (cs.splice((value))) ? "same" : "different"}</p>)());
 }
 
-const parent = cs.lift((() => (() => {
+const Parent = cs.lift((() => () => {
   const [__cs_count] = (cs.splice((createSignal)))(0);
   return <div>{(cs.splice((<Compare value={cs.lift((() => ({ count: __cs_count() }))())} />)))}</div>;
-})())());
+})());
 
 it("a prop read twice is evaluated twice", async () => {
-  render(await evaluate(() => parent));
+  render(await evaluate(() => cs.lift((() => (($Parent) => <$Parent />)(cs.splice((Parent))))())));
   assert.ok(screen.getByText("different"));
 });

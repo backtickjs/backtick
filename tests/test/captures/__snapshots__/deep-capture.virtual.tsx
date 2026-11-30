@@ -14,16 +14,16 @@ import { snapshotCase } from "../snapshotCase.ts";
 // Two call sites make the outer script polymorphic, so its splice arrives as a
 // thunk: `captured` is what the hole hands that thunk, which is the only place
 // a wrong answer would show up.
-function wrap(start: Client<number>): Client<number> {
-  return cs.lift((() => (() => {
+function wrap(start: Client<number>): Client<() => number> {
+  return cs.lift((() => () => {
     const __cs_outer = (cs.splice((start)));
-    return (cs.splice(cs.lift((() => (() => {
+    return (cs.splice(cs.lift((() => () => {
       const __cs_middle = 10;
       return __cs_middle + (cs.splice(cs.lift((() => __cs_outer)())));
-    })())())));
-  })())());
+    })())))();
+  })());
 }
 
 it("deepCapture", async (t) => {
-  await snapshotCase(t, "deepCapture", cs.lift((() => (cs.splice(wrap(cs.lift((() => 1)())))) + (cs.splice(wrap(cs.lift((() => 2)())))))()));
+  await snapshotCase(t, "deepCapture", cs.lift((() => (cs.splice(wrap(cs.lift((() => 1)()))))() + (cs.splice(wrap(cs.lift((() => 2)()))))())()));
 });

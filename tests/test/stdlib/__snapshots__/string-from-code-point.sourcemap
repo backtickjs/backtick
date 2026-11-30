@@ -1,16 +1,13 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n    
+\n               → \n  
 return           → return
                  →  
-(                → (
-\n               → \n      
 <                → <
 span             → span
 >                → >
@@ -37,12 +34,13 @@ fromCodePoint    → fromCodePoint
 /                → /
 span             → span
 >                → >
-\n               → \n    
-)                → )
 ;                → ;
-\n               → \n  
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Written         → $Written [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Written)        → $Written [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

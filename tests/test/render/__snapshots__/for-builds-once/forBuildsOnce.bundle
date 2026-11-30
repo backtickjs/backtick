@@ -3,37 +3,45 @@ const { createSignal: $i0 } = require("solid-js");
 const { For: $i1 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "2pilgwf20254s:32:22": (module, exports, require) => {
+  "1dblkmlszk1lq:49:41": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    const web_1 = require("solid-js/web");
+    exports.default = ($splice0) =>
+      (($ForBuildsOnce) => (0, web_1.createComponent)($ForBuildsOnce, {}))(
+        $splice0(),
+      );
+  },
+  "1dblkmlszk1lq:32:22": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span>`);
-    exports.default = ($splice0, $splice1) =>
-      (() => {
-        const [asked, setAsked] = $splice0()(0);
-        return (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild;
-          (0, web_3.insert)(_el$2, () => "asked " + asked());
-          (0, web_3.insert)(
-            _el$,
-            () =>
-              (($WaitingList) =>
-                (0, web_2.createComponent)($WaitingList, {
-                  more: () => {
-                    setAsked(asked() + 1);
-                    return asked() < 5;
-                  },
-                }))($splice1()),
-            null,
-          );
-          return _el$;
-        })();
+    exports.default = ($splice0, $splice1) => () => {
+      const [asked, setAsked] = $splice0()(0);
+      return (() => {
+        var _el$ = _tmpl$(),
+          _el$2 = _el$.firstChild;
+        (0, web_3.insert)(_el$2, () => "asked " + asked());
+        (0, web_3.insert)(
+          _el$,
+          () =>
+            (($WaitingList) =>
+              (0, web_2.createComponent)($WaitingList, {
+                more: () => {
+                  setAsked(asked() + 1);
+                  return asked() < 5;
+                },
+              }))($splice1()),
+          null,
+        );
+        return _el$;
       })();
+    };
   },
-  "2pilgwf20254s:20:20": (module, exports, require) => {
+  "1dblkmlszk1lq:20:20": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -81,14 +89,17 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("2pilgwf20254s:32:22").default;
-const $cs1 = $require("2pilgwf20254s:20:20").default;
+const $cs0 = $require("1dblkmlszk1lq:49:41").default;
+const $cs1 = $require("1dblkmlszk1lq:32:22").default;
+const $cs2 = $require("1dblkmlszk1lq:20:20").default;
 const $thunk0 = () => $i0;
 const $thunk1 = () => ["one", "two"];
 const $thunk2 = () => $i1;
-const $value3 = $cached("2pilgwf20254s:20:20", () =>
-  $cs1($thunk0, $thunk1, $thunk2),
+const $value3 = $cached("1dblkmlszk1lq:20:20", () =>
+  $cs2($thunk0, $thunk1, $thunk2),
 );
 const $thunk4 = () => $value3;
-const $value5 = $cached("2pilgwf20254s:32:22", () => $cs0($thunk0, $thunk4));
-module.exports = $value5;
+const $value5 = $cached("1dblkmlszk1lq:32:22", () => $cs1($thunk0, $thunk4));
+const $thunk6 = () => $value5;
+const $value7 = $cs0($thunk6);
+module.exports = $value7;

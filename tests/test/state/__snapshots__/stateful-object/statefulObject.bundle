@@ -2,28 +2,32 @@
 const { createSignal: $i0 } = require("solid-js");
 const $module0 = require("solid-js/web");
 const $modules = {
-  "6c884bj4f256:24:4": (module, exports, require) => {
+  "1m4hfvj24va3s:34:42": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = ($splice0) => $splice0()();
+  },
+  "1m4hfvj24va3s:20:23": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<button>`);
-    exports.default = ($splice0) =>
-      (() => {
-        const c = $splice0()(10);
-        return (() => {
-          var _el$ = _tmpl$();
-          _el$.$$click = () => {
-            c.add(5);
-          };
-          (0, web_3.insert)(_el$, () => c.get());
-          return _el$;
-        })();
+    exports.default = ($splice0) => () => {
+      const c = $splice0()(10);
+      return (() => {
+        var _el$ = _tmpl$();
+        _el$.$$click = () => {
+          c.add(5);
+        };
+        (0, web_3.insert)(_el$, () => c.get());
+        return _el$;
       })();
+    };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "6c884bj4f256:10:16": (module, exports, require) => {
+  "1m4hfvj24va3s:10:16": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => (initial) => {
@@ -56,10 +60,13 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("6c884bj4f256:24:4").default;
-const $cs1 = $require("6c884bj4f256:10:16").default;
+const $cs0 = $require("1m4hfvj24va3s:34:42").default;
+const $cs1 = $require("1m4hfvj24va3s:20:23").default;
+const $cs2 = $require("1m4hfvj24va3s:10:16").default;
 const $thunk0 = () => $i0;
-const $value1 = $cached("6c884bj4f256:10:16", () => $cs1($thunk0));
+const $value1 = $cached("1m4hfvj24va3s:10:16", () => $cs2($thunk0));
 const $thunk2 = () => $value1;
-const $value3 = $cs0($thunk2);
-module.exports = $value3;
+const $value3 = $cached("1m4hfvj24va3s:20:23", () => $cs1($thunk2));
+const $thunk4 = () => $value3;
+const $value5 = $cs0($thunk4);
+module.exports = $value5;

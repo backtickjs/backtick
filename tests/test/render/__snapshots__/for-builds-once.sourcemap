@@ -136,7 +136,6 @@ $For             → $For [-semantic -navigation]
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
@@ -237,7 +236,16 @@ div              → div
 ;                → ;
 \n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$ForBuildsOnce   → $ForBuildsOnce [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(ForBuildsOnce)  → $ForBuildsOnce [-highlight]
+))               →  [-semantic -navigation]
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$ForBuildsOnce   → $ForBuildsOnce [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(ForBuildsOnce)  → $ForBuildsOnce [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

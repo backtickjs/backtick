@@ -39,7 +39,7 @@ const Held = cs`(props: { again: () => boolean }) => {
   return <>{shown() ? <em>shown</em> : <i>waiting</i>}</>;
 }`;
 
-const conditionalDrawing = cs`(() => {
+const ConditionalDrawing = cs`() => {
   const [builds, setBuilds] = $createSignal(0);
 
   return (
@@ -55,11 +55,11 @@ const conditionalDrawing = cs`(() => {
       </section>
     </div>
   );
-})()`;
+}`;
 
 describe("a component whose drawing is a conditional", () => {
   it("is built once, and draws the branch the write chose", async () => {
-    render(await evaluate(() => conditionalDrawing));
+    render(await evaluate(() => cs`<$ConditionalDrawing />`));
 
     // Nothing has answered the condition yet: the count is of blocks that have
     // reached their timer, and the first has not.
@@ -84,6 +84,6 @@ describe("a component whose drawing is a conditional", () => {
 
 describe("what each case compiles and bundles to", () => {
   it("conditionalDrawing", async (t) => {
-    await snapshotCase(t, "conditionalDrawing", conditionalDrawing);
+    await snapshotCase(t, "conditionalDrawing", cs`<$ConditionalDrawing />`);
   });
 });

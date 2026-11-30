@@ -1,44 +1,48 @@
 // (carries sourcesContent)
-() => (  → objects/computed-key.test.tsx 13:8 (()…
-() => {  → objects/computed-key.test.tsx 13:9 () => {
-const    → objects/computed-key.test.tsx 14:7 const 
-base     → objects/computed-key.test.tsx 14:13 base
- =       → objects/computed-key.test.tsx 14:17  = 
-{        → objects/computed-key.test.tsx 14:20 {
-a        → objects/computed-key.test.tsx 14:22 a
-:        → objects/computed-key.test.tsx 14:23 : 
-1        → objects/computed-key.test.tsx 14:25 1
-,        → objects/computed-key.test.tsx 14:26 ,
-b        → objects/computed-key.test.tsx 14:28 b
-:        → objects/computed-key.test.tsx 14:29 : 
-2        → objects/computed-key.test.tsx 14:31 2
-;        → objects/computed-key.test.tsx 14:34 ;
-const    → objects/computed-key.test.tsx 15:7 const 
-name     → objects/computed-key.test.tsx 15:13 name
- =       → objects/computed-key.test.tsx 15:17  = 
-"b"      → objects/computed-key.test.tsx 15:20 "b"
-;        → objects/computed-key.test.tsx 15:23 ;
-return   → objects/computed-key.test.tsx 16:7 return 
-{        → objects/computed-key.test.tsx 16:14 {
-...      → objects/computed-key.test.tsx 17:9 ...
-base     → objects/computed-key.test.tsx 17:12 base
-,        → objects/computed-key.test.tsx 17:16 ,
-[        → objects/computed-key.test.tsx 18:9 [
-name     → objects/computed-key.test.tsx 18:10 name
-]:       → objects/computed-key.test.tsx 18:14 ]: 
-9        → objects/computed-key.test.tsx 18:17 9
-,        → objects/computed-key.test.tsx 18:18 ,
-[        → objects/computed-key.test.tsx 19:9 [
-"c"      → objects/computed-key.test.tsx 19:10 "c"
- +       → objects/computed-key.test.tsx 19:13  + 
-"d"      → objects/computed-key.test.tsx 19:16 "d"
-]:       → objects/computed-key.test.tsx 19:19 ]: 
-3        → objects/computed-key.test.tsx 19:22 3
-,        → objects/computed-key.test.tsx 19:23 ,
-a        → objects/computed-key.test.tsx 20:9 a
-:        → objects/computed-key.test.tsx 20:10 : 
-4        → objects/computed-key.test.tsx 20:12 4
-;        → objects/computed-key.test.tsx 21:8 ;
-}        → objects/computed-key.test.tsx 22:5 }
-)()      → objects/computed-key.test.tsx 22:6 )()
-;        → objects/computed-key.test.tsx 22:9 `,…
+$splice0       → objects/computed-key.test.tsx 21:43 $computedKey()`);…
+ =>            → objects/computed-key.test.tsx 21:43 $computedKey()`);…
+$splice0       → objects/computed-key.test.tsx 21:43 $computedKey()`);…
+()             → objects/computed-key.test.tsx 21:43 $computedKey()`);…
+()             → objects/computed-key.test.tsx 21:55 ()
+;              → objects/computed-key.test.tsx 21:57 `);…
+() => () => {  → objects/computed-key.test.tsx 9:24 ()…
+const          → objects/computed-key.test.tsx 10:3 const 
+base           → objects/computed-key.test.tsx 10:9 base
+ =             → objects/computed-key.test.tsx 10:13  = 
+{              → objects/computed-key.test.tsx 10:16 {
+a              → objects/computed-key.test.tsx 10:18 a
+:              → objects/computed-key.test.tsx 10:19 : 
+1              → objects/computed-key.test.tsx 10:21 1
+,              → objects/computed-key.test.tsx 10:22 ,
+b              → objects/computed-key.test.tsx 10:24 b
+:              → objects/computed-key.test.tsx 10:25 : 
+2              → objects/computed-key.test.tsx 10:27 2
+;              → objects/computed-key.test.tsx 10:30 ;
+const          → objects/computed-key.test.tsx 11:3 const 
+name           → objects/computed-key.test.tsx 11:9 name
+ =             → objects/computed-key.test.tsx 11:13  = 
+"b"            → objects/computed-key.test.tsx 11:16 "b"
+;              → objects/computed-key.test.tsx 11:19 ;
+return         → objects/computed-key.test.tsx 12:3 return 
+{              → objects/computed-key.test.tsx 12:10 {
+...            → objects/computed-key.test.tsx 13:5 ...
+base           → objects/computed-key.test.tsx 13:8 base
+,              → objects/computed-key.test.tsx 13:12 ,
+[              → objects/computed-key.test.tsx 14:5 [
+name           → objects/computed-key.test.tsx 14:6 name
+]:             → objects/computed-key.test.tsx 14:10 ]: 
+9              → objects/computed-key.test.tsx 14:13 9
+,              → objects/computed-key.test.tsx 14:14 ,
+[              → objects/computed-key.test.tsx 15:5 [
+"c"            → objects/computed-key.test.tsx 15:6 "c"
+ +             → objects/computed-key.test.tsx 15:9  + 
+"d"            → objects/computed-key.test.tsx 15:12 "d"
+]:             → objects/computed-key.test.tsx 15:15 ]: 
+3              → objects/computed-key.test.tsx 15:18 3
+,              → objects/computed-key.test.tsx 15:19 ,
+a              → objects/computed-key.test.tsx 16:5 a
+:              → objects/computed-key.test.tsx 16:6 : 
+4              → objects/computed-key.test.tsx 16:8 4
+;              → objects/computed-key.test.tsx 17:4 ;
+}              → objects/computed-key.test.tsx 18:1 }
+;              → objects/computed-key.test.tsx 18:2 `;…

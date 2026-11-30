@@ -3,17 +3,15 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
 // A bare `return` exits a script early, with `undefined`.
+const earlyReturn = cs.lift((() => () => {
+  let __cs_n = 0;
+  if (__cs_n === 0) {
+    return;
+  }
+  __cs_n = 1;
+  return __cs_n;
+})());
+
 it("earlyReturn", async (t) => {
-  await snapshotCase(
-    t,
-    "earlyReturn",
-    cs.lift((() => (() => {
-      let __cs_n = 0;
-      if (__cs_n === 0) {
-        return;
-      }
-      __cs_n = 1;
-      return __cs_n;
-    })())()),
-  );
+  await snapshotCase(t, "earlyReturn", cs.lift((() => (cs.splice((earlyReturn)))())()));
 });

@@ -5,19 +5,14 @@ import { createSignal } from "solid-js" with { backtick: "client" };
 import type { Signal } from "solid-js";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const make = (f: Client<(n: number) => Signal<number>>) =>
-  cs`(() => {
-    return $f(1)[0]();
-  })()`;
+const make = (f: Client<(n: number) => Signal<number>>) => cs`$f(1)[0]()`;
 
 const wrapped = cs`(n: number) => $createSignal(n + 10)`;
 
+const builtinHoleSharing = cs`() => {
+  return ${make(createSignal)} + ${make(wrapped)};
+}`;
+
 it("builtinHoleSharing", async (t) => {
-  await snapshotCase(
-    t,
-    "builtinHoleSharing",
-    cs`(() => {
-      return ${make(createSignal)} + ${make(wrapped)};
-    })()`,
-  );
+  await snapshotCase(t, "builtinHoleSharing", cs`$builtinHoleSharing()`);
 });

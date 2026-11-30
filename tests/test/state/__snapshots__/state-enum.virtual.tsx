@@ -20,15 +20,13 @@ const colorName: Client<(c: Color) => string> = cs.lift((() => (__cs_c: Color) =
   return __cs_c === (cs.splice(Color.Blue)) ? "blue" : "red";
 })());
 
-async function Swatch() {
-  return cs.lift((() => (() => {
-    const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))((cs.splice(Color.Red)));
-    return (
-      <span onclick={() => __cs_setHeld((cs.splice(Color.Blue)))}>{(cs.splice((colorName)))(__cs_held())}</span>
-    );
-  })())());
-}
+const Swatch = cs.lift((() => () => {
+  const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))((cs.splice(Color.Red)));
+  return (
+    <span onclick={() => __cs_setHeld((cs.splice(Color.Blue)))}>{(cs.splice((colorName)))(__cs_held())}</span>
+  );
+})());
 
 it("Swatch", async (t) => {
-  await snapshotCase(t, "Swatch", <Swatch />);
+  await snapshotCase(t, "Swatch", cs.lift((() => (($Swatch) => <$Swatch />)(cs.splice((Swatch))))()));
 });

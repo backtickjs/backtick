@@ -18,7 +18,7 @@ function Card(props: { readonly title: string | Client<string> }) {
 
 const shared = cs.lift((() => "shared")());
 
-const page = () => cs.lift((() => (() => {
+const page = () => cs.lift((() => () => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(1);
   const __cs_rows = [1, 2, 3];
   const __cs_total = __cs_count() + (cs.splice(cs.lift((() => __cs_rows.length)())));
@@ -35,7 +35,7 @@ const page = () => cs.lift((() => (() => {
       </ul>
     </section>
   );
-})())());
+})());
 
 const code = async (value: Client<unknown>) => (await bundle(value)).code;
 

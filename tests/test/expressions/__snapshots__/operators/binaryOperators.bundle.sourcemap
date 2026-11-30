@@ -1,64 +1,68 @@
 // (carries sourcesContent)
-() => (       → expressions/operators.test.tsx 10:8 (()…
-() => {       → expressions/operators.test.tsx 10:9 () => {
-const         → expressions/operators.test.tsx 11:7 const 
-n             → expressions/operators.test.tsx 11:13 n
- =            → expressions/operators.test.tsx 11:14  = 
-5             → expressions/operators.test.tsx 11:17 5
-;             → expressions/operators.test.tsx 11:18 ;
-return        → expressions/operators.test.tsx 12:7 return 
-[             → expressions/operators.test.tsx 12:14 [
-n             → expressions/operators.test.tsx 13:9 n
- **           → expressions/operators.test.tsx 13:10  ** 
-2             → expressions/operators.test.tsx 13:14 2
-,             → expressions/operators.test.tsx 13:15 ,…
-n             → expressions/operators.test.tsx 14:9 n
- &            → expressions/operators.test.tsx 14:10  & 
-6             → expressions/operators.test.tsx 14:13 6
-,             → expressions/operators.test.tsx 14:14 ,…
-n             → expressions/operators.test.tsx 15:9 n
- |            → expressions/operators.test.tsx 15:10  | 
-8             → expressions/operators.test.tsx 15:13 8
-,             → expressions/operators.test.tsx 15:14 ,…
-n             → expressions/operators.test.tsx 16:9 n
- ^            → expressions/operators.test.tsx 16:10  ^ 
-1             → expressions/operators.test.tsx 16:13 1
-,             → expressions/operators.test.tsx 16:14 ,…
-n             → expressions/operators.test.tsx 17:9 n
- <<           → expressions/operators.test.tsx 17:10  << 
-2             → expressions/operators.test.tsx 17:14 2
-,             → expressions/operators.test.tsx 17:15 ,…
--             → expressions/operators.test.tsx 18:9 -
-n             → expressions/operators.test.tsx 18:10 n
- >>           → expressions/operators.test.tsx 18:11  >> 
-1             → expressions/operators.test.tsx 18:15 1
-,             → expressions/operators.test.tsx 18:16 ,…
--             → expressions/operators.test.tsx 19:9 -
-n             → expressions/operators.test.tsx 19:10 n
- >>>          → expressions/operators.test.tsx 19:11  >>> 
-28            → expressions/operators.test.tsx 19:16 28
-,             → expressions/operators.test.tsx 19:18 ,…
-n             → expressions/operators.test.tsx 20:9 n
- ==           → expressions/operators.test.tsx 20:10  == 
-5             → expressions/operators.test.tsx 20:14 5
-,             → expressions/operators.test.tsx 20:15 ,…
-n             → expressions/operators.test.tsx 21:9 n
- !=           → expressions/operators.test.tsx 21:10  != 
-5             → expressions/operators.test.tsx 21:14 5
-,             → expressions/operators.test.tsx 21:15 ,…
-"length"      → expressions/operators.test.tsx 22:9 "length"
- in           → expressions/operators.test.tsx 22:17  in 
-[             → expressions/operators.test.tsx 22:21 [
-n             → expressions/operators.test.tsx 22:22 n
-]             → expressions/operators.test.tsx 22:23 ]
-,             → expressions/operators.test.tsx 22:24 ,…
-[             → expressions/operators.test.tsx 23:9 [
-n             → expressions/operators.test.tsx 23:10 n
-]             → expressions/operators.test.tsx 23:11 ]
- instanceof   → expressions/operators.test.tsx 23:12  instanceof 
-Array         → expressions/operators.test.tsx 23:24 Array
-]             → expressions/operators.test.tsx 23:29 ,…
-;             → expressions/operators.test.tsx 24:8 ;
-}             → expressions/operators.test.tsx 25:5 }
-)()           → expressions/operators.test.tsx 25:6 )()
-;             → expressions/operators.test.tsx 25:9 `,…
+$splice0       → expressions/operators.test.tsx 24:47 $binaryOperators()`);…
+ =>            → expressions/operators.test.tsx 24:47 $binaryOperators()`);…
+$splice0       → expressions/operators.test.tsx 24:47 $binaryOperators()`);…
+()             → expressions/operators.test.tsx 24:47 $binaryOperators()`);…
+()             → expressions/operators.test.tsx 24:63 ()
+;              → expressions/operators.test.tsx 24:65 `);…
+() => () => {  → expressions/operators.test.tsx 6:28 ()…
+const          → expressions/operators.test.tsx 7:3 const 
+n              → expressions/operators.test.tsx 7:9 n
+ =             → expressions/operators.test.tsx 7:10  = 
+5              → expressions/operators.test.tsx 7:13 5
+;              → expressions/operators.test.tsx 7:14 ;
+return         → expressions/operators.test.tsx 8:3 return 
+[              → expressions/operators.test.tsx 8:10 [
+n              → expressions/operators.test.tsx 9:5 n
+ **            → expressions/operators.test.tsx 9:6  ** 
+2              → expressions/operators.test.tsx 9:10 2
+,              → expressions/operators.test.tsx 9:11 ,…
+n              → expressions/operators.test.tsx 10:5 n
+ &             → expressions/operators.test.tsx 10:6  & 
+6              → expressions/operators.test.tsx 10:9 6
+,              → expressions/operators.test.tsx 10:10 ,…
+n              → expressions/operators.test.tsx 11:5 n
+ |             → expressions/operators.test.tsx 11:6  | 
+8              → expressions/operators.test.tsx 11:9 8
+,              → expressions/operators.test.tsx 11:10 ,…
+n              → expressions/operators.test.tsx 12:5 n
+ ^             → expressions/operators.test.tsx 12:6  ^ 
+1              → expressions/operators.test.tsx 12:9 1
+,              → expressions/operators.test.tsx 12:10 ,…
+n              → expressions/operators.test.tsx 13:5 n
+ <<            → expressions/operators.test.tsx 13:6  << 
+2              → expressions/operators.test.tsx 13:10 2
+,              → expressions/operators.test.tsx 13:11 ,…
+-              → expressions/operators.test.tsx 14:5 -
+n              → expressions/operators.test.tsx 14:6 n
+ >>            → expressions/operators.test.tsx 14:7  >> 
+1              → expressions/operators.test.tsx 14:11 1
+,              → expressions/operators.test.tsx 14:12 ,…
+-              → expressions/operators.test.tsx 15:5 -
+n              → expressions/operators.test.tsx 15:6 n
+ >>>           → expressions/operators.test.tsx 15:7  >>> 
+28             → expressions/operators.test.tsx 15:12 28
+,              → expressions/operators.test.tsx 15:14 ,…
+n              → expressions/operators.test.tsx 16:5 n
+ ==            → expressions/operators.test.tsx 16:6  == 
+5              → expressions/operators.test.tsx 16:10 5
+,              → expressions/operators.test.tsx 16:11 ,…
+n              → expressions/operators.test.tsx 17:5 n
+ !=            → expressions/operators.test.tsx 17:6  != 
+5              → expressions/operators.test.tsx 17:10 5
+,              → expressions/operators.test.tsx 17:11 ,…
+"length"       → expressions/operators.test.tsx 18:5 "length"
+ in            → expressions/operators.test.tsx 18:13  in 
+[              → expressions/operators.test.tsx 18:17 [
+n              → expressions/operators.test.tsx 18:18 n
+]              → expressions/operators.test.tsx 18:19 ]
+,              → expressions/operators.test.tsx 18:20 ,…
+[              → expressions/operators.test.tsx 19:5 [
+n              → expressions/operators.test.tsx 19:6 n
+]              → expressions/operators.test.tsx 19:7 ]
+ instanceof    → expressions/operators.test.tsx 19:8  instanceof 
+Array          → expressions/operators.test.tsx 19:20 Array
+]              → expressions/operators.test.tsx 19:25 ,…
+;              → expressions/operators.test.tsx 20:4 ;
+}              → expressions/operators.test.tsx 21:1 }
+;              → expressions/operators.test.tsx 21:2 `;…

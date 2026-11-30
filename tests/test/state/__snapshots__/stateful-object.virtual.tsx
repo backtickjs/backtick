@@ -17,21 +17,19 @@ const counter = cs.lift((() => (__cs_initial: number) => {
   };
 })());
 
-it("statefulObject", async (t) => {
-  await snapshotCase(
-    t,
-    "statefulObject",
-    cs.lift((() => (() => {
-      const __cs_c = (cs.splice((counter)))(10);
-      return (
-        <button
-          onclick={() => {
-            __cs_c.add(5);
-          }}
-        >
-          {__cs_c.get()}
-        </button>
-      );
-    })())()),
+const statefulObject = cs.lift((() => () => {
+  const __cs_c = (cs.splice((counter)))(10);
+  return (
+    <button
+      onclick={() => {
+        __cs_c.add(5);
+      }}
+    >
+      {__cs_c.get()}
+    </button>
   );
+})());
+
+it("statefulObject", async (t) => {
+  await snapshotCase(t, "statefulObject", cs.lift((() => (cs.splice((statefulObject)))())()));
 });

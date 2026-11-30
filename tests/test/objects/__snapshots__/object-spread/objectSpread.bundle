@@ -1,23 +1,27 @@
 "use strict";
 const $modules = {
-  "k0bn2q0te9d7:17:4": (module, exports, require) => {
+  "3k5mehvolfhlp:24:40": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () =>
-      (() => {
-        const base = {
-          a: 1,
-          b: 2,
-        };
-        const over = {
-          b: 9,
-        };
-        return {
-          ...base,
-          ...over,
-          c: 3,
-        };
-      })();
+    exports.default = ($splice0) => $splice0()();
+  },
+  "3k5mehvolfhlp:13:21": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => () => {
+      const base = {
+        a: 1,
+        b: 2,
+      };
+      const over = {
+        b: 9,
+      };
+      return {
+        ...base,
+        ...over,
+        c: 3,
+      };
+    };
   },
 };
 const $exports = {};
@@ -37,6 +41,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("k0bn2q0te9d7:17:4").default;
-const $value0 = $cs0();
-module.exports = $value0;
+const $cs0 = $require("3k5mehvolfhlp:24:40").default;
+const $cs1 = $require("3k5mehvolfhlp:13:21").default;
+const $value0 = $cached("3k5mehvolfhlp:13:21", () => $cs1());
+const $thunk1 = () => $value0;
+const $value2 = $cs0($thunk1);
+module.exports = $value2;

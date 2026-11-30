@@ -1,12 +1,11 @@
 cs.lift((() =>                            → cs` [-semantic -navigation]
 (                                         → (
-(                                         → (
 )                                         → )
                                           →  
 =>                                        → =>
                                           →  
 {                                         → {
-\n      // leading line comment\n         → \n      // leading line comment\n      
+\n  // leading line comment\n             → \n  // leading line comment\n  
 const                                     → const
                                           →  
 __cs_count                                → count
@@ -15,7 +14,7 @@ __cs_count                                → count
                                           →  
 1                                         → 1
 ;                                         → ;
- // trailing line comment\n      /* block comment */\n      →  // trailing line comment\n      /* block comment */\n      
+ // trailing line comment\n  /* block comment */\n  →  // trailing line comment\n  /* block comment */\n  
 if                                        → if
                                           →  
 (                                         → (
@@ -27,21 +26,25 @@ __cs_count                                → count
 )                                         → )
                                           →  
 {                                         → {
-\n        // branch comment\n             → \n        // branch comment\n        
+\n    // branch comment\n                 → \n    // branch comment\n    
 return                                    → return
                                           →  
 "one"                                     → "one"
 ;                                         → ;
-\n                                        → \n      
+\n                                        → \n  
 }                                         → }
-\n      /**\n       * doc comment\n       */\n      → \n      /**\n       * doc comment\n       */\n      
+\n  /**\n   * doc comment\n   */\n        → \n  /**\n   * doc comment\n   */\n  
 return                                    → return
                                           →  
 "many"                                    → "many"
 ;                                         → ;
-\n                                        → \n    
+\n                                        → \n
 }                                         → }
-)                                         → )
+)())                                      → ` [-semantic -navigation]
+cs.lift((() =>                            → cs` [-semantic -navigation]
+(cs.splice(                               →  [-semantic -navigation]
+(comments)                                → $comments
+))                                        →  [-semantic -navigation]
 (                                         → (
 )                                         → )
 )())                                      → ` [-semantic -navigation]

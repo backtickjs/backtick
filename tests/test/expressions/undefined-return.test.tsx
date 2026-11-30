@@ -10,14 +10,12 @@ type Maybe = string | undefined;
 
 const lying: Client<() => Maybe> = cs`() => "hi"`;
 
+const undefinedReturn = cs`() => {
+  const stored = $lying;
+  const caught = $lying();
+  return 1;
+}`;
+
 it("undefinedReturn", async (t) => {
-  await snapshotCase(
-    t,
-    "undefinedReturn",
-    cs`(() => {
-      const stored = $lying;
-      const caught = $lying();
-      return 1;
-    })()`,
-  );
+  await snapshotCase(t, "undefinedReturn", cs`$undefinedReturn()`);
 });

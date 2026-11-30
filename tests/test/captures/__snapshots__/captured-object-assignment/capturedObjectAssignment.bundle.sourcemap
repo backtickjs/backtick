@@ -1,44 +1,48 @@
 // (carries sourcesContent)
-$splice0     → captures/captured-object-assignment.test.tsx 12:8 (()…
- => (        → captures/captured-object-assignment.test.tsx 12:8 (()…
-() => {      → captures/captured-object-assignment.test.tsx 12:9 () => {
-const        → captures/captured-object-assignment.test.tsx 13:7 const 
-counter      → captures/captured-object-assignment.test.tsx 13:13 counter
- =           → captures/captured-object-assignment.test.tsx 13:20  = 
-{            → captures/captured-object-assignment.test.tsx 13:23 {
-count        → captures/captured-object-assignment.test.tsx 13:25 count
-:            → captures/captured-object-assignment.test.tsx 13:30 : 
-0            → captures/captured-object-assignment.test.tsx 13:32 0
-;            → captures/captured-object-assignment.test.tsx 13:35 ;
-const        → captures/captured-object-assignment.test.tsx 14:7 const 
-bump         → captures/captured-object-assignment.test.tsx 14:13 bump
- =           → captures/captured-object-assignment.test.tsx 14:17  = 
-$splice0     → captures/captured-object-assignment.test.tsx 14:20 ${cs`()…
-(            → captures/captured-object-assignment.test.tsx 14:20 ${cs`()…
-counter      → captures/captured-object-assignment.test.tsx 14:20 ${cs`()…
-)            → captures/captured-object-assignment.test.tsx 14:20 ${cs`()…
-;            → captures/captured-object-assignment.test.tsx 16:10 ;
-bump         → captures/captured-object-assignment.test.tsx 17:7 bump
-()           → captures/captured-object-assignment.test.tsx 17:11 ()
-;            → captures/captured-object-assignment.test.tsx 17:13 ;
-bump         → captures/captured-object-assignment.test.tsx 18:7 bump
-()           → captures/captured-object-assignment.test.tsx 18:11 ()
-;            → captures/captured-object-assignment.test.tsx 18:13 ;
-return       → captures/captured-object-assignment.test.tsx 19:7 return 
-counter      → captures/captured-object-assignment.test.tsx 19:14 counter
-.            → captures/captured-object-assignment.test.tsx 19:21 .
-count        → captures/captured-object-assignment.test.tsx 19:22 count
-;            → captures/captured-object-assignment.test.tsx 19:27 ;
-}            → captures/captured-object-assignment.test.tsx 20:5 }
-)()          → captures/captured-object-assignment.test.tsx 20:6 )()
-;            → captures/captured-object-assignment.test.tsx 20:9 `,…
-$capture0    → captures/captured-object-assignment.test.tsx 14:25 ()…
- => () => {  → captures/captured-object-assignment.test.tsx 14:25 ()…
-$capture0    → captures/captured-object-assignment.test.tsx 15:9 counter.count…
-.            → captures/captured-object-assignment.test.tsx 15:16 .
-count        → captures/captured-object-assignment.test.tsx 15:17 count
- +=          → captures/captured-object-assignment.test.tsx 15:22  += 
-1            → captures/captured-object-assignment.test.tsx 15:26 1
-;            → captures/captured-object-assignment.test.tsx 15:27 ;
-}            → captures/captured-object-assignment.test.tsx 16:7 }
-;            → captures/captured-object-assignment.test.tsx 16:8 `};…
+$splice0     → captures/captured-object-assignment.test.tsx 22:8 $capturedObjectAssignment()`,…
+ =>          → captures/captured-object-assignment.test.tsx 22:8 $capturedObjectAssignment()`,…
+$splice0     → captures/captured-object-assignment.test.tsx 22:8 $capturedObjectAssignment()`,…
+()           → captures/captured-object-assignment.test.tsx 22:8 $capturedObjectAssignment()`,…
+()           → captures/captured-object-assignment.test.tsx 22:33 ()
+;            → captures/captured-object-assignment.test.tsx 22:35 `,…
+$splice0     → captures/captured-object-assignment.test.tsx 8:37 ()…
+ => () => {  → captures/captured-object-assignment.test.tsx 8:37 ()…
+const        → captures/captured-object-assignment.test.tsx 9:3 const 
+counter      → captures/captured-object-assignment.test.tsx 9:9 counter
+ =           → captures/captured-object-assignment.test.tsx 9:16  = 
+{            → captures/captured-object-assignment.test.tsx 9:19 {
+count        → captures/captured-object-assignment.test.tsx 9:21 count
+:            → captures/captured-object-assignment.test.tsx 9:26 : 
+0            → captures/captured-object-assignment.test.tsx 9:28 0
+;            → captures/captured-object-assignment.test.tsx 9:31 ;
+const        → captures/captured-object-assignment.test.tsx 10:3 const 
+bump         → captures/captured-object-assignment.test.tsx 10:9 bump
+ =           → captures/captured-object-assignment.test.tsx 10:13  = 
+$splice0     → captures/captured-object-assignment.test.tsx 10:16 ${cs`()…
+(            → captures/captured-object-assignment.test.tsx 10:16 ${cs`()…
+counter      → captures/captured-object-assignment.test.tsx 10:16 ${cs`()…
+)            → captures/captured-object-assignment.test.tsx 10:16 ${cs`()…
+;            → captures/captured-object-assignment.test.tsx 12:6 ;
+bump         → captures/captured-object-assignment.test.tsx 13:3 bump
+()           → captures/captured-object-assignment.test.tsx 13:7 ()
+;            → captures/captured-object-assignment.test.tsx 13:9 ;
+bump         → captures/captured-object-assignment.test.tsx 14:3 bump
+()           → captures/captured-object-assignment.test.tsx 14:7 ()
+;            → captures/captured-object-assignment.test.tsx 14:9 ;
+return       → captures/captured-object-assignment.test.tsx 15:3 return 
+counter      → captures/captured-object-assignment.test.tsx 15:10 counter
+.            → captures/captured-object-assignment.test.tsx 15:17 .
+count        → captures/captured-object-assignment.test.tsx 15:18 count
+;            → captures/captured-object-assignment.test.tsx 15:23 ;
+}            → captures/captured-object-assignment.test.tsx 16:1 }
+;            → captures/captured-object-assignment.test.tsx 16:2 `;…
+$capture0    → captures/captured-object-assignment.test.tsx 10:21 ()…
+ => () => {  → captures/captured-object-assignment.test.tsx 10:21 ()…
+$capture0    → captures/captured-object-assignment.test.tsx 11:5 counter.count…
+.            → captures/captured-object-assignment.test.tsx 11:12 .
+count        → captures/captured-object-assignment.test.tsx 11:13 count
+ +=          → captures/captured-object-assignment.test.tsx 11:18  += 
+1            → captures/captured-object-assignment.test.tsx 11:22 1
+;            → captures/captured-object-assignment.test.tsx 11:23 ;
+}            → captures/captured-object-assignment.test.tsx 12:3 }
+;            → captures/captured-object-assignment.test.tsx 12:4 `};…

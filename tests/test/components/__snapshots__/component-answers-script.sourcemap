@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 [                → [
@@ -25,7 +24,7 @@ __cs_setN        → setN
 2                → 2
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 return           → return
                  →  
 <                → <
@@ -41,11 +40,14 @@ __cs_n           → n
 em               → em
 >                → >
 ;                → ;
-\n               → \n  
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Counter         → $Counter [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Counter)        → $Counter [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 <                → <

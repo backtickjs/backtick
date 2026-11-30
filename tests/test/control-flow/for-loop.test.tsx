@@ -4,16 +4,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // `i++` is not an operator in a client script, so the update is an
 // assignment.
+const forLoop = cs`() => {
+  let total = 0;
+  for (let i = 0; i < 5; i = i + 1) {
+    total = total + i;
+  }
+  return total;
+}`;
+
 it("forLoop", async (t) => {
-  await snapshotCase(
-    t,
-    "forLoop",
-    cs`(() => {
-      let total = 0;
-      for (let i = 0; i < 5; i = i + 1) {
-        total = total + i;
-      }
-      return total;
-    })()`,
-  );
+  await snapshotCase(t, "forLoop", cs`$forLoop()`);
 });

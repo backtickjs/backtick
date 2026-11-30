@@ -1,18 +1,17 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_rounded     → rounded
                  →  
 =                → =
-\n               → \n        
+\n               → \n    
 Math             → Math
 .                → .
 round            → round
@@ -48,13 +47,13 @@ round            → round
 0.5              → 0.5
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_edges       → edges
                  →  
 =                → =
-\n               → \n        
+\n               → \n    
 Math             → Math
 .                → .
 floor            → floor
@@ -91,13 +90,13 @@ trunc            → trunc
 1.5              → 1.5
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_picks       → picks
                  →  
 =                → =
-\n               → \n        
+\n               → \n    
 Math             → Math
 .                → .
 min              → min
@@ -144,35 +143,35 @@ abs              → abs
 4                → 4
 )                → )
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 (                → (
-\n               → \n        
+\n               → \n    
 __cs_rounded     → rounded
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 "|"              → "|"
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 __cs_edges       → edges
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 "|"              → "|"
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 __cs_picks       → picks
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 "|"              → "|"
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 Math             → Math
 .                → .
 sqrt             → sqrt
@@ -181,11 +180,11 @@ sqrt             → sqrt
 )                → )
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 ","              → ","
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 Math             → Math
 .                → .
 sign             → sign
@@ -195,11 +194,11 @@ sign             → sign
 )                → )
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 ","              → ","
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 Math             → Math
 .                → .
 fround           → fround
@@ -208,11 +207,11 @@ fround           → fround
 )                → )
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 "|"              → "|"
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 (                → (
 Math             → Math
 .                → .
@@ -224,11 +223,11 @@ PI               → PI
 )                → )
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 ","              → ","
                  →  
 +                → +
-\n               → \n        
+\n               → \n    
 (                → (
 Math             → Math
 .                → .
@@ -238,12 +237,16 @@ E                → E
                  →  
 2.71             → 2.71
 )                → )
-\n               → \n      
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(math)           → $math
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

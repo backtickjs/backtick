@@ -1,32 +1,36 @@
 // (carries sourcesContent)
-$splice0  → expressions/type-assertion.test.tsx 19:8 (()…
- => (     → expressions/type-assertion.test.tsx 19:8 (()…
-() => {   → expressions/type-assertion.test.tsx 19:9 () => {
-const     → expressions/type-assertion.test.tsx 20:7 const 
-page      → expressions/type-assertion.test.tsx 20:13 page
- =        → expressions/type-assertion.test.tsx 20:17  = 
-JSON      → expressions/type-assertion.test.tsx 20:20 JSON
-.         → expressions/type-assertion.test.tsx 20:24 .
-parse     → expressions/type-assertion.test.tsx 20:25 parse
-(         → expressions/type-assertion.test.tsx 20:30 (
-$splice0  → expressions/type-assertion.test.tsx 20:31 $answered)…
-()        → expressions/type-assertion.test.tsx 20:31 $answered)…
-)         → expressions/type-assertion.test.tsx 20:40 )
-;         → expressions/type-assertion.test.tsx 20:78 ;
-return    → expressions/type-assertion.test.tsx 22:7 return 
-page      → expressions/type-assertion.test.tsx 22:14 page
-.         → expressions/type-assertion.test.tsx 22:18 .
-rows      → expressions/type-assertion.test.tsx 22:19 rows
-[         → expressions/type-assertion.test.tsx 22:23 [
-0         → expressions/type-assertion.test.tsx 22:24 0
-]         → expressions/type-assertion.test.tsx 22:25 ]
- +        → expressions/type-assertion.test.tsx 22:26  + 
-" of "    → expressions/type-assertion.test.tsx 22:29 " of "
- +        → expressions/type-assertion.test.tsx 22:35  + 
-page      → expressions/type-assertion.test.tsx 22:38 page
-.         → expressions/type-assertion.test.tsx 22:42 .
-count     → expressions/type-assertion.test.tsx 22:43 count
-;         → expressions/type-assertion.test.tsx 22:48 ;
-}         → expressions/type-assertion.test.tsx 23:5 }
-)()       → expressions/type-assertion.test.tsx 23:6 )()
-;         → expressions/type-assertion.test.tsx 23:9 `,…
+$splice0     → expressions/type-assertion.test.tsx 22:45 $typeAssertion()`);…
+ =>          → expressions/type-assertion.test.tsx 22:45 $typeAssertion()`);…
+$splice0     → expressions/type-assertion.test.tsx 22:45 $typeAssertion()`);…
+()           → expressions/type-assertion.test.tsx 22:45 $typeAssertion()`);…
+()           → expressions/type-assertion.test.tsx 22:59 ()
+;            → expressions/type-assertion.test.tsx 22:61 `);…
+$splice0     → expressions/type-assertion.test.tsx 15:26 ()…
+ => () => {  → expressions/type-assertion.test.tsx 15:26 ()…
+const        → expressions/type-assertion.test.tsx 16:3 const 
+page         → expressions/type-assertion.test.tsx 16:9 page
+ =           → expressions/type-assertion.test.tsx 16:13  = 
+JSON         → expressions/type-assertion.test.tsx 16:16 JSON
+.            → expressions/type-assertion.test.tsx 16:20 .
+parse        → expressions/type-assertion.test.tsx 16:21 parse
+(            → expressions/type-assertion.test.tsx 16:26 (
+$splice0     → expressions/type-assertion.test.tsx 16:27 $answered)…
+()           → expressions/type-assertion.test.tsx 16:27 $answered)…
+)            → expressions/type-assertion.test.tsx 16:36 )
+;            → expressions/type-assertion.test.tsx 16:74 ;
+return       → expressions/type-assertion.test.tsx 18:3 return 
+page         → expressions/type-assertion.test.tsx 18:10 page
+.            → expressions/type-assertion.test.tsx 18:14 .
+rows         → expressions/type-assertion.test.tsx 18:15 rows
+[            → expressions/type-assertion.test.tsx 18:19 [
+0            → expressions/type-assertion.test.tsx 18:20 0
+]            → expressions/type-assertion.test.tsx 18:21 ]
+ +           → expressions/type-assertion.test.tsx 18:22  + 
+" of "       → expressions/type-assertion.test.tsx 18:25 " of "
+ +           → expressions/type-assertion.test.tsx 18:31  + 
+page         → expressions/type-assertion.test.tsx 18:34 page
+.            → expressions/type-assertion.test.tsx 18:38 .
+count        → expressions/type-assertion.test.tsx 18:39 count
+;            → expressions/type-assertion.test.tsx 18:44 ;
+}            → expressions/type-assertion.test.tsx 19:1 }
+;            → expressions/type-assertion.test.tsx 19:2 `;…

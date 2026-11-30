@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_base        → base
@@ -28,7 +27,7 @@ b                → b
                  →  
 }                → }
 ;                → ;
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_name        → name
@@ -37,15 +36,15 @@ __cs_name        → name
                  →  
 "b"              → "b"
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 {                → {
-\n               → \n        
+\n               → \n    
 ...              → ...
 __cs_base        → base
 ,                → ,
-\n               → \n        
+\n               → \n    
 [                → [
 __cs_name        → name
 ]                → ]
@@ -53,7 +52,7 @@ __cs_name        → name
                  →  
 9                → 9
 ,                → ,
-\n               → \n        
+\n               → \n    
 [                → [
 "c"              → "c"
                  →  
@@ -65,18 +64,22 @@ __cs_name        → name
                  →  
 3                → 3
 ,                → ,
-\n               → \n        
+\n               → \n    
 a                → a
 :                → :
                  →  
 4                → 4
 ,                → ,
-\n               → \n      
+\n               → \n  
 }                → }
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(computedKey)    → $computedKey
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

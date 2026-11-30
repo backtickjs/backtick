@@ -1,11 +1,11 @@
 "use strict";
 const $modules = {
-  "36xl3c3ebjy2c:86:17": (module, exports, require) => {
+  "2lbnr65iwftpe:88:17": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => $splice0() + "?";
   },
-  "36xl3c3ebjy2c:86:22": (module, exports, require) => {
+  "2lbnr65iwftpe:88:22": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => $splice0() + "!";
@@ -28,8 +28,8 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("36xl3c3ebjy2c:86:17").default;
-const $cs1 = $require("36xl3c3ebjy2c:86:22").default;
+const $cs0 = $require("2lbnr65iwftpe:88:17").default;
+const $cs1 = $require("2lbnr65iwftpe:88:22").default;
 const $thunk0 = () => "hello";
 const $value1 = $cs1($thunk0);
 const $thunk2 = () => $value1;

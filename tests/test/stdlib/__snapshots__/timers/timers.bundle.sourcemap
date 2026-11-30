@@ -1,49 +1,53 @@
 // (carries sourcesContent)
-() => (        → stdlib/timers.test.tsx 25:8 (()…
-() => {        → stdlib/timers.test.tsx 25:9 () => {
-const          → stdlib/timers.test.tsx 26:7 const 
-stop           → stdlib/timers.test.tsx 26:13 stop
- =             → stdlib/timers.test.tsx 26:17  = 
-window         → stdlib/timers.test.tsx 26:20 window
-.              → stdlib/timers.test.tsx 26:26 .
-clearInterval  → stdlib/timers.test.tsx 26:27 clearInterval
-;              → stdlib/timers.test.tsx 26:40 ;
-const          → stdlib/timers.test.tsx 27:7 const 
-repeating      → stdlib/timers.test.tsx 27:13 repeating
- =             → stdlib/timers.test.tsx 27:22  = 
-window         → stdlib/timers.test.tsx 27:25 window
-.              → stdlib/timers.test.tsx 27:31 .
-setInterval    → stdlib/timers.test.tsx 27:32 setInterval
-(              → stdlib/timers.test.tsx 27:43 (
-() =>          → stdlib/timers.test.tsx 27:44 () => 
-0              → stdlib/timers.test.tsx 27:50 0
-,              → stdlib/timers.test.tsx 27:51 , 
-1000           → stdlib/timers.test.tsx 27:53 1000
-)              → stdlib/timers.test.tsx 27:57 )
-;              → stdlib/timers.test.tsx 27:58 ;
-stop           → stdlib/timers.test.tsx 28:7 stop
-(              → stdlib/timers.test.tsx 28:11 (
-repeating      → stdlib/timers.test.tsx 28:12 repeating
-)              → stdlib/timers.test.tsx 28:21 )
-;              → stdlib/timers.test.tsx 28:22 ;
-window         → stdlib/timers.test.tsx 29:7 window
-.              → stdlib/timers.test.tsx 29:13 .
-clearTimeout   → stdlib/timers.test.tsx 29:14 clearTimeout
-(              → stdlib/timers.test.tsx 29:26 (
-window         → stdlib/timers.test.tsx 29:27 window
-.              → stdlib/timers.test.tsx 29:33 .
-setTimeout     → stdlib/timers.test.tsx 29:34 setTimeout
-(              → stdlib/timers.test.tsx 29:44 (
-() =>          → stdlib/timers.test.tsx 29:45 () => 
-0              → stdlib/timers.test.tsx 29:51 0
-,              → stdlib/timers.test.tsx 29:52 , 
-1000           → stdlib/timers.test.tsx 29:54 1000
-)              → stdlib/timers.test.tsx 29:58 )
-)              → stdlib/timers.test.tsx 29:59 )
-;              → stdlib/timers.test.tsx 29:60 ;
-return         → stdlib/timers.test.tsx 30:7 return 
-"cleared"      → stdlib/timers.test.tsx 30:14 "cleared"
-;              → stdlib/timers.test.tsx 30:23 ;
-}              → stdlib/timers.test.tsx 31:5 }
-)()            → stdlib/timers.test.tsx 31:6 )()
-;              → stdlib/timers.test.tsx 31:9 `,…
+$splice0       → stdlib/timers.test.tsx 30:38 $timers()`);…
+ =>            → stdlib/timers.test.tsx 30:38 $timers()`);…
+$splice0       → stdlib/timers.test.tsx 30:38 $timers()`);…
+()             → stdlib/timers.test.tsx 30:38 $timers()`);…
+()             → stdlib/timers.test.tsx 30:45 ()
+;              → stdlib/timers.test.tsx 30:47 `);…
+() => () => {  → stdlib/timers.test.tsx 21:19 ()…
+const          → stdlib/timers.test.tsx 22:3 const 
+stop           → stdlib/timers.test.tsx 22:9 stop
+ =             → stdlib/timers.test.tsx 22:13  = 
+window         → stdlib/timers.test.tsx 22:16 window
+.              → stdlib/timers.test.tsx 22:22 .
+clearInterval  → stdlib/timers.test.tsx 22:23 clearInterval
+;              → stdlib/timers.test.tsx 22:36 ;
+const          → stdlib/timers.test.tsx 23:3 const 
+repeating      → stdlib/timers.test.tsx 23:9 repeating
+ =             → stdlib/timers.test.tsx 23:18  = 
+window         → stdlib/timers.test.tsx 23:21 window
+.              → stdlib/timers.test.tsx 23:27 .
+setInterval    → stdlib/timers.test.tsx 23:28 setInterval
+(              → stdlib/timers.test.tsx 23:39 (
+() =>          → stdlib/timers.test.tsx 23:40 () => 
+0              → stdlib/timers.test.tsx 23:46 0
+,              → stdlib/timers.test.tsx 23:47 , 
+1000           → stdlib/timers.test.tsx 23:49 1000
+)              → stdlib/timers.test.tsx 23:53 )
+;              → stdlib/timers.test.tsx 23:54 ;
+stop           → stdlib/timers.test.tsx 24:3 stop
+(              → stdlib/timers.test.tsx 24:7 (
+repeating      → stdlib/timers.test.tsx 24:8 repeating
+)              → stdlib/timers.test.tsx 24:17 )
+;              → stdlib/timers.test.tsx 24:18 ;
+window         → stdlib/timers.test.tsx 25:3 window
+.              → stdlib/timers.test.tsx 25:9 .
+clearTimeout   → stdlib/timers.test.tsx 25:10 clearTimeout
+(              → stdlib/timers.test.tsx 25:22 (
+window         → stdlib/timers.test.tsx 25:23 window
+.              → stdlib/timers.test.tsx 25:29 .
+setTimeout     → stdlib/timers.test.tsx 25:30 setTimeout
+(              → stdlib/timers.test.tsx 25:40 (
+() =>          → stdlib/timers.test.tsx 25:41 () => 
+0              → stdlib/timers.test.tsx 25:47 0
+,              → stdlib/timers.test.tsx 25:48 , 
+1000           → stdlib/timers.test.tsx 25:50 1000
+)              → stdlib/timers.test.tsx 25:54 )
+)              → stdlib/timers.test.tsx 25:55 )
+;              → stdlib/timers.test.tsx 25:56 ;
+return         → stdlib/timers.test.tsx 26:3 return 
+"cleared"      → stdlib/timers.test.tsx 26:10 "cleared"
+;              → stdlib/timers.test.tsx 26:19 ;
+}              → stdlib/timers.test.tsx 27:1 }
+;              → stdlib/timers.test.tsx 27:2 `;…

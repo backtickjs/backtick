@@ -1,8 +1,8 @@
-// 12:5
+// 8:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => (() => {
+exports.default = (() => () => {
     const coins = [1, 2, 3, 4];
     return {
         at: [coins.at(0), coins.at(-1), coins.at(9)],
@@ -14,5 +14,12 @@ exports.default = (() => (() => {
         reduceRight: coins.reduceRight((text, n) => text + n, ""),
         unchanged: coins,
     };
-})());
+});
+}
+
+// 23:41
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0()());
 }

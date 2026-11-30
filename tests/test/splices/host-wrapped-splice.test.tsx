@@ -13,18 +13,18 @@ import { snapshotCase } from "../snapshotCase.ts";
 // span, and still can't be read off that span, because only running `same` says
 // it goes there. Anything that resolves a hole by comparing spans gets this one
 // wrong.
-function wrap(start: Client<number>): Client<number> {
-  return cs`(() => {
+function wrap(start: Client<number>): Client<() => number> {
+  return cs`() => {
     const outer = $start;
-    return ${foo(cs`(() => {
+    return ${foo(cs`() => {
       const middle = 10;
       return middle + ${same(cs`outer`)};
-    })()`)};
-  })()`;
+    }`)};
+  }`;
 }
 
-function foo(start: Client<number>): Client<number> {
-  return cs`$start + 1`;
+function foo(start: Client<() => number>): Client<number> {
+  return cs`$start() + 1`;
 }
 
 function same(script: Client<number>): Client<number> {
@@ -35,6 +35,6 @@ it("hostWrappedSplice", async (t) => {
   await snapshotCase(
     t,
     "hostWrappedSplice",
-    cs`${wrap(cs`1`)} + ${wrap(cs`2`)}`,
+    cs`${wrap(cs`1`)}() + ${wrap(cs`2`)}()`,
   );
 });

@@ -1,34 +1,38 @@
 // (carries sourcesContent)
-() => (  → control-flow/partial-return.test.tsx 23:8 (()…
-() => {  → control-flow/partial-return.test.tsx 23:9 () => {
-const    → control-flow/partial-return.test.tsx 24:7 const 
-pick     → control-flow/partial-return.test.tsx 24:13 pick
- =       → control-flow/partial-return.test.tsx 24:17  = 
-b        → control-flow/partial-return.test.tsx 24:21 b
- => {    → control-flow/partial-return.test.tsx 24:31 )…
-if (     → control-flow/partial-return.test.tsx 25:9 if (
-b        → control-flow/partial-return.test.tsx 25:13 b
-)        → control-flow/partial-return.test.tsx 25:14 ) 
-{        → control-flow/partial-return.test.tsx 25:16 {
-return   → control-flow/partial-return.test.tsx 26:11 return 
-"taken"  → control-flow/partial-return.test.tsx 26:18 "taken"
-;        → control-flow/partial-return.test.tsx 26:25 ;
-}        → control-flow/partial-return.test.tsx 27:9 }
-}        → control-flow/partial-return.test.tsx 28:7 }
-;        → control-flow/partial-return.test.tsx 28:8 ;
-return   → control-flow/partial-return.test.tsx 29:7 return 
-[        → control-flow/partial-return.test.tsx 29:14 [
-pick     → control-flow/partial-return.test.tsx 29:15 pick
-(        → control-flow/partial-return.test.tsx 29:19 (
-true     → control-flow/partial-return.test.tsx 29:20 true
-)        → control-flow/partial-return.test.tsx 29:24 )
-,        → control-flow/partial-return.test.tsx 29:25 , 
-pick     → control-flow/partial-return.test.tsx 29:27 pick
-(        → control-flow/partial-return.test.tsx 29:31 (
-false    → control-flow/partial-return.test.tsx 29:32 false
-)        → control-flow/partial-return.test.tsx 29:37 )
-]        → control-flow/partial-return.test.tsx 29:38 ]
-;        → control-flow/partial-return.test.tsx 29:39 ;
-}        → control-flow/partial-return.test.tsx 30:5 }
-)()      → control-flow/partial-return.test.tsx 30:6 )()
-;        → control-flow/partial-return.test.tsx 30:9 `,…
+$splice0       → control-flow/partial-return.test.tsx 27:50 $partialReturnArrow()`);…
+ =>            → control-flow/partial-return.test.tsx 27:50 $partialReturnArrow()`);…
+$splice0       → control-flow/partial-return.test.tsx 27:50 $partialReturnArrow()`);…
+()             → control-flow/partial-return.test.tsx 27:50 $partialReturnArrow()`);…
+()             → control-flow/partial-return.test.tsx 27:69 ()
+;              → control-flow/partial-return.test.tsx 27:71 `);…
+() => () => {  → control-flow/partial-return.test.tsx 17:31 ()…
+const          → control-flow/partial-return.test.tsx 18:3 const 
+pick           → control-flow/partial-return.test.tsx 18:9 pick
+ =             → control-flow/partial-return.test.tsx 18:13  = 
+b              → control-flow/partial-return.test.tsx 18:17 b
+ => {          → control-flow/partial-return.test.tsx 18:27 )…
+if (           → control-flow/partial-return.test.tsx 19:5 if (
+b              → control-flow/partial-return.test.tsx 19:9 b
+)              → control-flow/partial-return.test.tsx 19:10 ) 
+{              → control-flow/partial-return.test.tsx 19:12 {
+return         → control-flow/partial-return.test.tsx 20:7 return 
+"taken"        → control-flow/partial-return.test.tsx 20:14 "taken"
+;              → control-flow/partial-return.test.tsx 20:21 ;
+}              → control-flow/partial-return.test.tsx 21:5 }
+}              → control-flow/partial-return.test.tsx 22:3 }
+;              → control-flow/partial-return.test.tsx 22:4 ;
+return         → control-flow/partial-return.test.tsx 23:3 return 
+[              → control-flow/partial-return.test.tsx 23:10 [
+pick           → control-flow/partial-return.test.tsx 23:11 pick
+(              → control-flow/partial-return.test.tsx 23:15 (
+true           → control-flow/partial-return.test.tsx 23:16 true
+)              → control-flow/partial-return.test.tsx 23:20 )
+,              → control-flow/partial-return.test.tsx 23:21 , 
+pick           → control-flow/partial-return.test.tsx 23:23 pick
+(              → control-flow/partial-return.test.tsx 23:27 (
+false          → control-flow/partial-return.test.tsx 23:28 false
+)              → control-flow/partial-return.test.tsx 23:33 )
+]              → control-flow/partial-return.test.tsx 23:34 ]
+;              → control-flow/partial-return.test.tsx 23:35 ;
+}              → control-flow/partial-return.test.tsx 24:1 }
+;              → control-flow/partial-return.test.tsx 24:2 `;…

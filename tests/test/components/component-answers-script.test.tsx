@@ -10,11 +10,13 @@ import { snapshotCase } from "../snapshotCase.ts";
 // Expanded in value position, which is what admits it: a script that draws
 // answers with what it drew, where an action answers with nothing and would
 // draw nothing.
+const Counter = cs`() => {
+  const [n, setN] = $createSignal(2);
+  return <em>{n()}</em>;
+}`;
+
 async function Panel() {
-  return cs`(() => {
-    const [n, setN] = $createSignal(2);
-    return <em>{n()}</em>;
-  })()`;
+  return cs`<$Counter />`;
 }
 
 it("componentAnswersScript", async (t) => {

@@ -11,20 +11,20 @@ import { snapshotCase } from "../snapshotCase.ts";
 // a block frames its declarations, so nothing has to tell them apart. What an
 // entry captures cannot collide with either: a capture is a parameter, numbered
 // `$0` upward, and `$` starts no name a script can write.
-function wrapShadowed(fragment: Client<number>): Client<number> {
-  return cs.lift((() => (() => {
+function wrapShadowed(fragment: Client<number>): Client<() => number> {
+  return cs.lift((() => () => {
     const __cs_total = 1;
     {
       const __cs_total = 2;
       return __cs_total + (cs.splice((fragment)));
     }
-  })())());
+  })());
 }
 
 it("shadowedHole", async (t) => {
   await snapshotCase(
     t,
     "shadowedHole",
-    cs.lift((() => (cs.splice(wrapShadowed(cs.lift((() => 10)())))) + (cs.splice(wrapShadowed(cs.lift((() => 20)())))))()),
+    cs.lift((() => (cs.splice(wrapShadowed(cs.lift((() => 10)()))))() + (cs.splice(wrapShadowed(cs.lift((() => 20)()))))())()),
   );
 });

@@ -10,18 +10,16 @@ import { snapshotCase } from "../snapshotCase.ts";
 // without one is data still.
 //
 // Later wins, both ways round, the way it does in the language this mirrors.
+const objectSpread = cs.lift((() => () => {
+  const __cs_base = { a: 1, b: 2 };
+  const __cs_over = { b: 9 };
+  return {
+    ...__cs_base,
+    ...__cs_over,
+    c: 3,
+  };
+})());
+
 it("objectSpread", async (t) => {
-  await snapshotCase(
-    t,
-    "objectSpread",
-    cs.lift((() => (() => {
-      const __cs_base = { a: 1, b: 2 };
-      const __cs_over = { b: 9 };
-      return {
-        ...__cs_base,
-        ...__cs_over,
-        c: 3,
-      };
-    })())()),
-  );
+  await snapshotCase(t, "objectSpread", cs.lift((() => (cs.splice((objectSpread)))())()));
 });

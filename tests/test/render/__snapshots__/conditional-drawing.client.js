@@ -17,7 +17,7 @@ exports.default = (($splice0) => (props) => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => (() => {
+exports.default = (($splice0, $splice1) => () => {
     const [builds, setBuilds] = $splice0()(0);
     return (<div>
       <span>{"builds " + builds()}</span>
@@ -28,5 +28,19 @@ exports.default = (($splice0, $splice1) => (() => {
             }}/>)($splice1())}
       </section>
     </div>);
-})());
+});
+}
+
+// 62:33
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($ConditionalDrawing => <$ConditionalDrawing />)($splice0()));
+}
+
+// 87:49
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => ($ConditionalDrawing => <$ConditionalDrawing />)($splice0()));
 }

@@ -12,19 +12,11 @@ export function inFunction() {
   return Controls;
 }
 
-export function inCalledFunction() {
-  const read = cs`(() => {
-    return $label;
-  })()`;
-  const label = "ready";
-  return read;
-}
-
 export function inNestedFunction() {
-  const read = cs`(() => {
+  const read = cs`() => {
     const get = () => $label;
     return get;
-  })()`;
+  }`;
   const label = "ready";
   return read;
 }

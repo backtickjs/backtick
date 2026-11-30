@@ -27,7 +27,6 @@ stroke           → stroke
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
@@ -238,7 +237,16 @@ div              → div
 ;                → ;
 \n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$SvgNamespace    → $SvgNamespace [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(SvgNamespace)   → $SvgNamespace [-highlight]
+))               →  [-semantic -navigation]
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$SvgNamespace    → $SvgNamespace [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(SvgNamespace)   → $SvgNamespace [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]

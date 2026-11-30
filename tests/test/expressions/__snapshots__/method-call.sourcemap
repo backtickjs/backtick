@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n  
 const            → const
                  →  
 __cs_greeting    → greeting
@@ -15,7 +14,7 @@ __cs_greeting    → greeting
                  →  
 "Hello"          → "Hello"
 ;                → ;
-\n               → \n      
+\n               → \n  
 return           → return
                  →  
 __cs_greeting    → greeting
@@ -32,9 +31,13 @@ toUpperCase      → toUpperCase
 (                → (
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n
 }                → }
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+(cs.splice(      →  [-semantic -navigation]
+(methodCall)     → $methodCall
+))               →  [-semantic -navigation]
 (                → (
 )                → )
 )())             → ` [-semantic -navigation]

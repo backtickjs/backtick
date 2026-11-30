@@ -1,12 +1,11 @@
 cs.lift((() =>             → cs` [-semantic -navigation]
 (                          → (
-(                          → (
 )                          → )
                            →  
 =>                         → =>
                            →  
 {                          → {
-\n                         → \n    
+\n                         → \n  
 const                      → const
                            →  
 [                          → [
@@ -25,22 +24,22 @@ __cs_setCount              → setCount
 0                          → 0
 )                          → )
 ;                          → ;
-\n                         → \n    
+\n                         → \n  
 return                     → return
                            →  
 (                          → (
-\n                         → \n      
+\n                         → \n    
 <                          → <
 button                     → button
-\n                         → \n        
+\n                         → \n      
 id                         → id
 =                          → =
 "row"                      → "row"
-\n                         → \n        
+\n                         → \n      
 style                      → style
 =                          → =
 "display: flex; gap: 8px"  → "display: flex; gap: 8px"
-\n                         → \n        
+\n                         → \n      
 onclick                    → onclick
 =                          → =
 {                          → {
@@ -60,9 +59,9 @@ __cs_count                 → count
 1                          → 1
 )                          → )
 }                          → }
-\n                         → \n      
+\n                         → \n    
 >                          → >
-\n                         → \n        
+\n                         → \n      
 <                          → <
 span                       → span
                            →  
@@ -91,7 +90,7 @@ __cs_count                 → count
 /                          → /
 span                       → span
 >                          → >
-\n                         → \n        
+\n                         → \n      
 <                          → <
 span                       → span
 >                          → >
@@ -112,17 +111,32 @@ __cs_count                 → count
 /                          → /
 span                       → span
 >                          → >
-\n                         → \n      
+\n                         → \n    
 <                          → <
 /                          → /
 button                     → button
 >                          → >
-\n                         → \n    
+\n                         → \n  
 )                          → )
 ;                          → ;
-\n                         → \n  
+\n                         → \n
 }                          → }
-)                          → )
-(                          → (
-)                          → )
+)())                       → ` [-semantic -navigation]
+cs.lift((() =>             → cs` [-semantic -navigation]
+$Row                       → $Row [-semantic -navigation]
+)(cs.splice(               →  [-semantic -navigation]
+(Row)                      → $Row [-highlight]
+))                         →  [-semantic -navigation]
+)())                       → ` [-semantic -navigation]
+cs.lift((() =>             → cs` [-semantic -navigation]
+$Row                       → $Row [-semantic -navigation]
+)(cs.splice(               →  [-semantic -navigation]
+(Row)                      → $Row [-highlight]
+))                         →  [-semantic -navigation]
+)())                       → ` [-semantic -navigation]
+cs.lift((() =>             → cs` [-semantic -navigation]
+$Row                       → $Row [-semantic -navigation]
+)(cs.splice(               →  [-semantic -navigation]
+(Row)                      → $Row [-highlight]
+))                         →  [-semantic -navigation]
 )())                       → ` [-semantic -navigation]

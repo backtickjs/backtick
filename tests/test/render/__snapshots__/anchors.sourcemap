@@ -1,12 +1,11 @@
 cs.lift((() =>   → cs` [-semantic -navigation]
 (                → (
-(                → (
 )                → )
                  →  
 =>               → =>
                  →  
 {                → {
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 [                → [
@@ -38,7 +37,7 @@ number           → number
 ]                → ]
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 const            → const
                  →  
 __cs_clear       → clear
@@ -51,24 +50,24 @@ __cs_clear       → clear
 =>               → =>
                  →  
 {                → {
-\n               → \n      
+\n               → \n    
 __cs_setIds      → setIds
 (                → (
 [                → [
 ]                → ]
 )                → )
 ;                → ;
-\n               → \n    
+\n               → \n  
 }                → }
 ;                → ;
-\n               → \n    
+\n               → \n  
 return           → return
                  →  
 (                → (
-\n               → \n      
+\n               → \n    
 <                → <
 >                → >
-\n               → \n        
+\n               → \n      
 <                → <
 span             → span
                  →  
@@ -83,7 +82,7 @@ clear            → clear
 /                → /
 span             → span
 >                → >
-\n               → \n        
+\n               → \n      
 (For)            → $For [-highlight]
 $For             → $For [-semantic -navigation]
 each             → each
@@ -123,18 +122,21 @@ $For             → $For [-semantic -navigation]
 )(cs.splice(     →  [-semantic -navigation]
 (For)            → $For [-highlight]
 ))               →  [-semantic -navigation]
-\n               → \n      
+\n               → \n    
 <                → <
 /                → /
 >                → >
-\n               → \n    
+\n               → \n  
 )                → )
 ;                → ;
-\n               → \n  
+\n               → \n
 }                → }
-)                → )
-(                → (
-)                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Rows            → $Rows [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Rows)           → $Rows [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]
 cs.lift((() =>   → cs` [-semantic -navigation]
 (cs.splice(      →  [-semantic -navigation]
@@ -204,4 +206,34 @@ __cs_dispose     → dispose
 \n               → \n  
 }                → }
 )                → )
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Rows            → $Rows [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Rows)           → $Rows [-highlight]
+))               →  [-semantic -navigation]
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Rows            → $Rows [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Rows)           → $Rows [-highlight]
+))               →  [-semantic -navigation]
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Rows            → $Rows [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Rows)           → $Rows [-highlight]
+))               →  [-semantic -navigation]
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Rows            → $Rows [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Rows)           → $Rows [-highlight]
+))               →  [-semantic -navigation]
+)())             → ` [-semantic -navigation]
+cs.lift((() =>   → cs` [-semantic -navigation]
+$Rows            → $Rows [-semantic -navigation]
+)(cs.splice(     →  [-semantic -navigation]
+(Rows)           → $Rows [-highlight]
+))               →  [-semantic -navigation]
 )())             → ` [-semantic -navigation]
