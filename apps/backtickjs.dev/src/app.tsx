@@ -1,18 +1,15 @@
 import { Hono } from "hono";
+import { appendTrailingSlash } from "hono/trailing-slash";
 import { toHtml } from "./html.js";
 import { NOT_FOUND, urlOf } from "./pages.js";
-import { DOCS_PAGES } from "./pages/Docs.js";
+import { QUICK_START } from "./pages/Docs.js";
 import { Home } from "./pages/Home.js";
 
 // The site's routes, as Vercel's function and the preview serve them.
 export const app = new Hono();
 
-// Kept by Vercel's CDN until the next deploy, which clears it: the pages
-// change only then. Browsers check again each time.
-app.use(async (context, next) => {
-  await next();
-  context.header("cache-control", "public, max-age=0, s-maxage=31536000");
-});
+// A page's address without its slash, `/docs`, goes to the page, `/docs/`.
+app.use(appendTrailingSlash());
 
 app.get("/", async (context) =>
   context.html(
@@ -28,10 +25,8 @@ app.get("/", async (context) =>
   ),
 );
 
-// The docs, in the sidebar's order (see pages/Docs.tsx).
-for (const page of DOCS_PAGES) {
-  app.get(page.path, async (context) => context.html(await toHtml(page)));
-}
+// The docs, served as HTML.
+app.get("/docs/", (context) => context.html(QUICK_START));
 
 app.get("/react-summit-talk", (context) =>
   context.redirect(

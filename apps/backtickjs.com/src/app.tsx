@@ -10,13 +10,6 @@ import { Terms } from "./pages/Terms.js";
 // The site's routes, as Vercel's function and the preview serve them.
 export const app = new Hono();
 
-// Kept by Vercel's CDN until the next deploy, which clears it: the pages
-// change only then. Browsers check again each time.
-app.use(async (context, next) => {
-  await next();
-  context.header("cache-control", "public, max-age=0, s-maxage=31536000");
-});
-
 // Every page's address ends in a slash: one without it, which would be a
 // 404, redirects to the page.
 app.use(appendTrailingSlash());

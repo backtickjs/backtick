@@ -8,27 +8,71 @@ const sourcemap = process.env.NODE_ENV === "production" ? undefined : "inline";
 // The page's CSS, made by the build from the classes the source uses (css.ts).
 const STYLE = await readFile(new URL("style.css", import.meta.url), "utf8");
 
-// A page's document: its component, drawn into it by Solid, and what search
-// results and link previews show for it. A page with Markdown carries it in a
-// script the browser doesn't run.
-export async function toHtml({
-  path,
-  Page,
-  title,
-  description,
-  markdown,
-}: Page): Promise<string> {
+// What search results and link previews show for a page, and where it lives.
+type Meta = { path: string | null; title: string; description: string };
+
+// A page drawn in the browser: its component, bundled and drawn by Solid.
+export async function toHtml(page: Page): Promise<string> {
   const bundle = await bundler.build({
-    input: Page,
+    input: page.Page,
     modules: {
       "solid-js": "1.9.17",
       "solid-js/store": "1.9.17",
       "solid-js/web": "1.9.17",
     },
   });
-
   const { code } = bundle.generate({ sourcemap });
+  return documentOf(
+    page,
+    `<div id="app"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "@backtickjs/core": "https://cdn.jsdelivr.net/npm/@backtickjs/core@0.10.0/+esm",
+          "solid-js": "https://cdn.jsdelivr.net/npm/solid-js@1.9.17/dist/solid.js",
+          "solid-js/web": "https://cdn.jsdelivr.net/npm/solid-js@1.9.17/web/dist/web.js",
+          "solid-js/store": "https://cdn.jsdelivr.net/npm/solid-js@1.9.17/store/dist/store.js"
+        }
+      }
+    </script>
+    <script type="text/plain" id="bundle">${code}</script>
+    <script type="module">
+      import { createRuntime } from "@backtickjs/core";
+      import * as Solid from "solid-js";
+      import * as SolidStore from "solid-js/store";
+      import * as SolidWeb from "solid-js/web";
 
+      const moduleMap = {
+        "solid-js": Solid,
+        "solid-js/store": SolidStore,
+        "solid-js/web": SolidWeb,
+      };
+
+      const runtime = createRuntime({
+        moduleMap,
+        installedPackages: { "solid-js": "1.9.17" },
+      });
+      const page = await runtime.exec(
+        document.getElementById("bundle").textContent,
+      );
+
+      const app = document.getElementById("app");
+      SolidWeb.render(page, app);
+    </script>`,
+  );
+}
+
+// A page served as HTML, its whole content in the document: nothing to run.
+export async function toStaticHtml(
+  meta: Meta,
+  body: string | Promise<string>,
+): Promise<string> {
+  return documentOf(meta, await body);
+}
+
+// A page's document around its body, with what search results and link
+// previews show for it.
+function documentOf({ path, title, description }: Meta, body: string): string {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -60,48 +104,9 @@ export async function toHtml({
     <style>${STYLE}</style>
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="importmap">
-      {
-        "imports": {
-          "@backtickjs/core": "https://cdn.jsdelivr.net/npm/@backtickjs/core@0.10.0/+esm",
-          "solid-js": "https://cdn.jsdelivr.net/npm/solid-js@1.9.17/dist/solid.js",
-          "solid-js/web": "https://cdn.jsdelivr.net/npm/solid-js@1.9.17/web/dist/web.js",
-          "solid-js/store": "https://cdn.jsdelivr.net/npm/solid-js@1.9.17/store/dist/store.js"
-        }
-      }
-    </script>
   </head>
   <body>
-    <div id="app"></div>
-    ${
-      markdown === undefined
-        ? ""
-        : `<script type="text/markdown" id="markdown">${markdown.replace(/<\/script/gi, "<\\/script")}</script>`
-    }
-    <script type="text/plain" id="bundle">${code}</script>
-    <script type="module">
-      import { createRuntime } from "@backtickjs/core";
-      import * as Solid from "solid-js";
-      import * as SolidStore from "solid-js/store";
-      import * as SolidWeb from "solid-js/web";
-
-      const moduleMap = {
-        "solid-js": Solid,
-        "solid-js/store": SolidStore,
-        "solid-js/web": SolidWeb,
-      };
-
-      const runtime = createRuntime({
-        moduleMap,
-        installedPackages: { "solid-js": "1.9.17" },
-      });
-      const page = await runtime.exec(
-        document.getElementById("bundle").textContent,
-      );
-
-      const app = document.getElementById("app");
-      SolidWeb.render(page, app);
-    </script>
+    ${body}
   </body>
 </html>`;
 }

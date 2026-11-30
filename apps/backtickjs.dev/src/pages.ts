@@ -11,17 +11,15 @@ export function urlOf(path: string): string {
   return ORIGIN + path;
 }
 
-// A page: where it lives, ending in a slash, what
-// draws it, and what search results and link previews show for it. A page
-// with no path has no address of its own, as the one answering for addresses
-// that don't exist. A page with Markdown carries it in its document, for
-// agents that read the HTML without running its script.
+// A page drawn in the browser: where it lives, ending in a slash, what draws
+// it, and what search results and link previews show for it. A page with no
+// path has no address of its own, as the one answering for addresses that
+// don't exist.
 export type Page = {
   path: string | null;
   Page: Client<() => JSX.Element>;
   title: string;
   description: string;
-  markdown?: string;
 };
 
 // What the site answers for any address that isn't a page, and what search
