@@ -6,8 +6,16 @@ import { ANDROID, IPHONE } from "../pages.js";
 // two of the app's own screens (describe an app, Claude builds it, open it). Also the home page Google's sign-in screen names.
 export const Home = cs`() => (
   <$Layout>
-    <div class="my-auto grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8">
+    <div class="my-auto grid items-center gap-10 pt-7 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8">
       <div>
+        {/* The app, as its icon shows on a phone. */}
+        <img
+          src="/backtick-icon.webp"
+          alt="Backtick"
+          width={68}
+          height={68}
+          class="mb-6 block rounded-[22.5%] ring-1 ring-line"
+        />
         {/* What Backtick is, in one line; then where to get it. */}
         <h1 class="text-[clamp(30px,3vw,44px)] leading-[1.08] font-extrabold tracking-[-0.04em] text-balance">
           {"Build React\u00a0Native apps with AI."}

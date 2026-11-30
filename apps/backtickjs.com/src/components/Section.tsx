@@ -11,7 +11,7 @@ export const Section = cs`(props: {
   // What the section shows below its heading, if anything.
   children?: JSX.Element;
 }) => (
-  <section id={props.id} class="pt-20">
+  <section id={props.id}>
     <p class="mb-3.5 font-mono text-xs tracking-[0.12em] text-react uppercase">
       {props.eyebrow}
     </p>

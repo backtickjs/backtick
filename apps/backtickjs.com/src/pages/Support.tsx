@@ -1,4 +1,5 @@
 import { cs } from "@backtickjs/core";
+import { HomeLink } from "../components/HomeLink.js";
 import { Layout } from "../components/Layout.js";
 import { IPHONE } from "../pages.js";
 
@@ -12,7 +13,8 @@ const contact = "support@backtickjs.com";
 // directory's documentation link (/help/, redirected here) open.
 export const Support = cs`() => (
   <$Layout>
-    <article class="max-w-[720px] pt-12">
+    <article class="max-w-[720px] pt-7">
+      <$HomeLink />
       <h1 class="text-[clamp(30px,4.6vw,44px)] leading-[1.1] font-bold tracking-[-0.03em]">
         Support
       </h1>
