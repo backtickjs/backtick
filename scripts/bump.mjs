@@ -3,7 +3,8 @@
 // except the sandbox's, which follows a release once it's on npm.
 // `pnpm bump 0.3.1`.
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   consumers,
   dependencyFields,
@@ -35,6 +36,16 @@ for (const { path, file, json } of projects) {
   }
   writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
 }
+
+// The Quick start creates apps from the template at the release's tag.
+const quickStart = join(root, "apps/backtickjs.dev/content/quick-start.md");
+writeFileSync(
+  quickStart,
+  readFileSync(quickStart, "utf8").replaceAll(
+    /\/tree\/v\d+\.\d+\.\d+\/templates\//g,
+    `/tree/v${next}/templates/`,
+  ),
+);
 
 execFileSync("pnpm", ["install"], { cwd: root, stdio: "inherit" });
 execFileSync("node", ["scripts/checkVersions.mjs"], {

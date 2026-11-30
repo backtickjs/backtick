@@ -4,26 +4,26 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { Explore } from "./explore.js";
-import { Home } from "./home.js";
-import { Navigator } from "./navigator.js";
+import { Explore } from "./screens/Explore.js";
+import { Home } from "./screens/Home.js";
+import { Navigator } from "./screens/Navigator.js";
 
 const render = createRender({ onBundlerError: console.error });
 const app = new Hono();
 app.use(cors());
 
-// This server's address, which the screens load images and other screens from.
-const originOf = (url: string) => new URL(url).origin;
-
-app.get("/", (c) =>
-  render(c.req.raw, <Navigator origin={originOf(c.req.url)} />),
-);
-app.get("/home", (c) =>
-  render(c.req.raw, <Home origin={originOf(c.req.url)} />),
-);
-app.get("/explore", (c) =>
-  render(c.req.raw, <Explore origin={originOf(c.req.url)} />),
-);
+app.get("/", (c) => {
+  const origin = new URL(c.req.url).origin;
+  return render(c.req.raw, <Navigator origin={origin} />);
+});
+app.get("/home", (c) => {
+  const origin = new URL(c.req.url).origin;
+  return render(c.req.raw, <Home origin={origin} />);
+});
+app.get("/explore", (c) => {
+  const origin = new URL(c.req.url).origin;
+  return render(c.req.raw, <Explore origin={origin} />);
+});
 app.use("/assets/*", serveStatic({ root: "./server" }));
 
 serve({ fetch: app.fetch, port: 3000 }, () => reloadExpo());

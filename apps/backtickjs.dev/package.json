@@ -8,7 +8,7 @@
     "format:check": "prettier --check src content",
     "typecheck": "backtick-tsc --noEmit",
     "build": "rm -rf dist && tspc -p tsconfig.build.json --noCheck && node dist/css.js && node dist/content.js",
-    "start": "nodemon --watch src --watch content --ext ts,tsx,json,css,md --exec \"pnpm build && node dist/dev.js\"",
+    "start": "nodemon --watch src --watch content --watch ../../templates/expo/client --watch ../../templates/expo/server --ext ts,tsx,json,css,md --exec \"pnpm build && node dist/dev.js\"",
     "clean": "rm -rf node_modules dist"
   },
   "dependencies": {
@@ -36,6 +36,7 @@
     "@hono/node-server": "^2.1.4",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^25.9.1",
+    "backtick-template-expo": "1.0.0",
     "nodemon": "^3.1.14",
     "prettier": "^3.6.2",
     "ts-patch": "4.0.1"

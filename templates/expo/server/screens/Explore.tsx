@@ -1,18 +1,60 @@
 import { cs } from "@backtickjs/core";
+import { Collapsible } from "../components/Collapsible.js";
+import { ExternalLink } from "../components/ExternalLink.js";
+import { ThemedText } from "../components/ThemedText.js";
+import { ThemedView } from "../components/ThemedView.js";
+import { WebBadge } from "../components/WebBadge.js";
+import {
+  BottomTabInset,
+  MaxContentWidth,
+  Spacing,
+} from "../constants/theme.js";
+import { useTheme } from "../hooks/useTheme.js";
+
 import { Image } from "expo-image" with { backtick: "client" };
 import { SymbolView } from "expo-symbols" with { backtick: "client" };
-import { Platform, ScrollView } from "react-native" with { backtick: "client" };
+import { Platform, ScrollView, StyleSheet } from "react-native" with {
+  backtick: "client",
+};
 import { useSafeAreaInsets } from "react-native-safe-area-context" with {
   backtick: "client",
 };
-import {
-  Collapsible,
-  ExternalLink,
-  ThemedText,
-  ThemedView,
-  WebBadge,
-} from "./components.js";
-import { BottomTabInset, MaxContentWidth, Spacing, useTheme } from "./theme.js";
+
+const styles = cs`$StyleSheet.create({
+  scrollView: { flex: 1 },
+  contentContainer: { flexDirection: "row", justifyContent: "center" },
+  container: { maxWidth: $MaxContentWidth, flexGrow: 1 },
+  titleContainer: {
+    gap: $Spacing.three,
+    alignItems: "center",
+    paddingHorizontal: $Spacing.four,
+    paddingVertical: $Spacing.six,
+  },
+  centerText: { textAlign: "center" },
+  pressed: { opacity: 0.7 },
+  linkButton: {
+    flexDirection: "row",
+    paddingHorizontal: $Spacing.four,
+    paddingVertical: $Spacing.two,
+    borderRadius: $Spacing.five,
+    justifyContent: "center",
+    gap: $Spacing.one,
+    alignItems: "center",
+  },
+  sectionsWrapper: {
+    gap: $Spacing.five,
+    paddingHorizontal: $Spacing.four,
+    paddingTop: $Spacing.three,
+  },
+  collapsibleContent: { alignItems: "center" },
+  imageTutorial: {
+    width: "100%",
+    aspectRatio: 296 / 171,
+    borderRadius: $Spacing.three,
+    marginTop: $Spacing.two,
+  },
+  imageReact: { width: 100, height: 100, alignSelf: "center" },
+})`;
 
 const Screen = cs`(props: { origin: string }) => {
   const safeArea = $useSafeAreaInsets();
@@ -32,42 +74,18 @@ const Screen = cs`(props: { origin: string }) => {
   });
   return (
     <$ScrollView
-      style={{ flex: 1, backgroundColor: theme.background }}
+      style={[$styles.scrollView, { backgroundColor: theme.background }]}
       contentInset={insets}
-      contentContainerStyle={[
-        { flexDirection: "row", justifyContent: "center" },
-        platformPadding,
-      ]}
+      contentContainerStyle={[$styles.contentContainer, platformPadding]}
     >
-      <$ThemedView style={{ maxWidth: $MaxContentWidth, flexGrow: 1 }}>
-        <$ThemedView
-          style={{
-            gap: $Spacing.three,
-            alignItems: "center",
-            paddingHorizontal: $Spacing.four,
-            paddingVertical: $Spacing.six,
-          }}
-        >
+      <$ThemedView style={$styles.container}>
+        <$ThemedView style={$styles.titleContainer}>
           <$ThemedText type="subtitle">Explore</$ThemedText>
-          <$ThemedText
-            themeColor="textSecondary"
-            style={{ textAlign: "center" }}
-          >
-            {"This starter app includes example\ncode to help you get started."}
+          <$ThemedText themeColor="textSecondary" style={$styles.centerText}>
+            This starter app includes example{"\n"}code to help you get started.
           </$ThemedText>
           <$ExternalLink href="https://backtickjs.dev/docs/">
-            <$ThemedView
-              type="backgroundElement"
-              style={{
-                flexDirection: "row",
-                paddingHorizontal: $Spacing.four,
-                paddingVertical: $Spacing.two,
-                borderRadius: $Spacing.five,
-                justifyContent: "center",
-                gap: $Spacing.one,
-                alignItems: "center",
-              }}
-            >
+            <$ThemedView type="backgroundElement" style={$styles.linkButton}>
               <$ThemedText type="link">Backtick.js documentation</$ThemedText>
               <$SymbolView
                 tintColor={theme.text}
@@ -82,23 +100,12 @@ const Screen = cs`(props: { origin: string }) => {
           </$ExternalLink>
         </$ThemedView>
 
-        <$ThemedView
-          style={{
-            gap: $Spacing.five,
-            paddingHorizontal: $Spacing.four,
-            paddingTop: $Spacing.three,
-          }}
-        >
+        <$ThemedView style={$styles.sectionsWrapper}>
           <$Collapsible title="Server-driven screens">
             <$ThemedText type="small">
-              Every screen comes from your server:{" "}
-              <$ThemedText type="code">server/home.tsx</$ThemedText> and{" "}
-              <$ThemedText type="code">server/explore.tsx</$ThemedText>
-            </$ThemedText>
-            <$ThemedText type="small">
-              The tabs are set up in{" "}
-              <$ThemedText type="code">server/navigator.tsx</$ThemedText>, and
-              each route in{" "}
+              Every screen comes from your server, in{" "}
+              <$ThemedText type="code">server/screens/</$ThemedText>, and each
+              route is in{" "}
               <$ThemedText type="code">server/index.tsx</$ThemedText>.
             </$ThemedText>
             <$ExternalLink href="https://backtickjs.dev/docs/">
@@ -109,7 +116,7 @@ const Screen = cs`(props: { origin: string }) => {
           <$Collapsible title="Android, iOS, and web support">
             <$ThemedView
               type="backgroundElement"
-              style={{ alignItems: "center" }}
+              style={$styles.collapsibleContent}
             >
               <$ThemedText type="small">
                 You can open this project on Android, iOS, and the web. To open
@@ -119,12 +126,7 @@ const Screen = cs`(props: { origin: string }) => {
               </$ThemedText>
               <$Image
                 source={{ uri: props.origin + "/assets/tutorial-web.png" }}
-                style={{
-                  width: "100%",
-                  aspectRatio: 296 / 171,
-                  borderRadius: $Spacing.three,
-                  marginTop: $Spacing.two,
-                }}
+                style={$styles.imageTutorial}
               />
             </$ThemedView>
           </$Collapsible>
@@ -136,7 +138,7 @@ const Screen = cs`(props: { origin: string }) => {
             </$ThemedText>
             <$Image
               source={{ uri: props.origin + "/assets/react-logo@3x.png" }}
-              style={{ width: 100, height: 100, alignSelf: "center" }}
+              style={$styles.imageReact}
             />
             <$ExternalLink href="https://reactnative.dev/docs/images">
               <$ThemedText type="linkPrimary">Learn more</$ThemedText>

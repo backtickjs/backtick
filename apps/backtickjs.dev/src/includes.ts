@@ -1,12 +1,11 @@
-// A fence naming an example file and nothing else, as
+// A fence naming a template file and nothing else, as
 //
-//     ```tsx file=quick-start/server/Home.tsx
+//     ```tsx file=expo/server/home.tsx
 //     ```
 //
-// (Prettier leaves a blank line inside) is that file, from
-// `content/examples/`, shown under its name within the example:
-// `server/Home.tsx`. The examples are type-checked and tested, so what a page
-// shows works. With `diff=` naming another file, as the tutorial's previous
+// (Prettier leaves a blank line inside) is that file, from the repo's
+// `templates/`, shown under its name within the template: `server/home.tsx`.
+// The templates are type-checked, so what a page shows works. With `diff=` naming another file, as the tutorial's previous
 // step, the site shows the whole file with the lines that differ marked, and
 // the Markdown agents read shows a unified diff. With `details="…"`, the file
 // is folded away under that summary.

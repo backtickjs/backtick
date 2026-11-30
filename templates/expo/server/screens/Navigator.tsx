@@ -16,7 +16,7 @@ import { useColorScheme } from "react-native" with { backtick: "client" };
 import { SafeAreaProvider } from "react-native-safe-area-context" with {
   backtick: "client",
 };
-import { Colors } from "./theme.js";
+import { Colors } from "../constants/theme.js";
 
 const Tabs = cs`$createNativeBottomTabNavigator()`;
 

@@ -11,25 +11,25 @@ import { INCLUDE } from "./includes.js";
 export type DocsLink = { title: string; path: string };
 export type DocsSection = { name: string; pages: DocsLink[] };
 
-// The docs' Markdown and the example files it names, as the build gathers
-// them (content.ts): each file's text, by its path from content/.
+// The docs' Markdown and the template files it names, as the build gathers
+// them (content.ts).
 const CONTENT: Record<string, string> = JSON.parse(
   await readFile(new URL("content.json", import.meta.url), "utf8"),
 );
 
-// A page's Markdown with every example written out.
+// A page's Markdown with every included file written out.
 export async function readPage(file: string): Promise<string> {
   const source = contentOf(file);
   const includes = await Promise.all(
     [...source.matchAll(INCLUDE)].map(
       async ([, lang, path, before, details]) => {
-        const code = (await readExample(path!)).trimEnd();
+        const code = (await readTemplate(path!)).trimEnd();
         const title = path!.split("/").slice(1).join("/");
         const folded = details === undefined ? "" : ` ${details}`;
         if (before === undefined) {
           return `\`\`\`${lang} title="${title}"${folded}\n${code}\n\`\`\``;
         }
-        const previous = (await readExample(before)).trimEnd();
+        const previous = (await readTemplate(before)).trimEnd();
         return `\`\`\`${lang} title="${title}" added="${addedLines(previous, code)}"${folded}\n${code}\n\`\`\``;
       },
     ),
@@ -43,14 +43,14 @@ export async function readPage(file: string): Promise<string> {
   );
 }
 
-function readExample(path: string): string {
-  return contentOf(`examples/${path}`);
+function readTemplate(path: string): string {
+  return contentOf(`templates/${path}`);
 }
 
 function contentOf(path: string): string {
   const text = CONTENT[path];
   if (text === undefined) {
-    throw new Error(`content/${path} doesn't exist.`);
+    throw new Error(`${path} doesn't exist.`);
   }
   return text;
 }
