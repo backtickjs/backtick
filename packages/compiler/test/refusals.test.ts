@@ -95,8 +95,10 @@ describe("refusals", () => {
       assert.deepStrictEqual(
         refusals(body),
         [
-          "A `cs` client script is one expression or one class: " +
-            "write statements in a function, e.g. cs`() => { a(); b(); }`.",
+          "A client script must be one expression or one class. Wrap statements " +
+            "in a function: cs`() => { … }` runs each time it's called (a " +
+            "component or an action); cs`(() => { … })()` runs once, when the " +
+            "bundle loads (a value).",
         ],
         body,
       );
