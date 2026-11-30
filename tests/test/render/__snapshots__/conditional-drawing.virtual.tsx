@@ -27,7 +27,7 @@ import { evaluate } from "../evaluate.ts";
 // `builds` is the page's, so it survives a rebuild and counts them. It also
 // ends one: once it stops saying yes, nothing is written and nothing runs
 // again. Without that, this case does not stop.
-const Held = cs.lift((() => (__cs_props: { again: () => boolean }) => {
+const Held = cs.lift(0 || (() => (__cs_props: { again: () => boolean }) => {
   const [__cs_shown, __cs_setShown] = (cs.splice((createSignal)))(false);
 
   const __cs_started = window.setTimeout(() => {
@@ -39,7 +39,7 @@ const Held = cs.lift((() => (__cs_props: { again: () => boolean }) => {
   return <>{__cs_shown() ? <em>shown</em> : <i>waiting</i>}</>;
 })());
 
-const ConditionalDrawing = cs.lift((() => () => {
+const ConditionalDrawing = cs.lift(0 || (() => () => {
   const [__cs_builds, __cs_setBuilds] = (cs.splice((createSignal)))(0);
 
   return (
@@ -59,7 +59,7 @@ const ConditionalDrawing = cs.lift((() => () => {
 
 describe("a component whose drawing is a conditional", () => {
   it("is built once, and draws the branch the write chose", async () => {
-    render(await evaluate(() => cs.lift((() => (($ConditionalDrawing) => <$ConditionalDrawing />)(cs.splice((ConditionalDrawing))))())));
+    render(await evaluate(() => cs.lift(0 || (() => (($ConditionalDrawing) => <$ConditionalDrawing />)(cs.splice((ConditionalDrawing))))())));
 
     // Nothing has answered the condition yet: the count is of blocks that have
     // reached their timer, and the first has not.
@@ -84,6 +84,6 @@ describe("a component whose drawing is a conditional", () => {
 
 describe("what each case compiles and bundles to", () => {
   it("conditionalDrawing", async (t) => {
-    await snapshotCase(t, "conditionalDrawing", cs.lift((() => (($ConditionalDrawing) => <$ConditionalDrawing />)(cs.splice((ConditionalDrawing))))()));
+    await snapshotCase(t, "conditionalDrawing", cs.lift(0 || (() => (($ConditionalDrawing) => <$ConditionalDrawing />)(cs.splice((ConditionalDrawing))))()));
   });
 });

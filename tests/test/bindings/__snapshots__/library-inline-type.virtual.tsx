@@ -12,7 +12,7 @@ const variant: ButtonVariant = "ghost";
 // @ts-expect-error: Type '"large"' is not assignable to type 'ButtonVariant'.
 export const large: Variant = "large";
 
-const saved = cs.lift((() => (
+const saved = cs.lift(0 || (() => (
   (void (Button), (($Button) => <$Button variant={(cs.splice((variant)))} onClick={() => {}}>
     Save
   </$Button>)(cs.splice((Button))))

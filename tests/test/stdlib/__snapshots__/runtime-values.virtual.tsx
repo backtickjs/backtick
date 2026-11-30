@@ -6,7 +6,7 @@ it("runtimeValues", async (t) => {
   await snapshotCase(
     t,
     "runtimeValues",
-    cs.lift((() => ({
+    cs.lift(0 || (() => ({
       list: (cs.splice([1, "two", true, null])),
       obj: (cs.splice({ k: 3 })),
     }))()),

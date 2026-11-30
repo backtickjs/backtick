@@ -53,9 +53,9 @@ function runOnPage(code: string): unknown {
 
 describe("$runtime", () => {
   it("fetches and runs a bundle through the runtime that ran the script", async () => {
-    const screen = await bundleOf(cs.lift((() => (cs.splice((answer))) + 1)()));
+    const screen = await bundleOf(cs.lift(0 || (() => (cs.splice((answer))) + 1)()));
     const { runtime: app, requests } = appRuntime({ "/screen": screen });
-    const root = await bundleOf(cs.lift((() => (async () => {
+    const root = await bundleOf(cs.lift(0 || (() => (async () => {
       const __cs_response = await (cs.splice((runtime))).fetch("https://app.example/screen");
       return (cs.splice((runtime))).exec((await __cs_response.text()) as never);
     })())()));
@@ -67,14 +67,14 @@ describe("$runtime", () => {
   });
 
   it("is the same runtime in a bundle run with $runtime.exec", async () => {
-    const inner = await bundleOf(cs.lift((() => (cs.splice((runtime))))()));
+    const inner = await bundleOf(cs.lift(0 || (() => (cs.splice((runtime))))()));
     const { runtime: app } = appRuntime({});
-    const outer = await bundleOf(cs.lift((() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
+    const outer = await bundleOf(cs.lift(0 || (() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
     assert.equal(await await app.exec(outer), app);
   });
 
   it("throws as the bundle starts where nothing provides one", async () => {
-    const root = await bundleOf(cs.lift((() => () => (cs.splice((runtime))))()));
+    const root = await bundleOf(cs.lift(0 || (() => () => (cs.splice((runtime))))()));
     assert.throws(
       () => runOnPage(root),
       /\$runtime is missing: run this bundle with createRuntime/,
@@ -82,6 +82,6 @@ describe("$runtime", () => {
   });
 
   it("is declared only in a bundle that reads it", async () => {
-    assert.doesNotMatch(await bundleOf(cs.lift((() => 1)())), /\$runtime/);
+    assert.doesNotMatch(await bundleOf(cs.lift(0 || (() => 1)())), /\$runtime/);
   });
 });

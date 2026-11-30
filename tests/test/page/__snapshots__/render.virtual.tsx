@@ -8,7 +8,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // Text a page's markup would end early on, were the bundle written into it.
 const text = `& < > " ' </script> <!-- -->`;
-const scriptCloseText = cs.lift((() => <p>{(cs.splice((text)))}</p>)());
+const scriptCloseText = cs.lift(0 || (() => <p>{(cs.splice((text)))}</p>)());
 
 const drawn: Element[] = [];
 afterEach(() => drawn.splice(0).forEach((container) => container.remove()));
@@ -22,7 +22,7 @@ async function draw(element: Client<JSXElement>): Promise<Element> {
   document.body.append(container);
   drawn.push(container);
   await evaluate(
-    cs.lift((() => (cs.splice((render)))(() => (cs.splice((element))), document.getElementById((cs.splice((id)))) as HTMLElement))()),
+    cs.lift(0 || (() => (cs.splice((render)))(() => (cs.splice((element))), document.getElementById((cs.splice((id)))) as HTMLElement))()),
   );
   return container;
 }
@@ -34,8 +34,8 @@ describe("a page's client entry", () => {
   });
 
   it("draws each bundle into its own container", async () => {
-    const first = await draw(cs.lift((() => <p>first</p>)()));
-    const second = await draw(cs.lift((() => <p>second</p>)()));
+    const first = await draw(cs.lift(0 || (() => <p>first</p>)()));
+    const second = await draw(cs.lift(0 || (() => <p>second</p>)()));
     assert.equal(first.textContent, "first");
     assert.equal(second.textContent, "second");
   });

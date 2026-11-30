@@ -9,7 +9,7 @@ const url = "data:text/javascript,export default 42";
 // hand, not a module of the bundle's own.
 it("a dynamic import imports", async () => {
   const value = await evaluate(
-    cs.lift((() => (async () => (await import((cs.splice((url))))).default)())()),
+    cs.lift(0 || (() => (async () => (await import((cs.splice((url))))).default)())()),
   );
   assert.equal(value, 42);
 });

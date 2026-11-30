@@ -1,170 +1,170 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-true             → true
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-\n               → \n  
-__cs_text        → text
-:                → :
-                 →  
-string           → string
-                 →  
-|                → |
-                 →  
-null             → null
-,                → ,
-\n               → \n  
-__cs_upper       → upper
-:                → :
-                 →  
-boolean          → boolean
-,                → ,
-\n               → \n
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-if               → if
-                 →  
-(                → (
-__cs_upper       → upper
-                 →  
-&&               → &&
-                 →  
-__cs_text        → text
-                 →  
-!==              → !==
-                 →  
-null             → null
-)                → )
-                 →  
-{                → {
-\n               → \n    
-return           → return
-                 →  
-__cs_text        → text
-.                → .
-toUpperCase      → toUpperCase
-(                → (
-)                → )
-;                → ;
-\n               → \n  
-}                → }
-\n               → \n  
-if               → if
-                 →  
-(                → (
-(cs.splice(      →  [-semantic -navigation]
-flags            → flags
-.                → .
-strict           → strict
-))               →  [-semantic -navigation]
-                 →  
-&&               → &&
-                 →  
-__cs_text        → text
-                 →  
-!==              → !==
-                 →  
-null             → null
-                 →  
-&&               → &&
-                 →  
-__cs_text        → text
-.                → .
-charAt           → charAt
-(                → (
-0                → 0
-)                → )
-                 →  
-===              → ===
-                 →  
-"!"              → "!"
-)                → )
-                 →  
-{                → {
-\n               → \n    
-return           → return
-                 →  
-__cs_text        → text
-.                → .
-concat           → concat
-(                → (
-"?"              → "?"
-)                → )
-;                → ;
-\n               → \n  
-}                → }
-\n               → \n  
-return           → return
-                 →  
-"none"           → "none"
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-{                → {
-\n               → \n      
-missing          → missing
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(label)          → $label
-))               →  [-semantic -navigation]
-(                → (
-null             → null
-,                → ,
-                 →  
-true             → true
-)                → )
-,                → ,
-\n               → \n      
-loud             → loud
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(label)          → $label
-))               →  [-semantic -navigation]
-(                → (
-"!hi"            → "!hi"
-,                → ,
-                 →  
-true             → true
-)                → )
-,                → ,
-\n               → \n      
-quiet            → quiet
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(label)          → $label
-))               →  [-semantic -navigation]
-(                → (
-"!hi"            → "!hi"
-,                → ,
-                 →  
-false            → false
-)                → )
-,                → ,
-\n               → \n      
-plain            → plain
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(label)          → $label
-))               →  [-semantic -navigation]
-(                → (
-"zz"             → "zz"
-,                → ,
-                 →  
-false            → false
-)                → )
-,                → ,
-\n               → \n    
-}                → }
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+true                  → true
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+\n                    → \n  
+__cs_text             → text
+:                     → :
+                      →  
+string                → string
+                      →  
+|                     → |
+                      →  
+null                  → null
+,                     → ,
+\n                    → \n  
+__cs_upper            → upper
+:                     → :
+                      →  
+boolean               → boolean
+,                     → ,
+\n                    → \n
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+if                    → if
+                      →  
+(                     → (
+__cs_upper            → upper
+                      →  
+&&                    → &&
+                      →  
+__cs_text             → text
+                      →  
+!==                   → !==
+                      →  
+null                  → null
+)                     → )
+                      →  
+{                     → {
+\n                    → \n    
+return                → return
+                      →  
+__cs_text             → text
+.                     → .
+toUpperCase           → toUpperCase
+(                     → (
+)                     → )
+;                     → ;
+\n                    → \n  
+}                     → }
+\n                    → \n  
+if                    → if
+                      →  
+(                     → (
+(cs.splice(           →  [-semantic -navigation]
+flags                 → flags
+.                     → .
+strict                → strict
+))                    →  [-semantic -navigation]
+                      →  
+&&                    → &&
+                      →  
+__cs_text             → text
+                      →  
+!==                   → !==
+                      →  
+null                  → null
+                      →  
+&&                    → &&
+                      →  
+__cs_text             → text
+.                     → .
+charAt                → charAt
+(                     → (
+0                     → 0
+)                     → )
+                      →  
+===                   → ===
+                      →  
+"!"                   → "!"
+)                     → )
+                      →  
+{                     → {
+\n                    → \n    
+return                → return
+                      →  
+__cs_text             → text
+.                     → .
+concat                → concat
+(                     → (
+"?"                   → "?"
+)                     → )
+;                     → ;
+\n                    → \n  
+}                     → }
+\n                    → \n  
+return                → return
+                      →  
+"none"                → "none"
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+{                     → {
+\n                    → \n      
+missing               → missing
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(label)               → $label
+))                    →  [-semantic -navigation]
+(                     → (
+null                  → null
+,                     → ,
+                      →  
+true                  → true
+)                     → )
+,                     → ,
+\n                    → \n      
+loud                  → loud
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(label)               → $label
+))                    →  [-semantic -navigation]
+(                     → (
+"!hi"                 → "!hi"
+,                     → ,
+                      →  
+true                  → true
+)                     → )
+,                     → ,
+\n                    → \n      
+quiet                 → quiet
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(label)               → $label
+))                    →  [-semantic -navigation]
+(                     → (
+"!hi"                 → "!hi"
+,                     → ,
+                      →  
+false                 → false
+)                     → )
+,                     → ,
+\n                    → \n      
+plain                 → plain
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(label)               → $label
+))                    →  [-semantic -navigation]
+(                     → (
+"zz"                  → "zz"
+,                     → ,
+                      →  
+false                 → false
+)                     → )
+,                     → ,
+\n                    → \n    
+}                     → }
+)                     → )
+)())                  → ` [-semantic -navigation]

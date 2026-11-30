@@ -7,7 +7,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // what it is, arrows are what may be done to it, and the object hands them over
 // together. Reading is a value, so it stands in a children position; writing is
 // an action, so it stands in a handler.
-const counter = cs.lift((() => (__cs_initial: number) => {
+const counter = cs.lift(0 || (() => (__cs_initial: number) => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(__cs_initial);
   return {
     get: () => __cs_count(),
@@ -17,7 +17,7 @@ const counter = cs.lift((() => (__cs_initial: number) => {
   };
 })());
 
-const statefulObject = cs.lift((() => () => {
+const statefulObject = cs.lift(0 || (() => () => {
   const __cs_c = (cs.splice((counter)))(10);
   return (
     <button
@@ -31,5 +31,5 @@ const statefulObject = cs.lift((() => () => {
 })());
 
 it("statefulObject", async (t) => {
-  await snapshotCase(t, "statefulObject", cs.lift((() => (cs.splice((statefulObject)))())()));
+  await snapshotCase(t, "statefulObject", cs.lift(0 || (() => (cs.splice((statefulObject)))())()));
 });

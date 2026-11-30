@@ -12,7 +12,7 @@ it("splicedComparison", async (t) => {
   await snapshotCase(
     t,
     "splicedComparison",
-    cs.lift((() => ({
+    cs.lift(0 || (() => ({
       under: (cs.splice((low))) < (cs.splice((high))),
       atMost: (cs.splice((low))) <= (cs.splice((high))),
       over: (cs.splice((high))) > (cs.splice((low))),

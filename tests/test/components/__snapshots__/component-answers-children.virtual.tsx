@@ -8,11 +8,11 @@ import { snapshotCase } from "../snapshotCase.ts";
 // them in a fragment, which is the one drawing that holds them and draws no
 // node of its own.
 async function Label() {
-  return cs.lift((() => <>counted</>)());
+  return cs.lift(0 || (() => <>counted</>)());
 }
 
 async function Pair() {
-  return cs.lift((() => (
+  return cs.lift(0 || (() => (
     <>
       <em>one</em>
       <em>two</em>
@@ -24,7 +24,7 @@ it("componentAnswersChildren", async (t) => {
   await snapshotCase(
     t,
     "componentAnswersChildren",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         {(cs.splice((<Label />)))}
         {(cs.splice((<Pair />)))}

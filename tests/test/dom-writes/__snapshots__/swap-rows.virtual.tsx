@@ -10,7 +10,7 @@ import { evaluate } from "../evaluate.ts";
 // js-framework-benchmark's "swap rows": the second row and the second-to-last
 // change places. The rows between them stay where they are, so what moves is
 // the two rows and nothing else.
-const SwappableRows = cs.lift((() => () => {
+const SwappableRows = cs.lift(0 || (() => () => {
   const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3, 4, 5]);
   const __cs_swap = () => {
     const __cs_held = __cs_ids();
@@ -35,7 +35,7 @@ const SwappableRows = cs.lift((() => () => {
 })());
 
 it("a swap moves the two rows it swapped", async () => {
-  const { container } = render(await evaluate(() => cs.lift((() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))())));
+  const { container } = render(await evaluate(() => cs.lift(0 || (() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))())));
   const written = watchWrites(container);
   await userEvent.click(screen.getByRole("button", { name: "swap" }));
   // Each move is the row leaving where it was and arriving where it goes.

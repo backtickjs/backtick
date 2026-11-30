@@ -11,7 +11,7 @@ import { evaluate } from "../evaluate.ts";
 // js-framework-benchmark's "partial update": every other row's label grows,
 // and each label is a signal of its own. Writing one is a write to that row's
 // text, and nothing else: no row is rebuilt, and no other row hears of it.
-const Labels = cs.lift((() => () => {
+const Labels = cs.lift(0 || (() => () => {
   const __cs_rows = [1, 2, 3, 4].map((__cs_id: number) => ({
     id: __cs_id,
     label: (cs.splice((createSignal)))("row " + __cs_id),
@@ -41,7 +41,7 @@ const Labels = cs.lift((() => () => {
 })());
 
 it("a label written changes that label's text and nothing else", async () => {
-  const { container } = render(await evaluate(() => cs.lift((() => (($Labels) => <$Labels />)(cs.splice((Labels))))())));
+  const { container } = render(await evaluate(() => cs.lift(0 || (() => (($Labels) => <$Labels />)(cs.splice((Labels))))())));
   const written = watchWrites(container);
   await userEvent.click(screen.getByRole("button", { name: "update" }));
   assert.deepEqual(written(), [

@@ -7,20 +7,20 @@ declare const { createRoot }: import("@backtickjs/core").ClientModule<typeof imp
 // `null` and `undefined` are two values, each equal only to itself.
 describe("null and undefined", () => {
   it("are each equal to themselves", async () => {
-    assert.equal(await evaluate(cs.lift((() => (cs.splice((createRoot)))(() => null === null))())), true);
+    assert.equal(await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => null === null))())), true);
     assert.equal(
-      await evaluate(cs.lift((() => (cs.splice((createRoot)))(() => undefined === undefined))())),
+      await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => undefined === undefined))())),
       true,
     );
   });
 
   it("are not equal to each other", async () => {
     assert.equal(
-      await evaluate(cs.lift((() => (cs.splice((createRoot)))(() => null !== undefined))())),
+      await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => null !== undefined))())),
       true,
     );
     assert.equal(
-      await evaluate(cs.lift((() => (cs.splice((createRoot)))(() => null === undefined))())),
+      await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => null === undefined))())),
       false,
     );
   });
@@ -31,7 +31,7 @@ describe("null and undefined", () => {
     const nothing: number | undefined = undefined;
     const empty = null;
     assert.deepEqual(
-      await evaluate(cs.lift((() => (cs.splice((createRoot)))(() => {
+      await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => {
         const __cs_names = ["a"];
         return [
           (cs.splice((nothing))) === undefined,

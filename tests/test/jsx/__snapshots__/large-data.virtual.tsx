@@ -34,7 +34,7 @@ it("largeData", async (t) => {
   await snapshotCase(
     t,
     "largeData",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         {(void (For), (($For) => <$For each={(cs.splice((orders)))}>
           {(__cs_order: Order) => (

@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // The one global. What it is, is the host's to answer; which members exist
 // and what each means is the format's, which is why the list is short — only
 // the members every host can agree on to the last bit are here.
-const math = cs.lift((() => () => {
+const math = cs.lift(0 || (() => () => {
   const __cs_rounded =
     Math.round(2.5) + "," + Math.round(-2.5) + "," + Math.round(-0.5);
   const __cs_edges =
@@ -32,5 +32,5 @@ const math = cs.lift((() => () => {
 })());
 
 it("math", async (t) => {
-  await snapshotCase(t, "math", cs.lift((() => (cs.splice((math)))())()));
+  await snapshotCase(t, "math", cs.lift(0 || (() => (cs.splice((math)))())()));
 });

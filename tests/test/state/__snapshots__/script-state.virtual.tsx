@@ -8,11 +8,11 @@ import { snapshotCase } from "../snapshotCase.ts";
 // the signal is what the call answers with: each time it is evaluated there is
 // another signal, which is what lets a script build a row that carries its own.
 async function ScriptRows() {
-  const build = cs.lift((() => (__cs_label: string) => {
+  const build = cs.lift(0 || (() => (__cs_label: string) => {
     return { label: (cs.splice((createSignal)))(__cs_label) };
   })());
 
-  return cs.lift((() => (
+  return cs.lift(0 || (() => (
     <span
       style="font-size: 16px"
       onclick={() => {

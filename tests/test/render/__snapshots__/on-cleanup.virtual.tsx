@@ -27,7 +27,7 @@ describe("onCleanup", () => {
   it("runs when the drawing is removed", async () => {
     const { unmount } = render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           (cs.splice((onCleanup)))(() => window.console.log());
           return <p>drawn</p>;
         })()),
@@ -41,7 +41,7 @@ describe("onCleanup", () => {
   it("runs before a memo calculates again", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
           const __cs_doubled = (cs.splice((createMemo)))(() => {
             (cs.splice((onCleanup)))(() => window.console.log());
@@ -75,7 +75,7 @@ describe("onCleanup", () => {
 
     const { unmount } = render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_timer, __cs_setTimer] = (cs.splice((createSignal)))(0);
           (cs.splice((onMount)))(() => {
             __cs_setTimer(window.setInterval(() => window.console.log(), 5));
@@ -97,7 +97,7 @@ describe("onCleanup", () => {
   it("never runs when called from a handler", async () => {
     const { unmount } = render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           return (
             <button onclick={() => (cs.splice((onCleanup)))(() => window.console.log())}>
               press

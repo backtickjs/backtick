@@ -13,7 +13,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // in scope. A fragment cannot reference them anyway; it is written out here,
 // where they do not exist.
 function sandwich(fragment: Client<number>): Client<() => number> {
-  return cs.lift((() => () => {
+  return cs.lift(0 || (() => () => {
     const __cs_before = 1;
     const __cs_spliced = (cs.splice((fragment)));
     const __cs_after = 2;
@@ -25,6 +25,6 @@ it("spliceBeforeDeclaration", async (t) => {
   await snapshotCase(
     t,
     "spliceBeforeDeclaration",
-    cs.lift((() => (cs.splice(sandwich(cs.lift((() => 10)()))))() + (cs.splice(sandwich(cs.lift((() => 20)()))))())()),
+    cs.lift(0 || (() => (cs.splice(sandwich(cs.lift(0 || (() => 10)()))))() + (cs.splice(sandwich(cs.lift(0 || (() => 20)()))))())()),
   );
 });

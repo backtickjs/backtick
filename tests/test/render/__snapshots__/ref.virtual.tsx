@@ -11,7 +11,7 @@ describe("ref", () => {
   it("keeps the element for a handler to use", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_field, __cs_setField] = (cs.splice((createSignal)))<HTMLInputElement | null>(
             null,
           );
@@ -31,7 +31,7 @@ describe("ref", () => {
   it("focuses once in place, through onMount", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           return (
             <input
               aria-label="name"
@@ -46,7 +46,7 @@ describe("ref", () => {
 
   it("is not written as an attribute", async () => {
     render(
-      await evaluate(cs.lift((() => () => <input aria-label="name" ref={() => {}} />)())),
+      await evaluate(cs.lift(0 || (() => () => <input aria-label="name" ref={() => {}} />)())),
     );
     assert.equal(screen.getByLabelText("name").hasAttribute("ref"), false);
   });
@@ -70,7 +70,7 @@ describe("ref", () => {
     it("even when a signal it read changes", async () => {
       render(
         await evaluate(
-          cs.lift((() => () => {
+          cs.lift(0 || (() => () => {
             const [__cs_shown, __cs_setShown] = (cs.splice((createSignal)))(true);
             const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(0);
             return (

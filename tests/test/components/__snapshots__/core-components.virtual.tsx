@@ -6,7 +6,7 @@ it("coreComponents", async (t) => {
   await snapshotCase(
     t,
     "coreComponents",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div style="padding: 8px">
         <span style="font-size: 12px" onclick={() => {}}>
           hi

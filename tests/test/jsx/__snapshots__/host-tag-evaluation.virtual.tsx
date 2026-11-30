@@ -7,18 +7,18 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // A host tag is a splice: its script is one value, made once for the bundle,
 // and the component it is draws where each tag stands, when it's reached.
-const Boom = cs.lift((() => (__cs_props: {}) => {
+const Boom = cs.lift(0 || (() => (__cs_props: {}) => {
   throw new Error("boom");
 })());
 
-const Counted = cs.lift((() => (() => {
+const Counted = cs.lift(0 || (() => (() => {
   const __cs_counter = globalThis as unknown as { evaluations?: number };
   __cs_counter.evaluations = (__cs_counter.evaluations ?? 0) + 1;
   return (__cs_props: {}) => <b>counted</b>;
 })())());
 
-const unreached = cs.lift((() => <p>{false ? (($Boom) => <$Boom />)(cs.splice((Boom))) : "ok"}</p>)());
-const twice = cs.lift((() => (
+const unreached = cs.lift(0 || (() => <p>{false ? (($Boom) => <$Boom />)(cs.splice((Boom))) : "ok"}</p>)());
+const twice = cs.lift(0 || (() => (
   <p>
     {(($Counted) => <$Counted />)(cs.splice((Counted)))}
     {(($Counted) => <$Counted />)(cs.splice((Counted)))}
@@ -26,7 +26,7 @@ const twice = cs.lift((() => (
 ))());
 
 it("hostTagEvaluation", async (t) => {
-  await snapshotCase(t, "hostTagEvaluation", cs.lift((() => (cs.splice({ unreached, twice })))()));
+  await snapshotCase(t, "hostTagEvaluation", cs.lift(0 || (() => (cs.splice({ unreached, twice })))()));
 });
 
 describe("a host tag", () => {

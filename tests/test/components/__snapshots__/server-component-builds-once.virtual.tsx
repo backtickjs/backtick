@@ -10,7 +10,7 @@ import { evaluate } from "../evaluate.ts";
 // timer it starts then writes: read where the splice stands, the write would
 // build it again, with a signal never written and a timer never fired.
 async function Held({ again }: { again: Client<() => boolean> }) {
-  return cs.lift((() => (() => {
+  return cs.lift(0 || (() => (() => {
     const [__cs_shown, __cs_setShown] = (cs.splice((createSignal)))(false);
 
     const __cs_started = window.setTimeout(() => {
@@ -24,7 +24,7 @@ async function Held({ again }: { again: Client<() => boolean> }) {
   })())());
 }
 
-const held = cs.lift((() => (() => {
+const held = cs.lift(0 || (() => (() => {
   const [__cs_builds, __cs_setBuilds] = (cs.splice((createSignal)))(0);
   return (
     <div>
@@ -32,7 +32,7 @@ const held = cs.lift((() => (() => {
       <section>{
         (cs.splice((
           <Held
-            again={cs.lift((() => () => {
+            again={cs.lift(0 || (() => () => {
               __cs_setBuilds(__cs_builds() + 1);
               return __cs_builds() < 5;
             })())}

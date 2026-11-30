@@ -11,27 +11,27 @@ declare const { For }: import("@backtickjs/core").ClientModule<typeof import("so
 // shows as a message that changed.
 
 // ─── what a target draws ──────────────────────────────────────────────
-export const tag = cs.lift((() => <div class="a" />)());
+export const tag = cs.lift(0 || (() => <div class="a" />)());
 
 // `blink` is not a tag this target declares
 // @ts-expect-error: Property 'blink' does not exist on type 'JSX.IntrinsicElements'.
-export const undeclared = cs.lift((() => <blink />)());
+export const undeclared = cs.lift(0 || (() => <blink />)());
 
 // A capitalised tag is looked up as a binding, and `ElementType` is what says
 // which bindings may stand there.
 const NotATag = { id: "View" };
 // a plain object is not a component, a fragment or a list
 // @ts-expect-error: JSX element type 'NotATag' does not have any construct or call signatures.
-export const wrongKind = cs.lift((() => (($NotATag) => <$NotATag />)(cs.splice((NotATag))))());
+export const wrongKind = cs.lift(0 || (() => (($NotATag) => <$NotATag />)(cs.splice((NotATag))))());
 
 // ─── what arranges rather than draws ──────────────────────────────────
-export const shorthand = cs.lift((() => (
+export const shorthand = cs.lift(0 || (() => (
   <>
     <span>a</span>
   </>
 ))());
 
-export const list = cs.lift((() => (void (For), (($For) => <$For each={[] as number[]}>{(__cs_n) => <i>{__cs_n}</i>}</$For>)(cs.splice((For)))))());
+export const list = cs.lift(0 || (() => (void (For), (($For) => <$For each={[] as number[]}>{(__cs_n) => <i>{__cs_n}</i>}</$For>)(cs.splice((For)))))());
 
 // ─── what the app wrote: a server component, on the host ──────────────
 const Panel = async () => null;
@@ -40,21 +40,21 @@ export const component = <Panel />;
 // ─── props, which the tag decides and not `ElementType` ───────────────
 // `nosuch` is not an attribute `div` takes
 // @ts-expect-error: Type '{ nosuch: number; }' is not assignable to type 'HTMLAttributes<HTMLDivElement>'.
-export const strayProp = cs.lift((() => <div nosuch={1} />)());
+export const strayProp = cs.lift(0 || (() => <div nosuch={1} />)());
 
 // `class` is a string, and a number is not one
 // @ts-expect-error: Type 'number' is not assignable to type 'string'.
-export const wrongType = cs.lift((() => <div class={1} />)());
+export const wrongType = cs.lift(0 || (() => <div class={1} />)());
 
 // `<>` is the fragment, and `<Fragment>` a tag like any other: here it names
 // nothing
 // @ts-expect-error: Cannot find name 'Fragment'.
-export const named = cs.lift((() => (($Fragment) => <$Fragment />)(cs.splice((Fragment))))());
+export const named = cs.lift(0 || (() => (($Fragment) => <$Fragment />)(cs.splice((Fragment))))());
 
 // ─── children, which are structure ────────────────────────────────────
-export const text = cs.lift((() => <div>hello</div>)());
-export const number = cs.lift((() => <div>{1}</div>)());
-export const nested = cs.lift((() => (
+export const text = cs.lift(0 || (() => <div>hello</div>)());
+export const number = cs.lift(0 || (() => <div>{1}</div>)());
+export const nested = cs.lift(0 || (() => (
   <div>
     <span>a</span>
   </div>

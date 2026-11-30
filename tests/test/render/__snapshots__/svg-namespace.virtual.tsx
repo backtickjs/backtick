@@ -14,10 +14,10 @@ import { render } from "@solidjs/testing-library";
 // `title` or an `a`, whose names both languages use, is whichever one encloses
 // it.
 async function Ring() {
-  return cs.lift((() => <circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" />)());
+  return cs.lift(0 || (() => <circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" />)());
 }
 
-const SvgNamespace = cs.lift((() => () => {
+const SvgNamespace = cs.lift(0 || (() => () => {
   const __cs_Dot = (__cs_props: { x: number }) => (
     <circle cx={__cs_props.x} cy="5" r="2">
       <title>{"dot " + __cs_props.x}</title>
@@ -39,12 +39,12 @@ const SvgNamespace = cs.lift((() => () => {
 })());
 
 it("svgNamespace", async (t) => {
-  await snapshotCase(t, "svgNamespace", cs.lift((() => (($SvgNamespace) => <$SvgNamespace />)(cs.splice((SvgNamespace))))()));
+  await snapshotCase(t, "svgNamespace", cs.lift(0 || (() => (($SvgNamespace) => <$SvgNamespace />)(cs.splice((SvgNamespace))))()));
 });
 
 describe("an element's namespace", () => {
   it("is where the element is drawn", async () => {
-    const { container } = render(await evaluate(() => cs.lift((() => (($SvgNamespace) => <$SvgNamespace />)(cs.splice((SvgNamespace))))())));
+    const { container } = render(await evaluate(() => cs.lift(0 || (() => (($SvgNamespace) => <$SvgNamespace />)(cs.splice((SvgNamespace))))())));
 
     // Sorted: a list builds its rows after the elements beside it, and the
     // order they are made in is not the claim.

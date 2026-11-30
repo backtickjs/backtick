@@ -16,7 +16,7 @@ type Row = {
 //
 // What a signal starts at is the other half of this: the initial is a call
 // here, not data, which is what a signal declared where it is evaluated allows.
-const MemberRows = cs.lift((() => () => {
+const MemberRows = cs.lift(0 || (() => () => {
   const __cs_build = (__cs_from: number) => {
     return Array.from({ length: 3 }, (__cs__, __cs_at) => {
       return { id: __cs_from + __cs_at, label: (cs.splice((createSignal)))("row " + (__cs_from + __cs_at)) };
@@ -39,5 +39,5 @@ const MemberRows = cs.lift((() => () => {
 })());
 
 it("MemberRows", async (t) => {
-  await snapshotCase(t, "MemberRows", cs.lift((() => (($MemberRows) => <$MemberRows />)(cs.splice((MemberRows))))()));
+  await snapshotCase(t, "MemberRows", cs.lift(0 || (() => (($MemberRows) => <$MemberRows />)(cs.splice((MemberRows))))()));
 });

@@ -10,7 +10,7 @@ import { children, drawn } from "./dom.ts";
 // re-runs the `href` of only the two rows whose answer changed — the row
 // selected, and the row that no longer is. The third is not asked again, and
 // the host hears nothing about it.
-const SelectableRows = cs.lift((() => () => {
+const SelectableRows = cs.lift(0 || (() => () => {
   const [__cs_selected, __cs_setSelected] = (cs.splice((createSignal)))(0);
   const __cs_isSelected = (cs.splice((createSelector)))(__cs_selected);
   return (
@@ -34,7 +34,7 @@ describe("local state", () => {
   // about the two that moved and nothing else — a write per row per selection
   // is what a list of any size would otherwise cost.
   it("a prop that recomputed to what it held is not set again", async () => {
-    const view = await drawn(cs.lift((() => (($SelectableRows) => <$SelectableRows />)(cs.splice((SelectableRows))))()));
+    const view = await drawn(cs.lift(0 || (() => (($SelectableRows) => <$SelectableRows />)(cs.splice((SelectableRows))))()));
     const [select, list] = children(view);
     assert.ok(select !== undefined && list !== undefined);
 
@@ -70,5 +70,5 @@ describe("local state", () => {
 });
 
 it("SelectableRows", async (t) => {
-  await snapshotCase(t, "SelectableRows", cs.lift((() => (($SelectableRows) => <$SelectableRows />)(cs.splice((SelectableRows))))()));
+  await snapshotCase(t, "SelectableRows", cs.lift(0 || (() => (($SelectableRows) => <$SelectableRows />)(cs.splice((SelectableRows))))()));
 });

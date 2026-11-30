@@ -4,7 +4,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // `null` written in the script itself — bare, compared against, and as an
 // argument — as opposed to a spliced host `null` (see `runtime-values.ts`).
-const orDash: Client<(value: string | null) => string> = cs.lift((() => (
+const orDash: Client<(value: string | null) => string> = cs.lift(0 || (() => (
   __cs_value: string | null,
 ) => {
   if (__cs_value === null) {
@@ -17,7 +17,7 @@ it("nullLiteral", async (t) => {
   await snapshotCase(
     t,
     "nullLiteral",
-    cs.lift((() => ({
+    cs.lift(0 || (() => ({
       missing: (cs.splice((orDash)))(null),
       present: (cs.splice((orDash)))("hi"),
       bare: null,

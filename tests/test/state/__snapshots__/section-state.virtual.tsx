@@ -10,7 +10,7 @@ import { evaluate } from "../evaluate.ts";
 // with state of its own: the title follows the parent, and the child keeps
 // its count. `react-native-client/section-state.test.ts` is the same in
 // React.
-const CounterButton = cs.lift((() => () => {
+const CounterButton = cs.lift(0 || (() => () => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
   return (
     <button onclick={() => __cs_setCount(__cs_count() + 1)}>{"child " + __cs_count()}</button>
@@ -18,7 +18,7 @@ const CounterButton = cs.lift((() => () => {
 })());
 
 async function Section({ title }: { title: Client<string> }) {
-  return cs.lift((() => (
+  return cs.lift(0 || (() => (
     <section>
       <h2>{(cs.splice((title)))}</h2>
       {(($CounterButton) => <$CounterButton />)(cs.splice((CounterButton)))}
@@ -26,20 +26,20 @@ async function Section({ title }: { title: Client<string> }) {
   ))());
 }
 
-const Parent = cs.lift((() => () => {
+const Parent = cs.lift(0 || (() => () => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
   return (
     <div>
       <button onclick={() => __cs_setCount(__cs_count() + 1)}>
         {"parent " + __cs_count()}
       </button>
-      {(cs.splice((<Section title={cs.lift((() => "Section " + __cs_count())())} />)))}
+      {(cs.splice((<Section title={cs.lift(0 || (() => "Section " + __cs_count())())} />)))}
     </div>
   );
 })());
 
 it("a server component's client child keeps its state", async () => {
-  render(await evaluate(() => cs.lift((() => (($Parent) => <$Parent />)(cs.splice((Parent))))())));
+  render(await evaluate(() => cs.lift(0 || (() => (($Parent) => <$Parent />)(cs.splice((Parent))))())));
   await userEvent.click(screen.getByText("child 0"));
   await userEvent.click(screen.getByText("parent 0"));
   assert.ok(screen.getByText("parent 1"));

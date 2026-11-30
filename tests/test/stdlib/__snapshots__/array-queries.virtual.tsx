@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // Array members that answer a question about an array or build a new one,
 // leaving it as it was. `reduceRight` takes its starting value, as `reduce`
 // does.
-const arrayQueries = cs.lift((() => () => {
+const arrayQueries = cs.lift(0 || (() => () => {
   const __cs_coins = [1, 2, 3, 4];
   return {
     at: [__cs_coins.at(0), __cs_coins.at(-1), __cs_coins.at(9)],
@@ -20,5 +20,5 @@ const arrayQueries = cs.lift((() => () => {
 })());
 
 it("arrayQueries", async (t) => {
-  await snapshotCase(t, "arrayQueries", cs.lift((() => (cs.splice((arrayQueries)))())()));
+  await snapshotCase(t, "arrayQueries", cs.lift(0 || (() => (cs.splice((arrayQueries)))())()));
 });

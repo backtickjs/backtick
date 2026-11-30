@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // `...xs` where an element goes: it has no value of its own, it contributes
 // however many the array it spreads has. An empty one contributes nothing, a
 // list may hold several, and what it spreads is an ordinary expression.
-const spread = cs.lift((() => () => {
+const spread = cs.lift(0 || (() => () => {
   const __cs_front = [1, 2];
   const __cs_back = [3];
   const __cs_none: number[] = [];
@@ -15,5 +15,5 @@ const spread = cs.lift((() => () => {
 })());
 
 it("spread", async (t) => {
-  await snapshotCase(t, "spread", cs.lift((() => (cs.splice((spread)))())()));
+  await snapshotCase(t, "spread", cs.lift(0 || (() => (cs.splice((spread)))())()));
 });

@@ -23,10 +23,10 @@ it("mappedComponent", async (t) => {
   await snapshotCase(
     t,
     "mappedComponent",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         {(void (For), (($For) => <$For each={(cs.splice((rows)))}>
-          {(__cs_row: number) => (cs.splice(cs.lift((() => <span>{"row " + __cs_row}</span>)())))}
+          {(__cs_row: number) => (cs.splice(cs.lift(0 || (() => <span>{"row " + __cs_row}</span>)())))}
         </$For>)(cs.splice((For))))}
       </div>
     ))()),

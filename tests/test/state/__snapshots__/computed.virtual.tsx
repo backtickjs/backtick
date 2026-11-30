@@ -25,7 +25,7 @@ describe("computed", () => {
   it("runs once per change, however many read it", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
           const __cs_doubled = (cs.splice((createMemo)))(() => {
             window.console.log();
@@ -53,7 +53,7 @@ describe("computed", () => {
   it("passes a change on only when its value changes", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
           const __cs_isBig = (cs.splice((createMemo)))(() => __cs_n() > 2);
           const __cs_label = () => {

@@ -13,11 +13,11 @@ let runs = 0;
 
 async function Stamp() {
   runs = runs + 1;
-  return cs.lift((() => <b>{(cs.splice((runs)))}</b>)());
+  return cs.lift(0 || (() => <b>{(cs.splice((runs)))}</b>)());
 }
 
 const stamp = <Stamp />;
-const twice = cs.lift((() => (
+const twice = cs.lift(0 || (() => (
   <p>
     {(cs.splice((stamp)))}
     {(cs.splice((stamp)))}

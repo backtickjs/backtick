@@ -5,11 +5,11 @@ import { evaluate } from "../evaluate.ts";
 
 // Code run at each use is a function, called where it's used: one function,
 // spliced twice and called twice, runs twice.
-const log = cs.lift((() => () => {
+const log = cs.lift(0 || (() => () => {
   window.console.log("logged");
 })());
 
-const logTwice = cs.lift((() => () => {
+const logTwice = cs.lift(0 || (() => () => {
   (cs.splice((log)))();
   (cs.splice((log)))();
   return "logged";
@@ -22,7 +22,7 @@ it("a function spliced twice and called twice runs twice", async () => {
     seen.push(args[0]);
   };
   try {
-    await evaluate(cs.lift((() => (cs.splice((logTwice)))())()));
+    await evaluate(cs.lift(0 || (() => (cs.splice((logTwice)))())()));
   } finally {
     window.console.log = consoleLog;
   }

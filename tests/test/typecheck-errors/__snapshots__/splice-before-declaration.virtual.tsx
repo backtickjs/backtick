@@ -8,7 +8,7 @@ import { cs } from "@backtickjs/core";
 
 export function inExpression() {
   // @ts-expect-error: Block-scoped variable 'size' used before its declaration.
-  const doubled = cs.lift((() => (cs.splice((size))) * 2)());
+  const doubled = cs.lift(0 || (() => (cs.splice((size))) * 2)());
   const size = 4;
   return doubled;
 }

@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // `x += y` assigns what `x + y` answers and answers it: a string concatenates
 // as `+` does. The variable is read before the value is evaluated, so an
 // assignment inside the value doesn't change what it adds to.
-const compoundAssignment = cs.lift((() => () => {
+const compoundAssignment = cs.lift(0 || (() => () => {
   let __cs_n = 10;
   __cs_n += 5;
   __cs_n -= 3;
@@ -22,5 +22,5 @@ const compoundAssignment = cs.lift((() => () => {
 })());
 
 it("compoundAssignment", async (t) => {
-  await snapshotCase(t, "compoundAssignment", cs.lift((() => (cs.splice((compoundAssignment)))())()));
+  await snapshotCase(t, "compoundAssignment", cs.lift(0 || (() => (cs.splice((compoundAssignment)))())()));
 });

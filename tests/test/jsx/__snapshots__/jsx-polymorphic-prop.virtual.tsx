@@ -6,14 +6,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 // the JSX analogue of the `splice-sharing` fixture. The entry takes a thunk
 // parameter, and each `onPress`'s `#call` passes its own splice as a `#thunk`.
 function make(n: number): Client<() => number> {
-  return cs.lift((() => () => (cs.splice((n))))());
+  return cs.lift(0 || (() => () => (cs.splice((n))))());
 }
 
 it("jsxPolymorphicProp", async (t) => {
   await snapshotCase(
     t,
     "jsxPolymorphicProp",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         <span onclick={(cs.splice(make(1)))} />
         <span onclick={(cs.splice(make(2)))} />

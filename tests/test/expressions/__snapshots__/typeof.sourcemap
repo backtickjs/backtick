@@ -1,185 +1,185 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-const            → const
-                 →  
-__cs_count       → count
-                 →  
-=                → =
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(createSignal)   → $createSignal
-))               →  [-semantic -navigation]
-(                → (
-0                → 0
-)                → )
-;                → ;
-\n               → \n  
-return           → return
-                 →  
-[                → [
-\n               → \n    
-typeof           → typeof
-                 →  
-undefined        → undefined
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-null             → null
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-true             → true
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-1                → 1
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-"a"              → "a"
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-[                → [
-1                → 1
-]                → ]
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-{                → {
-                 →  
-a                → a
-:                → :
-                 →  
-1                → 1
-                 →  
-}                → }
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-(                → (
-(                → (
-__cs_n           → n
-:                → :
-                 →  
-number           → number
-)                → )
-                 →  
-=>               → =>
-                 →  
-__cs_n           → n
-)                → )
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-Math             → Math
-.                → .
-floor            → floor
-,                → ,
-\n               → \n    
-typeof           → typeof
-                 →  
-__cs_count       → count
-,                → ,
-\n               → \n  
-]                → ]
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(typeofTable)    → $typeofTable
-))               →  [-semantic -navigation]
-(                → (
-)                → )
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-const            → const
-                 →  
-__cs_measure     → measure
-                 →  
-=                → =
-                 →  
-(                → (
-__cs_v           → v
-:                → :
-                 →  
-string           → string
-                 →  
-|                → |
-                 →  
-number           → number
-)                → )
-                 →  
-=>               → =>
-\n               → \n    
-typeof           → typeof
-                 →  
-__cs_v           → v
-                 →  
-===              → ===
-                 →  
-"string"         → "string"
-                 →  
-?                → ?
-                 →  
-__cs_v           → v
-.                → .
-length           → length
-                 →  
-:                → :
-                 →  
-__cs_v           → v
-                 →  
-*                → *
-                 →  
-2                → 2
-;                → ;
-\n               → \n  
-return           → return
-                 →  
-[                → [
-__cs_measure     → measure
-(                → (
-"abc"            → "abc"
-)                → )
-,                → ,
-                 →  
-__cs_measure     → measure
-(                → (
-4                → 4
-)                → )
-]                → ]
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(typeofNarrows)  → $typeofNarrows
-))               →  [-semantic -navigation]
-(                → (
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+const                 → const
+                      →  
+__cs_count            → count
+                      →  
+=                     → =
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(createSignal)        → $createSignal
+))                    →  [-semantic -navigation]
+(                     → (
+0                     → 0
+)                     → )
+;                     → ;
+\n                    → \n  
+return                → return
+                      →  
+[                     → [
+\n                    → \n    
+typeof                → typeof
+                      →  
+undefined             → undefined
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+null                  → null
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+true                  → true
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+1                     → 1
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+"a"                   → "a"
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+[                     → [
+1                     → 1
+]                     → ]
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+{                     → {
+                      →  
+a                     → a
+:                     → :
+                      →  
+1                     → 1
+                      →  
+}                     → }
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+(                     → (
+(                     → (
+__cs_n                → n
+:                     → :
+                      →  
+number                → number
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+__cs_n                → n
+)                     → )
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+Math                  → Math
+.                     → .
+floor                 → floor
+,                     → ,
+\n                    → \n    
+typeof                → typeof
+                      →  
+__cs_count            → count
+,                     → ,
+\n                    → \n  
+]                     → ]
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(typeofTable)         → $typeofTable
+))                    →  [-semantic -navigation]
+(                     → (
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+const                 → const
+                      →  
+__cs_measure          → measure
+                      →  
+=                     → =
+                      →  
+(                     → (
+__cs_v                → v
+:                     → :
+                      →  
+string                → string
+                      →  
+|                     → |
+                      →  
+number                → number
+)                     → )
+                      →  
+=>                    → =>
+\n                    → \n    
+typeof                → typeof
+                      →  
+__cs_v                → v
+                      →  
+===                   → ===
+                      →  
+"string"              → "string"
+                      →  
+?                     → ?
+                      →  
+__cs_v                → v
+.                     → .
+length                → length
+                      →  
+:                     → :
+                      →  
+__cs_v                → v
+                      →  
+*                     → *
+                      →  
+2                     → 2
+;                     → ;
+\n                    → \n  
+return                → return
+                      →  
+[                     → [
+__cs_measure          → measure
+(                     → (
+"abc"                 → "abc"
+)                     → )
+,                     → ,
+                      →  
+__cs_measure          → measure
+(                     → (
+4                     → 4
+)                     → )
+]                     → ]
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(typeofNarrows)       → $typeofNarrows
+))                    →  [-semantic -navigation]
+(                     → (
+)                     → )
+)())                  → ` [-semantic -navigation]

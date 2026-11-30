@@ -8,14 +8,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 // boundary.
 type Maybe = string | undefined;
 
-const lying: Client<() => Maybe> = cs.lift((() => () => "hi")());
+const lying: Client<() => Maybe> = cs.lift(0 || (() => () => "hi")());
 
-const undefinedReturn = cs.lift((() => () => {
+const undefinedReturn = cs.lift(0 || (() => () => {
   const __cs_stored = (cs.splice((lying)));
   const __cs_caught = (cs.splice((lying)))();
   return 1;
 })());
 
 it("undefinedReturn", async (t) => {
-  await snapshotCase(t, "undefinedReturn", cs.lift((() => (cs.splice((undefinedReturn)))())()));
+  await snapshotCase(t, "undefinedReturn", cs.lift(0 || (() => (cs.splice((undefinedReturn)))())()));
 });

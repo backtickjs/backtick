@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // The members ES2015 added that this language answers for: a search that
 // finds nothing reads as `undefined`, as a read past the end does, and
 // everything else is what the standard library says it is.
-const stdlibEs2015 = cs.lift((() => () => {
+const stdlibEs2015 = cs.lift(0 || (() => () => {
   const __cs_xs = [3, 8, 12, 5];
   const __cs_word = "backtick";
   return {
@@ -23,5 +23,5 @@ const stdlibEs2015 = cs.lift((() => () => {
 })());
 
 it("stdlibEs2015", async (t) => {
-  await snapshotCase(t, "stdlibEs2015", cs.lift((() => (cs.splice((stdlibEs2015)))())()));
+  await snapshotCase(t, "stdlibEs2015", cs.lift(0 || (() => (cs.splice((stdlibEs2015)))())()));
 });

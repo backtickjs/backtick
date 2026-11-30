@@ -20,29 +20,11 @@ const TAG_NAME: CodeInformation = {
 };
 
 /**
- * A script as the typechecker reads it: its own text, as written, wrapped as
- * `cs.lift((() => …)())`, edited only where a name means something else on
- * the client.
- *
- * - its own binding, renamed (`x` to `__cs_x`), so it can't hide a host binding
- *   a splice names; a shorthand keeps its property name (`x: __cs_x`)
- * - a host binding, renamed the same way, as a HACK: `__cs_x` is declared
- *   nowhere, so TypeScript reports "Cannot find name '__cs_x'" where it is
- *   read, which `unmangle` turns into "Cannot find name 'x'": true of the
- *   client, and the nearest TypeScript gets to "splice it". Nothing says that
- *   the name is right there in the host, or that `$x` is the fix.
- * - a name nothing declares, the client's global: written as it is. A global
- *   declared with `const` or `let`, as React Native's `__DEV__` is, is no
- *   property of `typeof globalThis`, so only its bare name reads it.
- * - a splice, as the host value the client is handed: `$x` as
- *   `cs.splice((x))`, `${…}` as `cs.splice(…)` around the host code
- * - a splice written as a tag, `<$Card>`, as JSX on a name the host value is
- *   handed to: `(($Card) => <$Card …>…</$Card>)(cs.splice((Card)))`, and
- *   `(void (Card), …)` where it closes, for the closing tag's name
- *
- * Everything else, types included, is TypeScript's to read as written. Each
- * piece maps back to the text it came from; what the wrapper adds maps to no
- * editor feature.
+ * A script as the typechecker reads it: its text as written, wrapped in
+ * `cs.lift(0 || (() => …)())`, with names edited only where they mean
+ * something else on the client. Everything else, types included, is
+ * TypeScript's to read as written. Each piece maps back to the text it came
+ * from; what the wrapper adds maps to no editor feature.
  */
 export function virtualScript(
   ts: typeof import("typescript"),
@@ -119,6 +101,8 @@ export function virtualScript(
       verbatim(node.getStart(file), node.getEnd());
       return;
     }
+    // A splice, as the host value the client is handed: `$x` as
+    // `cs.splice((x))`, `${…}` as `cs.splice(…)` around the host code.
     const splice = spliceAt(node);
     if (splice !== undefined) {
       // Parenthesized whole, so what it stands in reads it as one value: in
@@ -146,7 +130,12 @@ export function virtualScript(
         parent.propertyName === undefined &&
         parent.dotDotDotToken === undefined &&
         ts.isObjectBindingPattern(parent.parent));
-    // A host reference is renamed like a binding on purpose: see the HACK above.
+    // The script's own binding, renamed (`x` to `__cs_x`) so it can't hide a
+    // host binding a splice names; a shorthand keeps its key (`x: __cs_x`).
+    // HACK: a host reference is renamed the same way. `__cs_x` is declared
+    // nowhere, so TypeScript reports "Cannot find name '__cs_x'", which
+    // `unmangle` turns into "Cannot find name 'x'": true of the client, and
+    // the nearest TypeScript gets to "splice it".
     if (bindings.has(node) || hostReferences.has(node)) {
       if (shorthand) {
         mapped(node.text, node);
@@ -155,6 +144,9 @@ export function virtualScript(
       mapped(mangle(node.text), node);
       return;
     }
+    // A name nothing declares is the client's global, as written: one declared
+    // with `const` or `let`, as React Native's `__DEV__` is, is no property of
+    // `typeof globalThis`, so only its bare name reads it.
     verbatim(node.getStart(file), node.getEnd());
   };
 
@@ -252,14 +244,14 @@ export function virtualScript(
     }
   };
 
-  // The wrapper the script is checked in, mapped to what it stands for: its
-  // opening to `cs\``, its close to the closing backtick, so where it meets the
-  // script is where the script starts and ends. No editor feature reads
-  // through it.
+  // The wrapper, mapped to `cs\`` and the closing backtick, so it meets the
+  // script where the script starts and ends. Called at once, so a splice is
+  // read where the `cs` line is; behind `0 ||`, which TypeScript can't rule
+  // out, so a script that throws leaves the host code after it reachable.
   const tag = script.sourceNode.getStart(script.sourceFile);
   const opened = script.sourceNode.template.getStart(script.sourceFile) + 1;
   const closed = script.sourceNode.getEnd() - 1;
-  out.push(["cs.lift((() => ", undefined, tag, opened - tag, WRAPPER]);
+  out.push(["cs.lift(0 || (() => ", undefined, tag, opened - tag, WRAPPER]);
   emit(file, 0);
   out.push([")())", undefined, closed, 1, WRAPPER]);
   return out;

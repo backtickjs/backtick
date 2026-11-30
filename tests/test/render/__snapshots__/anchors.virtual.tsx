@@ -28,7 +28,7 @@ import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
 //
 // The anchor tests below draw this into a target that is already holding
 // something and empty it, which a claim to the whole target would take with it.
-const Rows = cs.lift((() => () => {
+const Rows = cs.lift(0 || (() => () => {
   const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
   const __cs_clear = () => {
     __cs_setIds([]);
@@ -42,7 +42,7 @@ const Rows = cs.lift((() => () => {
 })());
 
 it("Rows", async (t) => {
-  await snapshotCase(t, "Rows", cs.lift((() => (($Rows) => <$Rows />)(cs.splice((Rows))))()));
+  await snapshotCase(t, "Rows", cs.lift(0 || (() => (($Rows) => <$Rows />)(cs.splice((Rows))))()));
 });
 
 // What a target holds, by tag — `#text` for the text nodes a drawing inserted,
@@ -86,7 +86,7 @@ async function drawAt(
   selector: string,
 ): Promise<void> {
   const id = parent.id;
-  const unmount = await evaluate(cs.lift((() => (cs.splice((createRoot)))((__cs_dispose: () => void) => {
+  const unmount = await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))((__cs_dispose: () => void) => {
     const __cs_parent = document.getElementById((cs.splice((id))))!;
     (cs.splice((insert)))(__cs_parent, (cs.splice((value))), __cs_parent.querySelector((cs.splice((selector)))));
     return __cs_dispose;
@@ -99,7 +99,7 @@ describe("where a render draws", () => {
     const container = target(
       "<header></header><comment></comment><footer></footer>",
     );
-    await drawAt(cs.lift((() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment");
+    await drawAt(cs.lift(0 || (() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment");
 
     assert.deepEqual(tags(container), [
       "header",
@@ -119,7 +119,7 @@ describe("where a render draws", () => {
     const container = target(
       "<header></header><comment></comment><footer></footer>",
     );
-    await drawAt(cs.lift((() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment");
+    await drawAt(cs.lift(0 || (() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment");
     const [before] = nodesIn(container);
     const after = nodesIn(container).at(-1);
 
@@ -134,7 +134,7 @@ describe("where a render draws", () => {
     // An anchor is always a node, so the path that empties a whole target is
     // one this cannot take — an empty target holding only the anchor included.
     const container = target("<comment></comment>");
-    await drawAt(cs.lift((() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment");
+    await drawAt(cs.lift(0 || (() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment");
 
     await userEvent.click(clearButton());
 
@@ -145,8 +145,8 @@ describe("where a render draws", () => {
     // One page, two drawings: each at its own anchor, and a write to one leaves
     // the other where it is.
     const container = target("<comment-1></comment-1><comment-2></comment-2>");
-    await drawAt(cs.lift((() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment-1");
-    await drawAt(cs.lift((() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment-2");
+    await drawAt(cs.lift(0 || (() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment-1");
+    await drawAt(cs.lift(0 || (() => (($Rows) => <$Rows />)(cs.splice((Rows))))()), container, "comment-2");
 
     assert.deepEqual(tags(container), [
       "span",

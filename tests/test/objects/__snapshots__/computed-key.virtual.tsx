@@ -6,7 +6,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // `Object.fromEntries` over its pairs, as one a spread runs through is: its
 // key has no text to ship as data. Keys are evaluated in order, and a later
 // one wins in the place the first took.
-const computedKey = cs.lift((() => () => {
+const computedKey = cs.lift(0 || (() => () => {
   const __cs_base = { a: 1, b: 2 };
   const __cs_name = "b";
   return {
@@ -18,5 +18,5 @@ const computedKey = cs.lift((() => () => {
 })());
 
 it("computedKey", async (t) => {
-  await snapshotCase(t, "computedKey", cs.lift((() => (cs.splice((computedKey)))())()));
+  await snapshotCase(t, "computedKey", cs.lift(0 || (() => (cs.splice((computedKey)))())()));
 });

@@ -1,190 +1,190 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(createRoot)     → $createRoot
-))               →  [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-[                → [
-5                → 5
-,                → ,
-                 →  
-31               → 31
-,                → ,
-                 →  
-7                → 7
-]                → ]
-[                → [
-"0"              → "0"
-]                → ]
-)                → )
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(createRoot)     → $createRoot
-))               →  [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-"abc"            → "abc"
-[                → [
-"0"              → "0"
-]                → ]
-)                → )
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(createRoot)     → $createRoot
-))               →  [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-(                → (
-{                → {
-                 →  
-x                → x
-:                → :
-                 →  
-1                → 1
-                 →  
-}                → }
-)                → )
-[                → [
-0                → 0
-]                → ]
-)                → )
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(createRoot)     → $createRoot
-))               →  [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-(                → (
-7                → 7
-                 →  
-as               → as
-                 →  
-unknown          → unknown
-                 →  
-as               → as
-                 →  
-number           → number
-[                → [
-]                → ]
-)                → )
-[                → [
-0                → 0
-]                → ]
-)                → )
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-[                → [
-5                → 5
-,                → ,
-                 →  
-31               → 31
-,                → ,
-                 →  
-7                → 7
-]                → ]
-[                → [
-9                → 9
-]                → ]
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-[                → [
-5                → 5
-,                → ,
-                 →  
-31               → 31
-,                → ,
-                 →  
-7                → 7
-]                → ]
-[                → [
-1.5              → 1.5
-]                → ]
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-[                → [
-5                → 5
-,                → ,
-                 →  
-31               → 31
-,                → ,
-                 →  
-7                → 7
-]                → ]
-[                → [
--                → -
-1                → 1
-]                → ]
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-(                → (
-{                → {
-                 →  
-x                → x
-:                → :
-                 →  
-1                → 1
-                 →  
-}                → }
-)                → )
-                 →  
-as               → as
-                 →  
-{                → {
-                 →  
-[                → [
-key              → key
-:                → :
-                 →  
-string           → string
-]                → ]
-:                → :
-                 →  
-number           → number
-                 →  
-}                → }
-)                → )
-[                → [
-"y"              → "y"
-]                → ]
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-"abc"            → "abc"
-[                → [
-9                → 9
-]                → ]
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(createRoot)     → $createRoot
-))               →  [-semantic -navigation]
-(                → (
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(value)          → $value
-))               →  [-semantic -navigation]
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(createRoot)          → $createRoot
+))                    →  [-semantic -navigation]
+(                     → (
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+[                     → [
+5                     → 5
+,                     → ,
+                      →  
+31                    → 31
+,                     → ,
+                      →  
+7                     → 7
+]                     → ]
+[                     → [
+"0"                   → "0"
+]                     → ]
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(createRoot)          → $createRoot
+))                    →  [-semantic -navigation]
+(                     → (
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+"abc"                 → "abc"
+[                     → [
+"0"                   → "0"
+]                     → ]
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(createRoot)          → $createRoot
+))                    →  [-semantic -navigation]
+(                     → (
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+(                     → (
+{                     → {
+                      →  
+x                     → x
+:                     → :
+                      →  
+1                     → 1
+                      →  
+}                     → }
+)                     → )
+[                     → [
+0                     → 0
+]                     → ]
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(createRoot)          → $createRoot
+))                    →  [-semantic -navigation]
+(                     → (
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+(                     → (
+7                     → 7
+                      →  
+as                    → as
+                      →  
+unknown               → unknown
+                      →  
+as                    → as
+                      →  
+number                → number
+[                     → [
+]                     → ]
+)                     → )
+[                     → [
+0                     → 0
+]                     → ]
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+[                     → [
+5                     → 5
+,                     → ,
+                      →  
+31                    → 31
+,                     → ,
+                      →  
+7                     → 7
+]                     → ]
+[                     → [
+9                     → 9
+]                     → ]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+[                     → [
+5                     → 5
+,                     → ,
+                      →  
+31                    → 31
+,                     → ,
+                      →  
+7                     → 7
+]                     → ]
+[                     → [
+1.5                   → 1.5
+]                     → ]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+[                     → [
+5                     → 5
+,                     → ,
+                      →  
+31                    → 31
+,                     → ,
+                      →  
+7                     → 7
+]                     → ]
+[                     → [
+-                     → -
+1                     → 1
+]                     → ]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+(                     → (
+{                     → {
+                      →  
+x                     → x
+:                     → :
+                      →  
+1                     → 1
+                      →  
+}                     → }
+)                     → )
+                      →  
+as                    → as
+                      →  
+{                     → {
+                      →  
+[                     → [
+key                   → key
+:                     → :
+                      →  
+string                → string
+]                     → ]
+:                     → :
+                      →  
+number                → number
+                      →  
+}                     → }
+)                     → )
+[                     → [
+"y"                   → "y"
+]                     → ]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+"abc"                 → "abc"
+[                     → [
+9                     → 9
+]                     → ]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(createRoot)          → $createRoot
+))                    →  [-semantic -navigation]
+(                     → (
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(value)               → $value
+))                    →  [-semantic -navigation]
+)                     → )
+)())                  → ` [-semantic -navigation]

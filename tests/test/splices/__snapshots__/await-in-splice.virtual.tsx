@@ -12,10 +12,10 @@ async function fetchGreeting() {
 // template itself may await, here in an async test, whether the script is an
 // expression or has statements.
 it("awaitInSplice", async (t) => {
-  await snapshotCase(t, "awaitInSplice", cs.lift((() => (cs.splice(cs.awaited(fetchGreeting()))) + "!")()));
+  await snapshotCase(t, "awaitInSplice", cs.lift(0 || (() => (cs.splice(cs.awaited(fetchGreeting()))) + "!")()));
 });
 
-const awaitInStatementsSplice = cs.lift((() => () => {
+const awaitInStatementsSplice = cs.lift(0 || (() => () => {
   const __cs_greeting = (cs.splice(cs.awaited(fetchGreeting())));
   return __cs_greeting + "!";
 })());
@@ -24,19 +24,19 @@ it("awaitInStatementsSplice", async (t) => {
   await snapshotCase(
     t,
     "awaitInStatementsSplice",
-    cs.lift((() => (cs.splice((awaitInStatementsSplice)))())()),
+    cs.lift(0 || (() => (cs.splice((awaitInStatementsSplice)))())()),
   );
 });
 
 // The same `await`, in a splice that is a child of a component tag, which
 // the typechecker reads as JSX in a function of its own: awaited there too.
-const Badge = cs.lift((() => (__cs_props: { children: JSX.Element }) => <b>{__cs_props.children}</b>)());
+const Badge = cs.lift(0 || (() => (__cs_props: { children: JSX.Element }) => <b>{__cs_props.children}</b>)());
 
 it("awaitInTagChildSplice", async (t) => {
   await snapshotCase(
     t,
     "awaitInTagChildSplice",
-    cs.lift((() => (void (Badge), (($Badge) => <$Badge>{(cs.splice(cs.awaited(fetchGreeting())))}</$Badge>)(cs.splice((Badge)))))()),
+    cs.lift(0 || (() => (void (Badge), (($Badge) => <$Badge>{(cs.splice(cs.awaited(fetchGreeting())))}</$Badge>)(cs.splice((Badge)))))()),
   );
 });
 
@@ -46,7 +46,7 @@ it("awaitBesideMappedTag", async (t) => {
   await snapshotCase(
     t,
     "awaitBesideMappedTag",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <p>
         {(cs.splice(cs.awaited(fetchGreeting())))}
         {[1, 2].map((__cs_n: number) => (
@@ -64,7 +64,7 @@ it("awaitInClientArrowSplice", async (t) => {
   await snapshotCase(
     t,
     "awaitInClientArrowSplice",
-    cs.lift((() => (() => (cs.splice(cs.awaited(fetchGreeting()))) + "!")())()),
+    cs.lift(0 || (() => (() => (cs.splice(cs.awaited(fetchGreeting()))) + "!")())()),
   );
 });
 
@@ -72,7 +72,7 @@ it("awaitInFunctionScriptSplice", async (t) => {
   await snapshotCase(
     t,
     "awaitInFunctionScriptSplice",
-    cs.lift((() => (__cs_name: string) => (cs.splice(cs.awaited(fetchGreeting()))) + ", " + __cs_name)()),
+    cs.lift(0 || (() => (__cs_name: string) => (cs.splice(cs.awaited(fetchGreeting()))) + ", " + __cs_name)()),
   );
 });
 
@@ -80,12 +80,12 @@ it("awaitInCallbackSplice", async (t) => {
   await snapshotCase(
     t,
     "awaitInCallbackSplice",
-    cs.lift((() => [1, 2].map((__cs_n: number) => (cs.splice(cs.awaited(fetchGreeting()))) + __cs_n))()),
+    cs.lift(0 || (() => [1, 2].map((__cs_n: number) => (cs.splice(cs.awaited(fetchGreeting()))) + __cs_n))()),
   );
 });
 
 it("awaitInNestedScriptSplice", async (t) => {
-  const nested = cs.lift((() => (cs.splice(cs.lift((() => (cs.splice(cs.awaited(fetchGreeting()))) + "!")()))) + "?")());
+  const nested = cs.lift(0 || (() => (cs.splice(cs.lift(0 || (() => (cs.splice(cs.awaited(fetchGreeting()))) + "!")()))) + "?")());
   await snapshotCase(t, "awaitInNestedScriptSplice", nested);
 });
 
@@ -93,6 +93,6 @@ it("awaitInNestedScriptSplice", async (t) => {
 // included, even in an async function: only an awaiting splice makes the
 // script's function async.
 export async function rows() {
-  const response: Client<Promise<Response>> = cs.lift((() => fetch("/rows"))());
+  const response: Client<Promise<Response>> = cs.lift(0 || (() => fetch("/rows"))());
   return response;
 }

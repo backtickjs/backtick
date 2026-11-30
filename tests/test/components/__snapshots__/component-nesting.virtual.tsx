@@ -11,7 +11,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // entry, sharing one instance and therefore one lifetime for any state they
 // declared.
 async function Inner() {
-  return cs.lift((() => <span>x</span>)());
+  return cs.lift(0 || (() => <span>x</span>)());
 }
 
 async function Outer() {
@@ -19,5 +19,5 @@ async function Outer() {
 }
 
 it("componentNesting", async (t) => {
-  await snapshotCase(t, "componentNesting", cs.lift((() => <div>{(cs.splice((<Outer />)))}</div>)()));
+  await snapshotCase(t, "componentNesting", cs.lift(0 || (() => <div>{(cs.splice((<Outer />)))}</div>)()));
 });

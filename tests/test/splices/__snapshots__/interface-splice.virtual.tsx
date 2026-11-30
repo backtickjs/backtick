@@ -25,7 +25,7 @@ it("interfaceSplice", async (t) => {
   await snapshotCase(
     t,
     "interfaceSplice",
-    cs.lift((() => (cs.splice((createRoot)))(() => (cs.splice((todo))).title + " " + (cs.splice((todo))).done + " " + (cs.splice((todo))).tags[0]))()),
+    cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((todo))).title + " " + (cs.splice((todo))).done + " " + (cs.splice((todo))).tags[0]))()),
   );
 });
 
@@ -34,13 +34,13 @@ interface Labelled {
   label: Client<string>;
 }
 
-const labelled: Labelled = { label: cs.lift((() => "computed")()) };
+const labelled: Labelled = { label: cs.lift(0 || (() => "computed")()) };
 
 it("interfaceScriptMember", async (t) => {
   await snapshotCase(
     t,
     "interfaceScriptMember",
-    cs.lift((() => (cs.splice((createRoot)))(() => (cs.splice((labelled))).label.toUpperCase()))()),
+    cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((labelled))).label.toUpperCase()))()),
   );
 });
 
@@ -54,7 +54,7 @@ interface WithMethod {
 const withMethod: WithMethod = { title: "t", shout: () => "T" };
 
 // @ts-expect-error: Argument of type 'WithMethod' is not assignable to parameter of type 'Spliceable'.
-export const refused = cs.lift((() => (cs.splice((withMethod))).title)());
+export const refused = cs.lift(0 || (() => (cs.splice((withMethod))).title)());
 
 // `SplicesAs<T>` checks a value as a splice does, so an interface satisfies
 // it, and one with a method doesn't.
@@ -69,7 +69,7 @@ export const unchecked = todo satisfies Spliceable;
 
 // A script takes what a splice takes.
 it("bundles an interface spliced into a script", async () => {
-  const bundle = await bundler.build({ input: cs.lift((() => (cs.splice((todo))))()), modules: {} });
+  const bundle = await bundler.build({ input: cs.lift(0 || (() => (cs.splice((todo))))()), modules: {} });
   assert.match(bundle.generate().code, /"Ship 0\.1\.5"/);
 });
 

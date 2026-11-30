@@ -11,15 +11,15 @@ import { evaluate } from "../evaluate.ts";
 // `react-native-client/prop-read-twice.test.ts` is the same in React, where a
 // prop is a value.
 async function Compare({ value }: { value: Client<{ count: number }> }) {
-  return cs.lift((() => <p>{(cs.splice((value))) === (cs.splice((value))) ? "same" : "different"}</p>)());
+  return cs.lift(0 || (() => <p>{(cs.splice((value))) === (cs.splice((value))) ? "same" : "different"}</p>)());
 }
 
-const Parent = cs.lift((() => () => {
+const Parent = cs.lift(0 || (() => () => {
   const [__cs_count] = (cs.splice((createSignal)))(0);
-  return <div>{(cs.splice((<Compare value={cs.lift((() => ({ count: __cs_count() }))())} />)))}</div>;
+  return <div>{(cs.splice((<Compare value={cs.lift(0 || (() => ({ count: __cs_count() }))())} />)))}</div>;
 })());
 
 it("a prop read twice is evaluated twice", async () => {
-  render(await evaluate(() => cs.lift((() => (($Parent) => <$Parent />)(cs.splice((Parent))))())));
+  render(await evaluate(() => cs.lift(0 || (() => (($Parent) => <$Parent />)(cs.splice((Parent))))())));
   assert.ok(screen.getByText("different"));
 });

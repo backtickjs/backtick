@@ -20,7 +20,7 @@ enum Tone {
   Cool = "cool",
 }
 
-const Widened = cs.lift((() => () => {
+const Widened = cs.lift(0 || (() => () => {
   const [__cs_flag, __cs_setFlag] = (cs.splice((createSignal)))(true);
   const [__cs_tone, __cs_setTone] = (cs.splice((createSignal)))((cs.splice(Tone.Warm)));
   const [__cs_step, __cs_setStep] = (cs.splice((createSignal)))<() => number>(() => 0);
@@ -38,5 +38,5 @@ const Widened = cs.lift((() => () => {
 })());
 
 it("Widened", async (t) => {
-  await snapshotCase(t, "Widened", cs.lift((() => (($Widened) => <$Widened />)(cs.splice((Widened))))()));
+  await snapshotCase(t, "Widened", cs.lift(0 || (() => (($Widened) => <$Widened />)(cs.splice((Widened))))()));
 });

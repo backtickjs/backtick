@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const whileLoop = cs.lift((() => () => {
+const whileLoop = cs.lift(0 || (() => () => {
   let __cs_i = 0;
   let __cs_total = 0;
   while (__cs_i < 5) {
@@ -16,5 +16,5 @@ const whileLoop = cs.lift((() => () => {
 })());
 
 it("whileLoop", async (t) => {
-  await snapshotCase(t, "whileLoop", cs.lift((() => (cs.splice((whileLoop)))())()));
+  await snapshotCase(t, "whileLoop", cs.lift(0 || (() => (cs.splice((whileLoop)))())()));
 });

@@ -16,11 +16,11 @@ enum Color {
   Blue = 1,
 }
 
-const colorName: Client<(c: Color) => string> = cs.lift((() => (__cs_c: Color) => {
+const colorName: Client<(c: Color) => string> = cs.lift(0 || (() => (__cs_c: Color) => {
   return __cs_c === (cs.splice(Color.Blue)) ? "blue" : "red";
 })());
 
-const Swatch = cs.lift((() => () => {
+const Swatch = cs.lift(0 || (() => () => {
   const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))((cs.splice(Color.Red)));
   return (
     <span onclick={() => __cs_setHeld((cs.splice(Color.Blue)))}>{(cs.splice((colorName)))(__cs_held())}</span>
@@ -28,5 +28,5 @@ const Swatch = cs.lift((() => () => {
 })());
 
 it("Swatch", async (t) => {
-  await snapshotCase(t, "Swatch", cs.lift((() => (($Swatch) => <$Swatch />)(cs.splice((Swatch))))()));
+  await snapshotCase(t, "Swatch", cs.lift(0 || (() => (($Swatch) => <$Swatch />)(cs.splice((Swatch))))()));
 });

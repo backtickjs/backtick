@@ -9,7 +9,7 @@ import { children, drawn, text } from "./dom.ts";
 // A keyed list driven by a signal. Every write hands back a new array of new
 // rows, so nothing about the list is the object it was — the keys are the only
 // thing saying which row is which.
-const SwappableRows = cs.lift((() => () => {
+const SwappableRows = cs.lift(0 || (() => () => {
   const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
   const __cs_swap = () => {
     const __cs_held = __cs_ids();
@@ -36,7 +36,7 @@ describe("local state", () => {
   // it — neither is anything a snapshot of the drawn markup can see, so both
   // are asserted on the nodes these hold across the write.
   it("a reordered list moves the rows it already built", async () => {
-    const view = await drawn(cs.lift((() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
+    const view = await drawn(cs.lift(0 || (() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
     const [swap, , list] = children(view);
     assert.ok(swap !== undefined && list !== undefined);
     assert.deepEqual([...list.children].map(text), ["row 1", "row 2", "row 3"]);
@@ -49,7 +49,7 @@ describe("local state", () => {
   });
 
   it("a list a row was dropped from draws the rest", async () => {
-    const view = await drawn(cs.lift((() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
+    const view = await drawn(cs.lift(0 || (() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
     const [, drop, list] = children(view);
     assert.ok(drop !== undefined && list !== undefined);
     const [first, , third] = [...list.children];
@@ -61,5 +61,5 @@ describe("local state", () => {
 });
 
 it("SwappableRows", async (t) => {
-  await snapshotCase(t, "SwappableRows", cs.lift((() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
+  await snapshotCase(t, "SwappableRows", cs.lift(0 || (() => (($SwappableRows) => <$SwappableRows />)(cs.splice((SwappableRows))))()));
 });

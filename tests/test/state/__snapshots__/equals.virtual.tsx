@@ -27,7 +27,7 @@ describe("equals", () => {
   it("keeps a memo's readers from updating for an equal value", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
           const __cs_size = (cs.splice((createMemo)))(
             () => ({ isBig: __cs_n() > 2, n: __cs_n() }),
@@ -61,7 +61,7 @@ describe("equals", () => {
   it("keeps a signal's readers from updating for an equal value", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_point, __cs_setPoint] = (cs.splice((createSignal)))(
             { x: 1 },
             { equals: (__cs_previous, __cs_next) => __cs_previous.x === __cs_next.x },
@@ -86,7 +86,7 @@ describe("equals", () => {
   it("is handed the previous and the next value", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1, {
             equals: (__cs_previous, __cs_next) => {
               window.console.log(__cs_previous, __cs_next);
@@ -105,7 +105,7 @@ describe("equals", () => {
   it("is `===` when left out, so the same number doesn't update", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
           const __cs_label = () => {
             window.console.log();
@@ -127,7 +127,7 @@ describe("equals", () => {
   it("is `===` when left out, so a new object always updates", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_point, __cs_setPoint] = (cs.splice((createSignal)))({ x: 1 });
           const __cs_label = () => {
             window.console.log();

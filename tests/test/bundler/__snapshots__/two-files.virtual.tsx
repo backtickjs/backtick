@@ -9,7 +9,7 @@ it("twoFiles", async (t) => {
   await snapshotCase(
     t,
     "twoFiles",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <p>
         {"in "}
         {(cs.splice((<Badge />)))}

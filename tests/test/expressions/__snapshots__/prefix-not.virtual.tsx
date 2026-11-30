@@ -7,7 +7,7 @@ it("prefixNot", async (t) => {
   await snapshotCase(
     t,
     "prefixNot",
-    cs.lift((() => (__cs_ready: boolean, __cs_count: number) => {
+    cs.lift(0 || (() => (__cs_ready: boolean, __cs_count: number) => {
       if (!__cs_ready) {
         return "waiting";
       }

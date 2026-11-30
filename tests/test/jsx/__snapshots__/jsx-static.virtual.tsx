@@ -8,7 +8,7 @@ it("jsxStatic", async (t) => {
   await snapshotCase(
     t,
     "jsxStatic",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         <span>hi</span>
       </div>

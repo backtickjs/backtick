@@ -11,7 +11,7 @@ const geometry = createImport<{
   Circle: new (radius: number) => { radius: number; diameter: number };
 }>({ name: "geometry", from: "app", version: "1.0.0" });
 
-const diameter = cs.lift((() => (cs.splice((createRoot)))(() => new (cs.splice((geometry))).Circle(2).diameter))());
+const diameter = cs.lift(0 || (() => (cs.splice((createRoot)))(() => new (cs.splice((geometry))).Circle(2).diameter))());
 
 it("constructedMember", async (t) => {
   await snapshotCase(t, "constructedMember", diameter);

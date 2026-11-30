@@ -6,15 +6,15 @@ import { snapshotCase } from "../snapshotCase.ts";
 // diamond lattice with exponentially many root-to-leaf paths. Each splice is
 // rendered where it stands, so the bundle's calls follow every path: 2^depth
 // calls to the bottom level. Each script's module is still declared once.
-const d0 = cs.lift((() => 1)());
+const d0 = cs.lift(0 || (() => 1)());
 
-const d1 = cs.lift((() => (cs.splice((d0))) + (cs.splice((d0))))());
+const d1 = cs.lift(0 || (() => (cs.splice((d0))) + (cs.splice((d0))))());
 
-const d2 = cs.lift((() => (cs.splice((d1))) + (cs.splice((d1))))());
+const d2 = cs.lift(0 || (() => (cs.splice((d1))) + (cs.splice((d1))))());
 
-const d3 = cs.lift((() => (cs.splice((d2))) + (cs.splice((d2))))());
+const d3 = cs.lift(0 || (() => (cs.splice((d2))) + (cs.splice((d2))))());
 
-const d4 = cs.lift((() => (cs.splice((d3))) + (cs.splice((d3))))());
+const d4 = cs.lift(0 || (() => (cs.splice((d3))) + (cs.splice((d3))))());
 
 it("diamond", async (t) => {
   await snapshotCase(t, "diamond", d4);

@@ -11,7 +11,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 const rows = ["first", "second"];
 
-const indexed = cs.lift((() => (
+const indexed = cs.lift(0 || (() => (
   <ul>
     {(void (Index), (($Index) => <$Index each={(cs.splice((rows)))}>
       {(__cs_row: () => string, __cs_index: number) => <li>{__cs_index + ": " + __cs_row()}</li>}
@@ -19,7 +19,7 @@ const indexed = cs.lift((() => (
   </ul>
 ))());
 
-const switched = cs.lift((() => (
+const switched = cs.lift(0 || (() => (
   (void (Switch), (($Switch) => <$Switch fallback={<p>none</p>}>
     {(void (Match), (($Match) => <$Match when={1 > 2}>
       <p>wrong</p>
@@ -33,22 +33,22 @@ const switched = cs.lift((() => (
 // A boundary, a portal and what they hold are components, drawn where they're
 // placed, as in plain Solid: made at load, they'd have no owner to catch,
 // suspend or clean up in.
-const Thrower = cs.lift((() => () => {
+const Thrower = cs.lift(0 || (() => () => {
   throw "drawn wrong";
 })());
-const caught = cs.lift((() => () => (
+const caught = cs.lift(0 || (() => () => (
   (void (ErrorBoundary), (($ErrorBoundary) => <$ErrorBoundary fallback={<p>caught</p>}>
     {(($Thrower) => <$Thrower />)(cs.splice((Thrower)))}
   </$ErrorBoundary>)(cs.splice((ErrorBoundary))))
 ))());
 
-const suspended = cs.lift((() => () => (
+const suspended = cs.lift(0 || (() => () => (
   (void (Suspense), (($Suspense) => <$Suspense fallback={<p>loading</p>}>
     <p>loaded</p>
   </$Suspense>)(cs.splice((Suspense))))
 ))());
 
-const portaled = cs.lift((() => () => (
+const portaled = cs.lift(0 || (() => () => (
   <div>
     <p>here</p>
     {(void (Portal), (($Portal) => <$Portal>

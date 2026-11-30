@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // The string members after ES2015 that read a string without changing
 // anything: padding, trimming one end, reading by position, and replacing
 // every occurrence.
-const stringMembersEs2017 = cs.lift((() => () => {
+const stringMembersEs2017 = cs.lift(0 || (() => () => {
   const __cs_word = "ab";
   return {
     padded: __cs_word.padStart(4) + "|" + __cs_word.padEnd(5, "-="),
@@ -17,5 +17,5 @@ const stringMembersEs2017 = cs.lift((() => () => {
 })());
 
 it("stringMembersEs2017", async (t) => {
-  await snapshotCase(t, "stringMembersEs2017", cs.lift((() => (cs.splice((stringMembersEs2017)))())()));
+  await snapshotCase(t, "stringMembersEs2017", cs.lift(0 || (() => (cs.splice((stringMembersEs2017)))())()));
 });

@@ -16,7 +16,7 @@ class TodoRecord {
 
 it("a class instance with only data members", async () => {
   const todo = new TodoRecord();
-  await assert.rejects(bundle(cs.lift((() => (cs.splice((todo))).title)())), {
+  await assert.rejects(bundle(cs.lift(0 || (() => (cs.splice((todo))).title)())), {
     message:
       "Can't splice this `TodoRecord` instance: only plain objects cross into a client script. Build one with a client function instead.",
   });
@@ -30,7 +30,7 @@ interface Todo {
 
 it("a class instance typed as an interface", async () => {
   const todo: Todo = new TodoRecord();
-  await assert.rejects(bundle(cs.lift((() => (cs.splice((todo))).title)())), {
+  await assert.rejects(bundle(cs.lift(0 || (() => (cs.splice((todo))).title)())), {
     message:
       "Can't splice this `TodoRecord` instance: only plain objects cross into a client script. Build one with a client function instead.",
   });
@@ -51,19 +51,19 @@ const message =
 it("an object that contains itself", async () => {
   const link: Link = { name: "a", next: null };
   link.next = link;
-  await assert.rejects(bundle(cs.lift((() => (cs.splice((link))).name)())), { message });
+  await assert.rejects(bundle(cs.lift(0 || (() => (cs.splice((link))).name)())), { message });
 });
 
 it("a cycle through a script's splice", async () => {
   const holder: { script: Client<string> | null } = { script: null };
-  holder.script = cs.lift((() => String((cs.splice((holder)))))());
-  await assert.rejects(bundle(cs.lift((() => String((cs.splice((holder)))))())), { message });
+  holder.script = cs.lift(0 || (() => String((cs.splice((holder)))))());
+  await assert.rejects(bundle(cs.lift(0 || (() => String((cs.splice((holder)))))())), { message });
 });
 
 it("a value used in two places is no cycle", async () => {
   const shared = { name: "shared" };
   const pair = { first: shared, second: shared };
-  await bundle(cs.lift((() => (cs.splice((pair))).first.name + (cs.splice((pair))).second.name)()));
+  await bundle(cs.lift(0 || (() => (cs.splice((pair))).first.name + (cs.splice((pair))).second.name)()));
 });
 
 // By design: `any` opts out of the typechecker, so a host function it hides
@@ -71,7 +71,7 @@ it("a value used in two places is no cycle", async () => {
 // message doesn't suggest drawing `<hidden />`, which would be a client tag.
 it("a host function typed as any", async () => {
   const hidden: any = () => 1;
-  await assert.rejects(bundle(cs.lift((() => (cs.splice((hidden)))())())), {
+  await assert.rejects(bundle(cs.lift(0 || (() => (cs.splice((hidden)))())())), {
     message:
       "Can't splice the host function `hidden`: it's host code, and only runs on the host. Write a client function as a script instead: cs`(n: number) => ...`. If it's a server component, draw it with a tag in a braced splice: `{${<Name />}}`.",
   });
@@ -80,7 +80,7 @@ it("a host function typed as any", async () => {
 // By design, as above: a symbol is the same symbol only where it was made.
 it("a symbol typed as any", async () => {
   const key: any = Symbol("key");
-  await assert.rejects(bundle(cs.lift((() => (cs.splice((key))))())), {
+  await assert.rejects(bundle(cs.lift(0 || (() => (cs.splice((key))))())), {
     message:
       "Can't splice a symbol: a bundle can't write one that is the same symbol on the client. Splice a string, and make the symbol from it in a script: cs`Symbol.for($key)`.",
   });
@@ -94,7 +94,7 @@ it("an import from a package the app doesn't provide", async () => {
     from: "analytics",
     version: "1.0.0",
   });
-  await assert.rejects(bundle(cs.lift((() => () => (cs.splice((missing)))())())), {
+  await assert.rejects(bundle(cs.lift(0 || (() => () => (cs.splice((missing)))())())), {
     message: [
       'Can\'t import `track` from "analytics": this app doesn\'t have "analytics".',
       "It has solid-js@1.9.14, solid-js/store@1.9.14, solid-js/web@1.9.14, app@1.0.0, acme-ui@1.0.0.",

@@ -7,14 +7,14 @@ import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 
 // The library whole, its components read from it on the client.
-const saved = cs.lift((() => (
+const saved = cs.lift(0 || (() => (
   (void (Acme), (($Acme) => <$Acme.Button variant="ghost" onClick={() => {}}>
     Save
   </$Acme.Button>)(cs.splice((Acme))))
 ))());
 
 // A component the library doesn't export, caught at its name.
-export const missing = cs.lift((() => (
+export const missing = cs.lift(0 || (() => (
   // @ts-expect-error: Property 'Link' does not exist on type 'typeof import("acme-ui")'.
   (($Acme) => <$Acme.Link />)(cs.splice((Acme)))
 ))());

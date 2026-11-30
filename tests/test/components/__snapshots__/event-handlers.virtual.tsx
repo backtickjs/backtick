@@ -9,7 +9,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // `currentTarget` is the element the handler is on rather than the DOM's
 // opaque `EventTarget`, which is what makes reading a field's value sayable —
 // the DOM expects a cast there, and this language has none.
-const eventHandlers = cs.lift((() => () => {
+const eventHandlers = cs.lift(0 || (() => () => {
   const [__cs_said, __cs_setSaid] = (cs.splice((createSignal)))("");
 
   return (
@@ -33,5 +33,5 @@ const eventHandlers = cs.lift((() => () => {
 })());
 
 it("eventHandlers", async (t) => {
-  await snapshotCase(t, "eventHandlers", cs.lift((() => (cs.splice((eventHandlers)))())()));
+  await snapshotCase(t, "eventHandlers", cs.lift(0 || (() => (cs.splice((eventHandlers)))())()));
 });

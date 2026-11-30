@@ -16,7 +16,7 @@ async function Pill({
   ref?: Client<(element: HTMLButtonElement) => void>;
 }) {
   // A component, drawn where the element stands, as its ref acts on mount.
-  return cs.lift((() => () => <button ref={(cs.splice((ref)))}>{(cs.splice((label)))}</button>)());
+  return cs.lift(0 || (() => () => <button ref={(cs.splice((ref)))}>{(cs.splice((label)))}</button>)());
 }
 
 describe("an undefined prop", () => {
@@ -28,7 +28,7 @@ describe("an undefined prop", () => {
   it("still reaches the element when it is given", async () => {
     render(
       await evaluate(() => (
-        <Pill label="focused" ref={cs.lift((() => (__cs_el) => (cs.splice((onMount)))(() => __cs_el.focus()))())} />
+        <Pill label="focused" ref={cs.lift(0 || (() => (__cs_el) => (cs.splice((onMount)))(() => __cs_el.focus()))())} />
       )),
     );
     assert.equal(document.activeElement, screen.getByRole("button"));

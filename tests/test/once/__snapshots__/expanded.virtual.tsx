@@ -11,16 +11,16 @@ let runs = 0;
 
 async function Default() {
   runs = runs + 1;
-  return cs.lift((() => "default")());
+  return cs.lift(0 || (() => "default")());
 }
 
-const theme = cs.lift((() => ({ fallback: (cs.splice((<Default />))) }))());
-const twice = cs.lift((() => [(cs.splice((theme))), (cs.splice((theme)))])());
+const theme = cs.lift(0 || (() => ({ fallback: (cs.splice((<Default />))) }))());
+const twice = cs.lift(0 || (() => [(cs.splice((theme))), (cs.splice((theme)))])());
 
 describe("a server component in a script", () => {
   it("runs once for the bundle", async () => {
     runs = 0;
-    const pair = (await evaluate(cs.lift((() => (cs.splice((createRoot)))(() => (cs.splice((twice)))))()))) as unknown as [
+    const pair = (await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((twice)))))()))) as unknown as [
       { fallback: string },
       { fallback: string },
     ];

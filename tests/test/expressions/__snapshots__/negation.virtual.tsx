@@ -11,7 +11,7 @@ it("negation", async (t) => {
   await snapshotCase(
     t,
     "negation",
-    cs.lift((() => (__cs_count: number) => {
+    cs.lift(0 || (() => (__cs_count: number) => {
       const __cs_floor = -1;
       const __cs_step = -__cs_count;
       return __cs_floor + __cs_step + -2;
@@ -20,10 +20,10 @@ it("negation", async (t) => {
 });
 
 // `-0` stays a negation on the wire: JSON writes the number `-0` as `0`.
-const negativeZero = cs.lift((() => () => {
+const negativeZero = cs.lift(0 || (() => () => {
   return 1 / -0;
 })());
 
 it("negativeZero", async (t) => {
-  await snapshotCase(t, "negativeZero", cs.lift((() => (cs.splice((negativeZero)))())()));
+  await snapshotCase(t, "negativeZero", cs.lift(0 || (() => (cs.splice((negativeZero)))())()));
 });

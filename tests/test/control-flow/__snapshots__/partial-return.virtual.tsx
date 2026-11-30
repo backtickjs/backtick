@@ -3,7 +3,7 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
 // A value body that falls off the end completes with `undefined`.
-const partialReturnScript = cs.lift((() => () => {
+const partialReturnScript = cs.lift(0 || (() => () => {
   let __cs_n = 1;
   if (__cs_n === 2) {
     return "some";
@@ -11,10 +11,10 @@ const partialReturnScript = cs.lift((() => () => {
 })());
 
 it("partialReturnScript", async (t) => {
-  await snapshotCase(t, "partialReturnScript", cs.lift((() => (cs.splice((partialReturnScript)))())()));
+  await snapshotCase(t, "partialReturnScript", cs.lift(0 || (() => (cs.splice((partialReturnScript)))())()));
 });
 
-const partialReturnArrow = cs.lift((() => () => {
+const partialReturnArrow = cs.lift(0 || (() => () => {
   const __cs_pick = (__cs_b: boolean) => {
     if (__cs_b) {
       return "taken";
@@ -24,5 +24,5 @@ const partialReturnArrow = cs.lift((() => () => {
 })());
 
 it("partialReturnArrow", async (t) => {
-  await snapshotCase(t, "partialReturnArrow", cs.lift((() => (cs.splice((partialReturnArrow)))())()));
+  await snapshotCase(t, "partialReturnArrow", cs.lift(0 || (() => (cs.splice((partialReturnArrow)))())()));
 });

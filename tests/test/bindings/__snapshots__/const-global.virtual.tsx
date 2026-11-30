@@ -18,5 +18,5 @@ export function elsewhere(CLIENT_FLAG: string): string {
 }
 
 it("reads a global the project declares with const", async () => {
-  assert.equal(await evaluate(cs.lift((() => (cs.splice((createRoot)))(() => CLIENT_FLAG))())), true);
+  assert.equal(await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => CLIENT_FLAG))())), true);
 });

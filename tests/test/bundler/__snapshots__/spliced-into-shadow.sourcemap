@@ -1,64 +1,64 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n        
-const            → const
-                 →  
-__cs_total       → total
-                 →  
-=                → =
-                 →  
-1                → 1
-;                → ;
-\n               → \n        
-const            → const
-                 →  
-__cs_first       → first
-                 →  
-=                → =
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-keep             → keep
-(                → (
-cs.lift((() =>   → cs` [-semantic -navigation]
-__cs_total       → total
-)())             → ` [-semantic -navigation]
-)                → )
-))               →  [-semantic -navigation]
-;                → ;
-\n               → \n        
-{                → {
-\n               → \n          
-const            → const
-                 →  
-__cs_total       → total
-                 →  
-=                → =
-                 →  
-2                → 2
-;                → ;
-\n               → \n          
-return           → return
-                 →  
-__cs_first       → first
-                 →  
-+                → +
-                 →  
-__cs_total       → total
-                 →  
-+                → +
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-again            → again
-()               → ()
-))               →  [-semantic -navigation]
-;                → ;
-\n               → \n        
-}                → }
-\n               → \n      
-}                → }
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n        
+const                 → const
+                      →  
+__cs_total            → total
+                      →  
+=                     → =
+                      →  
+1                     → 1
+;                     → ;
+\n                    → \n        
+const                 → const
+                      →  
+__cs_first            → first
+                      →  
+=                     → =
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+keep                  → keep
+(                     → (
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+__cs_total            → total
+)())                  → ` [-semantic -navigation]
+)                     → )
+))                    →  [-semantic -navigation]
+;                     → ;
+\n                    → \n        
+{                     → {
+\n                    → \n          
+const                 → const
+                      →  
+__cs_total            → total
+                      →  
+=                     → =
+                      →  
+2                     → 2
+;                     → ;
+\n                    → \n          
+return                → return
+                      →  
+__cs_first            → first
+                      →  
++                     → +
+                      →  
+__cs_total            → total
+                      →  
++                     → +
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+again                 → again
+()                    → ()
+))                    →  [-semantic -navigation]
+;                     → ;
+\n                    → \n        
+}                     → }
+\n                    → \n      
+}                     → }
+)())                  → ` [-semantic -navigation]

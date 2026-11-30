@@ -10,7 +10,7 @@ import { bundle, evaluate } from "../evaluate.ts";
 describe("a splice is read when the `cs` line runs", () => {
   it("in a function, a let assigned after", async () => {
     let theme = "light";
-    const label = cs.lift((() => () => (cs.splice((theme))))());
+    const label = cs.lift(0 || (() => () => (cs.splice((theme))))());
     theme = "dark";
     const read = await evaluate(label);
     assert.equal(read(), "light");
@@ -18,7 +18,7 @@ describe("a splice is read when the `cs` line runs", () => {
 
   it("in a nested function, a let assigned after", async () => {
     let x = "a";
-    const read = cs.lift((() => () => {
+    const read = cs.lift(0 || (() => () => {
       const __cs_get = () => (cs.splice((x)));
       return __cs_get;
     })());
@@ -29,14 +29,14 @@ describe("a splice is read when the `cs` line runs", () => {
 
   it("in an expression, a let assigned after", async () => {
     let n = 1;
-    const tenfold = cs.lift((() => (cs.splice((n))) * 10)());
+    const tenfold = cs.lift(0 || (() => (cs.splice((n))) * 10)());
     n = 2;
     assert.equal(await evaluate(tenfold), 10);
   });
 
   it("in and out of a function, the same value", async () => {
     let size = 1;
-    const pair = cs.lift((() => () => {
+    const pair = cs.lift(0 || (() => () => {
       const __cs_now = (cs.splice((size)));
       const __cs_later = () => (cs.splice((size)));
       return [__cs_now, __cs_later()];
@@ -48,7 +48,7 @@ describe("a splice is read when the `cs` line runs", () => {
   it("in a function called at once, a let assigned after", async () => {
     let factor = 1;
     const items = [1, 2];
-    const scaled = cs.lift((() => (cs.splice((items))).map((__cs_item: number) => __cs_item * (cs.splice((factor)))))());
+    const scaled = cs.lift(0 || (() => (cs.splice((items))).map((__cs_item: number) => __cs_item * (cs.splice((factor)))))());
     factor = 10;
     assert.deepEqual(await evaluate(scaled), [1, 2]);
   });
@@ -56,7 +56,7 @@ describe("a splice is read when the `cs` line runs", () => {
   it("in a loop, each turn's value, even of a var", async () => {
     const reads = [];
     for (var i = 0; i < 3; i++) {
-      reads.push(cs.lift((() => () => (cs.splice((i))))()));
+      reads.push(cs.lift(0 || (() => () => (cs.splice((i))))()));
     }
     const [a, b, c] = await Promise.all(reads.map(evaluate));
     assert.deepEqual([a!(), b!(), c!()], [0, 1, 2]);
@@ -64,7 +64,7 @@ describe("a splice is read when the `cs` line runs", () => {
 
   it("once, however many bundles read it", async () => {
     let made = 0;
-    const id = cs.lift((() => (cs.splice(++made)))());
+    const id = cs.lift(0 || (() => (cs.splice(++made)))());
     await bundle(id);
     await bundle(id);
     assert.equal(made, 1);

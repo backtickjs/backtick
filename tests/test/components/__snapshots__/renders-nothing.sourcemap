@@ -1,18 +1,18 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-<                → <
-div              → div
->                → >
-{                → {
-(cs.splice(      →  [-semantic -navigation]
-(                → (
-<                → <
-Absent           → Absent
- />              →  />
-)                → )
-))               →  [-semantic -navigation]
-}                → }
-<                → <
-/                → /
-div              → div
->                → >
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+<                     → <
+div                   → div
+>                     → >
+{                     → {
+(cs.splice(           →  [-semantic -navigation]
+(                     → (
+<                     → <
+Absent                → Absent
+ />                   →  />
+)                     → )
+))                    →  [-semantic -navigation]
+}                     → }
+<                     → <
+/                     → /
+div                   → div
+>                     → >
+)())                  → ` [-semantic -navigation]

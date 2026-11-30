@@ -13,12 +13,12 @@ import { evaluate } from "../evaluate.ts";
 // server draws each client the one it has.
 function Save() {
   return supports("acme-ui", "^2.0.0")
-    ? cs.lift((() => (
+    ? cs.lift(0 || (() => (
         (void (Button2), (($Button2) => <$Button2 tone="primary" onClick={() => {}}>
           Save
         </$Button2>)(cs.splice((Button2))))
       ))())
-    : cs.lift((() => (
+    : cs.lift(0 || (() => (
         (void (Button), (($Button) => <$Button variant="primary" onClick={() => {}}>
           Save
         </$Button>)(cs.splice((Button))))
@@ -60,7 +60,7 @@ describe("two installed versions of one package", () => {
   it("refuse a client the other version's import", async () => {
     await assert.rejects(
       bundleFor(
-        cs.lift((() => (
+        cs.lift(0 || (() => (
           (void (Button2), (($Button2) => <$Button2 tone="primary" onClick={() => {}}>
             Save
           </$Button2>)(cs.splice((Button2))))

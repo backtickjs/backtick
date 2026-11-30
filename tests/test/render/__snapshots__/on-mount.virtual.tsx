@@ -25,7 +25,7 @@ async function logged(draw: () => Promise<unknown>): Promise<string[]> {
 describe("onMount", () => {
   it("runs once, after the drawing is in the page", async () => {
     const drawing = await evaluate(
-      cs.lift((() => () => {
+      cs.lift(0 || (() => () => {
         const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
         (cs.splice((onMount)))(() => {
           window.console.log();
@@ -42,7 +42,7 @@ describe("onMount", () => {
   it("runs at once when called from a handler", async () => {
     render(
       await evaluate(
-        cs.lift((() => () => {
+        cs.lift(0 || (() => () => {
           const [__cs_said, __cs_setSaid] = (cs.splice((createSignal)))("not yet");
           return (
             <button onclick={() => (cs.splice((onMount)))(() => __cs_setSaid("ran"))}>

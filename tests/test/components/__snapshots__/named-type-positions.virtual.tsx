@@ -15,7 +15,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // bug wearing another hat.
 type Row = { id: number; label: string };
 
-const Rows = cs.lift((() => () => {
+const Rows = cs.lift(0 || (() => () => {
   const [__cs_rows, __cs_setRows] = (cs.splice((createSignal)))<Row[]>([]);
   const __cs_add = (__cs_row: Row) => {
     __cs_setRows([__cs_row]);
@@ -34,5 +34,5 @@ const Rows = cs.lift((() => () => {
 })());
 
 it("Rows", async (t) => {
-  await snapshotCase(t, "Rows", cs.lift((() => (($Rows) => <$Rows />)(cs.splice((Rows))))()));
+  await snapshotCase(t, "Rows", cs.lift(0 || (() => (($Rows) => <$Rows />)(cs.splice((Rows))))()));
 });

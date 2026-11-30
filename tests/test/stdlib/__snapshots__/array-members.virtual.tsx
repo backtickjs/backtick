@@ -4,7 +4,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 
 // Arrays expose the curated `ClientArray` API: pure members only, none
 // producing `undefined`. Callback parameters are contextually typed.
-const arrayMembers = cs.lift((() => () => {
+const arrayMembers = cs.lift(0 || (() => () => {
   const __cs_coins = [1, 2, 3];
   const __cs_four = 4;
   return {
@@ -21,5 +21,5 @@ const arrayMembers = cs.lift((() => () => {
 })());
 
 it("arrayMembers", async (t) => {
-  await snapshotCase(t, "arrayMembers", cs.lift((() => (cs.splice((arrayMembers)))())()));
+  await snapshotCase(t, "arrayMembers", cs.lift(0 || (() => (cs.splice((arrayMembers)))())()));
 });

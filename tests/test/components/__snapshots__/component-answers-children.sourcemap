@@ -1,72 +1,72 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-<                → <
->                → >
-counted          → counted
-<                → <
-/                → /
->                → >
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-\n               → \n    
-<                → <
->                → >
-\n               → \n      
-<                → <
-em               → em
->                → >
-one              → one
-<                → <
-/                → /
-em               → em
->                → >
-\n               → \n      
-<                → <
-em               → em
->                → >
-two              → two
-<                → <
-/                → /
-em               → em
->                → >
-\n               → \n    
-<                → <
-/                → /
->                → >
-\n               → \n  
-)                → )
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-\n               → \n      
-<                → <
-div              → div
->                → >
-\n               → \n        
-{                → {
-(cs.splice(      →  [-semantic -navigation]
-(                → (
-<                → <
-Label            → Label
- />              →  />
-)                → )
-))               →  [-semantic -navigation]
-}                → }
-\n               → \n        
-{                → {
-(cs.splice(      →  [-semantic -navigation]
-(                → (
-<                → <
-Pair             → Pair
- />              →  />
-)                → )
-))               →  [-semantic -navigation]
-}                → }
-\n               → \n      
-<                → <
-/                → /
-div              → div
->                → >
-\n               → \n    
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+<                     → <
+>                     → >
+counted               → counted
+<                     → <
+/                     → /
+>                     → >
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+\n                    → \n    
+<                     → <
+>                     → >
+\n                    → \n      
+<                     → <
+em                    → em
+>                     → >
+one                   → one
+<                     → <
+/                     → /
+em                    → em
+>                     → >
+\n                    → \n      
+<                     → <
+em                    → em
+>                     → >
+two                   → two
+<                     → <
+/                     → /
+em                    → em
+>                     → >
+\n                    → \n    
+<                     → <
+/                     → /
+>                     → >
+\n                    → \n  
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+\n                    → \n      
+<                     → <
+div                   → div
+>                     → >
+\n                    → \n        
+{                     → {
+(cs.splice(           →  [-semantic -navigation]
+(                     → (
+<                     → <
+Label                 → Label
+ />                   →  />
+)                     → )
+))                    →  [-semantic -navigation]
+}                     → }
+\n                    → \n        
+{                     → {
+(cs.splice(           →  [-semantic -navigation]
+(                     → (
+<                     → <
+Pair                  → Pair
+ />                   →  />
+)                     → )
+))                    →  [-semantic -navigation]
+}                     → }
+\n                    → \n      
+<                     → <
+/                     → /
+div                   → div
+>                     → >
+\n                    → \n    
+)                     → )
+)())                  → ` [-semantic -navigation]

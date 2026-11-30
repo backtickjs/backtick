@@ -12,7 +12,7 @@ it("fetchRequests", async (t) => {
   await snapshotCase(
     t,
     "fetchRequests",
-    cs.lift((() => () => {
+    cs.lift(0 || (() => () => {
       const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))("waiting");
 
       window

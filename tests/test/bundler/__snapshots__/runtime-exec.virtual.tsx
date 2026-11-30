@@ -36,12 +36,12 @@ const withNothing = () =>
 
 describe("a runtime's exec", () => {
   it("runs CommonJS with require answered from the module map", async () => {
-    const root = await bundleCjs(cs.lift((() => (cs.splice((answer))) + 1)()));
+    const root = await bundleCjs(cs.lift(0 || (() => (cs.splice((answer))) + 1)()));
     assert.equal(await withApp().exec(root), 42);
   });
 
   it("refuses a module the map doesn't provide", async () => {
-    const root = await bundleCjs(cs.lift((() => (cs.splice((answer))) + 1)()));
+    const root = await bundleCjs(cs.lift(0 || (() => (cs.splice((answer))) + 1)()));
     await assert.rejects(
       withNothing().exec(root),
       /requires "app", which this app doesn't provide/,
@@ -49,15 +49,15 @@ describe("a runtime's exec", () => {
   });
 
   it("hands the bundles a script runs with $runtime.exec the same modules", async () => {
-    const inner = await bundleCjs(cs.lift((() => (cs.splice((answer))) + 1)()));
-    const root = await bundleCjs(cs.lift((() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
+    const inner = await bundleCjs(cs.lift(0 || (() => (cs.splice((answer))) + 1)()));
+    const root = await bundleCjs(cs.lift(0 || (() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
     const value = await withApp().exec(root);
     assert.equal(value, 42);
   });
 
   it("refuses a module the map doesn't provide to the bundles $runtime.exec runs", async () => {
-    const inner = await bundleCjs(cs.lift((() => (cs.splice((answer))) + 1)()));
-    const root = await bundleCjs(cs.lift((() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
+    const inner = await bundleCjs(cs.lift(0 || (() => (cs.splice((answer))) + 1)()));
+    const root = await bundleCjs(cs.lift(0 || (() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
     await assert.rejects(
       withNothing().exec(root),
       /requires "app", which this app doesn't provide/,

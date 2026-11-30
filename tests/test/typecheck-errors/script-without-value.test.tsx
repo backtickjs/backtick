@@ -20,12 +20,12 @@ export const called = cs`() => {
   $logged();
 }`;
 
-// `undefined` is a value, and so is a script TypeScript can't type.
-export const nothing = cs`undefined`;
-export const parsed = cs`JSON.parse("{}")`;
-
-// A script that always throws is a value too: it throws at load. Last, as
-// TypeScript reads what follows it as unreachable.
+// A script that always throws is a value too: it throws at load, on the
+// client, so the host code after it is still reached.
 export const thrown = cs`(() => {
   throw new Error("thrown");
 })()`;
+
+// `undefined` is a value, and so is a script TypeScript can't type.
+export const nothing = cs`undefined`;
+export const parsed = cs`JSON.parse("{}")`;

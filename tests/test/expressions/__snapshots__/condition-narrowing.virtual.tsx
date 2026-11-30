@@ -5,9 +5,9 @@ import { snapshotCase } from "../snapshotCase.ts";
 // A condition narrows in the virtual code: `text !== null` narrows `text` in
 // the branch it guards and from a `&&` left operand into the right, a braced
 // splice included.
-const flags = { strict: cs.lift((() => true)()) };
+const flags = { strict: cs.lift(0 || (() => true)()) };
 
-const label: Client<(text: string | null, upper: boolean) => string> = cs.lift((() => (
+const label: Client<(text: string | null, upper: boolean) => string> = cs.lift(0 || (() => (
   __cs_text: string | null,
   __cs_upper: boolean,
 ) => {
@@ -24,7 +24,7 @@ it("conditionNarrowing", async (t) => {
   await snapshotCase(
     t,
     "conditionNarrowing",
-    cs.lift((() => ({
+    cs.lift(0 || (() => ({
       missing: (cs.splice((label)))(null, true),
       loud: (cs.splice((label)))("!hi", true),
       quiet: (cs.splice((label)))("!hi", false),

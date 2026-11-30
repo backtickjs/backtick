@@ -9,7 +9,7 @@ it("fragmentShorthand", async (t) => {
   await snapshotCase(
     t,
     "fragmentShorthand",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         {
           <>

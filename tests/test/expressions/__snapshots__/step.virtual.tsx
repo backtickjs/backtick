@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // `++` and `--` step a variable by one. A prefix step answers the value after
 // the step, and a postfix step the value before it — exactly, for a fraction
 // too.
-const step = cs.lift((() => () => {
+const step = cs.lift(0 || (() => () => {
   let __cs_total = 0;
   for (let __cs_i = 0; __cs_i < 3; __cs_i++) {
     __cs_total = __cs_total + __cs_i;
@@ -18,5 +18,5 @@ const step = cs.lift((() => () => {
 })());
 
 it("step", async (t) => {
-  await snapshotCase(t, "step", cs.lift((() => (cs.splice((step)))())()));
+  await snapshotCase(t, "step", cs.lift(0 || (() => (cs.splice((step)))())()));
 });

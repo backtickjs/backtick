@@ -1,96 +1,96 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-let              → let
-                 →  
-__cs_n           → n
-                 →  
-=                → =
-                 →  
-0                → 0
-;                → ;
-\n               → \n  
-__cs_n           → n
-                 →  
-=                → =
-                 →  
-1                → 1
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-__cs_id          → id
-:                → :
-                 →  
-number           → number
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-(cs.splice(      →  [-semantic -navigation]
-(beep)           → $beep
-))               →  [-semantic -navigation]
-(                → (
-)                → )
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-const            → const
-                 →  
-__cs_handlers    → handlers
-                 →  
-=                → =
-                 →  
-{                → {
-\n               → \n    
-tap              → tap
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(onTap)          → $onTap
-))               →  [-semantic -navigation]
-,                → ,
-\n               → \n    
-hold             → hold
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(onTap)          → $onTap
-))               →  [-semantic -navigation]
-,                → ,
-\n               → \n  
-}                → }
-;                → ;
-\n               → \n  
-return           → return
-                 →  
-__cs_handlers    → handlers
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(cs.splice(      →  [-semantic -navigation]
-(handlerObject)  → $handlerObject
-))               →  [-semantic -navigation]
-(                → (
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+let                   → let
+                      →  
+__cs_n                → n
+                      →  
+=                     → =
+                      →  
+0                     → 0
+;                     → ;
+\n                    → \n  
+__cs_n                → n
+                      →  
+=                     → =
+                      →  
+1                     → 1
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+__cs_id               → id
+:                     → :
+                      →  
+number                → number
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+(cs.splice(           →  [-semantic -navigation]
+(beep)                → $beep
+))                    →  [-semantic -navigation]
+(                     → (
+)                     → )
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+const                 → const
+                      →  
+__cs_handlers         → handlers
+                      →  
+=                     → =
+                      →  
+{                     → {
+\n                    → \n    
+tap                   → tap
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(onTap)               → $onTap
+))                    →  [-semantic -navigation]
+,                     → ,
+\n                    → \n    
+hold                  → hold
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(onTap)               → $onTap
+))                    →  [-semantic -navigation]
+,                     → ,
+\n                    → \n  
+}                     → }
+;                     → ;
+\n                    → \n  
+return                → return
+                      →  
+__cs_handlers         → handlers
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(handlerObject)       → $handlerObject
+))                    →  [-semantic -navigation]
+(                     → (
+)                     → )
+)())                  → ` [-semantic -navigation]

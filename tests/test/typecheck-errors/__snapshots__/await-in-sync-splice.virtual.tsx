@@ -9,7 +9,7 @@ async function fetchGreeting() {
 // template isn't async, as anywhere else in host code.
 export function greeting() {
   // @ts-expect-error: 'await' expressions are only allowed within async functions and at the top levels of modules.
-  return cs.lift((() => (cs.splice(await fetchGreeting())) + "!")());
+  return cs.lift(0 || (() => (cs.splice(await fetchGreeting())) + "!")());
 }
 
 // Nor in a class field's initializer, a static block, or a parameter's
@@ -17,19 +17,19 @@ export function greeting() {
 // in an async function.
 export class Greeter {
   // @ts-expect-error: 'await' expressions are only allowed within async functions and at the top levels of modules.
-  static greeting = cs.lift((() => (cs.splice(await fetchGreeting())) + "!")());
+  static greeting = cs.lift(0 || (() => (cs.splice(await fetchGreeting())) + "!")());
 }
 
 export class Logged {
   static {
     // @ts-expect-error: 'await' expressions are only allowed within async functions and at the top levels of modules.
-    console.log(cs.lift((() => (cs.splice(await fetchGreeting())) + "!")()));
+    console.log(cs.lift(0 || (() => (cs.splice(await fetchGreeting())) + "!")()));
   }
 }
 
 export async function greet(
   // @ts-expect-error: 'await' expressions are only allowed within async functions and at the top levels of modules.
-  greeting = cs.lift((() => (cs.splice(await fetchGreeting())) + "!")()),
+  greeting = cs.lift(0 || (() => (cs.splice(await fetchGreeting())) + "!")()),
 ) {
   return greeting;
 }

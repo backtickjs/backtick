@@ -19,14 +19,14 @@ class Palette {
 async function Swatch(props: { palette: Palette; label: () => string }) {
   const accent = props.palette.accent;
   const label = props.label();
-  return cs.lift((() => <span class={(cs.splice((accent)))}>{(cs.splice((label)))}</span>)());
+  return cs.lift(0 || (() => <span class={(cs.splice((accent)))}>{(cs.splice((label)))}</span>)());
 }
 
 it("componentHostProps", async (t) => {
   await snapshotCase(
     t,
     "componentHostProps",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         {(cs.splice((<Swatch palette={new Palette("danger")} label={() => "one"} />)))}
       </div>

@@ -8,7 +8,7 @@ import { children, drawn, fontSize } from "./dom.ts";
 
 // State belongs to the component that declares it: two `<$OwnCounter />` are
 // two calls of one component, and each declares a signal of its own.
-const OwnCounter = cs.lift((() => () => {
+const OwnCounter = cs.lift(0 || (() => () => {
   const [__cs_size, __cs_setSize] = (cs.splice((createSignal)))(16);
   return (
     <span
@@ -22,7 +22,7 @@ const OwnCounter = cs.lift((() => () => {
   );
 })());
 
-const instances = cs.lift((() => (
+const instances = cs.lift(0 || (() => (
   <div>
     {(($OwnCounter) => <$OwnCounter />)(cs.splice((OwnCounter)))}
     {(($OwnCounter) => <$OwnCounter />)(cs.splice((OwnCounter)))}

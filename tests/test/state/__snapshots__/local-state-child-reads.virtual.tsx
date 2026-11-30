@@ -23,7 +23,7 @@ const ReadingRow = async ({
 }: {
   id: Client<number>;
   selected: Client<Signal<number>>;
-}) => cs.lift((() => (
+}) => cs.lift(0 || (() => (
   <div>
     <span style={"font-size: " + ((cs.splice((selected)))[0]() === (cs.splice((id))) ? 20 : 16) + "px"}>
       {"row " + (cs.splice((id))) + " of " + (cs.splice((selected)))[0]()}
@@ -32,13 +32,13 @@ const ReadingRow = async ({
   </div>
 ))());
 
-const ReadingPanel = cs.lift((() => () => {
+const ReadingPanel = cs.lift(0 || (() => () => {
   const __cs_selected = (cs.splice((createSignal)))(0);
   return (
     <div>
       <span onclick={() => __cs_selected[1](1)}>select</span>
-      {(cs.splice((<ReadingRow id={cs.lift((() => 0)())} selected={cs.lift((() => __cs_selected)())} />)))}
-      {(cs.splice((<ReadingRow id={cs.lift((() => 1)())} selected={cs.lift((() => __cs_selected)())} />)))}
+      {(cs.splice((<ReadingRow id={cs.lift(0 || (() => 0)())} selected={cs.lift(0 || (() => __cs_selected)())} />)))}
+      {(cs.splice((<ReadingRow id={cs.lift(0 || (() => 1)())} selected={cs.lift(0 || (() => __cs_selected)())} />)))}
     </div>
   );
 })());
@@ -61,7 +61,7 @@ function readRow(row: Element): {
 
 describe("local state", () => {
   it("a child redraws everything it read of a signal it was handed", async () => {
-    const view = await drawn(cs.lift((() => (($ReadingPanel) => <$ReadingPanel />)(cs.splice((ReadingPanel))))()));
+    const view = await drawn(cs.lift(0 || (() => (($ReadingPanel) => <$ReadingPanel />)(cs.splice((ReadingPanel))))()));
     const [button, ...rows] = children(view);
     assert.ok(button !== undefined && rows.length === 2);
     // Nothing either row was given changes across the write — the same handle
@@ -80,5 +80,5 @@ describe("local state", () => {
 });
 
 it("ReadingPanel", async (t) => {
-  await snapshotCase(t, "ReadingPanel", cs.lift((() => (($ReadingPanel) => <$ReadingPanel />)(cs.splice((ReadingPanel))))()));
+  await snapshotCase(t, "ReadingPanel", cs.lift(0 || (() => (($ReadingPanel) => <$ReadingPanel />)(cs.splice((ReadingPanel))))()));
 });

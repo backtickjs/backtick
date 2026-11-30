@@ -5,7 +5,7 @@ import { cs } from "@backtickjs/core";
 // TypeScript reads a numeric string literal as a numeric index.
 const point = { x: 1, y: 2 };
 
-export default cs.lift((() => (__cs_name: string) => {
+export default cs.lift(0 || (() => (__cs_name: string) => {
   const __cs_coins = [5, 31, 7];
   const __cs_first = __cs_coins["0"];
   // @ts-expect-error: Element implicitly has an 'any' type because index expression is not of type 'number'.

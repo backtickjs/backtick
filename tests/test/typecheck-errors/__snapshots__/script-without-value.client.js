@@ -32,25 +32,25 @@ exports.default = (($splice0) => () => {
 });
 }
 
-// 24:24
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => undefined);
-}
-
 // 25:23
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => JSON.parse("{}"));
-}
-
-// 29:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (() => {
     throw new Error("thrown");
 })());
+}
+
+// 30:24
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => undefined);
+}
+
+// 31:23
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => JSON.parse("{}"));
 }

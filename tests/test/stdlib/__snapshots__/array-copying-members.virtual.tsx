@@ -6,7 +6,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // was given alone, which is what lets an array be a value here. `sort`,
 // `reverse` and `splice` — the ones that write into the array instead — are
 // absent.
-const arrayCopyingMembers = cs.lift((() => () => {
+const arrayCopyingMembers = cs.lift(0 || (() => () => {
   const __cs_rows = [3, 1, 2];
   const __cs_sorted = __cs_rows.toSorted((__cs_a, __cs_b) => __cs_a - __cs_b);
   const __cs_reversed = __cs_rows.toReversed();
@@ -26,5 +26,5 @@ const arrayCopyingMembers = cs.lift((() => () => {
 })());
 
 it("arrayCopyingMembers", async (t) => {
-  await snapshotCase(t, "arrayCopyingMembers", cs.lift((() => (cs.splice((arrayCopyingMembers)))())()));
+  await snapshotCase(t, "arrayCopyingMembers", cs.lift(0 || (() => (cs.splice((arrayCopyingMembers)))())()));
 });

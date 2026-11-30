@@ -9,19 +9,19 @@ import { bundle } from "../evaluate.ts";
 // bookkeeping is — their numbers, the names captures print under, the thunks a
 // hole feeds — so this is the bundler's own repeatability test with them in.
 
-const doubled = cs.lift((() => (__cs_n: number) => __cs_n * 2)());
-const pair = cs.lift((() => (__cs_n: number) => (__cs_m: number) => __cs_n + __cs_m)());
+const doubled = cs.lift(0 || (() => (__cs_n: number) => __cs_n * 2)());
+const pair = cs.lift(0 || (() => (__cs_n: number) => (__cs_m: number) => __cs_n + __cs_m)());
 
 function Card(props: { readonly title: string | Client<string> }) {
-  return cs.lift((() => <h2>{(cs.splice((props))).title}</h2>)());
+  return cs.lift(0 || (() => <h2>{(cs.splice((props))).title}</h2>)());
 }
 
-const shared = cs.lift((() => "shared")());
+const shared = cs.lift(0 || (() => "shared")());
 
-const page = () => cs.lift((() => () => {
+const page = () => cs.lift(0 || (() => () => {
   const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(1);
   const __cs_rows = [1, 2, 3];
-  const __cs_total = __cs_count() + (cs.splice(cs.lift((() => __cs_rows.length)())));
+  const __cs_total = __cs_count() + (cs.splice(cs.lift(0 || (() => __cs_rows.length)())));
   return (
     <section>
       {(cs.splice((<Card title="element" />)))}
@@ -43,8 +43,8 @@ it("bundles the same every time, with scripts in it", async () => {
   const first = await code(page());
   assert.equal(await code(page()), first);
   // Other bundles in between, sharing its scripts and components.
-  await code(cs.lift((() => (cs.splice((doubled)))(1))()));
-  await code(cs.lift((() => (cs.splice((pair)))(1)(2) + (cs.splice((shared))).length)()));
-  await code(cs.lift((() => (cs.splice((<Card title="other" />))))()));
+  await code(cs.lift(0 || (() => (cs.splice((doubled)))(1))()));
+  await code(cs.lift(0 || (() => (cs.splice((pair)))(1)(2) + (cs.splice((shared))).length)()));
+  await code(cs.lift(0 || (() => (cs.splice((<Card title="other" />))))()));
   assert.equal(await code(page()), first);
 });

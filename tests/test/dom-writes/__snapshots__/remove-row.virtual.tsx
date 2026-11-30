@@ -10,7 +10,7 @@ import { evaluate } from "../evaluate.ts";
 // js-framework-benchmark's "remove row": one row in the middle goes. The rows
 // after it close up by staying where they are, so what is written is the one
 // removal.
-const RemovableRows = cs.lift((() => () => {
+const RemovableRows = cs.lift(0 || (() => () => {
   const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3, 4, 5]);
   return (
     <table>
@@ -34,7 +34,7 @@ const RemovableRows = cs.lift((() => () => {
 })());
 
 it("a removal takes out the one row", async () => {
-  const { container } = render(await evaluate(() => cs.lift((() => (($RemovableRows) => <$RemovableRows />)(cs.splice((RemovableRows))))())));
+  const { container } = render(await evaluate(() => cs.lift(0 || (() => (($RemovableRows) => <$RemovableRows />)(cs.splice((RemovableRows))))())));
   const written = watchWrites(container);
   await userEvent.click(screen.getByRole("button", { name: "remove 3" }));
   assert.deepEqual(written(), ["tbody − tr#row-3"]);

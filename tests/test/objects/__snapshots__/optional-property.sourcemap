@@ -1,137 +1,137 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-__cs_o           → o
-:                → :
-                 →  
-{                → {
-                 →  
-label            → label
-:                → :
-                 →  
-string           → string
-;                → ;
-                 →  
-inner            → inner
-?                → ?
-:                → :
-                 →  
-{                → {
-                 →  
-z                → z
-?                → ?
-:                → :
-                 →  
-number           → number
-                 →  
-}                → }
-                 →  
-}                → }
-)                → )
-                 →  
-=>               → =>
-                 →  
-{                → {
-\n               → \n  
-return           → return
-                 →  
-[                → [
-__cs_o           → o
-.                → .
-label            → label
-,                → ,
-                 →  
-__cs_o           → o
-.                → .
-inner            → inner
-?.               → ?.
-z                → z
-                 →  
-??               → ??
-                 →  
-0                → 0
-]                → ]
-;                → ;
-\n               → \n
-}                → }
-)())             → ` [-semantic -navigation]
-cs.lift((() =>   → cs` [-semantic -navigation]
-(                → (
-{                → {
-\n               → \n      
-present          → present
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(read)           → $read
-))               →  [-semantic -navigation]
-(                → (
-{                → {
-                 →  
-label            → label
-:                → :
-                 →  
-"a"              → "a"
-,                → ,
-                 →  
-inner            → inner
-:                → :
-                 →  
-{                → {
-                 →  
-z                → z
-:                → :
-                 →  
-3                → 3
-                 →  
-}                → }
-                 →  
-}                → }
-)                → )
-,                → ,
-\n               → \n      
-partial          → partial
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(read)           → $read
-))               →  [-semantic -navigation]
-(                → (
-{                → {
-                 →  
-label            → label
-:                → :
-                 →  
-"b"              → "b"
-,                → ,
-                 →  
-inner            → inner
-:                → :
-                 →  
-{                → {
-}                → }
-                 →  
-}                → }
-)                → )
-,                → ,
-\n               → \n      
-omitted          → omitted
-:                → :
-                 →  
-(cs.splice(      →  [-semantic -navigation]
-(read)           → $read
-))               →  [-semantic -navigation]
-(                → (
-{                → {
-                 →  
-label            → label
-:                → :
-                 →  
-"c"              → "c"
-                 →  
-}                → }
-)                → )
-,                → ,
-\n               → \n    
-}                → }
-)                → )
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+__cs_o                → o
+:                     → :
+                      →  
+{                     → {
+                      →  
+label                 → label
+:                     → :
+                      →  
+string                → string
+;                     → ;
+                      →  
+inner                 → inner
+?                     → ?
+:                     → :
+                      →  
+{                     → {
+                      →  
+z                     → z
+?                     → ?
+:                     → :
+                      →  
+number                → number
+                      →  
+}                     → }
+                      →  
+}                     → }
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+return                → return
+                      →  
+[                     → [
+__cs_o                → o
+.                     → .
+label                 → label
+,                     → ,
+                      →  
+__cs_o                → o
+.                     → .
+inner                 → inner
+?.                    → ?.
+z                     → z
+                      →  
+??                    → ??
+                      →  
+0                     → 0
+]                     → ]
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+{                     → {
+\n                    → \n      
+present               → present
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(read)                → $read
+))                    →  [-semantic -navigation]
+(                     → (
+{                     → {
+                      →  
+label                 → label
+:                     → :
+                      →  
+"a"                   → "a"
+,                     → ,
+                      →  
+inner                 → inner
+:                     → :
+                      →  
+{                     → {
+                      →  
+z                     → z
+:                     → :
+                      →  
+3                     → 3
+                      →  
+}                     → }
+                      →  
+}                     → }
+)                     → )
+,                     → ,
+\n                    → \n      
+partial               → partial
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(read)                → $read
+))                    →  [-semantic -navigation]
+(                     → (
+{                     → {
+                      →  
+label                 → label
+:                     → :
+                      →  
+"b"                   → "b"
+,                     → ,
+                      →  
+inner                 → inner
+:                     → :
+                      →  
+{                     → {
+}                     → }
+                      →  
+}                     → }
+)                     → )
+,                     → ,
+\n                    → \n      
+omitted               → omitted
+:                     → :
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(read)                → $read
+))                    →  [-semantic -navigation]
+(                     → (
+{                     → {
+                      →  
+label                 → label
+:                     → :
+                      →  
+"c"                   → "c"
+                      →  
+}                     → }
+)                     → )
+,                     → ,
+\n                    → \n    
+}                     → }
+)                     → )
+)())                  → ` [-semantic -navigation]

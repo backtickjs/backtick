@@ -10,14 +10,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 // value says which entry and what to hand it, and that is the whole of what an
 // instance-to-be is. There was once a second way to say it — naming the entry,
 // and calling what that named — and this is the case it existed for.
-const HeldRow = async () => cs.lift((() => <span>x</span>)());
+const HeldRow = async () => cs.lift(0 || (() => <span>x</span>)());
 
-const heldElement = cs.lift((() => () => {
-  const __cs_tree = (cs.splice(cs.lift((() => <div />)())));
+const heldElement = cs.lift(0 || (() => () => {
+  const __cs_tree = (cs.splice(cs.lift(0 || (() => <div />)())));
   return __cs_tree;
 })());
 
-const heldComponent = cs.lift((() => () => {
+const heldComponent = cs.lift(0 || (() => () => {
   const __cs_tree = (cs.splice((<HeldRow />)));
   return __cs_tree;
 })());
@@ -26,7 +26,7 @@ it("treeInVariable", async (t) => {
   await snapshotCase(
     t,
     "treeInVariable",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         {(cs.splice((heldElement)))()}
         {(cs.splice((heldComponent)))()}

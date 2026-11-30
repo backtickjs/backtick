@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // A namespace holding a value beside its functions: `Number.EPSILON` is read
 // where `Number.isInteger` is called, and both are whole names the client
 // answers rather than a member read off a `Number` there is no value for.
-const Checked = cs.lift((() => () => {
+const Checked = cs.lift(0 || (() => () => {
   const __cs_positive = Number.EPSILON > 0;
   const __cs_largest = Number.MAX_VALUE > 1e308;
   const __cs_safe =
@@ -36,5 +36,5 @@ const Checked = cs.lift((() => () => {
 })());
 
 it("Checked", async (t) => {
-  await snapshotCase(t, "Checked", cs.lift((() => (($Checked) => <$Checked />)(cs.splice((Checked))))()));
+  await snapshotCase(t, "Checked", cs.lift(0 || (() => (($Checked) => <$Checked />)(cs.splice((Checked))))()));
 });

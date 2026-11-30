@@ -7,6 +7,7 @@
     "moduleResolution": "bundler",
     "target": "esnext",
     "strict": true,
+    "allowUnreachableCode": false,
     "noEmit": true,
     "skipLibCheck": true,
     "types": ["node"],

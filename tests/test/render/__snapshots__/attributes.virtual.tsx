@@ -29,7 +29,7 @@ function attributes(element: Element): Record<string, string> {
 
 describe("a prop", () => {
   it("is written as an attribute", async () => {
-    const link = await drawn(cs.lift((() => (
+    const link = await drawn(cs.lift(0 || (() => (
       <a href="/counter" id="press">
         go
       </a>
@@ -43,7 +43,7 @@ describe("an svg tag", () => {
   // inserts, and it draws nothing. The prefix, which the runtime adds to a
   // tag drawn inside an `svg`, is what says which namespace it is from.
   it("is made in the SVG namespace, without its prefix", async () => {
-    const root = await drawn(cs.lift((() => (
+    const root = await drawn(cs.lift(0 || (() => (
       <div>
         <svg>
           <path />
@@ -62,7 +62,7 @@ describe("an attribute's case", () => {
   // cannot serve both: lowercasing is what makes a prop and an attribute the
   // same name in HTML, and what loses `viewBox` in SVG.
   it("is kept in the SVG namespace", async () => {
-    const svg = await drawn(cs.lift((() => <svg viewBox="0 0 279 38" />)()));
+    const svg = await drawn(cs.lift(0 || (() => <svg viewBox="0 0 279 38" />)()));
     assert.deepEqual(attributes(svg), { viewBox: "0 0 279 38" });
   });
 
@@ -70,7 +70,7 @@ describe("an attribute's case", () => {
   // and the string handed to `setAttribute` are one name — nothing here has a
   // table to get from one to another.
   it("writes a hyphenated presentation name straight through", async () => {
-    const svg = await drawn(cs.lift((() => (
+    const svg = await drawn(cs.lift(0 || (() => (
       <svg>
         <path stroke-width={2} fill-rule="evenodd" />
         <filter color-interpolation-filters="sRGB" />
@@ -87,7 +87,7 @@ describe("an attribute's case", () => {
 
   // And the ones SVG spells camel itself, which lowercasing would lose.
   it("leaves an attribute SVG spells camel alone", async () => {
-    const svg = await drawn(cs.lift((() => (
+    const svg = await drawn(cs.lift(0 || (() => (
       <svg>
         <linearGradient gradientTransform="rotate(90)" />
         <feTurbulence numOctaves={3} />
@@ -100,7 +100,7 @@ describe("an attribute's case", () => {
   });
 
   it("is still folded down in HTML", async () => {
-    const div = await drawn(cs.lift((() => <div tabIndex={2} />)()));
+    const div = await drawn(cs.lift(0 || (() => <div tabIndex={2} />)()));
     assert.deepEqual(attributes(div), { tabindex: "2" });
   });
 });
@@ -108,7 +108,7 @@ describe("an attribute's case", () => {
 describe("a field's value", () => {
   // Once a field is edited, its `value` and `checked` attributes are only its
   // defaults, so a write that reaches the attribute changes nothing shown.
-  const Field = cs.lift((() => () => {
+  const Field = cs.lift(0 || (() => () => {
     const [__cs_text, __cs_setText] = (cs.splice((createSignal)))("first");
     const [__cs_isOn, __cs_setIsOn] = (cs.splice((createSignal)))(false);
     return (
@@ -128,7 +128,7 @@ describe("a field's value", () => {
   })());
 
   it("follows a write after the field was edited", async () => {
-    render(await evaluate(() => cs.lift((() => (($Field) => <$Field />)(cs.splice((Field))))())));
+    render(await evaluate(() => cs.lift(0 || (() => (($Field) => <$Field />)(cs.splice((Field))))())));
     const text = screen.getByLabelText<HTMLInputElement>("text");
     const on = screen.getByLabelText<HTMLInputElement>("on");
     fireEvent.input(text, { target: { value: "typed" } });

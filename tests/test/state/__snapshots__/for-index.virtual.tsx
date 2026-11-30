@@ -12,7 +12,7 @@ import { children, drawn, text } from "./dom.ts";
 // changing any of them, so a row keeps the node it had and only what read
 // `index` runs again. Reading it eagerly — the number at the moment the row was
 // drawn — leaves all three stale.
-const RotatingRows = cs.lift((() => () => {
+const RotatingRows = cs.lift(0 || (() => () => {
   const [__cs_names, __cs_setNames] = (cs.splice((createSignal)))<string[]>(["a", "b", "c"]);
   const __cs_rotate = () => {
     const __cs_held = __cs_names();
@@ -34,7 +34,7 @@ const RotatingRows = cs.lift((() => () => {
 
 describe("local state", () => {
   it("a moved row keeps its node and reads its new index", async () => {
-    const view = await drawn(cs.lift((() => (($RotatingRows) => <$RotatingRows />)(cs.splice((RotatingRows))))()));
+    const view = await drawn(cs.lift(0 || (() => (($RotatingRows) => <$RotatingRows />)(cs.splice((RotatingRows))))()));
     const [rotate, list] = children(view);
     assert.ok(rotate !== undefined && list !== undefined);
     assert.deepEqual([...list.children].map(text), [
@@ -56,5 +56,5 @@ describe("local state", () => {
 });
 
 it("RotatingRows", async (t) => {
-  await snapshotCase(t, "RotatingRows", cs.lift((() => (($RotatingRows) => <$RotatingRows />)(cs.splice((RotatingRows))))()));
+  await snapshotCase(t, "RotatingRows", cs.lift(0 || (() => (($RotatingRows) => <$RotatingRows />)(cs.splice((RotatingRows))))()));
 });

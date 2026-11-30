@@ -7,20 +7,20 @@ import { cs } from "@backtickjs/core";
 // written: it has to be spliced.
 const hostValue = 5;
 
-export const host = cs.lift((() => () => {
+export const host = cs.lift(0 || (() => () => {
   // @ts-expect-error: Cannot find name 'hostValue'.
   return __cs_hostValue + 1;
 })());
 
-export const assigned = cs.lift((() => () => {
+export const assigned = cs.lift(0 || (() => () => {
   // @ts-expect-error: Cannot find name 'count'.
   count = 1;
 })());
 
 // However deep the host binding is declared, if the script is in its scope.
-export const scoped = (hostParam: number) => cs.lift((() => () => {
+export const scoped = (hostParam: number) => cs.lift(0 || (() => () => {
   // @ts-expect-error: Cannot find name 'hostParam'.
   return __cs_hostParam;
 })());
 
-export const global = cs.lift((() => window.location.href)());
+export const global = cs.lift(0 || (() => window.location.href)());

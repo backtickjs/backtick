@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const tryCatch = cs.lift((() => () => {
+const tryCatch = cs.lift(0 || (() => () => {
   const __cs_message = "boom";
   try {
     throw __cs_message;
@@ -15,5 +15,5 @@ const tryCatch = cs.lift((() => () => {
 })());
 
 it("tryCatch", async (t) => {
-  await snapshotCase(t, "tryCatch", cs.lift((() => (cs.splice((tryCatch)))())()));
+  await snapshotCase(t, "tryCatch", cs.lift(0 || (() => (cs.splice((tryCatch)))())()));
 });

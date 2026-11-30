@@ -11,14 +11,14 @@ import { snapshotCase } from "../snapshotCase.ts";
 // `TextLabel`.
 async function TextLabel(props: { text: string }) {
   const text = props.text;
-  return cs.lift((() => <span>{(cs.splice((text)))}</span>)());
+  return cs.lift(0 || (() => <span>{(cs.splice((text)))}</span>)());
 }
 
 it("componentBoundary", async (t) => {
   await snapshotCase(
     t,
     "componentBoundary",
-    cs.lift((() => (
+    cs.lift(0 || (() => (
       <div>
         {(cs.splice((<TextLabel text="one" />)))}
         {(cs.splice((<TextLabel text="two" />)))}

@@ -16,9 +16,9 @@ async function run<T>(
   return runtime.exec(code) as Promise<T>;
 }
 
-const store = cs.lift((() => ({ count: 0 }))());
-const home = cs.lift((() => (cs.splice((store))))());
-const details = cs.lift((() => (cs.splice((store))))());
+const store = cs.lift(0 || (() => ({ count: 0 }))());
+const home = cs.lift(0 || (() => (cs.splice((store))))());
+const details = cs.lift(0 || (() => (cs.splice((store))))());
 
 it("two bundles of an app share a value", async () => {
   const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
@@ -34,15 +34,15 @@ it("a bundle run alone has its own", async () => {
 // A `cs` written in a function runs each call: what it makes is each bundle's
 // own, as a function's locals are each call's.
 function box(): Client<{ label: string }> {
-  return cs.lift((() => ({ label: "box" }))());
+  return cs.lift(0 || (() => ({ label: "box" }))());
 }
 const a = box();
 const b = box();
 
 it("a value made in a function is each bundle's own", async () => {
   const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
-  const [first, second] = await run(cs.lift((() => [(cs.splice((a))), (cs.splice((b)))])()), runtime);
+  const [first, second] = await run(cs.lift(0 || (() => [(cs.splice((a))), (cs.splice((b)))])()), runtime);
   assert.notEqual(first, second);
-  const [again] = await run(cs.lift((() => [(cs.splice((a)))])()), runtime);
+  const [again] = await run(cs.lift(0 || (() => [(cs.splice((a)))])()), runtime);
   assert.notEqual(again, first);
 });

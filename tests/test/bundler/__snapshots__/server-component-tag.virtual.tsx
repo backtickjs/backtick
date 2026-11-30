@@ -6,13 +6,13 @@ import { cs } from "@backtickjs/core";
 // A server component written as a tag in a script, past the typechecker:
 // refused when bundling, pointing at the splice it belongs in.
 function Rule() {
-  return cs.lift((() => <hr />)());
+  return cs.lift(0 || (() => <hr />)());
 }
 
 it("refuses a server component as a tag in a script", async () => {
   await assert.rejects(
     bundler.build({
-      input: cs.lift((() => (
+      input: cs.lift(0 || (() => (
         <div>
           {/* @ts-expect-error: not assignable to parameter of type 'Spliceable'. */}
           {(($Rule) => <$Rule />)(cs.splice((Rule)))}

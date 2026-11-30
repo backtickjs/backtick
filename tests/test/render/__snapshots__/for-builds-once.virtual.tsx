@@ -17,7 +17,7 @@ import { evaluate } from "../evaluate.ts";
 // one: once it stops saying yes, nothing is written and nothing runs again.
 const answerItems = ["one", "two"];
 
-const WaitingList = cs.lift((() => (__cs_props: { more: () => boolean }) => {
+const WaitingList = cs.lift(0 || (() => (__cs_props: { more: () => boolean }) => {
   const [__cs_items, __cs_setItems] = (cs.splice((createSignal)))<string[]>([]);
 
   const __cs_started = window.setTimeout(() => {
@@ -29,7 +29,7 @@ const WaitingList = cs.lift((() => (__cs_props: { more: () => boolean }) => {
   return (void (For), (($For) => <$For each={__cs_items()}>{(__cs_item: string) => <em>{__cs_item}</em>}</$For>)(cs.splice((For))));
 })());
 
-const ForBuildsOnce = cs.lift((() => () => {
+const ForBuildsOnce = cs.lift(0 || (() => () => {
   const [__cs_asked, __cs_setAsked] = (cs.splice((createSignal)))(0);
 
   return (
@@ -46,14 +46,14 @@ const ForBuildsOnce = cs.lift((() => () => {
 })());
 
 it("forBuildsOnce", async (t) => {
-  await snapshotCase(t, "forBuildsOnce", cs.lift((() => (($ForBuildsOnce) => <$ForBuildsOnce />)(cs.splice((ForBuildsOnce))))()));
+  await snapshotCase(t, "forBuildsOnce", cs.lift(0 || (() => (($ForBuildsOnce) => <$ForBuildsOnce />)(cs.splice((ForBuildsOnce))))()));
 });
 
 describe("a component that draws a list", () => {
   // The same claim with no bundle in it: `<For />` answers with a way of asking
   // too, so a fault in what draws a bundle would leave this alone.
   it("is built once, and draws what arrives", async () => {
-    const { container } = render(await evaluate(() => cs.lift((() => (($ForBuildsOnce) => <$ForBuildsOnce />)(cs.splice((ForBuildsOnce))))())));
+    const { container } = render(await evaluate(() => cs.lift(0 || (() => (($ForBuildsOnce) => <$ForBuildsOnce />)(cs.splice((ForBuildsOnce))))())));
 
     assert.ok(screen.getByText("asked 0"));
 

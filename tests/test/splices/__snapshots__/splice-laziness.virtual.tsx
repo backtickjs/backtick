@@ -10,7 +10,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 function guard(
   fragment: Client<() => string>,
 ): Client<(flag: boolean) => string> {
-  return cs.lift((() => (__cs_flag: boolean) => {
+  return cs.lift(0 || (() => (__cs_flag: boolean) => {
     if (__cs_flag) {
       return (cs.splice((fragment)))();
     }
@@ -18,9 +18,9 @@ function guard(
   })());
 }
 
-const ok = cs.lift((() => () => "evaluated")());
+const ok = cs.lift(0 || (() => () => "evaluated")());
 
-const broken = cs.lift((() => () => {
+const broken = cs.lift(0 || (() => () => {
   throw "the guarded fragment must never evaluate";
 })());
 
@@ -28,7 +28,7 @@ it("spliceLaziness", async (t) => {
   await snapshotCase(
     t,
     "spliceLaziness",
-    cs.lift((() => ({
+    cs.lift(0 || (() => ({
       taken: (cs.splice(guard(ok)))(true),
       skipped: (cs.splice(guard(broken)))(false),
     }))()),

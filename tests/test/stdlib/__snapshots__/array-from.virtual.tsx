@@ -9,7 +9,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // The mapper's first argument is always `undefined` — the standard library
 // passes the element it found, and against a `{ length }` source there is
 // none. `null` would mean the source held one and it was null.
-const arrayFrom = cs.lift((() => () => {
+const arrayFrom = cs.lift(0 || (() => () => {
   const __cs_doubled = Array.from({ length: 4 }, (__cs__, __cs_index) => __cs_index * 2);
   const __cs_empty = Array.from({ length: 0 }, (__cs__, __cs_index) => __cs_index);
   const __cs_absent = Array.from({ length: 2 }, (__cs_value, __cs_index) =>
@@ -19,5 +19,5 @@ const arrayFrom = cs.lift((() => () => {
 })());
 
 it("arrayFrom", async (t) => {
-  await snapshotCase(t, "arrayFrom", cs.lift((() => (cs.splice((arrayFrom)))())()));
+  await snapshotCase(t, "arrayFrom", cs.lift(0 || (() => (cs.splice((arrayFrom)))())()));
 });

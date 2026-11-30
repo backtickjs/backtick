@@ -7,7 +7,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // spliced in. What it lowers to is the node a tree entry builds, so the two
 // spellings draw the same thing — the difference is where the element is
 // written, not what it is.
-const Card = cs.lift((() => () => {
+const Card = cs.lift(0 || (() => () => {
   const [__cs_label, __cs_setLabel] = (cs.splice((createSignal)))("hi");
 
   // A handler written inline and one held under a name: both are client code,
@@ -32,5 +32,5 @@ const Card = cs.lift((() => () => {
 })());
 
 it("Card", async (t) => {
-  await snapshotCase(t, "Card", cs.lift((() => (($Card) => <$Card />)(cs.splice((Card))))()));
+  await snapshotCase(t, "Card", cs.lift(0 || (() => (($Card) => <$Card />)(cs.splice((Card))))()));
 });

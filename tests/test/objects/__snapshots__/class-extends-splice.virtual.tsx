@@ -4,14 +4,14 @@ import { cs } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 
 // A class, for scripts to extend.
-const Base = cs.lift((() => class __cs_Base<T = string> {
+const Base = cs.lift(0 || (() => class __cs_Base<T = string> {
   constructor(readonly value: T) {}
   greet() {
     return "hi " + String(this.value);
   }
 })());
 
-const loudGreeting = cs.lift((() => () => {
+const loudGreeting = cs.lift(0 || (() => () => {
   class __cs_Loud extends (cs.splice((Base))) {
     greet() {
       return super.greet() + "!";
@@ -20,7 +20,7 @@ const loudGreeting = cs.lift((() => () => {
   return new __cs_Loud("Ada").greet();
 })());
 
-const countedGreeting = cs.lift((() => () => {
+const countedGreeting = cs.lift(0 || (() => () => {
   class __cs_Counted extends (cs.splice((Base)))<number> {
     greet() {
       return super.greet() + " times";
@@ -31,12 +31,12 @@ const countedGreeting = cs.lift((() => () => {
 
 describe("a class extending a spliced class", () => {
   it("extends it", async () => {
-    const greeting = await evaluate(cs.lift((() => (cs.splice((loudGreeting)))())()));
+    const greeting = await evaluate(cs.lift(0 || (() => (cs.splice((loudGreeting)))())()));
     assert.equal(greeting, "hi Ada!");
   });
 
   it("extends it with type arguments", async () => {
-    const greeting = await evaluate(cs.lift((() => (cs.splice((countedGreeting)))())()));
+    const greeting = await evaluate(cs.lift(0 || (() => (cs.splice((countedGreeting)))())()));
     assert.equal(greeting, "hi 3 times");
   });
 });

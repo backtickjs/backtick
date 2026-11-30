@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // `continue` runs the update before the next turn — a loop that skipped it
 // would never end — and each jump means the loop it is written in, the inner
 // one here.
-const loopJumps = cs.lift((() => () => {
+const loopJumps = cs.lift(0 || (() => () => {
   let __cs_out = "";
   for (let __cs_i = 0; __cs_i < 5; __cs_i = __cs_i + 1) {
     if (__cs_i === 1) {
@@ -23,5 +23,5 @@ const loopJumps = cs.lift((() => () => {
 })());
 
 it("loopJumps", async (t) => {
-  await snapshotCase(t, "loopJumps", cs.lift((() => (cs.splice((loopJumps)))())()));
+  await snapshotCase(t, "loopJumps", cs.lift(0 || (() => (cs.splice((loopJumps)))())()));
 });

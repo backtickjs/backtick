@@ -1,3 +1,3 @@
-cs.lift((() =>   → cs` [-semantic -navigation]
-1                → 1
-)())             → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+1                     → 1
+)())                  → ` [-semantic -navigation]

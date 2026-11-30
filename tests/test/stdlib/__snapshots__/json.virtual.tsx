@@ -5,7 +5,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // Text in, value out, and back again. What round-trips is the format's to say
 // — so what is here is what every host spells the same way, and a value a
 // host could not hand back is not a value this admits.
-const jsonRoundTrip = cs.lift((() => () => {
+const jsonRoundTrip = cs.lift(0 || (() => () => {
   const __cs_numbers = JSON.stringify([1, 2, 3]);
   const __cs_text = JSON.stringify("hi");
   const __cs_flag = JSON.stringify(true);
@@ -27,5 +27,5 @@ const jsonRoundTrip = cs.lift((() => () => {
 })());
 
 it("jsonRoundTrip", async (t) => {
-  await snapshotCase(t, "jsonRoundTrip", cs.lift((() => (cs.splice((jsonRoundTrip)))())()));
+  await snapshotCase(t, "jsonRoundTrip", cs.lift(0 || (() => (cs.splice((jsonRoundTrip)))())()));
 });
