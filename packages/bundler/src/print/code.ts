@@ -12,15 +12,15 @@ const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
  * What a bundle imports, keyed by specifier and export, each bound once; and
  * the modules it may import them from, which the client provides, by version.
  */
-export interface Names {
-  readonly imports: Map<string, { from: string; name: string; local: string }>;
-  readonly modules: Modules;
+export interface BundleImports {
+  readonly locals: Map<string, { from: string; name: string; local: string }>;
+  readonly clientModules: Modules;
   // whether a script reads the runtime that ran the bundle, `$runtime`
   runtime: boolean;
 }
 
-export function createNames(modules: Modules): Names {
-  return { imports: new Map(), modules, runtime: false };
+export function createBundleImports(clientModules: Modules): BundleImports {
+  return { locals: new Map(), clientModules, runtime: false };
 }
 
 // A string, as a literal: `<` escaped, so no `</script>` or `<!--` appears
@@ -82,20 +82,20 @@ function member(key: string): string {
 }
 
 /** An export of a module the client provides, imported by the bundle. */
-export function imported(
-  names: Names,
+export function bindImport(
+  imports: BundleImports,
   { from, name }: ClientImport<unknown>,
 ): string {
   // The server knows the modules the client provides, by the header it sent;
   // the exports in them, only the client knows, which its `require` checks.
-  if (!Object.hasOwn(names.modules, from)) {
+  if (!Object.hasOwn(imports.clientModules, from)) {
     throw new MissingModuleError(from, name);
   }
   const key = `${from}\0${name}`;
-  let entry = names.imports.get(key);
+  let entry = imports.locals.get(key);
   if (entry === undefined) {
-    entry = { from, name, local: `$i${names.imports.size}` };
-    names.imports.set(key, entry);
+    entry = { from, name, local: `$i${imports.locals.size}` };
+    imports.locals.set(key, entry);
   }
   return entry.local;
 }

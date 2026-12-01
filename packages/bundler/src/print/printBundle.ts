@@ -46,14 +46,14 @@ const CACHE = `const $cache = module.cache ?? new Map();\n${CACHED}`;
  * bundler wrote around the scripts maps to nothing, since no source wrote it.
  */
 export function printBundle(tree: BundleTree): { code: string; map: string } {
-  const { names } = tree;
+  const { imports } = tree;
   const module = new ModuleWriter();
   // Strict, as the scripts are.
   module.line('"use strict";');
-  for (const { from, name, local } of names.imports.values()) {
+  for (const { from, name, local } of imports.locals.values()) {
     module.line(requireDeclaration(from, name, local));
   }
-  if (names.runtime) {
+  if (imports.runtime) {
     module.line(RUNTIME_DECLARATION);
   }
   // Each script a module table's entry, as webpack's and Metro's are: its body

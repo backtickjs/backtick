@@ -16,12 +16,12 @@ import {
   array,
   arrow,
   call,
-  createNames,
-  imported,
+  createBundleImports,
+  bindImport,
   literal,
   object,
 } from "../print/code.js";
-import type { Names } from "../print/code.js";
+import type { BundleImports } from "../print/code.js";
 import type { Modules } from "../modules.js";
 
 /**
@@ -37,7 +37,7 @@ export interface BundleTree {
   // its key: its script's module id.
   readonly constants: readonly (readonly [string, string, string?])[];
   readonly root: string;
-  readonly names: Names;
+  readonly imports: BundleImports;
 }
 
 // Names a binding may not take: what strict code cannot bind. Every name the
@@ -74,9 +74,9 @@ const rootScope = (): Scope => ({ bindings: new Set(), read: new Set() });
 // unique name, so there is nothing to disambiguate and nothing to rename.
 export async function buildBundle(
   spliceable: unknown,
-  provided: Modules,
+  clientModules: Modules,
 ): Promise<BundleTree> {
-  const names = createNames(provided);
+  const imports = createBundleImports(clientModules);
   // Each script's number, in the order rendering first reaches it. Two
   // scripts written at one source location are one declaration, so the first
   // script with an id stands for all of them, and a reference to a shared
@@ -227,10 +227,10 @@ export async function buildBundle(
       return renderJsx(spliceable);
     }
     if (isClientImport(spliceable)) {
-      return imported(names, spliceable);
+      return bindImport(imports, spliceable);
     }
     if (isClientRuntime(spliceable)) {
-      names.runtime = true;
+      imports.runtime = true;
       return "$runtime";
     }
     if (
@@ -363,5 +363,5 @@ export async function buildBundle(
   const modules = [...numbers.keys()].map(
     (script) => [labelOf(script), script.module] as const,
   );
-  return { modules, constants, root, names };
+  return { modules, constants, root, imports };
 }
