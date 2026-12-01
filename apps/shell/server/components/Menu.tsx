@@ -3,9 +3,12 @@ import type { ReactNode } from "react";
 import { useColors } from "./look.js";
 import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
 import { Children, Fragment } from "react" with { backtick: "client" };
-import { Pressable, StyleSheet, Text, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native" with { backtick: "client" };
 
 const styles = cs`$StyleSheet.create({
   menu: { marginBottom: 16 },

@@ -9,9 +9,12 @@ import {
   StackActions,
   useNavigation,
 } from "@react-navigation/native" with { backtick: "client" };
-import { Alert, StyleSheet, Text, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  Alert,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native" with { backtick: "client" };
 
 // The home's own origin, where its sheet's requests go.
 const home = process.env.BACKTICK_HOME_ORIGIN!;

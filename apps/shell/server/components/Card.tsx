@@ -8,9 +8,10 @@ import {
   useFocusEffect,
   useNavigation,
 } from "@react-navigation/native" with { backtick: "client" };
-import { impactAsync, ImpactFeedbackStyle } from "expo-haptics" with {
-  backtick: "client",
-};
+import {
+  impactAsync,
+  ImpactFeedbackStyle,
+} from "expo-haptics" with { backtick: "client" };
 import {
   Animated,
   Pressable,

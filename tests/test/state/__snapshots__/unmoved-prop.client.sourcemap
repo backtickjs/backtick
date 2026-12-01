@@ -1,129 +1,129 @@
-// 15:24
-($splice0, $splice1, $splice2) => ()   → 15:27 ()…
-=>                                     → 15:30 =>
- {                                     → 15:32  {
-const                                  → 16:3 const 
-[                                      → 16:9 [
-selected                               → 16:10 selected
-,                                      → 16:18 , 
-setSelected                            → 16:20 setSelected
-]                                      → 16:31 ]
- =                                     → 16:32  = 
-$splice0()                             → 16:35 $createSignal(0);…
-(                                      → 16:48 (
-0                                      → 16:49 0
-)                                      → 16:50 )
-;                                      → 16:51 ;
-const                                  → 17:3 const 
-isSelected                             → 17:9 isSelected
- =                                     → 17:19  = 
-$splice1()                             → 17:22 $createSelector(selected);…
-(                                      → 17:37 (
-selected                               → 17:38 selected
-)                                      → 17:46 )
-;                                      → 17:47 ;
-return                                 → 18:3 return 
-(                                      → 18:10 (
-<                                      → 19:5 <
-div                                    → 19:6 div
->                                      → 19:9 >
-<                                      → 20:7 <
-span                                   → 20:8 span
-onclick                                → 20:13 onclick
-=                                      → 20:20 =
-{                                      → 20:21 {
-()                                     → 20:22 () 
-=>                                     → 20:25 =>
-setSelected                            → 20:28 setSelected
-(                                      → 20:39 (
-1                                      → 20:40 1
-)                                      → 20:41 )
-}                                      → 20:42 }
->                                      → 20:43 >
-select                                 → 20:44 select
-</                                     → 20:50 </
-span                                   → 20:52 span
->                                      → 20:56 >
-<                                      → 21:7 <
-div                                    → 21:8 div
->                                      → 21:11 >
-{($For => <                            → 22:9 <$For…
-$For                                   → 22:10 $For
-each                                   → 22:15 each
-=                                      → 22:19 =
-{                                      → 22:20 {
-[                                      → 22:21 [
-0                                      → 22:22 0
-,                                      → 22:23 , 
-1                                      → 22:25 1
-,                                      → 22:26 , 
-2                                      → 22:28 2
-]                                      → 22:29 ]
-}                                      → 22:30 }
->                                      → 22:31 >
-{                                      → 23:11 {
-(                                      → 23:12 (
-id                                     → 23:13 id
-)                                      → 23:23 ) 
-=>                                     → 23:25 =>
-(                                      → 23:28 (
-<                                      → 24:13 <
-a                                      → 24:14 a
-href                                   → 24:16 href
-=                                      → 24:20 =
-{                                      → 24:21 {
-isSelected                             → 24:22 isSelected
-(                                      → 24:32 (
-id                                     → 24:33 id
-)                                      → 24:35 )
-?                                      → 24:37 ?
-"#open"                                → 24:39 "#open"
-:                                      → 24:47 :
-"#closed"                              → 24:49 "#closed"
-}                                      → 24:58 }
->                                      → 24:59 >
-{                                      → 24:60 {
-"row "                                 → 24:61 "row "
- +                                     → 24:67  + 
-id                                     → 24:70 id
-}                                      → 24:72 }
-</                                     → 24:73 </
-a                                      → 24:75 a
->                                      → 24:76 >
-)                                      → 24:77 …
-}                                      → 25:12 }
-</                                     → 26:9 </
-$For                                   → 26:11 $For
->                                      → 26:15 >
-)(                                     → 26:16 …
-$splice2()                             → 22:10 $For…
-)                                      → 22:14  each={[0,…
-}                                      → 27:7 </div>…
-</                                     → 27:7 </
-div                                    → 27:9 div
->                                      → 27:12 >
-</                                     → 28:5 </
-div                                    → 28:7 div
->                                      → 28:10 >
-)                                      → 28:11 …
-;                                      → 29:4 ;
-}                                      → 30:1 }
-);                                     → 30:2 `;…
+// 17:24
+($splice0, $splice1, $splice2) => ()   → 17:27 ()…
+=>                                     → 17:30 =>
+ {                                     → 17:32  {
+const                                  → 18:3 const 
+[                                      → 18:9 [
+selected                               → 18:10 selected
+,                                      → 18:18 , 
+setSelected                            → 18:20 setSelected
+]                                      → 18:31 ]
+ =                                     → 18:32  = 
+$splice0()                             → 18:35 $createSignal(0);…
+(                                      → 18:48 (
+0                                      → 18:49 0
+)                                      → 18:50 )
+;                                      → 18:51 ;
+const                                  → 19:3 const 
+isSelected                             → 19:9 isSelected
+ =                                     → 19:19  = 
+$splice1()                             → 19:22 $createSelector(selected);…
+(                                      → 19:37 (
+selected                               → 19:38 selected
+)                                      → 19:46 )
+;                                      → 19:47 ;
+return                                 → 20:3 return 
+(                                      → 20:10 (
+<                                      → 21:5 <
+div                                    → 21:6 div
+>                                      → 21:9 >
+<                                      → 22:7 <
+span                                   → 22:8 span
+onclick                                → 22:13 onclick
+=                                      → 22:20 =
+{                                      → 22:21 {
+()                                     → 22:22 () 
+=>                                     → 22:25 =>
+setSelected                            → 22:28 setSelected
+(                                      → 22:39 (
+1                                      → 22:40 1
+)                                      → 22:41 )
+}                                      → 22:42 }
+>                                      → 22:43 >
+select                                 → 22:44 select
+</                                     → 22:50 </
+span                                   → 22:52 span
+>                                      → 22:56 >
+<                                      → 23:7 <
+div                                    → 23:8 div
+>                                      → 23:11 >
+{($For => <                            → 24:9 <$For…
+$For                                   → 24:10 $For
+each                                   → 24:15 each
+=                                      → 24:19 =
+{                                      → 24:20 {
+[                                      → 24:21 [
+0                                      → 24:22 0
+,                                      → 24:23 , 
+1                                      → 24:25 1
+,                                      → 24:26 , 
+2                                      → 24:28 2
+]                                      → 24:29 ]
+}                                      → 24:30 }
+>                                      → 24:31 >
+{                                      → 25:11 {
+(                                      → 25:12 (
+id                                     → 25:13 id
+)                                      → 25:23 ) 
+=>                                     → 25:25 =>
+(                                      → 25:28 (
+<                                      → 26:13 <
+a                                      → 26:14 a
+href                                   → 26:16 href
+=                                      → 26:20 =
+{                                      → 26:21 {
+isSelected                             → 26:22 isSelected
+(                                      → 26:32 (
+id                                     → 26:33 id
+)                                      → 26:35 )
+?                                      → 26:37 ?
+"#open"                                → 26:39 "#open"
+:                                      → 26:47 :
+"#closed"                              → 26:49 "#closed"
+}                                      → 26:58 }
+>                                      → 26:59 >
+{                                      → 26:60 {
+"row "                                 → 26:61 "row "
+ +                                     → 26:67  + 
+id                                     → 26:70 id
+}                                      → 26:72 }
+</                                     → 26:73 </
+a                                      → 26:75 a
+>                                      → 26:76 >
+)                                      → 26:77 …
+}                                      → 27:12 }
+</                                     → 28:9 </
+$For                                   → 28:11 $For
+>                                      → 28:15 >
+)(                                     → 28:16 …
+$splice2()                             → 24:10 $For…
+)                                      → 24:14  each={[0,…
+}                                      → 29:7 </div>…
+</                                     → 29:7 </
+div                                    → 29:9 div
+>                                      → 29:12 >
+</                                     → 30:5 </
+div                                    → 30:7 div
+>                                      → 30:10 >
+)                                      → 30:11 …
+;                                      → 31:4 ;
+}                                      → 32:1 }
+);                                     → 32:2 `;…
 
-// 39:30
-($splice0) => ($SelectableRows => <  → 39:33 <$SelectableRows…
-$SelectableRows                      → 39:34 $SelectableRows
-/>                                   → 39:49  />`);…
-)(                                   → 39:52 `);…
-$splice0()                           → 39:34 $SelectableRows…
-)                                    → 39:49  />`);…
-);                                   → 39:52 `);…
+// 41:30
+($splice0) => ($SelectableRows => <  → 41:33 <$SelectableRows…
+$SelectableRows                      → 41:34 $SelectableRows
+/>                                   → 41:49  />`);…
+)(                                   → 41:52 `);…
+$splice0()                           → 41:34 $SelectableRows…
+)                                    → 41:49  />`);…
+);                                   → 41:52 `);…
 
-// 75:43
-($splice0) => ($SelectableRows => <  → 75:46 <$SelectableRows…
-$SelectableRows                      → 75:47 $SelectableRows
-/>                                   → 75:62  />`);…
-)(                                   → 75:65 `);…
-$splice0()                           → 75:47 $SelectableRows…
-)                                    → 75:62  />`);…
-);                                   → 75:65 `);…
+// 77:43
+($splice0) => ($SelectableRows => <  → 77:46 <$SelectableRows…
+$SelectableRows                      → 77:47 $SelectableRows
+/>                                   → 77:62  />`);…
+)(                                   → 77:65 `);…
+$splice0()                           → 77:47 $SelectableRows…
+)                                    → 77:62  />`);…
+);                                   → 77:65 `);…

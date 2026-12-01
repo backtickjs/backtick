@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { ErrorBoundary, Index, Match, Suspense, Switch } from "solid-js" with {
-  backtick: "client",
-};
+import {
+  ErrorBoundary,
+  Index,
+  Match,
+  Suspense,
+  Switch,
+} from "solid-js" with { backtick: "client" };
 import { Portal } from "solid-js/web" with { backtick: "client" };
 import { evaluate } from "../evaluate.ts";
 import { render, screen } from "@solidjs/testing-library";

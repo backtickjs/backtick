@@ -1,8 +1,6 @@
 import { cs } from "@backtickjs/core";
 import { useColors } from "./look.js";
-import { useSafeAreaInsets } from "react-native-safe-area-context" with {
-  backtick: "client",
-};
+import { useSafeAreaInsets } from "react-native-safe-area-context" with { backtick: "client" };
 import {
   KeyboardAvoidingView,
   Modal,

@@ -2,9 +2,7 @@ import { cs } from "@backtickjs/core";
 import { highlight, type Highlighted } from "../highlight.js";
 import { palette } from "../components/look.js";
 import { failed, supabase } from "../account.js";
-import { useSafeAreaInsets } from "react-native-safe-area-context" with {
-  backtick: "client",
-};
+import { useSafeAreaInsets } from "react-native-safe-area-context" with { backtick: "client" };
 import {
   FlatList,
   Platform,
@@ -13,9 +11,7 @@ import {
   StyleSheet,
   Text,
   View,
-} from "react-native" with {
-  backtick: "client",
-};
+} from "react-native" with { backtick: "client" };
 
 const { ink, muted } = palette.dark;
 

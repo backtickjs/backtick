@@ -4,9 +4,10 @@ import { AskSheet } from "../components/AskSheet.js";
 import type { Ask } from "../components/AskSheet.js";
 import type { Assistant } from "../components/assistants.js";
 import { useEffect } from "react" with { backtick: "client" };
-import { StackActions, useNavigation } from "@react-navigation/native" with {
-  backtick: "client",
-};
+import {
+  StackActions,
+  useNavigation,
+} from "@react-navigation/native" with { backtick: "client" };
 
 // Asking the user's assistant, in a sheet over the home. With none connected,
 // connecting one first, in its place.

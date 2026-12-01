@@ -3,9 +3,12 @@ import type { ReactNode } from "react";
 import { ThemedText } from "../components/ThemedText.js";
 import { ThemedView } from "../components/ThemedView.js";
 import { useEffect, useState } from "react" with { backtick: "client" };
-import { Animated, ScrollView, StyleSheet, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  Animated,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native" with { backtick: "client" };
 
 const styles = cs`$StyleSheet.create({
   page: {

@@ -5,13 +5,15 @@ import type { Assistant } from "./assistants.js";
 import { Button } from "./Button.js";
 import { sheetStyles } from "./Sheet.js";
 import { Pulse } from "./Skeleton.js";
-import { useNavigation } from "@react-navigation/native" with {
-  backtick: "client",
-};
+import { useNavigation } from "@react-navigation/native" with { backtick: "client" };
 import { useState } from "react" with { backtick: "client" };
-import { Linking, StyleSheet, Text, TextInput, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  Linking,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native" with { backtick: "client" };
 
 const styles = cs`$StyleSheet.create({
   idea: {

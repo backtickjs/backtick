@@ -6,15 +6,15 @@ import {
   NavigationContainer,
   NavigationIndependentTree,
 } from "@react-navigation/native" with { backtick: "client" };
-import { createNativeStackNavigator } from "@react-navigation/native-stack" with {
-  backtick: "client",
-};
+import { createNativeStackNavigator } from "@react-navigation/native-stack" with { backtick: "client" };
 import * as SplashScreen from "expo-splash-screen" with { backtick: "client" };
 import { StatusBar } from "expo-status-bar" with { backtick: "client" };
 import { Suspense, type ReactNode } from "react" with { backtick: "client" };
-import { ActivityIndicator, useColorScheme, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  ActivityIndicator,
+  useColorScheme,
+  View,
+} from "react-native" with { backtick: "client" };
 
 const Stack = cs`$createNativeStackNavigator()`;
 

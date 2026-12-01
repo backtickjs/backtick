@@ -9,15 +9,11 @@ import {
   StyleSheet,
   Text,
   View,
-} from "react-native" with {
-  backtick: "client",
-};
+} from "react-native" with { backtick: "client" };
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
-} from "react-native-safe-area-context" with {
-  backtick: "client",
-};
+} from "react-native-safe-area-context" with { backtick: "client" };
 import { Path, Svg } from "react-native-svg" with { backtick: "client" };
 
 const styles = cs`$StyleSheet.create({

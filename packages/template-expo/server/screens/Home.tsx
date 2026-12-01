@@ -5,16 +5,18 @@ import { ThemedText } from "../components/ThemedText.js";
 import { ThemedView } from "../components/ThemedView.js";
 
 // Client imports. Use them only inside client scripts, cs`…`, spliced in with $:
-import { Link, StackActions } from "@react-navigation/native" with {
-  backtick: "client",
-};
+import {
+  Link,
+  StackActions,
+} from "@react-navigation/native" with { backtick: "client" };
 import { useState } from "react" with { backtick: "client" };
-import { Image, Pressable, StyleSheet, View } from "react-native" with {
-  backtick: "client",
-};
-import { SafeAreaView } from "react-native-safe-area-context" with {
-  backtick: "client",
-};
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native" with { backtick: "client" };
+import { SafeAreaView } from "react-native-safe-area-context" with { backtick: "client" };
 
 // A client value: made once, on the client.
 const styles = cs`$StyleSheet.create({

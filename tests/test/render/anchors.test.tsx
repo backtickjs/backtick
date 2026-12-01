@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { evaluate } from "../evaluate.ts";
 import { type Client, cs } from "@backtickjs/core";
-import { createRoot, createSignal, For } from "solid-js" with {
-  backtick: "client",
-};
+import {
+  createRoot,
+  createSignal,
+  For,
+} from "solid-js" with { backtick: "client" };
 import { insert } from "solid-js/web" with { backtick: "client" };
 import { screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";

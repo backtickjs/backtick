@@ -9,20 +9,26 @@ import { sheetStyles } from "./Sheet.js";
 import { Bone, Pulse } from "./Skeleton.js";
 import type { Account } from "./Avatar.js";
 import Constants from "expo-constants" with { backtick: "client" };
-import { StackActions, useNavigation } from "@react-navigation/native" with {
-  backtick: "client",
-};
+import {
+  StackActions,
+  useNavigation,
+} from "@react-navigation/native" with { backtick: "client" };
 import {
   nativeApplicationVersion,
   nativeBuildVersion,
 } from "expo-application" with { backtick: "client" };
 import { setStringAsync } from "expo-clipboard" with { backtick: "client" };
-import { impactAsync, ImpactFeedbackStyle } from "expo-haptics" with {
-  backtick: "client",
-};
-import { Linking, Pressable, StyleSheet, Text, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  impactAsync,
+  ImpactFeedbackStyle,
+} from "expo-haptics" with { backtick: "client" };
+import {
+  Linking,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native" with { backtick: "client" };
 
 const styles = cs`$StyleSheet.create({
   account: {

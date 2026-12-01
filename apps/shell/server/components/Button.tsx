@@ -3,9 +3,12 @@ import type { ComponentProps } from "react";
 import type { Ionicons as Icons } from "@expo/vector-icons";
 import { useColors } from "./look.js";
 import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
-import { Pressable, StyleSheet, Text, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native" with { backtick: "client" };
 
 // The icons a button can show: Ionicons', by name.
 type Icon = ComponentProps<typeof Icons>["name"];

@@ -1,8 +1,11 @@
 import { cs } from "@backtickjs/core";
 import { useColors } from "./look.js";
-import { Image, StyleSheet, Text, View } from "react-native" with {
-  backtick: "client",
-};
+import {
+  Image,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native" with { backtick: "client" };
 
 // Who's signed in: the name and picture their sign-in gave, and the email.
 export type Account = {

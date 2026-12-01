@@ -8,12 +8,8 @@ import { useColors } from "../components/look.js";
 import { useReloadScreen } from "./navigator.js";
 import { Ionicons } from "@expo/vector-icons" with { backtick: "client" };
 import { selectionAsync } from "expo-haptics" with { backtick: "client" };
-import { useFocusEffect } from "@react-navigation/native" with {
-  backtick: "client",
-};
-import { useCallback, useState } from "react" with {
-  backtick: "client",
-};
+import { useFocusEffect } from "@react-navigation/native" with { backtick: "client" };
+import { useCallback, useState } from "react" with { backtick: "client" };
 import {
   Alert,
   AppState,

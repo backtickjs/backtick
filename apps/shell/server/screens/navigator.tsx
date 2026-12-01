@@ -11,9 +11,7 @@ import {
   useNavigationContainerRef,
   useRoute,
 } from "@react-navigation/native" with { backtick: "client" };
-import { createNativeStackNavigator } from "@react-navigation/native-stack" with {
-  backtick: "client",
-};
+import { createNativeStackNavigator } from "@react-navigation/native-stack" with { backtick: "client" };
 import {
   Suspense,
   use,
@@ -22,23 +20,15 @@ import {
   useRef,
   useState,
   type ReactNode,
-} from "react" with {
-  backtick: "client",
-};
-import { ErrorBoundary } from "react-error-boundary" with {
-  backtick: "client",
-};
+} from "react" with { backtick: "client" };
+import { ErrorBoundary } from "react-error-boundary" with { backtick: "client" };
 import {
   ActivityIndicator,
   Dimensions,
   Linking,
   View,
-} from "react-native" with {
-  backtick: "client",
-};
-import { captureScreen } from "react-native-view-shot" with {
-  backtick: "client",
-};
+} from "react-native" with { backtick: "client" };
+import { captureScreen } from "react-native-view-shot" with { backtick: "client" };
 import { StatusBar } from "expo-status-bar" with { backtick: "client" };
 
 type Screens = {

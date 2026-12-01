@@ -6,15 +6,16 @@ import { Avatar } from "../components/Avatar.js";
 import { Card } from "../components/Card.js";
 import type { App } from "../components/Card.js";
 import type { Account } from "../components/Avatar.js";
-import { useCallback, useState, useTransition } from "react" with {
-  backtick: "client",
-};
-import { StackActions, useNavigation } from "@react-navigation/native" with {
-  backtick: "client",
-};
-import { useSafeAreaInsets } from "react-native-safe-area-context" with {
-  backtick: "client",
-};
+import {
+  useCallback,
+  useState,
+  useTransition,
+} from "react" with { backtick: "client" };
+import {
+  StackActions,
+  useNavigation,
+} from "@react-navigation/native" with { backtick: "client" };
+import { useSafeAreaInsets } from "react-native-safe-area-context" with { backtick: "client" };
 import {
   FlatList,
   Pressable,
