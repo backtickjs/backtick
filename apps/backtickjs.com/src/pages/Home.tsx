@@ -2,7 +2,7 @@ import { cs } from "@backtickjs/core";
 import { Layout } from "../components/Layout.js";
 import { ANDROID, IPHONE } from "../pages.js";
 
-// Backtick's home page: what it is and where to get it, beside the loop in
+// The Backtick app's home page: what it is and where to get it, beside the loop in
 // two of the app's own screens (describe an app, Claude builds it, open it). Also the home page Google's sign-in screen names.
 export const Home = cs`() => (
   <$Layout>
@@ -16,7 +16,7 @@ export const Home = cs`() => (
           height={68}
           class="mb-6 block rounded-[22.5%] ring-1 ring-line"
         />
-        {/* What Backtick is, in one line; then where to get it. */}
+        {/* What the Backtick app is, in one line; then where to get it. */}
         <h1 class="text-[clamp(30px,3vw,44px)] leading-[1.08] font-extrabold tracking-[-0.04em] text-balance">
           {"Build React\u00a0Native apps with AI."}
         </h1>
@@ -232,7 +232,7 @@ export const Home = cs`() => (
             <span class="absolute bottom-[2.5cqw] left-1/2 h-[0.8cqw] w-[27cqw] -translate-x-1/2 rounded-full bg-[light-dark(#141413,#ecebe6)]" />
           </div>
         </figure>
-        {/* The loop between them: Claude's build opens in Backtick, and a
+        {/* The loop between them: Claude's build opens in the Backtick app, and a
             change goes back to Claude. */}
         <div class="flex w-[clamp(96px,11vw,150px)] flex-col items-center gap-[clamp(16px,2.4vw,32px)]">
           <div class="flex w-full flex-col items-center gap-0.5">
@@ -333,7 +333,7 @@ export const Home = cs`() => (
           </figcaption>
           <img
             src="/thornvale.webp"
-            alt="Thornvale, the 3D adventure game Claude built, running in Backtick"
+            alt="Thornvale, the 3D adventure game Claude built, running in the Backtick app"
             class="block aspect-[898/2000] w-full rounded-[clamp(14px,2.2vw,30px)] border-[clamp(3px,0.4vw,5px)] border-[light-dark(#1b1b1f,#000000)] ring-1 ring-[color:light-dark(transparent,rgb(255_255_255/0.12))] bg-[#0b0b0d] shadow-2xl md:h-[min(580px,calc(100svh-230px))] md:w-auto"
           />
         </figure>

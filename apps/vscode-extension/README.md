@@ -1,4 +1,4 @@
-# Backtick for VS Code
+# Backtick.js for VS Code
 
 Editor support for [Backtick.js](https://backtickjs.dev), fully server-driven
 React Native. Write every screen in React, on your server: layout, data and

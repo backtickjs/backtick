@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/compiler",
   "version": "0.11.1",
-  "description": "Internal: the compiler for Backtick client scripts, used by the build plugins, backtick-tsc and the editor tooling",
+  "description": "Internal: the compiler for Backtick.js client scripts, used by the build plugins, backtick-tsc and the editor tooling",
   "keywords": [
     "backtick",
     "react-native",

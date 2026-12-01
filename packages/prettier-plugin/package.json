@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/prettier-plugin",
   "version": "0.11.1",
-  "description": "A Prettier plugin that formats the code inside Backtick client scripts",
+  "description": "A Prettier plugin that formats the code inside Backtick.js client scripts",
   "keywords": [
     "backtick",
     "react-native",

@@ -2,7 +2,7 @@
 
 The framework's website and docs, at `https://backtickjs.dev`. One of the hosts in `apps/` (see `apps/README.md`).
 
-It's a Backtick app itself: Hono routes (`src/app.tsx`) whose home page is Solid scripts, bundled and drawn by Solid in the browser. The docs are the Markdown in `content/`, served as plain HTML with nothing to run, so readers, agents and search engines all get the whole page.
+It's a Hono app (`src/app.tsx`). The home page and the docs (the Markdown in `content/`) are served as plain HTML, so readers, agents and search engines all get the whole page; the home page's small script only adds the copy buttons and the network log. The 404 page is a Backtick.js app itself: Solid scripts, bundled and drawn by Solid in the browser.
 
 `pnpm build` compiles `src/` into `dist/` with `tspc` (the pages are scripts) and writes the CSS from the classes the source uses (`src/css.ts`) and the docs' Markdown with the example files it names as one file (`src/content.ts`). `server.ts` is the Vercel Function, the compiled routes as they are; Vercel serves `public/` from its CDN. Pages aren't cached: each request runs the function, so nothing stale or broken can stick.
 

@@ -25,14 +25,14 @@ export function followLink(url: string, home: string): void {
       );
     }
   } else if (command === "sign-out") {
-    Alert.alert("Sign out of Backtick?", undefined, [
+    Alert.alert("Sign out of the Backtick app?", undefined, [
       { text: "Cancel", style: "cancel" },
       { text: "Sign out", style: "destructive", onPress: () => void signOut() },
     ]);
   } else if (command === "delete-account" && isSignedIn()) {
     Alert.alert(
       "Delete your Backtick account?",
-      "Your apps, their links and everything Backtick keeps for you are deleted now. This can't be undone.",
+      "Your apps, their links and everything the Backtick app keeps for you are deleted now. This can't be undone.",
       [
         { text: "Cancel", style: "cancel" },
         {

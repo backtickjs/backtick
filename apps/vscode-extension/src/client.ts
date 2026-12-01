@@ -53,7 +53,7 @@ export async function activate(context: vscode.ExtensionContext) {
   };
   client = new LanguageClient(
     "backtick-language-server",
-    "Backtick Language Server",
+    "Backtick.js Language Server",
     serverOptions,
     clientOptions,
   );

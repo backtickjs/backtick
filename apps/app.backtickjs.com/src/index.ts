@@ -62,7 +62,7 @@ app.get("/signed-in", (c) => {
 <title>Backtick</title>
 <style>body{font:17px system-ui,sans-serif;margin:0;padding:48px 24px;color:#17201b;background:#f3f5f2}</style>
 </head>
-<body><p>Open Backtick on this phone to finish signing in.</p></body>
+<body><p>Open the Backtick app on this phone to finish signing in.</p></body>
 </html>`,
     200,
     headers,

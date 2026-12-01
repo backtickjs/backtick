@@ -15,7 +15,7 @@ import { secureHeaders } from "hono/secure-headers";
 import { ownerOf, verifier } from "./function/auth.ts";
 import { reviewSignIn } from "./function/review.ts";
 import { tools } from "./function/tools.ts";
-// Compiled by `tspc` first: the pages are Backtick scripts.
+// Compiled by `tspc` first: the pages are Backtick.js scripts.
 import { consentPage } from "../web/dist/index.js";
 
 const mcp = createMcpHandler((context) => tools(ownerOf(context.authInfo)));

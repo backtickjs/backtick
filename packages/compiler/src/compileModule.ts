@@ -34,7 +34,7 @@ export function pluginsFrom(
 export interface CompileModuleOptions {
   /** The framework's compile steps, as `pluginsFrom` makes them. */
   readonly plugins: readonly Plugin[];
-  /** Transforms run after Backtick's, as a runtime needs its own. */
+  /** Transforms run after Backtick.js's, as a runtime needs its own. */
   readonly before?: readonly ts.TransformerFactory<ts.SourceFile>[];
 }
 

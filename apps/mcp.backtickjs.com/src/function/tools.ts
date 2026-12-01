@@ -34,7 +34,8 @@ export function tools(owner: string): McpServer {
       version: "0.0.0",
     },
     {
-      instructions: "Backtick builds native apps that run on the user's phone.",
+      instructions:
+        "The Backtick app builds native apps that run on the user's phone.",
     },
   );
 
@@ -139,7 +140,7 @@ export function tools(owner: string): McpServer {
       description:
         "Typechecks and compiles an app's complete code; if it passes, " +
         "saves it as the app's latest version and returns its link, which " +
-        "opens it in Backtick on the user's phone. If not, nothing is " +
+        "opens it in the Backtick app on the user's phone. If not, nothing is " +
         "saved.",
       inputSchema: z.object({
         id: z.uuid(),

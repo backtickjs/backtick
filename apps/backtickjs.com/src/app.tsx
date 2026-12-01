@@ -14,7 +14,7 @@ export const app = new Hono();
 // 404, redirects to the page.
 app.use(appendTrailingSlash());
 
-// What search engines read about Backtick as data: the company, and the free
+// What search engines read about the Backtick app as data: the company, and the free
 // iPhone app it makes. backtickjs.dev, the framework's site, is the same
 // company.
 const ORGANIZATION = urlOf("/#organization");
@@ -50,7 +50,7 @@ app.get("/", async (context) =>
       preloadImage: "/thornvale.webp",
       title: "Backtick · Build React Native apps with AI",
       description:
-        "Claude builds a React Native app. Backtick runs it on your" +
+        "Claude builds a React Native app. The Backtick app runs it on your" +
         " phone. Free: no subscription, no credits.",
     }),
   ),
@@ -63,7 +63,7 @@ app.get("/support/", async (context) =>
       Page: Support,
       title: "Backtick · Support",
       description:
-        "How to make apps with Claude and Backtick, what to do when" +
+        "How to make apps with Claude and the Backtick app, what to do when" +
         " something doesn't work, and how to reach us.",
     }),
   ),
@@ -81,7 +81,7 @@ app.get("/privacy/", async (context) =>
       Page: Privacy,
       title: "Backtick · Privacy policy",
       description:
-        "What Backtick collects, how it's used, who handles it, and your" +
+        "What the Backtick app collects, how it's used, who handles it, and your" +
         " choices.",
     }),
   ),
@@ -94,7 +94,7 @@ app.get("/terms/", async (context) =>
       Page: Terms,
       title: "Backtick · Terms of service",
       description:
-        "The terms for using Backtick and the apps you make with it.",
+        "The terms for using the Backtick app and the apps you make with it.",
     }),
   ),
 );
@@ -115,7 +115,7 @@ ${urls.join("\n")}
   );
 });
 
-// What AI assistants read about Backtick, as llmstxt.org describes.
+// What AI assistants read about the Backtick app, as llmstxt.org describes.
 app.get("/llms.txt", (context) =>
   context.text(`# Backtick
 
@@ -123,17 +123,17 @@ app.get("/llms.txt", (context) =>
 
 ## How it works
 
-1. Install Backtick on your iPhone (${IPHONE}) and sign in.
-2. Connect Backtick to Claude: in Claude's settings, Connectors, add a custom connector named Backtick with the URL https://mcp.backtickjs.com, then sign in with the same account.
-3. Tap + New in Backtick, describe your app, and tap Ask Claude. Claude writes the app, and Backtick checks and saves each version.
-4. Tap Open in Backtick in the chat. To change the app, ask Claude in the same chat, or tap Edit in Backtick.
+1. Install the Backtick app on your iPhone (${IPHONE}) and sign in.
+2. Connect the Backtick app to Claude: in Claude's settings, Connectors, add a custom connector named Backtick with the URL https://mcp.backtickjs.com, then sign in with the same account.
+3. Tap + New in the Backtick app, describe your app, and tap Ask Claude. Claude writes the app, and the Backtick app checks and saves each version.
+4. Tap Open in Backtick in the chat. To change the app, ask Claude in the same chat, or tap Edit in the Backtick app.
 
 ## Links
 
 - [Support](${urlOf("/support/")}): getting started, troubleshooting, contact and account deletion
 - [Privacy policy](${urlOf("/privacy/")})
 - [Terms of service](${urlOf("/terms/")})
-- [Backtick](https://backtickjs.dev/): the open-source framework Backtick apps are built with
+- [Backtick.js](https://backtickjs.dev/): the open-source framework behind the Backtick app
 `),
 );
 

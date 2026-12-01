@@ -1,7 +1,7 @@
 // What `save_app` publishes: an app's release, its App.tsx compiled to
 // JavaScript as node-plugin compiles it here, then bundled with the server
 // packages it imports into one minified module: frozen as it was checked, so
-// nothing Backtick upgrades later changes it. save_app has refused imports
+// nothing Backtick.js upgrades later changes it. save_app has refused imports
 // the server doesn't have (src/function/diagnostics/unavailable-module.ts).
 // Static only: the file's code doesn't run.
 import { readFileSync } from "node:fs";

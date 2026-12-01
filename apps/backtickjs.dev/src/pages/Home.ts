@@ -56,7 +56,7 @@ requestAnimationFrame(tick);
 export const HOME: string = await toStaticHtml(
   {
     path: "/",
-    title: "Backtick · Fully server-driven React Native",
+    title: "Backtick.js · Fully server-driven React Native",
     description:
       "Fully server-driven React Native. Next.js for mobile. Ship your" +
       " React Native app as fast as a website, and keep it fully native.",

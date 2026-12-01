@@ -1,6 +1,6 @@
 # @backtickjs/compiler
 
-Internal: the compiler for Backtick's client scripts, `` cs`…` ``. You don't install it directly, and its API may change in any release.
+Internal: the compiler for Backtick.js client scripts, `` cs`…` ``. You don't install it directly, and its API may change in any release.
 
 It finds each script in a source file, resolves its splices, compiles the script for its framework at build time, and writes the virtual code an editor and the type checker see. It is a dependency of `@backtickjs/tsc`, the build plugins (`@backtickjs/node-plugin`, `@backtickjs/bun-plugin`, `@backtickjs/tspatch-plugin`), `@backtickjs/prettier-plugin` and the editor tooling (`@backtickjs/language-service`, `@backtickjs/language-plugin`). Install one of those instead.
 

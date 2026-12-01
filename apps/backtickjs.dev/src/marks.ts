@@ -1,4 +1,4 @@
-// The site's marks as SVG shapes, shared by the Backtick components that draw
+// The site's marks as SVG shapes, shared by the Backtick.js components that draw
 // them in the browser (Logo, GitHubMark) and the server's HTML (chrome.ts).
 
 // The wordmark's box: 279 by 38.

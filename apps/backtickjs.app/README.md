@@ -2,13 +2,13 @@
 
 Each app at its own host, `https://<id>.backtickjs.app`, as each Vercel project is at `<project>.vercel.app`. One of the hosts in `apps/` (see `apps/README.md`).
 
-| Request                                                                    | Answer                                                                                                                                 |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| The phone, at `<id>.backtickjs.app/<path>` (it sends `x-backtick-modules`) | The app's screen: the app's latest release, loaded into an isolate of its own, answers the path for the phone's modules                |
-| A browser, at `<id>.backtickjs.app/<path>`                                 | A page with **Open in Backtick**, a link to `backtick://<id>/<path>`, and where to get Backtick; a computer gets a QR code of the page |
-| `backtickjs.app/`                                                          | A redirect to backtickjs.com                                                                                                           |
+| Request                                                                    | Answer                                                                                                                                         |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| The phone, at `<id>.backtickjs.app/<path>` (it sends `x-backtick-modules`) | The app's screen: the app's latest release, loaded into an isolate of its own, answers the path for the phone's modules                        |
+| A browser, at `<id>.backtickjs.app/<path>`                                 | A page with **Open in Backtick**, a link to `backtick://<id>/<path>`, and where to get the Backtick app; a computer gets a QR code of the page |
+| `backtickjs.app/`                                                          | A redirect to backtickjs.com                                                                                                                   |
 
-The address opens the app at the same path in Backtick, for its owner: `https://<id>.backtickjs.app/day` opens it at `/day`. And a path is the app's own: the app's server answers `/day` at `/day`.
+The address opens the app at the same path in the Backtick app, for its owner: `https://<id>.backtickjs.app/day` opens it at `/day`. And a path is the app's own: the app's server answers `/day` at `/day`.
 
 Users' code runs on this domain: the Worker's secrets stay in its own environment, and a release is loaded with none of them. A Cloudflare Worker (`src/index.ts`) answers the phone:
 
@@ -16,7 +16,7 @@ Users' code runs on this domain: the Worker's secrets stay in its own environmen
 2. It loads that version's release (`versions.compiled`, which `save_app` writes) with the Dynamic Worker Loader, as `<id>@<version>`, into an isolate of its own. The code comes from this data center's Cache API, or from Supabase the first time, and is kept: a release never changes.
 3. It hands the release the path, `x-backtick-modules` and `x-backtick-user`, the user's ID for this app alone (an HMAC of the app and the user, so two apps can't match their users), never the token or the account's ID. The release's Hono server answers: the screen, a 406 for a module the phone lacks, a 404 for a path with no route. Its `fetch()` reaches the internet through `OutboundGateway` (`src/worker.ts`), which logs each call's app and host.
 
-`backtickjs.app` goes on the Public Suffix List, so each app is its own site in a browser, apart from the others and from Backtick's sign-in.
+`backtickjs.app` goes on the Public Suffix List, so each app is its own site in a browser, apart from the others and from the Backtick app's sign-in.
 
 ## Setting up
 

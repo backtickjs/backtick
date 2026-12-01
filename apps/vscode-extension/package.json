@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/vscode-extension",
   "version": "0.11.1",
-  "displayName": "Backtick for VS Code",
+  "displayName": "Backtick.js for VS Code",
   "description": "Syntax highlighting and type-checking for Backtick.js.",
   "publisher": "backtickjs",
   "icon": "images/icon.png",

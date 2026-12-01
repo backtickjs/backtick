@@ -2,8 +2,8 @@ import { BacktickVirtualCode } from "@backtickjs/language-plugin";
 import type { Language } from "@volar/language-core";
 import type ts from "typescript";
 
-// Surfaces Backtick's own compiler diagnostics (e.g. unsupported syntax inside
-// a `cs` client script) — the errors Backtick itself produces, which TypeScript
+// Surfaces the Backtick.js compiler's own diagnostics (e.g. unsupported syntax inside
+// a `cs` client script) — the errors Backtick.js itself produces, which TypeScript
 // knows nothing about. TypeScript's diagnostics already flow through the
 // compiled embedded code; these are additive.
 //

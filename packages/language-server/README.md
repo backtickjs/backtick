@@ -4,7 +4,7 @@ A standalone [Volar](https://volarjs.dev) language server for [Backtick.js](http
 
 ## Internal
 
-You don't install this package directly. It is used by [Backtick for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode), which starts it only when VS Code runs the extension in development mode, from its source.
+You don't install this package directly. It is used by [Backtick.js for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode), which starts it only when VS Code runs the extension in development mode, from its source.
 
 ## What it does
 
@@ -15,7 +15,7 @@ The entry point is `bin/nodeServer.js`; it uses the TypeScript SDK passed by the
 ## Related
 
 - [`@backtickjs/language-plugin`](https://github.com/backtickjs/backtick/tree/main/packages/language-plugin)
-- [Backtick for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)
+- [Backtick.js for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)
 - [Quick start](https://backtickjs.dev/docs/)
 
 ## License

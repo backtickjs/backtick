@@ -1,6 +1,6 @@
 # @backtickjs/bun-plugin
 
-Runs a Backtick server on Bun without a build step. It's a Bun plugin, preloaded, that compiles your server's TypeScript and JSX files as they load, including their `cs` client scripts and the framework compile steps your project names. Use it in development and in production when Bun is your runtime; on Node, use [`@backtickjs/node-plugin`](https://github.com/backtickjs/backtick/tree/main/packages/node-plugin) instead.
+Runs a Backtick.js server on Bun without a build step. It's a Bun plugin, preloaded, that compiles your server's TypeScript and JSX files as they load, including their `cs` client scripts and the framework compile steps your project names. Use it in development and in production when Bun is your runtime; on Node, use [`@backtickjs/node-plugin`](https://github.com/backtickjs/backtick/tree/main/packages/node-plugin) instead.
 
 ## Install
 

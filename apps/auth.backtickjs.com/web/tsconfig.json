@@ -1,6 +1,6 @@
 {
   // Built with `tspc` from ts-patch, not `tsc`: the pages are scripts, which
-  // Backtick's transformer compiles. The function imports `dist/`.
+  // Backtick.js's transformer compiles. The function imports `dist/`.
   "compilerOptions": {
     "module": "NodeNext",
     "moduleResolution": "NodeNext",

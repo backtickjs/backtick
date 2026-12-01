@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/core",
   "version": "0.11.1",
-  "description": "The cs tag for Backtick client scripts, and the types for the values that cross from server to client",
+  "description": "The cs tag for Backtick.js client scripts, and the types for the values that cross from server to client",
   "keywords": [
     "backtick",
     "react-native",

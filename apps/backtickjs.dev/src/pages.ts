@@ -27,6 +27,6 @@ export type Page = {
 export const NOT_FOUND: Page = {
   path: null,
   Page: NotFound,
-  title: "Backtick · Page not found",
+  title: "Backtick.js · Page not found",
   description: "This page doesn't exist.",
 };

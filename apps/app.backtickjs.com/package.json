@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Backtick's own screens on the phone (the shell's server), served at app.backtickjs.com",
+  "description": "The Backtick app's own screens on the phone (the shell's server), served at app.backtickjs.com",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src",

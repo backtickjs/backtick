@@ -11,7 +11,9 @@ export function chrome(
     class="mx-auto box-border flex min-h-screen max-w-[1200px] flex-col px-6 text-[17px] leading-relaxed"
   >
     <header class="flex items-center justify-between gap-6 py-7">
-      <a href="/" aria-label="Backtick" class="flex text-ink">${logo(172)}</a>
+      <a href="/" aria-label="Backtick.js" class="flex text-ink"
+        >${logo(172)}</a
+      >
       <nav
         class="flex items-center gap-5 whitespace-nowrap text-[15px] font-medium"
       >

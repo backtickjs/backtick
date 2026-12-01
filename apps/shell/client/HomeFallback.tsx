@@ -11,7 +11,8 @@ export function HomeFallback({ retry }: { retry: () => void }) {
   return (
     <SafeAreaView style={[styles.failed, { backgroundColor: paper }]}>
       <Text style={[styles.error, { color: dark ? "#f87171" : "#dc2626" }]}>
-        Backtick couldn't open. Check your connection, or update the app.
+        The Backtick app couldn't open. Check your connection, or update the
+        app.
       </Text>
       <Pressable
         style={[styles.button, { backgroundColor: ink }]}

@@ -4,7 +4,7 @@ import { Layout } from "../components/Layout.js";
 
 const contact = "support@backtickjs.com";
 
-// What Backtick collects, as the code does: the stores' privacy forms and the
+// What the Backtick app collects, as the code does: the stores' privacy forms and the
 // connector directory link here, and must say the same.
 export const Privacy = cs`() => (
   <$Layout>
@@ -16,9 +16,9 @@ export const Privacy = cs`() => (
       <div class="docs-prose">
         <p>Effective November 5, 2026.</p>
         <p>
-          This policy covers Backtick: the app on your phone, the service that
+          This policy covers the Backtick app on your phone, the service that
           lets an assistant such as Claude make apps for you, and the websites
-          backtickjs.com and backtickjs.dev. Backtick is run by Jean-François
+          backtickjs.com and backtickjs.dev. They're run by Jean-François
           Bisson. Questions and requests go to{" "}
           <a href={"mailto:" + $contact}>{$contact}</a>.
         </p>
@@ -71,16 +71,16 @@ export const Privacy = cs`() => (
         <p>
           What your apps keep on your phone stays on your phone. Your apps get
           an identifier for you that's different for each app, never your email
-          address or account ID. Backtick doesn't collect your contacts,
+          address or account ID. The Backtick app doesn't collect your contacts,
           location, photos or other phone data. An app you make can ask your
           phone for them, and what it does with them is up to the app.
         </p>
 
         <h2>How we use it</h2>
         <p>
-          Only to run Backtick: to sign you in, to check, save and run the apps
-          your assistant makes, to show them to you on your phone, to keep the
-          service secure, and to fix problems with it.
+          Only to run the Backtick app: to sign you in, to check, save and run
+          the apps your assistant makes, to show them to you on your phone, to
+          keep the service secure, and to fix problems with it.
         </p>
         <p>
           We don't use your apps or your data to train AI models. We don't sell
@@ -148,17 +148,18 @@ export const Privacy = cs`() => (
         <h2>Your choices</h2>
         <ul>
           <li>
-            <strong>Delete an app</strong> in Backtick. It disappears from
-            Backtick right away, and we erase it permanently, with its preview,
-            after 30 days.
+            <strong>Delete an app</strong> in the Backtick app. It disappears
+            from the Backtick app right away, and we erase it permanently, with
+            its preview, after 30 days.
           </li>
           <li>
-            <strong>Delete your account</strong> in Backtick: open your account
-            and choose Delete account. Your account, apps, previews, sessions
-            and connected assistants are deleted right away. If you can't open
-            the app, email <a href={"mailto:" + $contact}>{$contact}</a> from
-            the address you sign in with. Copies in our providers' backups
-            expire on their own schedule.
+            <strong>Delete your account</strong> in the Backtick app: open your
+            account and choose Delete account. Your account, apps, previews,
+            sessions and connected assistants are deleted right away. If you
+            can't open the app, email{" "}
+            <a href={"mailto:" + $contact}>{$contact}</a> from the address you
+            sign in with. Copies in our providers' backups expire on their own
+            schedule.
           </li>
           <li>
             <strong>Disconnect an assistant</strong> in its settings, for
@@ -174,8 +175,8 @@ export const Privacy = cs`() => (
 
         <h2>Children</h2>
         <p>
-          Backtick isn't meant for children under 13, and we don't knowingly
-          collect their information. If you think a child has given us
+          The Backtick app isn't meant for children under 13, and we don't
+          knowingly collect their information. If you think a child has given us
           information, email <a href={"mailto:" + $contact}>{$contact}</a> and
           we'll delete it.
         </p>

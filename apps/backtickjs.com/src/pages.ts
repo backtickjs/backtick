@@ -6,7 +6,7 @@ import { NotFound } from "./pages/NotFound.js";
 // need whole.
 export const ORIGIN = "https://backtickjs.com";
 
-// Where each phone installs Backtick from: the App Store, and Google Play once
+// Where each phone installs the Backtick app from: the App Store, and Google Play once
 // the app is there. Without an Android link, the home page says it's coming.
 export const IPHONE: string =
   "https://apps.apple.com/us/app/backtick-make-apps-with-ai/id6830867621";
@@ -37,7 +37,7 @@ export const PREVIEW_IMAGE = {
   url: urlOf("/og.jpg"),
   width: 1200,
   height: 630,
-  alt: "Build React Native apps with AI: a Claude chat building a game, and the game running in Backtick",
+  alt: "Build React Native apps with AI: a Claude chat building a game, and the game running in the Backtick app",
 };
 
 // What the site answers for any address that isn't a page, and what search

@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/typescript-plugin",
   "version": "0.11.1",
-  "description": "Internal: the tsserver plugin that type-checks Backtick client scripts in your editor",
+  "description": "Internal: the tsserver plugin that type-checks Backtick.js client scripts in your editor",
   "keywords": [
     "backtick",
     "react-native",

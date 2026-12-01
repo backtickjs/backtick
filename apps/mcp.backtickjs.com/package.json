@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Backtick's service: the MCP server hosts connect to, sign-in for it, and each app's bundles for the phone",
+  "description": "The Backtick app's service: the MCP server hosts connect to, sign-in for it, and each app's bundles for the phone",
   "scripts": {
     "dev": "node --env-file=.env.local scripts/dev.ts",
     "typecheck": "pnpm run build && backtick-tsc -p web --noEmit && tsc --noEmit",

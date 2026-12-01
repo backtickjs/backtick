@@ -60,7 +60,7 @@ export const ConnectSheet = cs`(props: {
   return (
     <$Sheet onClose={onClose}>
       <$Text style={[$sheetStyles.sheetTitle, { color: colors.ink }]}>
-        {"Connect Backtick to " + name}
+        {"Connect the Backtick app to " + name}
       </$Text>
       <$View style={$styles.steps}>
         {steps.map(({ text, copy }, index) => (

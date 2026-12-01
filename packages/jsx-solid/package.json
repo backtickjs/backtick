@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/jsx-solid",
   "version": "0.11.1",
-  "description": "Solid's JSX for Backtick: a JSX runtime for server components, and the compile plugin for scripts",
+  "description": "Solid's JSX for Backtick.js: a JSX runtime for server components, and the compile plugin for scripts",
   "keywords": [
     "backtick",
     "react-native",

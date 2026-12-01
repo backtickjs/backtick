@@ -1,24 +1,24 @@
 # apps
 
-What runs Backtick, one folder per host, laid out as Vercel's own is: `vercel.com` is Vercel's, and `<project>.vercel.app` is each user's project. Here `backtickjs.com` is Backtick's, and `<id>.backtickjs.app` is each app. None of it is published to npm.
+What runs the Backtick app and Backtick.js's site, one folder per host, laid out as Vercel's own is: `vercel.com` is Vercel's, and `<project>.vercel.app` is each user's project. Here `backtickjs.com` is the Backtick app's, and `<id>.backtickjs.app` is each app. None of it is published to npm.
 
 | Folder                                       | Serves                        | What it is                                                                                                                                                                                                          |
 | -------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`backtickjs.dev`](backtickjs.dev)           | `https://backtickjs.dev`      | The framework's website and docs, a Vercel Function: Hono routes whose pages are Solid scripts, cached by Vercel's CDN until the next deploy.                                                                       |
-| [`backtickjs.com`](backtickjs.com)           | `https://backtickjs.com`      | Backtick's own site: what the app is, download, support, privacy and terms, and redirects to the docs on backtickjs.dev. A Vercel Function, built as backtickjs.dev is.                                             |
+| [`backtickjs.dev`](backtickjs.dev)           | `https://backtickjs.dev`      | Backtick.js's website and docs, a Vercel Function: Hono routes that serve each page as HTML.                                                                                                                        |
+| [`backtickjs.com`](backtickjs.com)           | `https://backtickjs.com`      | The Backtick app's own site: what the app is, download, support, privacy and terms, and redirects to the docs on backtickjs.dev. A Vercel Function, built as backtickjs.dev is.                                     |
 | [`mcp.backtickjs.com`](mcp.backtickjs.com)   | `https://mcp.backtickjs.com`  | The service: the MCP server Claude and ChatGPT connect to, sign-in for it, the build sandbox that checks apps and compiles their releases, the database's schema. Holds the secrets.                                |
 | [`auth.backtickjs.com`](auth.backtickjs.com) | `https://auth.backtickjs.com` | The Backtick app's sign-in: an OAuth 2.1 authorization server (PKCE, DPoP, tokens for one origin each) and the sign-in page.                                                                                        |
-| [`app.backtickjs.com`](app.backtickjs.com)   | `https://app.backtickjs.com`  | Backtick's own screens on the phone (sign-in, the app list), from `shell/server`.                                                                                                                                   |
+| [`app.backtickjs.com`](app.backtickjs.com)   | `https://app.backtickjs.com`  | The Backtick app's own screens on the phone (sign-in, the app list), from `shell/server`.                                                                                                                           |
 | [`backtickjs.app`](backtickjs.app)           | `https://<id>.backtickjs.app` | Each app at its own host, a Cloudflare Worker: its screens for the phone, each from the app's release in an isolate of its own, and a page to open it for a browser. Users' code runs here, so it holds no secrets. |
-| [`shell`](shell)                             | the phone                     | Backtick on phones: the Backtick app, a shell that shows every screen from those hosts. `client/` is the Expo app, `server/` its own screens.                                                                       |
-| [`vscode-extension`](vscode-extension)       | the editor                    | Backtick's VS Code extension.                                                                                                                                                                                       |
+| [`shell`](shell)                             | the phone                     | The Backtick app on phones: a shell that shows every screen from those hosts. `client/` is the Expo app, `server/` its own screens.                                                                                 |
+| [`vscode-extension`](vscode-extension)       | the editor                    | The Backtick.js VS Code extension.                                                                                                                                                                                  |
 
 A path on the phone is the path on the server: an app's `<Link href="/day">` is its `app.get("/day")`, fetched from `https://<id>.backtickjs.app/day`. The app is the host, never a prefix. The reasons, and what each host costs to run, are in `docs/backtick_app_rebuild_plan.md`, section 4.3.
 
 How a screen reaches the phone:
 
 ```
-phone ── GET https://app.backtickjs.com/ ─────────────────► app.backtickjs.com: Backtick's home (sign-in, your apps)
+phone ── GET https://app.backtickjs.com/ ─────────────────► app.backtickjs.com: the Backtick app's home (sign-in, your apps)
 phone ── GET https://<id>.backtickjs.app/day ─────────────► backtickjs.app (Cloudflare): the latest version from Supabase,
                                                              as the phone's user; its release answers /day in an isolate
 Claude ── MCP ────────────────────────────────────────────► mcp.backtickjs.com: new_app, get_app, save_app (each save

@@ -9,7 +9,7 @@ export const Layout = cs`(props: { children: JSX.Element }) => (
     <header class="flex items-center justify-between gap-6 py-7">
       {/* The logo and the GitHub mark carry no text, so their links say what
           they are for anyone not looking at them. */}
-      <a href="/" aria-label="Backtick" class="flex text-ink">
+      <a href="/" aria-label="Backtick.js" class="flex text-ink">
         <$Logo />
       </a>
       <nav class="flex items-center gap-5 whitespace-nowrap text-[15px] font-medium">

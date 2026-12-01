@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/expo",
   "version": "0.11.1",
-  "description": "Backtick for Expo apps: scripts compiled as Expo compiles the app, and reloading apps when the server restarts",
+  "description": "Backtick.js for Expo apps: scripts compiled as Expo compiles the app, and reloading apps when the server restarts",
   "keywords": [
     "backtick",
     "expo",

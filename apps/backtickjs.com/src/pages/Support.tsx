@@ -8,7 +8,7 @@ const connector = "https://mcp.backtickjs.com";
 const connectors = "https://claude.ai/customize/connectors";
 const contact = "support@backtickjs.com";
 
-// How Backtick works with Claude, what to do when it doesn't, and how to reach
+// How the Backtick app works with Claude, what to do when it doesn't, and how to reach
 // us or delete your account: what the stores' support links and the connector
 // directory's documentation link (/help/, redirected here) open.
 export const Support = cs`() => (
@@ -27,7 +27,7 @@ export const Support = cs`() => (
           </li>
           <li>
             <strong>Tap + New and describe your app.</strong> The first time,
-            Backtick helps you connect Claude.
+            the Backtick app helps you connect Claude.
           </li>
           <li>
             <strong>Tap Ask Claude</strong> and send the message it opens with.
@@ -48,8 +48,8 @@ export const Support = cs`() => (
 
         <h2>Connecting to Claude</h2>
         <p>
-          Backtick walks you through it, but here are the steps if you're
-          setting it up from a computer:
+          The Backtick app walks you through it, but here are the steps if
+          you're setting it up from a computer:
         </p>
         <ol>
           <li>
@@ -66,7 +66,7 @@ export const Support = cs`() => (
           </li>
         </ol>
 
-        <h2>What Claude can do with Backtick</h2>
+        <h2>What Claude can do with the Backtick app</h2>
         <ul>
           <li>
             <strong>New app</strong>: start from a working app to build on.
@@ -84,7 +84,9 @@ export const Support = cs`() => (
             of your apps and read its code to change it.
           </li>
         </ul>
-        <p>Claude can't delete your apps. You delete an app in Backtick.</p>
+        <p>
+          Claude can't delete your apps. You delete an app in the Backtick app.
+        </p>
 
         <h2>Troubleshooting</h2>
         <ul>
@@ -93,7 +95,7 @@ export const Support = cs`() => (
             account you connected to Claude.
           </li>
           <li>
-            <strong>Claude doesn't use Backtick.</strong> In{" "}
+            <strong>Claude doesn't use the Backtick app.</strong> In{" "}
             <a href={$connectors}>Claude's connectors</a>, make sure Backtick
             shows as connected.
           </li>
@@ -110,9 +112,9 @@ export const Support = cs`() => (
 
         <h2>Deleting your account</h2>
         <p>
-          In Backtick, tap your profile photo or initial at the top right, then
-          Delete account. Your apps and everything Backtick keeps for you are
-          deleted right away.
+          In the Backtick app, tap your profile photo or initial at the top
+          right, then Delete account. Your apps and everything the Backtick app
+          keeps for you are deleted right away.
         </p>
         <p>
           If you can't open the app, email{" "}
@@ -122,7 +124,7 @@ export const Support = cs`() => (
 
         <h2>Your data</h2>
         <p>
-          The <a href="/privacy/">privacy policy</a> says what Backtick
+          The <a href="/privacy/">privacy policy</a> says what the Backtick app
           collects, who handles it, and your choices.
         </p>
       </div>

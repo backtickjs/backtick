@@ -1,5 +1,5 @@
 /**
- * Backtick: the `cs` tag, what a host may hand a client, and what a template
+ * Backtick.js: the `cs` tag, what a host may hand a client, and what a template
  * compiles to.
  */
 

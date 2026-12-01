@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/tspatch-plugin",
   "version": "0.11.1",
-  "description": "Compiles Backtick client scripts when you build your server ahead of time with ts-patch's tspc",
+  "description": "Compiles Backtick.js client scripts when you build your server ahead of time with ts-patch's tspc",
   "keywords": [
     "backtick",
     "react-native",

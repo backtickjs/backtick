@@ -295,13 +295,13 @@ async function openOnPhone(c: Context, id: string): Promise<Response> {
           </style>
         </head>
         <body>
-          <p>This app runs on your phone, in Backtick.</p>
+          <p>This app runs on your phone, in the Backtick app.</p>
           ${phone
             ? html`<a class="open" href="${link}">Open in Backtick</a>`
             : html`<div class="qr">${raw(qr)}</div>
                 <p>Scan it with your phone's camera to open the app.</p>`}
           <p>
-            Don't have Backtick?
+            Don't have the Backtick app?
             <a href="https://backtickjs.com">Get it on backtickjs.com</a>.
           </p>
         </body>

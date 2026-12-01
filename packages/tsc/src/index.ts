@@ -11,7 +11,7 @@ import { runTsc } from "@volar/typescript/lib/quickstart/runTsc.js";
 // The standalone TypeScript API, not the `ts` `runTsc` hands its callback: that
 // one is its internal tsc.js CLI bundle, whose namespace members are lazy
 // `eval`-based getters that throw when read outside their module scope
-// (Backtick's `parseFile` reads `ts.ScriptTarget`).
+// (Backtick.js's `parseFile` reads `ts.ScriptTarget`).
 import ts from "typescript";
 
 const require = createRequire(import.meta.url);
@@ -21,7 +21,7 @@ patchDecorateProgram();
 export function run(tscPath = require.resolve("typescript/lib/tsc.js")) {
   return runTsc(
     tscPath,
-    // No extra file extensions: Backtick virtualizes standard .ts/.tsx/.js/.jsx
+    // No extra file extensions: Backtick.js virtualizes standard .ts/.tsx/.js/.jsx
     // in place, matching the TS server plugins (which also pass []).
     [],
     () => ({
@@ -100,7 +100,7 @@ function refuseJavaScriptEmit(options: {
   );
 }
 
-// Surfaces Backtick's own compiler diagnostics through `tsc` by wrapping the
+// Surfaces the Backtick.js compiler's own diagnostics through `tsc` by wrapping the
 // program's `getSemanticDiagnostics`. This has to patch Volar's `decorateProgram`
 // module in place: Volar's program proxy calls the module's export by property
 // access at program-creation time, so reassigning it here is picked up. Once,

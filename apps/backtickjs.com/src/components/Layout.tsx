@@ -10,7 +10,7 @@ export const Layout = cs`(props: { children: JSX.Element }) => (
 
     <footer class="mt-8 border-t border-line pt-7 pb-10 text-sm text-muted">
       <nav class="flex flex-wrap justify-between gap-x-5 gap-y-2">
-        {/* The framework Backtick apps are made with, for developers. */}
+        {/* Backtick.js, the framework behind the app, for developers. */}
         <a href="https://backtickjs.dev">backtickjs.dev</a>
         <span class="flex flex-wrap gap-x-5 gap-y-2">
           <a href="/support/">Support</a>

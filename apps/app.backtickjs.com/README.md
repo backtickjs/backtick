@@ -1,6 +1,6 @@
 # app.backtickjs.com
 
-Backtick's own screens on the phone, at `https://app.backtickjs.com`: what the phone shows when no app is open. One of the hosts in `apps/` (see `apps/README.md`).
+The Backtick app's own screens on the phone, at `https://app.backtickjs.com`: what the phone shows when no app is open. One of the hosts in `apps/` (see `apps/README.md`).
 
 The screens are written in [`apps/shell/server`](../shell/server), beside the phone app that shows them, in `client/` and `server/`. The shell builds them and exports them as `shell/screens`, a workspace dependency of this folder, which only deploys them: `src/index.ts` is the Vercel Function, that server as it is.
 

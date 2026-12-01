@@ -1,7 +1,7 @@
 {
   "name": "@backtickjs/bun-plugin",
   "version": "0.11.1",
-  "description": "Runs a Backtick server on Bun without a build step, compiling its files and client scripts as they load",
+  "description": "Runs a Backtick.js server on Bun without a build step, compiling its files and client scripts as they load",
   "keywords": [
     "backtick",
     "react-native",
