@@ -9,6 +9,7 @@ import {
 import { createNativeStackNavigator } from "@react-navigation/native-stack" with {
   backtick: "client",
 };
+import * as SplashScreen from "expo-splash-screen" with { backtick: "client" };
 import { StatusBar } from "expo-status-bar" with { backtick: "client" };
 import { Suspense, type ReactNode } from "react" with { backtick: "client" };
 import { ActivityIndicator, useColorScheme, View } from "react-native" with {
@@ -22,7 +23,10 @@ export const Navigator = cs`(props: { home: ReactNode }) => {
   return (
     <$View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <$NavigationIndependentTree>
-        <$NavigationContainer theme={theme}>
+        <$NavigationContainer
+          theme={theme}
+          onReady={() => $SplashScreen.hide()}
+        >
           <$StatusBar style="auto" />
           <$Stack.Navigator
             screenLayout={({ children }) => (

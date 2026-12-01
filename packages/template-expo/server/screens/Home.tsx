@@ -8,7 +8,6 @@ import { ThemedView } from "../components/ThemedView.js";
 import { Link, StackActions } from "@react-navigation/native" with {
   backtick: "client",
 };
-import * as SplashScreen from "expo-splash-screen" with { backtick: "client" };
 import { useState } from "react" with { backtick: "client" };
 import { Image, Pressable, StyleSheet, View } from "react-native" with {
   backtick: "client",
@@ -60,15 +59,11 @@ const Counter = cs`() => {
   );
 }`;
 
-// A server component: it runs on your server for each request. Once laid out,
-// it hides the splash screen.
+// A server component: it runs on your server for each request.
 export function Home({ origin }: { origin: string }) {
   return cs`(
     <$ThemedView style={{ flex: 1 }}>
-      <$SafeAreaView
-        style={$styles.screen}
-        onLayout={() => $SplashScreen.hide()}
-      >
+      <$SafeAreaView style={$styles.screen}>
         <$View style={$styles.logo}>
           <$View style={$styles.glow} />
           <$Image

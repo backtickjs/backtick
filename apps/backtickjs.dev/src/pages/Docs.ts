@@ -78,7 +78,6 @@ async function docsPage(path: string): Promise<string> {
           >
             ${title}
           </h1>
-          <p class="mt-4 max-w-[42rem] text-lg text-muted">${description}</p>
           <div class="docs-prose">${raw(article)}</div>
           <nav
             class="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"

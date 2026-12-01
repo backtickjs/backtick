@@ -1,3 +1,7 @@
+After the [Quick start](/docs/), your app has two screens, **Home** and **How it works**:
+
+![The Home screen](/images/template-home.webp) ![The How it works screen](/images/template-how-it-works.webp)
+
 ## `client/`
 
 The app starts here and loads its first screen from `/`:

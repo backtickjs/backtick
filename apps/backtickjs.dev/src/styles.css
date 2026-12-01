@@ -120,7 +120,7 @@
    Code fences arrive styled as the site's code panels. */
 @layer components {
   .docs-prose {
-    margin-top: 40px;
+    margin-top: 24px;
   }
   .docs-prose > :not(.code-panel) {
     max-width: 42rem;
@@ -192,6 +192,16 @@
     overflow-x: auto;
     border-collapse: collapse;
     font-size: 15px;
+  }
+  /* Screenshots of the app: phone-sized, side by side. */
+  .docs-prose p:has(> img) {
+    display: flex;
+    gap: 16px;
+  }
+  .docs-prose img {
+    width: 260px;
+    min-width: 0;
+    border-radius: 18px;
   }
   .docs-prose th,
   .docs-prose td {
