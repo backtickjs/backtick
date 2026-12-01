@@ -10,7 +10,6 @@ const host = "const script = cs`1 + 1`;";
 describe("emitScripts", () => {
   it("emits each script as a module table's entry, mapped into the host file", () => {
     const [script] = emitScripts(ts, "host.tsx", host);
-    assert.deepStrictEqual(script?.dependencies, []);
     assert.strictEqual(
       script?.code,
       [
@@ -76,7 +75,6 @@ const plugin: Plugin = (code, id) => {
 describe("emitScripts with plugins", () => {
   it("compiles each script to a module table's entry, mapped into the host file", () => {
     const [script] = emitScripts(ts, "host.tsx", host, [plugin]);
-    assert.deepStrictEqual(script?.dependencies, ["lib"]);
     // A CommonJS body: its import a `require`, its declarations scoped to it.
     assert.strictEqual(
       script?.code,

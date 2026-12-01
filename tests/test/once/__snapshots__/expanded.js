@@ -14,7 +14,6 @@ const $module0 = {
   id: "3hglixhjhta7u:14:9",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "default";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAaY,eAAS","names":[],"ignoreList":[],"sources":["once/expanded.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "function",
 };
@@ -22,7 +21,6 @@ const $module1 = {
   id: "3hglixhjhta7u:17:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => ({\n    fallback: $splice0()\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBiBA,QAAA,KAAC;IAAEC,QAAQ,EAAED,QAAA;CAAkB,CAAC","names":["$splice0","fallback"],"ignoreList":[],"sources":["once/expanded.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "module",
 };
@@ -30,7 +28,6 @@ const $module2 = {
   id: "3hglixhjhta7u:18:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => [$splice0(), $splice1()];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBiB,CAAAA,QAAA,EAAAC,QAAA,MAACD,QAAA,EAAM,EAAEC,QAAA,EAAM,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["once/expanded.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -41,7 +38,6 @@ const $module3 = {
   id: "3hglixhjhta7u:23:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsBoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAM,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["once/expanded.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

@@ -3,7 +3,6 @@ const $module0 = {
   id: "3hvggloig4chv:11:18",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() * 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUqBA,QAAA,IAAAA,QAAA,EAAK,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["typecheck-errors/splice-before-declaration.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

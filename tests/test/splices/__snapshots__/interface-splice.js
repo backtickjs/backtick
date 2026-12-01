@@ -13,7 +13,6 @@ const $module0 = {
   id: "e7lkecpooul9:28:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3) => $splice0()(() => $splice1().title + " " + $splice2().done + " " + $splice3().tags[0]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,KAAAH,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAK,CAACG,KAAK,GAAG,GAAG,GAAGF,QAAA,EAAK,CAACG,IAAI,GAAG,GAAG,GAAGF,QAAA,EAAK,CAACG,IAAI,CAAC,CAAC,CAAC,CAAC","names":["$splice0","$splice1","$splice2","$splice3","title","done","tags"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -26,7 +25,6 @@ const $module1 = {
   id: "e7lkecpooul9:37:36",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "computed";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoCuC,gBAAU","names":[],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -34,7 +32,6 @@ const $module2 = {
   id: "e7lkecpooul9:43:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1().label.toUpperCase());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0CO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAS,CAACC,KAAK,CAACC,WAAW,EAAE,CAAC","names":["$splice0","$splice1","label","toUpperCase"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -45,7 +42,6 @@ const $module3 = {
   id: "e7lkecpooul9:57:23",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().title;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwD0BA,QAAA,IAAAA,QAAA,EAAW,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "module",
 };
@@ -53,7 +49,6 @@ const $module4 = {
   id: "e7lkecpooul9:72:46",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuEiDA,QAAA,IAAAA,QAAA,EAAK","names":["$splice0"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

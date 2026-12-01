@@ -6,7 +6,6 @@ const $module0 = {
   id: "iwljw7a0dcd7:12:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => (async () => (await import($splice0())).default)();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWOA,QAAA,KAAC,YAAY,CAAC,MAAM,MAAM,CAACA,QAAA,EAAI,CAAC,EAAEC,OAAO,GAAG","names":["$splice0","default"],"ignoreList":[],"sources":["expressions/dynamic-import.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

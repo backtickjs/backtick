@@ -6,7 +6,6 @@ const $module0 = {
   id: "1vr745dtaiti0:23:47",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsBkDA,QAAA,IAAAA,QAAA,EAAI","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-imported-value.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

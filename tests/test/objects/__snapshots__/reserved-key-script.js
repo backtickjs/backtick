@@ -5,7 +5,6 @@ const $module0 = {
   id: "28g09xvp2p10c:8:45",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    "#": "value"\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOgD,OAAC;IAAE,GAAG,EAAE;CAAS,CAAC","names":[],"ignoreList":[],"sources":["objects/reserved-key-script.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "function",
 };

@@ -12,7 +12,6 @@ const $module0 = {
   id: "2zxuhei4xobu0:13:8",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => {\n    const undefined = 1;\n    return undefined;\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYWA,QAAA,IAAAA,QAAA,EAAW,CAAC;IACb,MAAMC,SAAS,GAAG,CAAC;IACnB,OAAOA,SAAS;AAClB,CAAC,CAAC","names":["$splice0","undefined"],"ignoreList":[],"sources":["expressions/undefined-binding.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
@@ -20,7 +19,6 @@ const $module1 = {
   id: "2zxuhei4xobu0:22:8",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => (undefined => undefined + 1)(2));\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqBWA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,CAAEC,SAAiB,IAAKA,SAAS,GAAG,CAAC,EAAE,CAAC,CAAC,CAAC","names":["$splice0","undefined"],"ignoreList":[],"sources":["expressions/undefined-binding.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
@@ -28,7 +26,6 @@ const $module2 = {
   id: "2zxuhei4xobu0:31:8",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => {\n    {\n        const undefined = 1;\n    }\n    return undefined;\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8BWA,QAAA,IAAAA,QAAA,EAAW,CAAC;IACb;QACE,MAAMC,SAAS,GAAG,CAAC;IACrB;IACA,OAAOA,SAAS;AAClB,CAAC,CAAC","names":["$splice0","undefined"],"ignoreList":[],"sources":["expressions/undefined-binding.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

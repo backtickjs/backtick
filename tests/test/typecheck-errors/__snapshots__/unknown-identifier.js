@@ -3,7 +3,6 @@ const $module0 = {
   id: "2u64rdlyrk8bo:10:20",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    return hostValue + 1;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASuB;IAErB,OAAOA,SAAS,GAAG,CAAC;AACtB,CAAC","names":["hostValue"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -11,7 +10,6 @@ const $module1 = {
   id: "2u64rdlyrk8bo:15:24",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    count = 1;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAc2B;IAEzBA,KAAK,GAAG,CAAC;AACX,CAAC","names":["count"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -19,7 +17,6 @@ const $module2 = {
   id: "2u64rdlyrk8bo:21:45",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    return hostParam;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgD;IAE9C,OAAOA,SAAS;AAClB,CAAC","names":["hostParam"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "function",
 };
@@ -27,7 +24,6 @@ const $module3 = {
   id: "2u64rdlyrk8bo:26:22",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => window.location.href;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyByB,MAAAA,MAAM,CAACC,QAAQ,CAACC,IAAI","names":["window","location","href"],"ignoreList":[],"sources":["typecheck-errors/unknown-identifier.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };

@@ -5,7 +5,6 @@ const $module0 = {
   id: "3uamaio0f69pf:9:11",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQc,OAAC","names":[],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -13,7 +12,6 @@ const $module1 = {
   id: "3uamaio0f69pf:11:11",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -24,7 +22,6 @@ const $module2 = {
   id: "3uamaio0f69pf:13:11",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -35,7 +32,6 @@ const $module3 = {
   id: "3uamaio0f69pf:15:11",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -46,7 +42,6 @@ const $module4 = {
   id: "3uamaio0f69pf:17:11",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

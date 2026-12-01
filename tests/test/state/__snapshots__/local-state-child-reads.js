@@ -15,7 +15,6 @@ const $module0 = {
   id: "3k064jaj24ii1:26:6",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nconst web_4 = require("solid-js/web");\nconst web_5 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span>`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>marker`);\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4, $splice5) => (() => {\n    var _el$ = _tmpl$(), _el$2 = _el$.firstChild;\n    (0, web_5.insert)(_el$2, () => "row " + $splice2() + " of " + $splice3()[0]());\n    (0, web_5.insert)(_el$, (() => {\n        var _c$ = (0, web_4.memo)(() => $splice4()[0]() === $splice5());\n        return () => _c$() ? _tmpl$2() : null;\n    })(), null);\n    (0, web_3.effect)(_$p => (0, web_2.style)(_el$2, "font-size: " + ($splice0()[0]() === $splice1() ? 20 : 16) + "px", _$p));\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;;;kBAyBS,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA;IAAAC,gBAAA,EAAAF,KAAA,QAGF,MAAM,GAAGN,QAAA,EAAG,GAAG,MAAM,GAAGC,QAAA,EAAS,CAAC,CAAC,CAAC,EAAE;IAAAO,gBAAA,EAAAJ,IAAA;QAAA,IAAAK,GAAA,GAAAC,cAAA,QAExCR,QAAA,EAAS,CAAC,CAAC,CAAC,EAAE,KAAKC,QAAA,EAAG;QAAA,aAAtBM,GAAA,KAAAE,OAAA,KAA+C,IAAI;IAAA;IAAAC,gBAAA,EAAAC,GAAA,IAAAC,eAAA,EAAAR,KAAA,EAHvC,aAAa,IAAIR,QAAA,EAAS,CAAC,CAAC,CAAC,EAAE,KAAKC,QAAA,EAAG,GAAG,EAAE,GAAG,EAAE,CAAC,GAAG,IAAI,EAAAc,GAAA;IAAA,OAAAT,IAAA;AAAA,IAKzE","names":["$splice0","$splice1","$splice2","$splice3","$splice4","$splice5","_el$","_tmpl$","_el$2","firstChild","_$insert","_c$","_$memo","_tmpl$2","_$effect","_$p","_$style"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -30,7 +29,6 @@ const $module1 = {
   id: "3k064jaj24ii1:35:21",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span>select`);\nexports.default = ($splice0, $splice1, $splice2) => () => {\n    const selected = $splice0()(0);\n    return (() => {\n        var _el$ = _tmpl$(), _el$2 = _el$.firstChild;\n        _el$2.$$click = () => selected[1](1);\n        (0, web_3.insert)(_el$, () => $splice1(selected), null);\n        (0, web_3.insert)(_el$, () => $splice2(selected), null);\n        return _el$;\n    })();\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAkCwB,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA;IACtB,MAAMC,QAAQ,GAAGH,QAAA,EAAa,CAAC,CAAC,CAAC;IACjC;QAAA,IAAAI,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA;QAAAD,KAAA,CAAAE,OAAA,GAEmB,MAAML,QAAQ,CAAC,CAAC,CAAC,CAAC,CAAC,CAAC;QAAAM,gBAAA,EAAAL,IAAA,QAClCH,QAAA,CAAAE,QAAA,CAAsD;QAAAM,gBAAA,EAAAL,IAAA,QACtDF,QAAA,CAAAC,QAAA,CAAsD;QAAA,OAAAC,IAAA;IAAA;AAG7D,CAAC","names":["$splice0","$splice1","$splice2","selected","_el$","_tmpl$","_el$2","firstChild","$$click","_$insert"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["selected$3k064jaj24ii1$0"] },
@@ -42,7 +40,6 @@ const $module2 = {
   id: "3k064jaj24ii1:40:26",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuC6B,OAAC","names":[],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -50,7 +47,6 @@ const $module3 = {
   id: "3k064jaj24ii1:40:43",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuC8CA,SAAA,IAAAA,SAAQ","names":["$capture0"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "capture", key: "selected$3k064jaj24ii1$0" }],
   scope: "module",
 };
@@ -58,7 +54,6 @@ const $module4 = {
   id: "3k064jaj24ii1:41:26",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwC6B,OAAC","names":[],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -66,7 +61,6 @@ const $module5 = {
   id: "3k064jaj24ii1:41:43",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwC8CA,SAAA,IAAAA,SAAQ","names":["$capture0"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "capture", key: "selected$3k064jaj24ii1$0" }],
   scope: "module",
 };
@@ -74,7 +68,6 @@ const $module6 = {
   id: "3k064jaj24ii1:64:29",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ReadingPanel => (0, web_1.createComponent)($ReadingPanel, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA+DgCA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$ReadingPanel","_$createComponent"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
@@ -82,7 +75,6 @@ const $module7 = {
   id: "3k064jaj24ii1:83:40",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ReadingPanel => (0, web_1.createComponent)($ReadingPanel, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAkF2CA,QAAA,KAAAC,aAAA,IAAAC,yBAAA,EAACD,aAAa,KAAG,EAAhBD,QAAA,EAAa,CAAG","names":["$splice0","$ReadingPanel","_$createComponent"],"ignoreList":[],"sources":["state/local-state-child-reads.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

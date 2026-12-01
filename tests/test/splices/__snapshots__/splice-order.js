@@ -5,7 +5,6 @@ const $module0 = {
   id: "355ehjmpryw82:11:39",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => ({\n    a: $splice0(),\n    b: $splice1()\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAU0C,CAAAA,QAAA,EAAAC,QAAA,MAAC;IAAEC,CAAC,EAAEF,QAAA,EAAM;IAAEG,CAAC,EAAEF,QAAA;CAAY,CAAC","names":["$splice0","$splice1","a","b"],"ignoreList":[],"sources":["splices/splice-order.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

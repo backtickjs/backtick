@@ -13,7 +13,6 @@ const $module0 = {
   id: "3lrzh9pxuc0as:14:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => new ($splice1().Circle)(2).diameter);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAaoB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAM,KAAIC,QAAA,EAAS,CAACC,MAAM,EAAC,CAAC,CAAC,CAACC,QAAQ,CAAC","names":["$splice0","$splice1","Circle","diameter"],"ignoreList":[],"sources":["stdlib/constructed-member.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

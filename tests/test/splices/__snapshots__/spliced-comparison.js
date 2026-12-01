@@ -5,7 +5,6 @@ const $module0 = {
   id: "3jdm2y7f9tpf:15:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6, $splice7, $splice8, $splice9) => ({\n    under: $splice0() < $splice1(),\n    atMost: $splice2() <= $splice3(),\n    over: $splice4() > $splice5(),\n    between: $splice6() < $splice7() && $splice8() > $splice9()\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,MAAC;IACFC,KAAK,EAAEV,QAAA,EAAI,GAAGC,QAAA,EAAK;IACnBU,MAAM,EAAET,QAAA,EAAI,IAAIC,QAAA,EAAK;IACrBS,IAAI,EAAER,QAAA,EAAK,GAAGC,QAAA,EAAI;IAClBQ,OAAO,EAAEP,QAAA,EAAI,GAAGC,QAAA,EAAK,IAAIC,QAAA,EAAK,GAAGC,QAAA;CAClC,CAAC","names":["$splice0","$splice1","$splice2","$splice3","$splice4","$splice5","$splice6","$splice7","$splice8","$splice9","under","atMost","over","between"],"ignoreList":[],"sources":["splices/spliced-comparison.test.tsx"]}',
-  dependencies: [],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

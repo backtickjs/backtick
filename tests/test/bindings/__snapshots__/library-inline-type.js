@@ -14,7 +14,6 @@ const $module0 = {
   id: "30to2gbd5zcf7:19:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = ($splice0, $splice1) => ($Button => (0, web_1.createComponent)($Button, {\n    get variant() {\n        return $splice1();\n    },\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAkBiB,CAAAA,QAAA,EAAAC,QAAA,KACf,CAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO;IAAA,IAACE,OAAOA;QAAA,OAAEH,QAAA,EAAQ;IAAA;IAAEI,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAEnC,EAFTN,QAAA,EAAO,CAGT","names":["$splice0","$splice1","$Button","_$createComponent","variant","onClick","children"],"ignoreList":[],"sources":["bindings/library-inline-type.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

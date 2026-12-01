@@ -14,7 +14,6 @@ const $module0 = {
   id: "3aym2bl4vfr0l:35:29",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<a href=/counter id=press>go`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAkCgC,MAAAA,MAAA,EAI3B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [],
   scope: "function",
 };
@@ -22,7 +21,6 @@ const $module1 = {
   id: "3aym2bl4vfr0l:49:29",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><svg><path>`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAgDgC,MAAAA,MAAA,EAM3B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [],
   scope: "function",
 };
@@ -30,7 +28,6 @@ const $module2 = {
   id: "3aym2bl4vfr0l:68:28",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<svg viewBox="0 0 279 38">`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAmE+B,MAAAA,MAAA,EAA4B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [],
   scope: "function",
 };
@@ -38,7 +35,6 @@ const $module3 = {
   id: "3aym2bl4vfr0l:76:28",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<svg><path stroke-width=2 fill-rule=evenodd></path><filter color-interpolation-filters=sRGB>`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA2E+B,MAAAA,MAAA,EAK1B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [],
   scope: "function",
 };
@@ -46,7 +42,6 @@ const $module4 = {
   id: "3aym2bl4vfr0l:93:28",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<svg><linearGradient gradientTransform=rotate(90)></linearGradient><feTurbulence numOctaves=3>`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA4F+B,MAAAA,MAAA,EAK1B","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [],
   scope: "function",
 };
@@ -54,7 +49,6 @@ const $module5 = {
   id: "3aym2bl4vfr0l:106:28",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div tabindex=2>`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAyG+B,MAAAA,MAAA,EAAoB","names":["_tmpl$"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [],
   scope: "function",
 };
@@ -62,7 +56,6 @@ const $module6 = {
   id: "3aym2bl4vfr0l:114:16",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><input aria-label=text><input type=checkbox aria-label=on><button>write`);\nexports.default = ($splice0, $splice1) => () => {\n    const [text, setText] = $splice0()("first");\n    const [isOn, setIsOn] = $splice1()(false);\n    return (() => {\n        var _el$ = _tmpl$(), _el$2 = _el$.firstChild, _el$3 = _el$2.nextSibling, _el$4 = _el$3.nextSibling;\n        _el$4.$$click = () => {\n            setText("second");\n            setIsOn(true);\n        };\n        (0, web_3.effect)(() => _el$2.value = text());\n        (0, web_3.effect)(() => _el$3.checked = isOn());\n        return _el$;\n    })();\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAiHmB,CAAAA,QAAA,EAAAC,QAAA;IACf,MAAM,CAACC,IAAI,EAAEC,OAAO,CAAC,GAAGH,QAAA,EAAa,CAAC,OAAO,CAAC;IAC9C,MAAM,CAACI,IAAI,EAAEC,OAAO,CAAC,GAAGJ,QAAA,EAAa,CAAC,KAAK,CAAC;IAC5C;QAAA,IAAAK,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAC,WAAA;QAAAC,KAAA,CAAAC,OAAA,GAKe;YACPV,OAAO,CAAC,QAAQ,CAAC;YACjBE,OAAO,CAAC,IAAI,CAAC;QACf,CAAC;QAAAS,gBAAA,QAAAN,KAAA,CAAAO,KAAA,GAN6Bb,IAAI,EAAE;QAAAY,gBAAA,QAAAJ,KAAA,CAAAM,OAAA,GACUZ,IAAI,EAAE;QAAA,OAAAE,IAAA;IAAA;AAW5D,CAAC","names":["$splice0","$splice1","text","setText","isOn","setIsOn","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","_el$4","$$click","_$effect","value","checked"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -73,7 +66,6 @@ const $module7 = {
   id: "3aym2bl4vfr0l:134:32",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Field => (0, web_1.createComponent)($Field, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAqImCA,QAAA,KAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM,KAAG,EAATD,QAAA,EAAM,CAAG","names":["$splice0","$Field","_$createComponent"],"ignoreList":[],"sources":["render/attributes.test.tsx"]}',
-  dependencies: ["solid-js/web"],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

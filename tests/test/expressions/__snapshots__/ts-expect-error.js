@@ -5,7 +5,6 @@ const $module0 = {
   id: "2f58q76qfyatz:8:22",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    const count = "one";\n    return count;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOyB;IAEvB,MAAMA,KAAK,GAAW,KAAK;IAC3B,OAAOA,KAAK;AACd,CAAC","names":["count"],"ignoreList":[],"sources":["expressions/ts-expect-error.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -13,7 +12,6 @@ const $module1 = {
   id: "2f58q76qfyatz:15:41",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAc4CA,QAAA,IAAAA,QAAA,EAAc,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/ts-expect-error.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

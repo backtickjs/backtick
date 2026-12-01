@@ -1,5 +1,4 @@
 import type ts from "typescript";
-import type { CompiledScript } from "./compileScript.js";
 import type { Diagnostic } from "./diagnostics.js";
 import {
   type EmittedScript,
@@ -35,7 +34,7 @@ export function moduleDeclaration(
   ts: typeof import("typescript"),
   name: string,
   { id, scope, params }: RuntimeScript,
-  { code, map, dependencies }: CompiledScript,
+  { code, map }: EmittedScript,
 ): ts.VariableStatement {
   const f = ts.factory;
   const string = (text: string) => f.createStringLiteral(text);
@@ -52,10 +51,6 @@ export function moduleDeclaration(
               f.createPropertyAssignment("id", string(id)),
               f.createPropertyAssignment("code", string(code)),
               f.createPropertyAssignment("map", string(map)),
-              f.createPropertyAssignment(
-                "dependencies",
-                f.createArrayLiteralExpression(dependencies.map(string)),
-              ),
               f.createPropertyAssignment("params", params),
               f.createPropertyAssignment("scope", string(scope)),
             ],

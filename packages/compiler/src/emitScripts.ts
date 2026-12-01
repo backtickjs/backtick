@@ -1,13 +1,10 @@
-import {
-  type CompiledScript,
-  compileScript,
-  type Plugin,
-} from "./compileScript.js";
+import { compileScript, type Plugin } from "./compileScript.js";
+import type { EmittedScript } from "./emitScript.js";
 import { parseSourceText } from "./parseFile.js";
 import { rewriteFile } from "./rewriteFile.js";
 
 /** A script's emitted code, by where the host wrote it. */
-export interface EmittedScriptAt extends CompiledScript {
+export interface EmittedScriptAt extends EmittedScript {
   // the offset of its `cs` in the host file
   readonly start: number;
 }

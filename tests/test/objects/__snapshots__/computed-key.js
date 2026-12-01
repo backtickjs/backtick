@@ -5,7 +5,6 @@ const $module0 = {
   id: "bp4pnw750tok:9:20",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    const base = {\n        a: 1,\n        b: 2\n    };\n    const name = "b";\n    return {\n        ...base,\n        [name]: 9,\n        ["c" + "d"]: 3,\n        a: 4\n    };\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQuB;IACrB,MAAMA,IAAI,GAAG;QAAEC,CAAC,EAAE,CAAC;QAAEC,CAAC,EAAE;KAAG;IAC3B,MAAMC,IAAI,GAAG,GAAG;IAChB,OAAO;QACL,GAAGH,IAAI;QACP,CAACG,IAAI,GAAG,CAAC;QACT,CAAC,GAAG,GAAG,GAAG,GAAG,CAAC;QACdF,CAAC,EAAE;KACJ;AACH,CAAC","names":["base","a","b","name"],"ignoreList":[],"sources":["objects/computed-key.test.tsx"]}',
-  dependencies: [],
   params: [],
   scope: "module",
 };
@@ -13,7 +12,6 @@ const $module1 = {
   id: "bp4pnw750tok:21:39",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoB0CA,QAAA,IAAAA,QAAA,EAAY,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/computed-key.test.tsx"]}',
-  dependencies: [],
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };

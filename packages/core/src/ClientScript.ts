@@ -19,8 +19,6 @@ export interface ScriptModule {
   readonly code: string;
   // Source map into the host file, without its content.
   readonly map: string;
-  // The modules `code` requires.
-  readonly dependencies: readonly string[];
   // `params[i]` is the function's `$splice<i>` or `$capture<i>`
   readonly params: readonly Param[];
   // Where its `cs` is written in its host file: at the module's top level,
