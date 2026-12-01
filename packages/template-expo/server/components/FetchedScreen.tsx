@@ -6,10 +6,10 @@ import { use, type ReactNode } from "react" with { backtick: "client" };
 // Keyed by route, so each screen's request is freed when it closes.
 const screens = cs`new WeakMap<object, Promise<ReactNode>>()`;
 
-export const FetchedScreen = cs`(props: { url: string }) => {
+export const FetchedScreen = cs`(props: { src: string }) => {
   const route = $useRoute();
   if (!$screens.has(route)) {
-    $screens.set(route, $runtime.load<ReactNode>(props.url));
+    $screens.set(route, $runtime.load<ReactNode>(props.src));
   }
   return $use($screens.get(route)!);
 }`;

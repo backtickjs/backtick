@@ -1,7 +1,3 @@
-After the [Quick start](/docs/), your app has two screens, **Home** and **How it works**:
-
-![The Home screen](/images/template-home.webp) ![The How it works screen](/images/template-how-it-works.webp)
-
 ## `client/`
 
 The app starts here and loads its first screen from `/`:
@@ -33,11 +29,5 @@ Home is a server component that runs per request and returns client code:
 Navigator puts Home in a stack and sends both in one response:
 
 ```tsx file=template-expo/server/screens/Navigator.tsx
-
-```
-
-Opening How it works loads `/how-it-works` from your server:
-
-```tsx file=template-expo/server/components/FetchedScreen.tsx
 
 ```

@@ -21,15 +21,13 @@ import { SafeAreaView } from "react-native-safe-area-context" with { backtick: "
 // A client value: made once, on the client.
 const styles = cs`$StyleSheet.create({
   screen: { flex: 1, padding: 24, gap: 16, justifyContent: "center" },
-  logo: { width: 72, height: 72, marginBottom: 12 },
-  glow: {
-    position: "absolute",
-    inset: 0,
+  logo: {
+    width: 72,
+    height: 72,
     borderRadius: 18,
-    backgroundColor: "#181818",
+    marginBottom: 12,
     boxShadow: "0 0 48px 6px rgba(32, 138, 239, 0.45)",
   },
-  logoImage: { width: 72, height: 72, borderRadius: 18 },
   label: { textTransform: "uppercase", marginTop: 24 },
   card: { padding: 20, gap: 20, borderRadius: 24 },
   row: {
@@ -38,7 +36,6 @@ const styles = cs`$StyleSheet.create({
     justifyContent: "space-between",
   },
   button: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: 999 },
-  pressed: { transform: [{ scale: 0.94 }], opacity: 0.85 },
 })`;
 
 // A client component: it runs on the client, like any React Native component.
@@ -47,11 +44,7 @@ const Counter = cs`() => {
   const colors = $useColors();
   return (
     <$Pressable
-      style={({ pressed }) => [
-        $styles.button,
-        { backgroundColor: colors.tint },
-        pressed && $styles.pressed,
-      ]}
+      style={[$styles.button, { backgroundColor: colors.tint }]}
       onPress={() => setCount(count + 1)}
     >
       <$ThemedText type="small" style={{ color: "white" }}>
@@ -66,13 +59,10 @@ export function Home({ origin }: { origin: string }) {
   return cs`(
     <$ThemedView style={{ flex: 1 }}>
       <$SafeAreaView style={$styles.screen}>
-        <$View style={$styles.logo}>
-          <$View style={$styles.glow} />
-          <$Image
-            source={{ uri: $origin + "/assets/logo.png" }}
-            style={$styles.logoImage}
-          />
-        </$View>
+        <$Image
+          source={{ uri: $origin + "/assets/logo.png" }}
+          style={$styles.logo}
+        />
         <$ThemedText type="title">
           Welcome to{" "}
           <$ThemedText type="title" color="tint">

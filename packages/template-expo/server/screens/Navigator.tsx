@@ -42,7 +42,7 @@ export const Navigator = cs`(props: { home: ReactNode }) => {
               name="HowItWorks"
               options={{ title: "How it works" }}
             >
-              {() => <$FetchedScreen url="/how-it-works" />}
+              {() => <$FetchedScreen src="/how-it-works" />}
             </$Stack.Screen>
           </$Stack.Navigator>
         </$NavigationContainer>
