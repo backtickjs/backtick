@@ -8,7 +8,10 @@ import { Explore } from "./screens/Explore.js";
 import { Home } from "./screens/Home.js";
 import { Navigator } from "./screens/Navigator.js";
 
-const render = createRender({ onBundlerError: console.error });
+const render = createRender({
+  onBundlerError: (error, request) =>
+    console.error(`${new URL(request.url).pathname}: ${error.message}`),
+});
 const app = new Hono();
 app.use(cors());
 
