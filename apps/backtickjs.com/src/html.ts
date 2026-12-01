@@ -88,23 +88,23 @@ export async function toHtml({
       import * as SolidStore from "solid-js/store";
       import * as SolidWeb from "solid-js/web";
 
-      const moduleMap = {
-        "solid-js": Solid,
-        "solid-js/store": SolidStore,
-        "solid-js/web": SolidWeb,
-      };
-
       const runtime = createRuntime({
-        moduleMap,
-        installedPackages: { "solid-js": "1.9.17" },
+        moduleMap: {
+          "solid-js": Solid,
+          "solid-js/store": SolidStore,
+          "solid-js/web": SolidWeb,
+        },
+        installedPackages: {
+          "solid-js": "1.9.17",
+        },
         load: async (input, init, runtime) => {
           const response = await runtime.fetch(input, init);
           return runtime.exec(await response.text());
         },
       });
-      const page = await runtime.exec(
-        document.getElementById("bundle").textContent,
-      );
+
+      const bundle = document.getElementById("bundle");
+      const page = await runtime.exec(bundle.textContent);
 
       const app = document.getElementById("app");
       SolidWeb.render(page, app);

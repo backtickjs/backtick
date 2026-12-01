@@ -51,15 +51,13 @@ export async function toHtml(
       import * as SolidWeb from "solid-js/web";
       import * as Supabase from "@supabase/supabase-js";
 
-      const moduleMap = {
-        "solid-js": Solid,
-        "solid-js/store": SolidStore,
-        "solid-js/web": SolidWeb,
-        "@supabase/supabase-js": Supabase,
-      };
-
       const runtime = createRuntime({
-        moduleMap,
+        moduleMap: {
+          "solid-js": Solid,
+          "solid-js/store": SolidStore,
+          "solid-js/web": SolidWeb,
+          "@supabase/supabase-js": Supabase,
+        },
         installedPackages: {
           "solid-js": "1.9.17",
           "@supabase/supabase-js": "2.117.2",
@@ -69,9 +67,9 @@ export async function toHtml(
           return runtime.exec(await response.text());
         },
       });
-      const page = await runtime.exec(
-        document.getElementById("bundle").textContent,
-      );
+
+      const bundle = document.getElementById("bundle");
+      const page = await runtime.exec(bundle.textContent);
 
       const app = document.getElementById("app");
       SolidWeb.render(page, app);
