@@ -12,7 +12,7 @@ export default function App() {
   return (
     <ErrorBoundary
       onError={() => SplashScreen.hide()}
-      onReset={() => setScreen(runtime.create().load<ReactNode>("/"))}
+      onReset={() => setScreen(runtime.load<ReactNode>("/"))}
       FallbackComponent={ErrorScreen}
     >
       <Suspense>{screen}</Suspense>

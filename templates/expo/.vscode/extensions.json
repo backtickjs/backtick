@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "backtickjs.backtick-vscode",
+    "esbenp.prettier-vscode",
+    "expo.vscode-expo-tools"
+  ]
+}
