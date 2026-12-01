@@ -32,9 +32,9 @@ export const consumers = new Set([
 ]);
 
 // What's released is where it lives, so a new package is covered without
-// being listed here.
-export const released = projects.filter(
-  ({ path }) => dirname(path) === join(root, "packages"),
+// being listed here: the packages, and the templates new apps start from.
+export const released = projects.filter(({ path }) =>
+  [join(root, "packages"), join(root, "templates")].includes(dirname(path)),
 );
 
 export const dependencyFields = [

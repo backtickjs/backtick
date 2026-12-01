@@ -2,7 +2,7 @@ packages:
   # What is published: the packages, all at one version.
   - "packages/*"
   # What new apps start from (`create-expo-app --template`), and what the docs
-  # show, checked against the packages beside them.
+  # show: published with the packages, at their version.
   - "templates/*"
   # Built here and never published to npm: the website and the editor
   # extension.

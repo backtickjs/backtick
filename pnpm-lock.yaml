@@ -237,6 +237,9 @@ importers:
       '@backtickjs/prettier-plugin':
         specifier: 0.11.0
         version: link:../../packages/prettier-plugin
+      '@backtickjs/template-expo':
+        specifier: 0.11.0
+        version: link:../../templates/expo
       '@backtickjs/tsc':
         specifier: 0.11.0
         version: link:../../packages/tsc
@@ -252,9 +255,6 @@ importers:
       '@types/node':
         specifier: ^25.9.1
         version: 25.9.1
-      backtick-template-expo:
-        specifier: 1.0.0
-        version: link:../../templates/expo
       nodemon:
         specifier: ^3.1.14
         version: 3.1.14

@@ -1,7 +1,12 @@
 {
-  "name": "backtick-template-expo",
-  "version": "1.0.0",
-  "private": true,
+  "name": "@backtickjs/template-expo",
+  "version": "0.11.0",
+  "description": "Backtick.js's Expo template: a server-driven copy of create-expo-app's starter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/backtickjs/backtick.git",
+    "directory": "templates/expo"
+  },
   "main": "client/index.ts",
   "dependencies": {
     "@backtickjs/bundler": "0.11.0",

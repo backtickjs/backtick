@@ -1,0 +1,5 @@
+# Made by installing and running the template, not part of it.
+node_modules/
+.expo/
+.turbo/
+installed-packages.json

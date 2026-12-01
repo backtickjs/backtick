@@ -2,6 +2,7 @@ node_modules/
 dist/
 docs/
 .turbo/
+.expo/
 .cache/
 .DS_Store
 packages/*/LICENSE
