@@ -83,7 +83,7 @@ export function createRuntime(options: RuntimeOptions): Runtime {
     async exec<T>(bundle: Bundle<T>): Promise<Awaited<T>> {
       if (!bundle.startsWith('"use strict";')) {
         throw new TypeError(
-          `Not a bundle: it doesn't start with "use strict";. It starts ${JSON.stringify(bundle.slice(0, 80))}.`,
+          `Not a bundle: it doesn't start with "use strict";. It starts ${JSON.stringify(bundle.slice(0, 80))}.\nCheck that the URL is a Backtick.js route, answered with render.`,
         );
       }
       const module = { exports: {} as unknown, cache, runtime };
@@ -117,7 +117,7 @@ function versionsOf(
       const version = installedPackages[packageOf(specifier)];
       if (version === undefined) {
         throw new Error(
-          `The module map offers ${JSON.stringify(specifier)}, but ${packageOf(specifier)} isn't in package.json's dependencies.`,
+          `The moduleMap offers ${JSON.stringify(specifier)}, but installedPackages has no version of ${packageOf(specifier)}.\nAdd ${packageOf(specifier)} to package.json's dependencies and reinstall, so postinstall writes it to installed-packages.json.`,
         );
       }
       return [specifier, version];
@@ -143,13 +143,13 @@ function requireFrom(
   return (specifier, name) => {
     if (!Object.hasOwn(moduleMap, specifier)) {
       throw new Error(
-        `The bundle requires "${specifier}", which this app doesn't provide.`,
+        `The bundle requires "${specifier}", which isn't in the moduleMap the app passes to createRuntime.\nAdd it there for future builds. For builds already out, check \`supports("${specifier}", "*")\` on the server and render a fallback.`,
       );
     }
     const module = moduleMap[specifier];
     if (name !== undefined && !(name in module)) {
       const error = new Error(
-        `The bundle imports \`${name}\` from "${specifier}", which ${packageOf(specifier)}@${modules[specifier]} doesn't have.`,
+        `The bundle imports \`${name}\` from "${specifier}", which ${packageOf(specifier)}@${modules[specifier]} doesn't have.\nInstall a version of ${packageOf(specifier)} that has it for future builds. For builds already out, check \`supports("${packageOf(specifier)}", range)\` on the server and render a fallback.`,
       );
       error.name = "MissingExportError";
       throw error;

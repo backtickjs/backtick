@@ -55,7 +55,7 @@ describe("a runtime's exec", () => {
     const root = await bundleCjs(cs.lift(0 || (() => (cs.splice((answer))) + 1)()));
     await assert.rejects(
       withNothing().exec(root),
-      /requires "app", which this app doesn't provide/,
+      /requires "app", which isn't in the moduleMap/,
     );
   });
 
@@ -71,7 +71,7 @@ describe("a runtime's exec", () => {
     const root = await bundleCjs(cs.lift(0 || (() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
     await assert.rejects(
       withNothing().exec(root),
-      /requires "app", which this app doesn't provide/,
+      /requires "app", which isn't in the moduleMap/,
     );
   });
 });

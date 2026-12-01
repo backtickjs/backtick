@@ -81,9 +81,8 @@ test("a script's import from a module the client doesn't provide is refused", as
       error.provided === undefined &&
       error.message ===
         [
-          'Can\'t import `greet` from "app": this app doesn\'t have "app".',
-          "It has solid-js@1.9.14.",
-          'Add "app" to the app\'s module map for future builds. For builds already out, check `supports("app", "^1.0.0")` and render a fallback.',
+          'The bundle imports `greet` from "app", which isn\'t in the moduleMap the app passes to createRuntime.',
+          'Add it there for future builds. For builds already out, check `supports("app", "^1.0.0")` and render a fallback.',
         ].join("\n"),
   );
 });
@@ -134,14 +133,14 @@ test("an app a major ahead of the server is told to upgrade the server", async (
   );
 });
 
-test("a request that lists no modules is told so", async () => {
+test("a request that lists no modules is refused like any other", async () => {
   const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
   await assert.rejects(
     () => bundler.build({ input: greet, modules: {} }),
     (error) =>
       error instanceof UnsupportedImportError &&
       error.message ===
-        "Can't import `greet` from \"app\": the request lists no modules.\nThe app probably didn't send the x-backtick-modules header.",
+        'The bundle imports `greet` from "app", which isn\'t in the moduleMap the app passes to createRuntime.\nAdd it there for future builds. For builds already out, check `supports("app", "^1.0.0")` and render a fallback.',
   );
 });
 
@@ -166,7 +165,7 @@ test("a module is provided by its own specifier, not its package", async () => {
   // its package alone isn't the module
   await assert.rejects(
     () => bundler.build({ input: Portal, modules: { "solid-js": "1.9.14" } }),
-    /Can't import `Portal` from "solid-js\/web": this app doesn't have "solid-js\/web"\.\nIt has solid-js@1\.9\.14\./,
+    /The bundle imports `Portal` from "solid-js\/web", which isn't in the moduleMap/,
   );
 });
 

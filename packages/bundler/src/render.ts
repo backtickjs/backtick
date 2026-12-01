@@ -48,7 +48,7 @@ export function createRender({ onBundlerError }: RenderOptions): Render {
       const modulesHeader = request.headers.get("x-backtick-modules");
       if (modulesHeader === null) {
         throw new BundlerError(
-          "x-backtick-modules is missing: a Backtick.js route needs the modules the app provides, as { specifier: version }.",
+          "x-backtick-modules is missing: a Backtick.js route needs the modules the app provides, as { specifier: version }.\nFetch it with runtime.fetch, which sends them.",
         );
       }
       let modules: Modules;
@@ -56,7 +56,7 @@ export function createRender({ onBundlerError }: RenderOptions): Render {
         modules = JSON.parse(modulesHeader);
       } catch (error) {
         throw new BundlerError(
-          `x-backtick-modules isn't JSON: ${(error as SyntaxError).message}`,
+          `x-backtick-modules isn't JSON: ${(error as SyntaxError).message}\nSend JSON.stringify(runtime.modules), as runtime.fetch does.`,
           { cause: error },
         );
       }

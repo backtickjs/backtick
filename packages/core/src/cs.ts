@@ -51,7 +51,7 @@ function awaited<T>(_: T): Awaited<T> {
 export const cs = Object.assign(
   (_strings: TemplateStringsArray, ..._values: unknown[]): Client<unknown> => {
     throw new Error(
-      "`cs` was not compiled. Is @backtickjs set up for this project?",
+      "`cs` was not compiled.\nLoad the server with @backtickjs/node-plugin or @backtickjs/bun-plugin, which compile cs`…` as it loads.",
     );
   },
   { awaited, create, lift, splice },

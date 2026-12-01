@@ -48,8 +48,10 @@ test("an export the bundle names that the module lacks fails as the bundle start
     ),
     {
       name: "MissingExportError",
-      message:
+      message: [
         'The bundle imports `greet` from "app", which app@1.0.0 doesn\'t have.',
+        'Install a version of app that has it for future builds. For builds already out, check `supports("app", range)` on the server and render a fallback.',
+      ].join("\n"),
     },
   );
 });
@@ -79,7 +81,7 @@ test("checking an export reads no getter", async () => {
 test("a module the runtime doesn't provide fails with its name", async () => {
   await assert.rejects(
     createRuntime(empty).exec(bundle('module.exports = require("app");')),
-    /The bundle requires "app", which this app doesn't provide\./,
+    /The bundle requires "app", which isn't in the moduleMap the app passes to createRuntime\./,
   );
 });
 
@@ -106,7 +108,7 @@ test("a module from a package without a version throws as the app starts", () =>
   assert.throws(
     () =>
       createRuntime({ moduleMap: { app: {} }, installedPackages: {}, load }),
-    /The module map offers "app", but app isn't in package.json's dependencies/,
+    /The moduleMap offers "app", but installedPackages has no version of app\.\nAdd app to package\.json's dependencies and reinstall/,
   );
 });
 

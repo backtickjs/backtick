@@ -96,9 +96,8 @@ it("an import from a package the app doesn't provide", async () => {
   });
   await assert.rejects(bundle(cs.lift(0 || (() => () => (cs.splice((missing)))())())), {
     message: [
-      'Can\'t import `track` from "analytics": this app doesn\'t have "analytics".',
-      "It has solid-js@1.9.14, solid-js/store@1.9.14, solid-js/web@1.9.14, app@1.0.0, acme-ui@1.0.0.",
-      'Add "analytics" to the app\'s module map for future builds. For builds already out, check `supports("analytics", "^1.0.0")` and render a fallback.',
+      'The bundle imports `track` from "analytics", which isn\'t in the moduleMap the app passes to createRuntime.',
+      'Add it there for future builds. For builds already out, check `supports("analytics", "^1.0.0")` and render a fallback.',
     ].join("\n"),
   });
 });

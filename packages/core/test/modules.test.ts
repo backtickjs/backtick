@@ -32,7 +32,7 @@ describe("a runtime's modules", () => {
           installedPackages: { react: "19.2.3" },
           load,
         }),
-      /offers "@facebook\/sdk\/login", but @facebook\/sdk isn't in package\.json's dependencies/,
+      /offers "@facebook\/sdk\/login", but installedPackages has no version of @facebook\/sdk\./,
     );
   });
 });

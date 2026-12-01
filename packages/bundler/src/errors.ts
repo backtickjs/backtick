@@ -45,23 +45,15 @@ function unsupported(
   modules: Modules,
 ): string {
   const provided = modules[from];
-  const lines = [`Can't import \`${imported}\` from "${from}": `];
   const fallback = `check \`supports("${from}", "^${version}")\` and render a fallback`;
   if (provided === undefined) {
-    const listed = Object.entries(modules).map(
-      ([specifier, at]) => `${specifier}@${at}`,
-    );
-    if (listed.length === 0) {
-      lines[0] += "the request lists no modules.";
-      lines.push("The app probably didn't send the x-backtick-modules header.");
-    } else {
-      lines[0] += `this app doesn't have "${from}".`;
-      lines.push(
-        `It has ${listed.join(", ")}.`,
-        `Add "${from}" to the app's module map for future builds. For builds already out, ${fallback}.`,
-      );
-    }
-  } else if (semver.major(provided) > semver.major(version)) {
+    return [
+      `The bundle imports \`${imported}\` from "${from}", which isn't in the moduleMap the app passes to createRuntime.`,
+      `Add it there for future builds. For builds already out, ${fallback}.`,
+    ].join("\n");
+  }
+  const lines = [`Can't import \`${imported}\` from "${from}": `];
+  if (semver.major(provided) > semver.major(version)) {
     const installed = packageOf(from);
     lines[0] += "this app has a newer major.";
     lines.push(
