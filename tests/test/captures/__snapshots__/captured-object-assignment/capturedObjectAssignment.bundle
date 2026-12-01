@@ -1,5 +1,5 @@
 "use strict";
-const $modules = {
+const $scripts = {
   "bg60wbiwj07m:22:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -26,15 +26,10 @@ const $modules = {
     };
   },
 };
-const $exports = {};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -43,9 +38,9 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("bg60wbiwj07m:22:4").default;
-const $cs1 = $require("bg60wbiwj07m:8:33").default;
-const $cs2 = $require("bg60wbiwj07m:10:17").default;
+const $cs0 = $script("bg60wbiwj07m:22:4");
+const $cs1 = $script("bg60wbiwj07m:8:33");
+const $cs2 = $script("bg60wbiwj07m:10:17");
 const $thunk0 = (counter) => $cs2(counter);
 const $value1 = $cached("bg60wbiwj07m:8:33", () => $cs1($thunk0));
 const $thunk2 = () => $value1;

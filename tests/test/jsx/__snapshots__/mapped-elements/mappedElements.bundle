@@ -1,6 +1,5 @@
 "use strict";
-const $module0 = require("solid-js/web");
-const $modules = {
+const $scripts = {
   "rkwygfa87yuf:15:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -28,17 +27,10 @@ const $modules = {
       })();
   },
 };
-const $exports = {
-  "solid-js/web": $module0,
-};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -47,8 +39,8 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("rkwygfa87yuf:15:4").default;
-const $cs1 = $require("rkwygfa87yuf:15:43").default;
+const $cs0 = $script("rkwygfa87yuf:15:4");
+const $cs1 = $script("rkwygfa87yuf:15:43");
 const $thunk0 = () => "alpha";
 const $value1 = $cs1($thunk0);
 const $thunk2 = () => "beta";

@@ -1,7 +1,7 @@
 "use strict";
 const { createRoot: $i0 } = require("solid-js");
 const { geometry: $i1 } = require("app");
-const $modules = {
+const $scripts = {
   "3lrzh9pxuc0as:14:17": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -9,15 +9,10 @@ const $modules = {
       $splice0()(() => new ($splice1().Circle)(2).diameter);
   },
 };
-const $exports = {};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -26,7 +21,7 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3lrzh9pxuc0as:14:17").default;
+const $cs0 = $script("3lrzh9pxuc0as:14:17");
 const $thunk0 = () => $i0;
 const $thunk1 = () => $i1;
 const $value2 = $cached("3lrzh9pxuc0as:14:17", () => $cs0($thunk0, $thunk1));

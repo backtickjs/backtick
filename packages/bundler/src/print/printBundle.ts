@@ -4,16 +4,13 @@ import { requireDeclaration, string } from "./code.js";
 
 const MODULE_ID = "bundle.js";
 
-// A module table's `require`: a module's exports, its entry run the first time
-// it is asked for.
-const RUNTIME = `const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+// A client script by id: its module run, with the app's `require` for the
+// modules it imports, and its function, the module's default export. Each id
+// is asked for once.
+const SCRIPT = `const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };`;
 
 // The runtime that ran this bundle, required of whatever runs it.
@@ -60,31 +57,18 @@ export function printBundle(tree: BundleTree): { code: string; map: string } {
     module.line(RUNTIME_DECLARATION);
   }
   // Each script a module table's entry, as webpack's and Metro's are: its body
-  // under its id, run once by `$require`. The modules they require are the
-  // client's, each imported whole, once.
-  const modules = new Map(tree.modules.map(([, entry]) => [entry.id, entry]));
-  const dependencies = [
-    ...new Set([...modules.values()].flatMap((entry) => entry.dependencies)),
-  ];
-  dependencies.forEach((specifier, index) =>
-    module.line(`const $module${index} = require(${string(specifier)});`),
-  );
-  module.line("const $modules = {");
-  for (const [id, entry] of modules) {
-    module.write(`${string(id)}: `);
+  // under its id, run by `$script`. The modules they import are the app's.
+  module.line("const $scripts = {");
+  for (const [, entry] of tree.modules) {
+    module.write(`${string(entry.id)}: `);
     module.script(entry);
     module.line(",");
   }
   module.line("};");
-  module.line("const $exports = {");
-  dependencies.forEach((specifier, index) =>
-    module.line(`${string(specifier)}: $module${index},`),
-  );
-  module.line("};");
-  module.line(RUNTIME);
+  module.line(SCRIPT);
   module.line(CACHE);
   for (const [label, entry] of tree.modules) {
-    module.line(`const ${label} = $require(${string(entry.id)}).default;`);
+    module.line(`const ${label} = $script(${string(entry.id)});`);
   }
   for (const [label, code, key] of tree.constants) {
     module.line(

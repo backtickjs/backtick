@@ -1,6 +1,5 @@
 "use strict";
-const $module0 = require("solid-js/web");
-const $modules = {
+const $scripts = {
   "njvzopgmpqpe:7:15": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -24,17 +23,10 @@ const $modules = {
     (0, web_2.delegateEvents)(["click"]);
   },
 };
-const $exports = {
-  "solid-js/web": $module0,
-};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -43,8 +35,8 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("njvzopgmpqpe:7:15").default;
-const $cs1 = $require("njvzopgmpqpe:9:11").default;
+const $cs0 = $script("njvzopgmpqpe:7:15");
+const $cs1 = $script("njvzopgmpqpe:9:11");
 const $thunk0 = (x) => $cs1(x);
 const $value1 = $cached("njvzopgmpqpe:7:15", () => $cs0($thunk0));
 module.exports = $value1;

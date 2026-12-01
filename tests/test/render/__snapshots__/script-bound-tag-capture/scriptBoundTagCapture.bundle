@@ -1,8 +1,7 @@
 "use strict";
 const { createSignal: $i0 } = require("solid-js");
 const { For: $i1 } = require("solid-js");
-const $module0 = require("solid-js/web");
-const $modules = {
+const $scripts = {
   "1q2gyzf4yhhxb:39:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -112,17 +111,10 @@ const $modules = {
         }))($splice0($capture1, $capture2));
   },
 };
-const $exports = {
-  "solid-js/web": $module0,
-};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -131,14 +123,14 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("1q2gyzf4yhhxb:39:4").default;
-const $cs1 = $require("1q2gyzf4yhhxb:13:30").default;
-const $cs2 = $require("1q2gyzf4yhhxb:19:9").default;
-const $cs3 = $require("1q2gyzf4yhhxb:20:9").default;
-const $cs4 = $require("1q2gyzf4yhhxb:22:17").default;
-const $cs5 = $require("1q2gyzf4yhhxb:24:9").default;
-const $cs6 = $require("1q2gyzf4yhhxb:24:24").default;
-const $cs7 = $require("1q2gyzf4yhhxb:26:10").default;
+const $cs0 = $script("1q2gyzf4yhhxb:39:4");
+const $cs1 = $script("1q2gyzf4yhhxb:13:30");
+const $cs2 = $script("1q2gyzf4yhhxb:19:9");
+const $cs3 = $script("1q2gyzf4yhhxb:20:9");
+const $cs4 = $script("1q2gyzf4yhhxb:22:17");
+const $cs5 = $script("1q2gyzf4yhhxb:24:9");
+const $cs6 = $script("1q2gyzf4yhhxb:24:24");
+const $cs7 = $script("1q2gyzf4yhhxb:26:10");
 const $thunk0 = () => $i0;
 const $thunk1 = (count, Badge) => $cs2(Badge, count);
 const $thunk2 = (Badge, count) => $cs4(Badge, count);

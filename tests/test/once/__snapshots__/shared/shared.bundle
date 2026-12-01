@@ -1,7 +1,6 @@
 "use strict";
 const { createSignal: $i0 } = require("solid-js");
-const $module0 = require("solid-js/web");
-const $modules = {
+const $scripts = {
   "23tqo0znkbbpj:20:15": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -65,17 +64,10 @@ const $modules = {
     (0, web_2.delegateEvents)(["click"]);
   },
 };
-const $exports = {
-  "solid-js/web": $module0,
-};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -84,10 +76,10 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("23tqo0znkbbpj:20:15").default;
-const $cs1 = $require("23tqo0znkbbpj:15:14").default;
-const $cs2 = $require("23tqo0znkbbpj:13:14").default;
-const $cs3 = $require("23tqo0znkbbpj:16:13").default;
+const $cs0 = $script("23tqo0znkbbpj:20:15");
+const $cs1 = $script("23tqo0znkbbpj:15:14");
+const $cs2 = $script("23tqo0znkbbpj:13:14");
+const $cs3 = $script("23tqo0znkbbpj:16:13");
 const $thunk0 = () => $i0;
 const $value1 = $cached("23tqo0znkbbpj:13:14", () => $cs2($thunk0));
 const $thunk2 = () => $value1;

@@ -1,6 +1,5 @@
 "use strict";
-const $module0 = require("solid-js/web");
-const $modules = {
+const $scripts = {
   "5ppy63t3e2vb:29:45": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -62,17 +61,10 @@ const $modules = {
       })();
   },
 };
-const $exports = {
-  "solid-js/web": $module0,
-};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -81,11 +73,11 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("5ppy63t3e2vb:29:45").default;
-const $cs1 = $require("5ppy63t3e2vb:20:18").default;
-const $cs2 = $require("5ppy63t3e2vb:10:13").default;
-const $cs3 = $require("5ppy63t3e2vb:21:14").default;
-const $cs4 = $require("5ppy63t3e2vb:14:16").default;
+const $cs0 = $script("5ppy63t3e2vb:29:45");
+const $cs1 = $script("5ppy63t3e2vb:20:18");
+const $cs2 = $script("5ppy63t3e2vb:10:13");
+const $cs3 = $script("5ppy63t3e2vb:21:14");
+const $cs4 = $script("5ppy63t3e2vb:14:16");
 const $value0 = $cached("5ppy63t3e2vb:10:13", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("5ppy63t3e2vb:20:18", () => $cs1($thunk1));

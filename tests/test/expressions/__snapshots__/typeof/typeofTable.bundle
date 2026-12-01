@@ -1,6 +1,6 @@
 "use strict";
 const { createSignal: $i0 } = require("solid-js");
-const $modules = {
+const $scripts = {
   "3n5ppv3bqw2fk:25:39": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -28,15 +28,10 @@ const $modules = {
     };
   },
 };
-const $exports = {};
-const $require = (id) => {
-  if (!(id in $exports)) {
-    const module = { exports: {} };
-    $exports[id] = module.exports;
-    $modules[id](module, module.exports, $require);
-    $exports[id] = module.exports;
-  }
-  return $exports[id];
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
 const $cached = (key, make) => {
@@ -45,8 +40,8 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $require("3n5ppv3bqw2fk:25:39").default;
-const $cs1 = $require("3n5ppv3bqw2fk:8:20").default;
+const $cs0 = $script("3n5ppv3bqw2fk:25:39");
+const $cs1 = $script("3n5ppv3bqw2fk:8:20");
 const $thunk0 = () => $i0;
 const $value1 = $cached("3n5ppv3bqw2fk:8:20", () => $cs1($thunk0));
 const $thunk2 = () => $value1;
