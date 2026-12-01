@@ -20,9 +20,15 @@ const ENTRIES: { name: string; pages: Entry[] }[] = [
       {
         path: "/docs/",
         title: "Quick start",
-        description:
-          "Add Backtick.js to a React Native app and draw a screen from your server.",
+        description: "Create an app with Backtick.js and run it on your phone.",
         file: "quick-start.md",
+      },
+      {
+        path: "/docs/your-app/",
+        title: "Your app",
+        description:
+          "The files a new app starts with: its server, its first screen, and how the app loads it.",
+        file: "your-app.md",
       },
     ],
   },
@@ -39,6 +45,7 @@ const ORDER = SECTIONS.flatMap((section) => section.pages);
 // everything on it is in the document, for readers, agents and search engines
 // alike, and nothing runs in the browser.
 export const QUICK_START: string = await docsPage("/docs/");
+export const YOUR_APP: string = await docsPage("/docs/your-app/");
 
 // The docs page at `path`, with the sidebar beside it and the pages before
 // and after it in the sidebar's order below.

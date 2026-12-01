@@ -7,12 +7,7 @@ import * as ReactNativeSafeAreaContext from "react-native-safe-area-context";
 import * as ExpoSplashScreen from "expo-splash-screen";
 import * as ExpoStatusBar from "expo-status-bar";
 import * as ReactNavigationNative from "@react-navigation/native";
-import * as ReactNavigationBottomTabsUnstable from "@react-navigation/bottom-tabs/unstable";
-import * as ReactNativeReanimated from "react-native-reanimated";
-import * as ExpoImage from "expo-image";
-import * as ExpoSymbols from "expo-symbols";
-import * as ExpoDevice from "expo-device";
-import * as ExpoWebBrowser from "expo-web-browser";
+import * as ReactNavigationNativeStack from "@react-navigation/native-stack";
 import installedPackages from "../installed-packages.json";
 
 const devHost =
@@ -33,12 +28,7 @@ export const runtime = createRuntime({
     "expo-splash-screen": ExpoSplashScreen,
     "expo-status-bar": ExpoStatusBar,
     "@react-navigation/native": ReactNavigationNative,
-    "@react-navigation/bottom-tabs/unstable": ReactNavigationBottomTabsUnstable,
-    "react-native-reanimated": ReactNativeReanimated,
-    "expo-image": ExpoImage,
-    "expo-symbols": ExpoSymbols,
-    "expo-device": ExpoDevice,
-    "expo-web-browser": ExpoWebBrowser,
+    "@react-navigation/native-stack": ReactNavigationNativeStack,
   },
   installedPackages,
   load: async (input, init, runtime) => {

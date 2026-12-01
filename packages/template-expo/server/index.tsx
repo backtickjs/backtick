@@ -4,29 +4,26 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { Explore } from "./screens/Explore.js";
-import { Home } from "./screens/Home.js";
-import { Navigator } from "./screens/Navigator.js";
+import { Home } from "./Home.js";
+import { HowItWorks } from "./HowItWorks.js";
+import { Navigator } from "./Navigator.js";
 
-const render = createRender({
-  onBundlerError: (error, request) =>
-    console.error(`${new URL(request.url).pathname}: ${error.message}`),
-});
+const onBundlerError = (error: Error, request: Request) => {
+  const path = new URL(request.url).pathname;
+  console.error(`${path}: ${error.message}`);
+};
+const render = createRender({ onBundlerError });
+
 const app = new Hono();
 app.use(cors());
+app.use("/assets/*", serveStatic({ root: "./server" }));
 
 app.get("/", (c) => {
   const origin = new URL(c.req.url).origin;
-  return render(c.req.raw, <Navigator origin={origin} />);
+  return render(c.req.raw, <Navigator home={<Home origin={origin} />} />);
 });
-app.get("/home", (c) => {
-  const origin = new URL(c.req.url).origin;
-  return render(c.req.raw, <Home origin={origin} />);
+app.get("/how-it-works", (c) => {
+  return render(c.req.raw, <HowItWorks />);
 });
-app.get("/explore", (c) => {
-  const origin = new URL(c.req.url).origin;
-  return render(c.req.raw, <Explore origin={origin} />);
-});
-app.use("/assets/*", serveStatic({ root: "./server" }));
 
 serve({ fetch: app.fetch, port: 3000 }, () => reloadExpo());
