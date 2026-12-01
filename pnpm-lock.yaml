@@ -239,7 +239,7 @@ importers:
         version: link:../../packages/prettier-plugin
       '@backtickjs/template-expo':
         specifier: 0.11.0
-        version: link:../../templates/expo
+        version: link:../../packages/template-expo
       '@backtickjs/tsc':
         specifier: 0.11.0
         version: link:../../packages/tsc
@@ -1284,92 +1284,23 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  packages/tsc:
-    dependencies:
-      '@backtickjs/compiler':
-        specifier: 0.11.0
-        version: link:../compiler
-      '@backtickjs/language-plugin':
-        specifier: 0.11.0
-        version: link:../language-plugin
-      '@backtickjs/language-service':
-        specifier: 0.11.0
-        version: link:../language-service
-      '@volar/typescript':
-        specifier: ^2.4.28
-        version: 2.4.28
-    devDependencies:
-      prettier:
-        specifier: ^3.6.2
-        version: 3.8.4
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-
-  packages/tspatch-plugin:
-    dependencies:
-      '@backtickjs/compiler':
-        specifier: 0.11.0
-        version: link:../compiler
-    devDependencies:
-      prettier:
-        specifier: ^3.6.2
-        version: 3.8.4
-      ts-patch:
-        specifier: ^4.0.1
-        version: 4.0.1
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-
-  packages/typescript-plugin:
-    dependencies:
-      '@backtickjs/language-plugin':
-        specifier: 0.11.0
-        version: link:../language-plugin
-      '@backtickjs/language-service':
-        specifier: 0.11.0
-        version: link:../language-service
-      '@volar/language-core':
-        specifier: ^2.4.28
-        version: 2.4.28
-      '@volar/typescript':
-        specifier: ^2.4.28
-        version: 2.4.28
-    devDependencies:
-      '@backtickjs/core':
-        specifier: 0.11.0
-        version: link:../core
-      '@backtickjs/jsx-solid':
-        specifier: 0.11.0
-        version: link:../jsx-solid
-      prettier:
-        specifier: ^3.6.2
-        version: 3.8.4
-      solid-js:
-        specifier: 1.9.14
-        version: 1.9.14
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-
-  templates/expo:
+  packages/template-expo:
     dependencies:
       '@backtickjs/bundler':
         specifier: 0.11.0
-        version: link:../../packages/bundler
+        version: link:../bundler
       '@backtickjs/core':
         specifier: 0.11.0
-        version: link:../../packages/core
+        version: link:../core
       '@backtickjs/expo':
         specifier: 0.11.0
-        version: link:../../packages/expo
+        version: link:../expo
       '@backtickjs/jsx-react':
         specifier: 0.11.0
-        version: link:../../packages/jsx-react
+        version: link:../jsx-react
       '@backtickjs/node-plugin':
         specifier: 0.11.0
-        version: link:../../packages/node-plugin
+        version: link:../node-plugin
       '@expo/metro-runtime':
         specifier: ~58.0.17
         version: 58.0.17(@expo/log-box@58.0.15)(expo@58.1.0)(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
@@ -1439,10 +1370,10 @@ importers:
     devDependencies:
       '@backtickjs/prettier-plugin':
         specifier: 0.11.0
-        version: link:../../packages/prettier-plugin
+        version: link:../prettier-plugin
       '@backtickjs/tsc':
         specifier: 0.11.0
-        version: link:../../packages/tsc
+        version: link:../tsc
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -1454,6 +1385,75 @@ importers:
         version: 3.8.4
       typescript:
         specifier: ~6.0.3
+        version: 6.0.3
+
+  packages/tsc:
+    dependencies:
+      '@backtickjs/compiler':
+        specifier: 0.11.0
+        version: link:../compiler
+      '@backtickjs/language-plugin':
+        specifier: 0.11.0
+        version: link:../language-plugin
+      '@backtickjs/language-service':
+        specifier: 0.11.0
+        version: link:../language-service
+      '@volar/typescript':
+        specifier: ^2.4.28
+        version: 2.4.28
+    devDependencies:
+      prettier:
+        specifier: ^3.6.2
+        version: 3.8.4
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  packages/tspatch-plugin:
+    dependencies:
+      '@backtickjs/compiler':
+        specifier: 0.11.0
+        version: link:../compiler
+    devDependencies:
+      prettier:
+        specifier: ^3.6.2
+        version: 3.8.4
+      ts-patch:
+        specifier: ^4.0.1
+        version: 4.0.1
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  packages/typescript-plugin:
+    dependencies:
+      '@backtickjs/language-plugin':
+        specifier: 0.11.0
+        version: link:../language-plugin
+      '@backtickjs/language-service':
+        specifier: 0.11.0
+        version: link:../language-service
+      '@volar/language-core':
+        specifier: ^2.4.28
+        version: 2.4.28
+      '@volar/typescript':
+        specifier: ^2.4.28
+        version: 2.4.28
+    devDependencies:
+      '@backtickjs/core':
+        specifier: 0.11.0
+        version: link:../core
+      '@backtickjs/jsx-solid':
+        specifier: 0.11.0
+        version: link:../jsx-solid
+      prettier:
+        specifier: ^3.6.2
+        version: 3.8.4
+      solid-js:
+        specifier: 1.9.14
+        version: 1.9.14
+      typescript:
+        specifier: ^6.0.3
         version: 6.0.3
 
   tests:

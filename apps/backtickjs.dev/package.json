@@ -8,7 +8,7 @@
     "format:check": "prettier --check src content",
     "typecheck": "backtick-tsc --noEmit",
     "build": "rm -rf dist && tspc -p tsconfig.build.json --noCheck && node dist/css.js && node dist/content.js",
-    "start": "nodemon --watch src --watch content --watch ../../templates/expo/client --watch ../../templates/expo/server --ext ts,tsx,json,css,md --exec \"pnpm build && node dist/dev.js\"",
+    "start": "nodemon --watch src --watch content --watch ../../packages/template-expo/client --watch ../../packages/template-expo/server --ext ts,tsx,json,css,md --exec \"pnpm build && node dist/dev.js\"",
     "clean": "rm -rf node_modules dist"
   },
   "dependencies": {

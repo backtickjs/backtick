@@ -44,7 +44,7 @@ export async function readPage(file: string): Promise<string> {
 }
 
 function readTemplate(path: string): string {
-  return contentOf(`templates/${path}`);
+  return contentOf(`packages/${path}`);
 }
 
 function contentOf(path: string): string {

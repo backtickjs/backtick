@@ -29,13 +29,13 @@ Run `npm run typecheck` to check your server, its ClientScripts and your app, or
 
 Each route renders a screen:
 
-```tsx file=expo/server/index.tsx
+```tsx file=template-expo/server/index.tsx
 
 ```
 
 A screen is a server component that returns client code:
 
-```tsx file=expo/server/screens/Home.tsx
+```tsx file=template-expo/server/screens/Home.tsx
 
 ```
 
@@ -43,12 +43,12 @@ A screen is a server component that returns client code:
 
 It loads its first screen from your server:
 
-```tsx file=expo/client/App.tsx
+```tsx file=template-expo/client/App.tsx
 
 ```
 
 It lists the packages a screen may use, and how it loads one:
 
-```ts file=expo/client/runtime.ts
+```ts file=template-expo/client/runtime.ts
 
 ```
