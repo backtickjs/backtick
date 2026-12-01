@@ -45,7 +45,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "postinstall": "backtick-installed-packages > installed-packages.json",
-    "dev:server": "node --watch --import @backtickjs/node-plugin server/index.tsx",
+    "server": "node --watch --import @backtickjs/node-plugin server/index.tsx",
     "typecheck": "backtick-tsc -p server --noEmit && tsc --noEmit",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown ."
