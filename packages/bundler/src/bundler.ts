@@ -2,7 +2,7 @@ import type { Bundle, Client } from "@backtickjs/core";
 import { buildBundle } from "./bundle/buildBundle.js";
 import { BundlerError } from "./errors.js";
 import { buildingFor } from "./supports.js";
-import { isModules, type Modules } from "./modules.js";
+import { isModuleVersions, type ModuleVersions } from "./moduleVersions.js";
 import { printBundle } from "./print/printBundle.js";
 
 export interface BuildOptions<T = unknown> {
@@ -12,7 +12,7 @@ export interface BuildOptions<T = unknown> {
   // The modules the client provides, by specifier, each at its package's
   // exact version: left out of the bundle, which requires them. A script's
   // import from any other, or needing a version it doesn't have, throws.
-  readonly modules: Modules;
+  readonly modules: ModuleVersions;
 }
 
 export interface OutputOptions {
@@ -51,7 +51,7 @@ export interface Build<T = unknown> {
  */
 export const bundler = {
   async build<T>({ input, modules }: BuildOptions<T>): Promise<Build<T>> {
-    if (!isModules(modules)) {
+    if (!isModuleVersions(modules)) {
       throw new BundlerError(
         `The modules aren't { specifier: version }: ${JSON.stringify(modules)?.slice(0, 80)}`,
       );

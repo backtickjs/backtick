@@ -1,6 +1,6 @@
 import type { ClientImport } from "@backtickjs/core";
 import { MissingModuleError } from "../errors.js";
-import type { Modules } from "../modules.js";
+import type { ModuleVersions } from "../moduleVersions.js";
 
 // What a bundle is written as, and the one place its conventions live: how a
 // name is written, how a literal escapes, and how an element is written as JSX
@@ -14,12 +14,14 @@ const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
  */
 export interface BundleImports {
   readonly locals: Map<string, { from: string; name: string; local: string }>;
-  readonly clientModules: Modules;
+  readonly clientModules: ModuleVersions;
   // whether a script reads the runtime that ran the bundle, `$runtime`
   runtime: boolean;
 }
 
-export function createBundleImports(clientModules: Modules): BundleImports {
+export function createBundleImports(
+  clientModules: ModuleVersions,
+): BundleImports {
   return { locals: new Map(), clientModules, runtime: false };
 }
 

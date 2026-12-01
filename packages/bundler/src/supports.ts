@@ -1,13 +1,13 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { BundlerError } from "./errors.js";
 import semver from "semver";
-import type { Modules } from "./modules.js";
+import type { ModuleVersions } from "./moduleVersions.js";
 
 // The modules of the client a build is for, while it runs server components.
-const building = new AsyncLocalStorage<Modules>();
+const building = new AsyncLocalStorage<ModuleVersions>();
 
 /** Runs `build` with `modules` as the client's, for `supports`. */
-export function buildingFor<T>(modules: Modules, build: () => T): T {
+export function buildingFor<T>(modules: ModuleVersions, build: () => T): T {
   return building.run(modules, build);
 }
 

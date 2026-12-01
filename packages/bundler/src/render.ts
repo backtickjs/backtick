@@ -1,7 +1,7 @@
 import { type BundleResponse, type Client, cs } from "@backtickjs/core";
 import { bundler } from "./bundler.js";
 import { BundlerError, MissingModuleError } from "./errors.js";
-import type { Modules } from "./modules.js";
+import type { ModuleVersions } from "./moduleVersions.js";
 
 export interface RenderOptions {
   /**
@@ -51,7 +51,7 @@ export function createRender({ onBundlerError }: RenderOptions): Render {
           "x-backtick-modules is missing: a Backtick.js route needs the modules the app provides, as { specifier: version }.\nFetch it with runtime.fetch, which sends them.",
         );
       }
-      let modules: Modules;
+      let modules: ModuleVersions;
       try {
         modules = JSON.parse(modulesHeader);
       } catch (error) {

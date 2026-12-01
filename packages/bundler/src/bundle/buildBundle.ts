@@ -22,7 +22,7 @@ import {
   object,
 } from "../print/code.js";
 import type { BundleImports } from "../print/code.js";
-import type { Modules } from "../modules.js";
+import type { ModuleVersions } from "../moduleVersions.js";
 
 /**
  * A bundle as it is built, before it is printed: each script's module it
@@ -74,7 +74,7 @@ const rootScope = (): Scope => ({ bindings: new Set(), read: new Set() });
 // unique name, so there is nothing to disambiguate and nothing to rename.
 export async function buildBundle(
   spliceable: unknown,
-  clientModules: Modules,
+  clientModules: ModuleVersions,
 ): Promise<BundleTree> {
   const imports = createBundleImports(clientModules);
   // Each script's number, in the order rendering first reaches it. Two

@@ -98,7 +98,7 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
   if (!show) return render(c.req.raw, <NotFound />, { status: 404 });
   ```
 
-- Types: `BuildOptions`, `OutputOptions`, `OutputChunk`, `Build`, `Modules`.
+- Types: `BuildOptions`, `OutputOptions`, `OutputChunk`, `Build`, `ModuleVersions`.
 
 ## Related
 

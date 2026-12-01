@@ -4,13 +4,13 @@ import semver from "semver";
  * The modules a client provides, by specifier, each at the exact version of
  * the package it comes from: `{ "react/jsx-runtime": "19.2.3" }`.
  */
-export type Modules = Readonly<Record<string, string>>;
+export type ModuleVersions = Readonly<Record<string, string>>;
 
 /**
- * Whether `value` is `Modules`: often what a client sent, parsed as it came.
+ * Whether `value` is `ModuleVersions`: often what a client sent, parsed as it came.
  * Each version must be one, so comparing them can't throw.
  */
-export function isModules(value: unknown): value is Modules {
+export function isModuleVersions(value: unknown): value is ModuleVersions {
   return (
     typeof value === "object" &&
     value !== null &&
