@@ -2,12 +2,9 @@ name: Release
 
 # A tag like `v0.1.0` publishes every public package at that version: made by
 # publishing a GitHub release with a new tag on main, its notes written there.
-# Run by hand, it publishes what's on the branch that isn't on npm yet: a new
-# package at the version already released.
 on:
   push:
     tags: ["v*"]
-  workflow_dispatch:
 
 jobs:
   publish:
@@ -32,7 +29,6 @@ jobs:
       # The tag names the version the packages already have, so a release
       # can't publish something other than what was tagged.
       - name: Check the tag matches the packages
-        if: github.ref_type == 'tag'
         run: |
           version=$(node -p 'require("./packages/core/package.json").version')
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
