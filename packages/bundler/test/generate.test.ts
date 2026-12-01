@@ -4,7 +4,7 @@ import { createImport, createJsxElement, cs } from "@backtickjs/core";
 import {
   BundlerError,
   bundler,
-  UnsupportedImportError,
+  MissingModuleError,
   supports,
 } from "../dist/index.js";
 
@@ -72,76 +72,31 @@ test("a script's import from a module the client doesn't provide is refused", as
         modules: { "solid-js": "1.9.14" },
       }),
     (error) =>
-      error instanceof UnsupportedImportError &&
+      error instanceof MissingModuleError &&
       error instanceof BundlerError &&
-      error.name === "UnsupportedImportError" &&
+      error.name === "MissingModuleError" &&
       error.from === "app" &&
       error.imported === "greet" &&
-      error.version === "1.0.0" &&
-      error.provided === undefined &&
       error.message ===
         [
           'The bundle imports `greet` from "app", which isn\'t in the moduleMap the app passes to createRuntime.',
-          'Add it there for future builds. For builds already out, check `supports("app", "^1.0.0")` and render a fallback.',
+          'Add it there for future builds. For builds already out, check `supports("app", "*")` and render a fallback.',
         ].join("\n"),
   );
 });
 
-test("a script's import needing a version the client doesn't have is refused", async () => {
+test("a script's import is bundled whatever version of its module the client has", async () => {
+  // The exports in it, only the client knows: its `require` checks them.
   const Portal = createImport({
     name: "Portal",
     from: "solid-js/web",
     version: "2.0.0",
   });
-  await assert.rejects(
-    () =>
-      bundler.build({
-        input: Portal,
-        modules: { "solid-js/web": "1.9.14" },
-      }),
-    (error) =>
-      error instanceof UnsupportedImportError &&
-      error.imported === "Portal" &&
-      error.version === "2.0.0" &&
-      error.provided === "1.9.14" &&
-      error.message ===
-        [
-          'Can\'t import `Portal` from "solid-js/web": this app has an older version.',
-          "The server is typed against solid-js/web@2.0.0; this app has 1.9.14.",
-          'Check `supports("solid-js/web", "^2.0.0")` and render a fallback. Don\'t downgrade the server: newer builds would break.',
-        ].join("\n"),
-  );
-});
-
-test("an app a major ahead of the server is told to upgrade the server", async () => {
-  const Portal = createImport({
-    name: "Portal",
-    from: "solid-js/web",
-    version: "1.9.0",
+  const bundle = await bundler.build({
+    input: Portal,
+    modules: { "solid-js/web": "1.9.14" },
   });
-  await assert.rejects(
-    () =>
-      bundler.build({ input: Portal, modules: { "solid-js/web": "2.1.0" } }),
-    (error) =>
-      error instanceof UnsupportedImportError &&
-      error.message ===
-        [
-          'Can\'t import `Portal` from "solid-js/web": this app has a newer major.',
-          "The server is typed against solid-js/web@1.9.0; this app has 2.1.0.",
-          'If every build in use has solid-js@^2, upgrade solid-js on the server. Otherwise, check `supports("solid-js/web", "^1.9.0")` and render a fallback.',
-        ].join("\n"),
-  );
-});
-
-test("a request that lists no modules is refused like any other", async () => {
-  const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
-  await assert.rejects(
-    () => bundler.build({ input: greet, modules: {} }),
-    (error) =>
-      error instanceof UnsupportedImportError &&
-      error.message ===
-        'The bundle imports `greet` from "app", which isn\'t in the moduleMap the app passes to createRuntime.\nAdd it there for future builds. For builds already out, check `supports("app", "^1.0.0")` and render a fallback.',
-  );
+  assert.match(bundle.generate().code, /require\("solid-js\/web", "Portal"\)/);
 });
 
 test("a module is provided by its own specifier, not its package", async () => {
@@ -166,19 +121,6 @@ test("a module is provided by its own specifier, not its package", async () => {
   await assert.rejects(
     () => bundler.build({ input: Portal, modules: { "solid-js": "1.9.14" } }),
     /The bundle imports `Portal` from "solid-js\/web", which isn't in the moduleMap/,
-  );
-});
-
-test("an import typed against something that isn't a version is refused", async () => {
-  const greet = createImport({ name: "greet", from: "app", version: "latest" });
-  await assert.rejects(
-    () => bundler.build({ input: greet, modules: { app: "1.0.0" } }),
-    (error) =>
-      error instanceof BundlerError &&
-      !(error instanceof UnsupportedImportError) &&
-      /`greet` from "app" is typed against "latest", which isn't a version/.test(
-        error.message,
-      ),
   );
 });
 

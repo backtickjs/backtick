@@ -11,7 +11,7 @@ import {
 import { Hono } from "hono";
 import {
   BundlerError,
-  UnsupportedImportError,
+  MissingModuleError,
   createRender,
 } from "../dist/index.js";
 
@@ -118,11 +118,11 @@ test("a version that isn't one is answered with a 400 that throws why", async ()
 
 test("a client without a module the bundle needs is answered with a 406 that throws its name", async () => {
   const { response, error } = await refused(request("{}"));
-  assert.ok(error instanceof UnsupportedImportError);
+  assert.ok(error instanceof MissingModuleError);
   assert.equal(error.imported, "greet");
   assert.equal(response.status, 406);
   const { name, message } = await thrownBy(response);
-  assert.equal(name, "UnsupportedImportError");
+  assert.equal(name, "MissingModuleError");
   assert.equal(message, error.message);
 });
 
@@ -183,7 +183,7 @@ test("a refusal is answered on any Fetch server, Hono's default handler included
   });
   assert.equal(response.status, 406);
   const { name } = await thrownBy(response);
-  assert.equal(name, "UnsupportedImportError");
+  assert.equal(name, "MissingModuleError");
 });
 
 test("what onBundlerError throws is thrown", async () => {
@@ -204,7 +204,7 @@ test("a refusal's message and name cross as they are", async () => {
   });
   const { response, error } = await refused(request("{}"), tricky);
   const thrown = await thrownBy(response);
-  assert.equal(thrown.name, "UnsupportedImportError");
+  assert.equal(thrown.name, "MissingModuleError");
   assert.equal(thrown.message, error.message);
   assert.match(thrown.message, /a "quoted"\nline `ticked` \$\{x\}/);
 });
@@ -224,8 +224,8 @@ test("an error a server component throws passes through as it is, unheard", asyn
 
 test("an error keeps its name when a minifier renames its class", async () => {
   // as a minifier leaves it: the class's own name shortened
-  Object.defineProperty(UnsupportedImportError, "name", { value: "t" });
+  Object.defineProperty(MissingModuleError, "name", { value: "t" });
   const { response } = await refused(request("{}"));
   const { name } = await thrownBy(response);
-  assert.equal(name, "UnsupportedImportError");
+  assert.equal(name, "MissingModuleError");
 });

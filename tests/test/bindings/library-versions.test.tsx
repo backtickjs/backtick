@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bundler, UnsupportedImportError, supports } from "@backtickjs/bundler";
+import { bundler, supports } from "@backtickjs/bundler";
 import { type Client, type ClientImport, cs } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { Button } from "acme-ui" with { backtick: "client" };
@@ -55,20 +55,6 @@ describe("two installed versions of one package", () => {
     const two = await bundleFor(<Save />, "2.1.0");
     assert.match(two, /require\("acme-ui"/);
     assert.match(two, /tone: "primary"/);
-  });
-
-  it("refuse a client the other version's import", async () => {
-    await assert.rejects(
-      bundleFor(
-        cs`(
-          <$Button2 tone="primary" onClick={() => {}}>
-            Save
-          </$Button2>
-        )`,
-        "1.0.0",
-      ),
-      UnsupportedImportError,
-    );
   });
 
   it("draw what the client's own version draws", async () => {

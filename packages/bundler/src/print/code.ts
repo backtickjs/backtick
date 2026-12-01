@@ -1,6 +1,5 @@
 import type { ClientImport } from "@backtickjs/core";
-import { BundlerError, UnsupportedImportError } from "../errors.js";
-import semver from "semver";
+import { MissingModuleError } from "../errors.js";
 import type { Modules } from "../modules.js";
 
 // What a bundle is written as, and the one place its conventions live: how a
@@ -85,19 +84,12 @@ function member(key: string): string {
 /** An export of a module the client provides, imported by the bundle. */
 export function imported(
   names: Names,
-  { from, name, version }: ClientImport<unknown>,
+  { from, name }: ClientImport<unknown>,
 ): string {
-  // Where a script's import is written: a plugin's own (a framework's compile
-  // step) are the plugin's, trusted as it is. Typed against one version, it
-  // works with a later one of the same major.
-  if (semver.valid(version) === null) {
-    throw new BundlerError(
-      `\`${name}\` from "${from}" is typed against "${version}", which isn't a version: a client import's version is the exact one its types were checked against.`,
-    );
-  }
-  const provided = names.modules[from];
-  if (provided === undefined || !semver.satisfies(provided, `^${version}`)) {
-    throw new UnsupportedImportError(from, name, version, names.modules);
+  // The server knows the modules the client provides, by the header it sent;
+  // the exports in them, only the client knows, which its `require` checks.
+  if (!Object.hasOwn(names.modules, from)) {
+    throw new MissingModuleError(from, name);
   }
   const key = `${from}\0${name}`;
   let entry = names.imports.get(key);

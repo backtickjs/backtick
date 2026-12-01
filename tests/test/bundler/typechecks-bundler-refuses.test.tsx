@@ -97,7 +97,7 @@ it("an import from a package the app doesn't provide", async () => {
   await assert.rejects(bundle(cs`() => $missing()`), {
     message: [
       'The bundle imports `track` from "analytics", which isn\'t in the moduleMap the app passes to createRuntime.',
-      'Add it there for future builds. For builds already out, check `supports("analytics", "^1.0.0")` and render a fallback.',
+      'Add it there for future builds. For builds already out, check `supports("analytics", "*")` and render a fallback.',
     ].join("\n"),
   });
 });

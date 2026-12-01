@@ -56,7 +56,7 @@ import { greet } from "my-native-module" with { backtick: "client" };
 // In a script: cs`<p>{$greet()}</p>`
 ```
 
-The package must be installed where the server's file finds it, for its types and its version. The client must provide it, and the server must list it in the bundler's `modules` at that version or a later one of the same major. The compiler writes each name as what `createImport({ name, from, version })` makes, which a hand-written import can call too.
+The package must be installed where the server's file finds it, for its types and its version. The client must provide it, and the server must list it in the bundler's `modules`; the client's runtime checks, as a bundle loads, that it has each export a script imports. The compiler writes each name as what `createImport({ name, from, version })` makes, which a hand-written import can call too.
 
 To draw for clients on two majors of a package, install both, one under an alias: `"acme-ui-2": "npm:acme-ui@2"`. An import from either is of `acme-ui`, the module clients provide, typed against its own version; `supports`, in a server component, picks the one the client can run:
 
@@ -109,7 +109,7 @@ A store build carries the modules it was built with, at their versions, for as l
    const bundle = await bundler.build({ input, modules });
    ```
 
-   The bundler refuses modules that aren't `{ "specifier": "version" }`, and a screen that imports a module the build doesn't carry, or at a version it can't run. To draw differently for builds that lack a module, or to ask old ones to update, check with `supports` from [`@backtickjs/bundler`](https://github.com/backtickjs/backtick/tree/main/packages/bundler), in a server component: `supports("react-native", ">=0.86")`.
+   The bundler refuses modules that aren't `{ "specifier": "version" }`, and a screen that imports a module the build doesn't carry; the runtime refuses an export it doesn't have, as the bundle loads. To draw differently for builds that lack a module, or to ask old ones to update, check with `supports` from [`@backtickjs/bundler`](https://github.com/backtickjs/backtick/tree/main/packages/bundler), in a server component: `supports("react-native", ">=0.86")`.
 
 A test draws a screen with a module map of its own, stand-ins included; its modules are that map's, at the versions the app sends: a runtime's `modules`, from the same `installed-packages.json`.
 
