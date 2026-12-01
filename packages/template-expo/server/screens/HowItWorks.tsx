@@ -1,6 +1,7 @@
 import { cs } from "@backtickjs/core";
 import type { ReactNode } from "react";
-import { ThemedText, ThemedView } from "./theme.js";
+import { ThemedText } from "../components/ThemedText.js";
+import { ThemedView } from "../components/ThemedView.js";
 import { useEffect, useState } from "react" with { backtick: "client" };
 import { Animated, ScrollView, StyleSheet, View } from "react-native" with {
   backtick: "client",
@@ -9,8 +10,6 @@ import { Animated, ScrollView, StyleSheet, View } from "react-native" with {
 const styles = cs`$StyleSheet.create({
   page: {
     flex: 1,
-    experimental_backgroundImage:
-      "radial-gradient(circle at 30% 0%, rgba(32, 138, 239, 0.14), transparent 50%)",
   },
   screen: { padding: 20, gap: 14 },
   fact: { padding: 20, gap: 10, borderRadius: 24 },
@@ -30,7 +29,7 @@ const styles = cs`$StyleSheet.create({
 const steps = [
   {
     title: "Each route on your server is a screen",
-    text: "server/index.tsx renders this screen, and server/Navigator.tsx opens it from Home.",
+    text: "server/index.tsx sends this screen, and server/screens/Navigator.tsx opens it from Home.",
     code: "render(c.req.raw, <HowItWorks />)",
   },
   {
@@ -40,7 +39,7 @@ const steps = [
   },
   {
     title: "$ puts a value into client code",
-    text: "In server/Home.tsx, $origin is a server value, $useState a client import and $styles a cs value, all used on the phone.",
+    text: "In server/screens/Home.tsx, $origin is a server value, $useState a client import and $styles a cs value, all used on the phone.",
     code: '$origin + "/assets/logo.png"',
   },
   {

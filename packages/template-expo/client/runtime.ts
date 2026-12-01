@@ -17,7 +17,7 @@ const devHost =
 
 const origin = devHost
   ? `http://${devHost}:3000` // development
-  : "https://api.yourapp.com"; // production
+  : "https://api.yourapp.com"; // production: your server's URL
 
 export const runtime = createRuntime({
   moduleMap: {

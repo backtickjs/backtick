@@ -24,11 +24,10 @@ const ENTRIES: { name: string; pages: Entry[] }[] = [
         file: "quick-start.md",
       },
       {
-        path: "/docs/how-it-works/",
-        title: "How it works",
-        description:
-          "How your server's routes become screens, and how the app loads them.",
-        file: "how-it-works.md",
+        path: "/docs/project-files/",
+        title: "Project files",
+        description: "The files a new app starts with, in the order they run.",
+        file: "project-files.md",
       },
     ],
   },
@@ -45,7 +44,7 @@ const ORDER = SECTIONS.flatMap((section) => section.pages);
 // everything on it is in the document, for readers, agents and search engines
 // alike, and nothing runs in the browser.
 export const QUICK_START: string = await docsPage("/docs/");
-export const HOW_IT_WORKS: string = await docsPage("/docs/how-it-works/");
+export const PROJECT_FILES: string = await docsPage("/docs/project-files/");
 
 // The docs page at `path`, with the sidebar beside it and the pages before
 // and after it in the sidebar's order below.
