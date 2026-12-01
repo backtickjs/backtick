@@ -15,12 +15,14 @@ const REQUESTS = [
   { start: 5.4, end: 5.6, path: "/person/14072", kb: 3 },
 ];
 
-// Copies a button's text, and lights each request as the video makes it,
-// reading the time every frame (timeupdate fires only every ~250 ms).
+// Copies a button's text and counts the click in Vercel Analytics. Lights each
+// request as the video makes it, reading the time every frame (timeupdate
+// fires only every ~250 ms).
 const SCRIPT = `
 for (const button of document.querySelectorAll("[data-copy]")) {
   const label = button.textContent;
   button.addEventListener("click", async () => {
+    window.va("event", { name: button.dataset.event });
     await navigator.clipboard.writeText(button.dataset.copy);
     button.textContent = "Copied";
     setTimeout(() => (button.textContent = label), 1500);
@@ -84,6 +86,7 @@ export const HOME: string = await toStaticHtml(
               >
               <button
                 data-copy="${COMMAND}"
+                data-event="Copy command"
                 class="flex-none cursor-pointer rounded-full border border-ink bg-ink px-3.5 py-2 font-sans text-sm font-medium text-paper transition hover:opacity-90 sm:px-4"
               >
                 Copy
@@ -91,6 +94,7 @@ export const HOME: string = await toStaticHtml(
             </div>
             <button
               data-copy="${PROMPT}"
+              data-event="Copy prompt"
               class="inline-flex cursor-pointer items-center rounded-full border border-ink px-[22px] py-[13px] font-sans text-[15px] font-semibold text-ink transition hover:-translate-y-px hover:shadow-lg"
             >
               Copy prompt
