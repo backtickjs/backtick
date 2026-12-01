@@ -161,8 +161,8 @@ test("a module is provided by its own specifier, not its package", async () => {
     modules: { "solid-js/web": "1.9.14", "@scope/ui/button": "1.2.0" },
   });
   const { code } = bundle.generate();
-  assert.match(code, /require\("solid-js\/web"\)/);
-  assert.match(code, /require\("@scope\/ui\/button"\)/);
+  assert.match(code, /require\("solid-js\/web"/);
+  assert.match(code, /require\("@scope\/ui\/button"/);
   // its package alone isn't the module
   await assert.rejects(
     () => bundler.build({ input: Portal, modules: { "solid-js": "1.9.14" } }),

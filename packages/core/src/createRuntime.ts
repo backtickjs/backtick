@@ -2,7 +2,7 @@ import type { Bundle, BundleResponse } from "./Bundle.js";
 
 export interface RuntimeOptions {
   // the modules a bundle may require
-  readonly moduleMap: Readonly<Record<string, unknown>>;
+  readonly moduleMap: Readonly<Record<string, object>>;
   // each package's installed version
   readonly installedPackages: Readonly<Record<string, string>>;
   // sends requests; the global `fetch` by default
@@ -74,7 +74,7 @@ export function createRuntime(options: RuntimeOptions): Runtime {
   const { moduleMap } = options;
   const cache = new Map<string, unknown>();
   const modules = versionsOf(moduleMap, options.installedPackages);
-  const require = requireFrom(moduleMap);
+  const require = requireFrom(moduleMap, modules);
   const transport = options.fetch ?? ((request) => globalThis.fetch(request));
 
   // Handed to every bundle it runs, as `module.runtime`: a script's `$runtime`.
@@ -109,7 +109,7 @@ export function createRuntime(options: RuntimeOptions): Runtime {
 
 // Each module in `moduleMap`, at its package's installed version.
 function versionsOf(
-  moduleMap: Readonly<Record<string, unknown>>,
+  moduleMap: Readonly<Record<string, object>>,
   installedPackages: Readonly<Record<string, string>>,
 ): Record<string, string> {
   return Object.fromEntries(
@@ -133,16 +133,27 @@ function packageOf(specifier: string): string {
     .join("/");
 }
 
-// A bundle's `require`, answered from `moduleMap`.
+// A bundle's `require`, answered from `moduleMap`, and the export it reads,
+// checked with `in`, which reads no getter. `modules` names the version that
+// lacks it.
 function requireFrom(
-  moduleMap: Readonly<Record<string, unknown>>,
-): (specifier: string) => unknown {
-  return (specifier) => {
+  moduleMap: Readonly<Record<string, object>>,
+  modules: Readonly<Record<string, string>>,
+): (specifier: string, name?: string) => unknown {
+  return (specifier, name) => {
     if (!Object.hasOwn(moduleMap, specifier)) {
       throw new Error(
         `The bundle requires "${specifier}", which this app doesn't provide.`,
       );
     }
-    return moduleMap[specifier];
+    const module = moduleMap[specifier];
+    if (name !== undefined && !(name in module)) {
+      const error = new Error(
+        `The bundle imports \`${name}\` from "${specifier}", which ${packageOf(specifier)}@${modules[specifier]} doesn't have.`,
+      );
+      error.name = "MissingExportError";
+      throw error;
+    }
+    return module;
   };
 }

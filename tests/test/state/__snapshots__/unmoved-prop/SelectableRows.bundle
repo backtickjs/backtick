@@ -1,7 +1,7 @@
 "use strict";
-const { createSignal: $i0 } = require("solid-js");
-const { createSelector: $i1 } = require("solid-js");
-const { For: $i2 } = require("solid-js");
+const { createSignal: $i0 } = require("solid-js", "createSignal");
+const { createSelector: $i1 } = require("solid-js", "createSelector");
+const { For: $i2 } = require("solid-js", "For");
 const $scripts = {
   "2zy7kf8jgkmdl:77:42": (module, exports, require) => {
     "use strict";

@@ -1,6 +1,6 @@
 "use strict";
-const { createRoot: $i0 } = require("solid-js");
-const { geometry: $i1 } = require("app");
+const { createRoot: $i0 } = require("solid-js", "createRoot");
+const { geometry: $i1 } = require("app", "geometry");
 const $scripts = {
   "3lrzh9pxuc0as:14:17": (module, exports, require) => {
     "use strict";

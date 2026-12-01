@@ -1,5 +1,5 @@
 "use strict";
-const { createSignal: $i0 } = require("solid-js");
+const { createSignal: $i0 } = require("solid-js", "createSignal");
 const $scripts = {
   "l7nbdwvymxm4:31:34": (module, exports, require) => {
     "use strict";

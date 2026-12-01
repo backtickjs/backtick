@@ -48,7 +48,7 @@ test("a render is its input bundled as CommonJS for the client's modules", async
   const response = await render(request(phone), cs`$greet("world")`);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("content-type"), "text/javascript");
-  assert.match(await response.text(), /require\("app"\)/);
+  assert.match(await response.text(), /require\("app"/);
 });
 
 test("renders are never stored", async () => {

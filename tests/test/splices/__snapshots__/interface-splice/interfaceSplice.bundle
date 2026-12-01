@@ -1,5 +1,5 @@
 "use strict";
-const { createRoot: $i0 } = require("solid-js");
+const { createRoot: $i0 } = require("solid-js", "createRoot");
 const $scripts = {
   "e7lkecpooul9:28:4": (module, exports, require) => {
     "use strict";

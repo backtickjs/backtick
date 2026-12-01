@@ -34,6 +34,48 @@ test("exec runs a bundle with the runtime's modules", async () => {
   assert.equal(value, 42);
 });
 
+test("an export the bundle names that the module lacks fails as the bundle starts", async () => {
+  const runtime = createRuntime({
+    moduleMap: { app: { answer: 41 } },
+    installedPackages: { app: "1.0.0" },
+    load,
+  });
+  await assert.rejects(
+    runtime.exec(
+      bundle(
+        'const { greet: $i0 } = require("app", "greet");\nmodule.exports = $i0;',
+      ),
+    ),
+    {
+      name: "MissingExportError",
+      message:
+        'The bundle imports `greet` from "app", which app@1.0.0 doesn\'t have.',
+    },
+  );
+});
+
+test("checking an export reads no getter", async () => {
+  let reads = 0;
+  const app = {
+    get answer() {
+      reads++;
+      return 41;
+    },
+  };
+  const runtime = createRuntime({
+    moduleMap: { app },
+    installedPackages: { app: "1.0.0" },
+    load,
+  });
+  const value = await runtime.exec(
+    bundle<number>(
+      'const { answer: $i0 } = require("app", "answer");\nmodule.exports = $i0 + 1;',
+    ),
+  );
+  assert.equal(value, 42);
+  assert.equal(reads, 1);
+});
+
 test("a module the runtime doesn't provide fails with its name", async () => {
   await assert.rejects(
     createRuntime(empty).exec(bundle('module.exports = require("app");')),
