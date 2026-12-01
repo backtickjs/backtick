@@ -44,13 +44,7 @@ const Navigator = cs\`$createNativeStackNavigator<Screens>()\`;
 const screens = cs\`new Map<string, Promise<ReactNode>>()\`;
 const FetchedScreen = cs\`({ id, url }: { id: string; url: string }) => {
   if (!$screens.has(id)) {
-    $screens.set(
-      id,
-      $runtime
-        .fetch<ReactNode>(url)
-        .then((response) => response.text())
-        .then((bundle) => $runtime.exec(bundle)),
-    );
+    $screens.set(id, $runtime.load<ReactNode>(url));
   }
   return $use($screens.get(id)!);
 }\`;
