@@ -9,122 +9,20 @@
 
 [![npm](https://img.shields.io/npm/v/@backtickjs/core)](https://www.npmjs.com/package/@backtickjs/core)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![VS Code extension](https://img.shields.io/badge/VS_Code-extension-007ACC)](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)
 
 ## What is Backtick.js?
 
-Fully server-driven React Native. Write every screen in React, on your
-server: layout, data and behaviour. Changes ship with your next deploy, not
-your next app store release.
+Next.js for mobile. Ship your React Native app as fast as a website, and keep
+it fully native.
 
 [Website](https://backtickjs.dev) · [Docs](https://backtickjs.dev/docs/) ·
-[VS Code extension](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode) ·
-[Discussions](https://github.com/backtickjs/backtick/discussions) ·
-[X](https://x.com/backtickjs) ·
-[Bluesky](https://bsky.app/profile/backtickjs.com)
+[VS Code extension](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)
 
 ## Quick start
 
-Follow the [Quick start](https://backtickjs.dev/docs/): it adds Backtick.js to
-an Expo app and draws a screen from your server.
-
-## What it looks like
-
-A screen can be made of server components, client components or both, like
-this one. The server component reads its data where it lives, and the client
-code sits inline, in a client script, `` cs`…` ``. Each splice, `$name`, is
-a value crossing from your server to the client, type-checked on both sides.
-The [Quick start](https://backtickjs.dev/docs/) builds one.
-
-<img src="assets/example.png" width="760" alt="A server component, Home, that reads the user's usual order and returns a client script drawing a ScrollView with a greeting and, when there is one, a ReorderButton: a client component in the same file, with its own state." />
-
-<details>
-<summary>The code, to copy</summary>
-
-```tsx
-import { cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
-import { Pressable, ScrollView, Text } from "react-native" with {
-  backtick: "client",
-};
-
-// A server component: it runs on your server, for every request.
-export async function Home({ user }: { user: User }) {
-  const usual = await db.usualOrder(user.id);
-
-  return cs`(
-    <$ScrollView>
-      <$Text>Good morning, {$user.name}</$Text>
-      <$ReorderButton order={$usual} />
-    </$ScrollView>
-  )`;
-}
-
-// A client component, in the same file.
-const ReorderButton = cs`(props: { order: Order }) => {
-  const [added, setAdded] = $useState(false);
-  return (
-    <$Pressable onPress={() => setAdded(true)}>
-      <$Text>{added ? "Added ✓" : "Reorder " + props.order.name}</$Text>
-    </$Pressable>
-  );
-}`;
+```sh
+npx create-expo-app@latest my-app --template @backtickjs/template-expo
+cd my-app
+npm run server  # your server
+npm start       # your app, in another terminal
 ```
-
-</details>
-
-## How it works
-
-- **Compiled once.** Client scripts are compiled at build time, and
-  type-checked and formatted like the rest of your code.
-- **Bundled per request.** On each request, the bundler runs your server
-  components and combines their data with the compiled scripts into one
-  JavaScript file. Only the scripts a request rendered are in it, and data is
-  written as data, never as code.
-- **Run by the client.** On the web, a page loads the bundle with a script tag
-  and an import map. On React Native, your app fetches it and runs it with the
-  React Native it already ships, so a server deploy is the release: users get
-  your changes the next time they open the screen.
-
-## Packages
-
-| Package                                                   | What it is                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------ |
-| [`@backtickjs/core`](packages/core)                       | The `cs` tag, and the types for what crosses to the client         |
-| [`@backtickjs/bundler`](packages/bundler)                 | Runs server components and bundles a screen per request            |
-| [`@backtickjs/expo`](packages/expo)                       | Expo's compile step, and reloading the app when the server does    |
-| [`@backtickjs/jsx-react`](packages/jsx-react)             | React's JSX for server components, and its compile step            |
-| [`@backtickjs/jsx-solid`](packages/jsx-solid)             | Solid's JSX for server components, and its compile step            |
-| [`@backtickjs/node-plugin`](packages/node-plugin)         | Compiles scripts as a Node server loads them                       |
-| [`@backtickjs/bun-plugin`](packages/bun-plugin)           | Compiles scripts as a Bun server loads them                        |
-| [`@backtickjs/tspatch-plugin`](packages/tspatch-plugin)   | Compiles scripts when you build a server ahead of time with `tspc` |
-| [`@backtickjs/tsc`](packages/tsc)                         | `backtick-tsc`: type-checks scripts and their splices              |
-| [`@backtickjs/prettier-plugin`](packages/prettier-plugin) | Formats the code inside scripts                                    |
-
-Internal packages, used by the ones above: [`compiler`](packages/compiler),
-[`language-plugin`](packages/language-plugin),
-[`language-service`](packages/language-service),
-[`language-server`](packages/language-server) and
-[`typescript-plugin`](packages/typescript-plugin).
-
-## Editor support
-
-- **[Backtick for VS Code](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)**
-  highlights scripts as TSX, colours splices, and type-checks inside scripts.
-- **`backtick-tsc`** type-checks from the command line, and in CI.
-- **The Prettier plugin** formats scripts on save.
-
-## Who's behind it
-
-I'm Jean-François Bisson. I spent a few years building mobile infrastructure
-at Meta before leaving to work on Backtick full time.
-
-I love building things and moving fast, and Backtick is my attempt to make that
-easier for others too. If you're trying Backtick, thinking about server-driven
-UI, or just want to chat, I'd love to hear from you. Email me at
-[jf@backtickjs.com](mailto:jf@backtickjs.com), or find me on
-[LinkedIn](https://www.linkedin.com/in/jfbisson/).
-
-## License
-
-[MIT](LICENSE)

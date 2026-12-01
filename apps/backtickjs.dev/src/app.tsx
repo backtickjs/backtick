@@ -18,9 +18,8 @@ app.get("/", async (context) =>
       Page: Home,
       title: "Backtick · Fully server-driven React Native",
       description:
-        "Fully server-driven React Native. Next.js for mobile. Ship every" +
-        " screen as fast as you deploy your server, type-checked and fully" +
-        " native.",
+        "Fully server-driven React Native. Next.js for mobile. Ship your" +
+        " React Native app as fast as a website, and keep it fully native.",
     }),
   ),
 );

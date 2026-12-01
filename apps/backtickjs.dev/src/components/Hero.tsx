@@ -16,8 +16,8 @@ export const Hero = cs`() => {
           {" React\u00a0Native."}
         </h1>
         <p class="mt-[26px] max-w-[720px] text-xl leading-[1.55] text-muted">
-          Next.js for mobile. Ship every screen as fast as you deploy your
-          server, type-checked and fully native.
+          Next.js for mobile. Ship your React Native app as fast as a website,
+          and keep it fully native.
         </p>
         <div class="mt-[34px] flex flex-wrap gap-3">
           <$CreateCommand />
