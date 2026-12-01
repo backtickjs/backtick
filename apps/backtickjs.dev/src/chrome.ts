@@ -24,8 +24,8 @@ export function chrome(
         >
       </nav>
     </header>
-    <main class="flex-1">${body}</main>
-    <footer class="mt-24 border-t border-line pt-7 pb-10 text-sm text-muted">
+    <main class="flex flex-1 flex-col">${body}</main>
+    <footer class="mt-12 border-t border-line pt-7 pb-10 text-sm text-muted">
       <nav class="flex flex-wrap justify-between gap-x-5 gap-y-2">
         <a href="https://backtickjs.com">backtickjs.com</a>
         <span class="flex flex-wrap gap-x-5 gap-y-2">

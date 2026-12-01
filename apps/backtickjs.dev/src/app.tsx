@@ -3,7 +3,7 @@ import { appendTrailingSlash } from "hono/trailing-slash";
 import { toHtml } from "./html.js";
 import { NOT_FOUND, urlOf } from "./pages.js";
 import { PROJECT_FILES, QUICK_START } from "./pages/Docs.js";
-import { Home } from "./pages/Home.js";
+import { HOME } from "./pages/Home.js";
 
 // The site's routes, as Vercel's function and the preview serve them.
 export const app = new Hono();
@@ -11,18 +11,7 @@ export const app = new Hono();
 // A page's address without its slash, `/docs`, goes to the page, `/docs/`.
 app.use(appendTrailingSlash());
 
-app.get("/", async (context) =>
-  context.html(
-    await toHtml({
-      path: "/",
-      Page: Home,
-      title: "Backtick · Fully server-driven React Native",
-      description:
-        "Fully server-driven React Native. Next.js for mobile. Ship your" +
-        " React Native app as fast as a website, and keep it fully native.",
-    }),
-  ),
-);
+app.get("/", (context) => context.html(HOME));
 
 // The docs, served as HTML.
 app.get("/docs/", (context) => context.html(QUICK_START));
