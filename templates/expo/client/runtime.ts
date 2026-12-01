@@ -1,18 +1,18 @@
-import * as BottomTabs from "@react-navigation/bottom-tabs/unstable";
-import * as Navigation from "@react-navigation/native";
-import * as Device from "expo-device";
-import * as ExpoImage from "expo-image";
-import * as Symbols from "expo-symbols";
-import * as WebBrowser from "expo-web-browser";
-import * as Reanimated from "react-native-reanimated";
 import { createRuntime } from "@backtickjs/core";
 import Constants from "expo-constants";
 import * as React from "react";
-import * as JSXRuntime from "react/jsx-runtime";
+import * as ReactJsxRuntime from "react/jsx-runtime";
 import * as ReactNative from "react-native";
-import * as SafeArea from "react-native-safe-area-context";
-import * as SplashScreen from "expo-splash-screen";
-import * as StatusBar from "expo-status-bar";
+import * as ReactNativeSafeAreaContext from "react-native-safe-area-context";
+import * as ExpoSplashScreen from "expo-splash-screen";
+import * as ExpoStatusBar from "expo-status-bar";
+import * as ReactNavigationNative from "@react-navigation/native";
+import * as ReactNavigationBottomTabsUnstable from "@react-navigation/bottom-tabs/unstable";
+import * as ReactNativeReanimated from "react-native-reanimated";
+import * as ExpoImage from "expo-image";
+import * as ExpoSymbols from "expo-symbols";
+import * as ExpoDevice from "expo-device";
+import * as ExpoWebBrowser from "expo-web-browser";
 import installedPackages from "../installed-packages.json";
 
 const devHost =
@@ -27,18 +27,18 @@ const origin = devHost
 export const runtime = createRuntime({
   moduleMap: {
     react: React,
-    "react/jsx-runtime": JSXRuntime,
+    "react/jsx-runtime": ReactJsxRuntime,
     "react-native": ReactNative,
-    "react-native-safe-area-context": SafeArea,
-    "expo-splash-screen": SplashScreen,
-    "expo-status-bar": StatusBar,
-    "@react-navigation/native": Navigation,
-    "@react-navigation/bottom-tabs/unstable": BottomTabs,
-    "react-native-reanimated": Reanimated,
+    "react-native-safe-area-context": ReactNativeSafeAreaContext,
+    "expo-splash-screen": ExpoSplashScreen,
+    "expo-status-bar": ExpoStatusBar,
+    "@react-navigation/native": ReactNavigationNative,
+    "@react-navigation/bottom-tabs/unstable": ReactNavigationBottomTabsUnstable,
+    "react-native-reanimated": ReactNativeReanimated,
     "expo-image": ExpoImage,
-    "expo-symbols": Symbols,
-    "expo-device": Device,
-    "expo-web-browser": WebBrowser,
+    "expo-symbols": ExpoSymbols,
+    "expo-device": ExpoDevice,
+    "expo-web-browser": ExpoWebBrowser,
   },
   installedPackages,
   load: async (input, init, runtime) => {
