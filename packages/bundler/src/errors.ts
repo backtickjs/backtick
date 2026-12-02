@@ -1,4 +1,4 @@
-/** What the bundler throws when it refuses its input; `render` answers it with a 400. */
+/** What the bundler throws when it refuses its input; `render` answers it with a 500, or a 400 for a bad request. */
 export class BundlerError extends Error {
   override name: string = "BundlerError";
 }
