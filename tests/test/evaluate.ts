@@ -77,9 +77,5 @@ export async function evaluate<T extends Client<unknown> | (() => Spliceable)>(
   return createRuntime({
     moduleMap,
     installedPackages: modules,
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   }).exec(code) as Promise<Evaluated<T>>;
 }

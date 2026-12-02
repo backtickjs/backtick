@@ -12,10 +12,6 @@ async function run<T>(
   runtime: Runtime = createRuntime({
     moduleMap: {},
     installedPackages: {},
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   }),
 ): Promise<T> {
   const bundle = await bundler.build({ input, modules: {} });
@@ -31,10 +27,6 @@ it("two bundles of an app share a value", async () => {
   const runtime = createRuntime({
     moduleMap: {},
     installedPackages: {},
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   });
   const homeStore = await run(home, runtime);
   const detailsStore = await run(details, runtime);
@@ -57,10 +49,6 @@ it("a value made in a function is each bundle's own", async () => {
   const runtime = createRuntime({
     moduleMap: {},
     installedPackages: {},
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   });
   const [first, second] = await run(cs.lift(0 || (() => [(cs.splice((a))), (cs.splice((b)))])()), runtime);
   assert.notEqual(first, second);

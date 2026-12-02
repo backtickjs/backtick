@@ -77,10 +77,6 @@ async function thrownBy(response: Response): Promise<Error> {
   const runtime = createRuntime({
     moduleMap: {},
     installedPackages: {},
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   });
   return runtime.exec((await response.text()) as Bundle<never>).then(
     () => assert.fail("ran"),

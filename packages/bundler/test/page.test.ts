@@ -20,10 +20,6 @@ test("spliced text never closes a page's script, and still arrives as written", 
     await createRuntime({
       moduleMap: {},
       installedPackages: {},
-      load: async (input, init, runtime) => {
-        const response = await runtime.fetch(input, init);
-        return runtime.exec(await response.text());
-      },
     }).exec(code),
     hostile,
   );
@@ -37,10 +33,6 @@ test("a spliced object's keys never close a page's script either", async () => {
     await createRuntime({
       moduleMap: {},
       installedPackages: {},
-      load: async (input, init, runtime) => {
-        const response = await runtime.fetch(input, init);
-        return runtime.exec(await response.text());
-      },
     }).exec(code),
     value,
   );

@@ -7,12 +7,8 @@ export interface RuntimeOptions {
   readonly installedPackages: Readonly<Record<string, string>>;
   // sends requests; the global `fetch` by default
   readonly fetch?: (request: Request) => Response | Promise<Response>;
-  // loads a bundle as the app does: `runtime.load` and `$runtime.load` call it
-  readonly load: (
-    input: RequestInfo | URL,
-    init: RequestInit | undefined,
-    runtime: Runtime,
-  ) => Promise<unknown>;
+  // your server's URL, which relative URLs resolve against
+  readonly origin?: string;
 }
 
 /**
@@ -36,12 +32,12 @@ export interface Runtime {
     input: RequestInfo | URL,
     init?: RequestInit,
   ): Promise<BundleResponse<T>>;
-  /** `fetch`'s arguments; the bundle's value, by the app's `load`. */
+  /** Fetches the bundle at `input` and runs it, returning its value. */
   load<T = unknown>(
     input: RequestInfo | URL,
     init?: RequestInit,
   ): Promise<Awaited<T>>;
-  /** A new runtime with the same modules and `fetch`, and its own cache. */
+  /** Creates a runtime with the same modules, `fetch` and origin, but its own cache. */
   create(): Runtime;
 }
 
@@ -63,15 +59,12 @@ export interface Runtime {
  *         "react-native": ReactNative,
  *       },
  *       installedPackages,
- *       load: async (path, init, runtime) => {
- *         const response = await runtime.fetch(new URL(path, origin), init);
- *         return runtime.exec(await response.text());
- *       },
+ *       origin: "https://api.yourapp.com",
  *     });
  *     const screen = await runtime.load<ReactNode>("/");
  */
 export function createRuntime(options: RuntimeOptions): Runtime {
-  const { moduleMap } = options;
+  const { moduleMap, origin } = options;
   const cache = new Map<string, unknown>();
   const modules = versionsOf(moduleMap, options.installedPackages);
   const require = requireFrom(moduleMap, modules);
@@ -95,16 +88,33 @@ export function createRuntime(options: RuntimeOptions): Runtime {
       return module.exports as Awaited<T>;
     },
     async fetch<T>(input: RequestInfo | URL, init?: RequestInit) {
-      const request = new Request(input, init);
+      const request = new Request(
+        typeof input === "string" ? absolute(input, origin) : input,
+        init,
+      );
       request.headers.set("x-backtick-modules", JSON.stringify(modules));
       return (await transport(request)) as BundleResponse<T>;
     },
     async load<T>(input: RequestInfo | URL, init?: RequestInit) {
-      return (await options.load(input, init, runtime)) as Awaited<T>;
+      const response = await runtime.fetch<T>(input, init);
+      return runtime.exec(await response.text());
     },
     create: () => createRuntime(options),
   };
   return runtime;
+}
+
+function absolute(input: string, origin: string | undefined): URL {
+  try {
+    return new URL(input, origin);
+  } catch (error) {
+    if (origin !== undefined) {
+      throw error;
+    }
+    throw new TypeError(
+      `"${input}" isn't an absolute URL, and this runtime has no origin to resolve it against.\nPass origin to createRuntime: your server's URL.`,
+    );
+  }
 }
 
 // Each module in `moduleMap`, at its package's installed version.
@@ -133,9 +143,7 @@ function packageOf(specifier: string): string {
     .join("/");
 }
 
-// A bundle's `require`, answered from `moduleMap`, and the export it reads,
-// checked with `in`, which reads no getter. `modules` names the version that
-// lacks it.
+// A bundle's `require`: the module, and a check that it has the export.
 function requireFrom(
   moduleMap: Readonly<Record<string, object>>,
   modules: Readonly<Record<string, string>>,
@@ -147,7 +155,7 @@ function requireFrom(
       );
     }
     const module = moduleMap[specifier];
-    if (name !== undefined && !(name in module)) {
+    if (name !== undefined && !Object.hasOwn(module, name)) {
       const error = new Error(
         `The bundle imports \`${name}\` from "${specifier}", which ${packageOf(specifier)}@${modules[specifier]} doesn't have.\nInstall a version of ${packageOf(specifier)} that has it for future builds. For builds already out, check \`supports("${packageOf(specifier)}", range)\` on the server and render a fallback.`,
       );

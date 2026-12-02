@@ -31,12 +31,5 @@ export const runtime = createRuntime({
     "@react-navigation/native-stack": ReactNavigationNativeStack,
   },
   installedPackages,
-  load: async (input, init, runtime) => {
-    const url = new URL(input instanceof Request ? input.url : input, origin);
-    if (url.origin !== origin) {
-      throw new Error(`Invalid origin: ${url.origin}`);
-    }
-    const response = await runtime.fetch(url, init);
-    return runtime.exec(await response.text());
-  },
+  origin,
 });

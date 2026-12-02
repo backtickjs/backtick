@@ -36,10 +36,6 @@ function appRuntime(bundles: Record<string, string>) {
       requests.push(request);
       return new Response(bundles[new URL(request.url).pathname]);
     },
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   });
   return { runtime, requests };
 }

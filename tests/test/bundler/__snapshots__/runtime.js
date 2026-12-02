@@ -3,30 +3,30 @@ import { describe, it } from "node:test";
 import { bundler } from "@backtickjs/bundler";
 import { createImport, createRuntime, cs, runtime } from "@backtickjs/core";
 const $module0 = {
-  id: "2u24mo0u71abw:60:34",
+  id: "3ki6evmwvzweb:56:34",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + 1;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2DqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuDqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module1 = {
-  id: "2u24mo0u71abw:63:6",
+  id: "3ki6evmwvzweb:59:6",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().load("https://app.example/screen");\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8DSA,QAAA,IAAAA,QAAA,EAAQ,CAACC,IAAI,CAAC,4BAA4B,CAAC","names":["$splice0","load"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0DSA,QAAA,IAAAA,QAAA,EAAQ,CAACC,IAAI,CAAC,4BAA4B,CAAC","names":["$splice0","load"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module2 = {
-  id: "2u24mo0u71abw:73:33",
+  id: "3ki6evmwvzweb:69:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwEoCA,QAAA,IAAAA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoEoCA,QAAA,IAAAA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module3 = {
-  id: "2u24mo0u71abw:75:33",
+  id: "3ki6evmwvzweb:71:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().exec($splice1());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0EoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAQ,CAACE,IAAI,CAACD,QAAA,EAAM,CAAC","names":["$splice0","$splice1","exec"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsEoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAQ,CAACE,IAAI,CAACD,QAAA,EAAM,CAAC","names":["$splice0","$splice1","exec"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -34,16 +34,16 @@ const $module3 = {
   scope: "function",
 };
 const $module4 = {
-  id: "2u24mo0u71abw:80:32",
+  id: "3ki6evmwvzweb:76:32",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+EmCA,QAAA,UAAMA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2EmCA,QAAA,UAAMA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module5 = {
-  id: "2u24mo0u71abw:88:39",
+  id: "3ki6evmwvzweb:84:39",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuF0C,OAAC","names":[],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmF0C,OAAC","names":[],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [],
   scope: "function",
 };
@@ -70,10 +70,6 @@ function appRuntime(bundles) {
     fetch(request) {
       requests.push(request);
       return new Response(bundles[new URL(request.url).pathname]);
-    },
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
     },
   });
   return { runtime, requests };

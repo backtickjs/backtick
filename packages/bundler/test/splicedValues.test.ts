@@ -8,10 +8,6 @@ const run = (code: string): Promise<unknown> =>
   createRuntime({
     moduleMap: {},
     installedPackages: {},
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   }).exec(code as Bundle<unknown>);
 
 test("a plain object crosses member by member", async () => {

@@ -97,10 +97,6 @@ export async function toHtml({
         installedPackages: {
           "solid-js": "1.9.17",
         },
-        load: async (input, init, runtime) => {
-          const response = await runtime.fetch(input, init);
-          return runtime.exec(await response.text());
-        },
       });
 
       const bundle = document.getElementById("bundle");

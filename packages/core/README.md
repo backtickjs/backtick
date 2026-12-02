@@ -94,10 +94,7 @@ A store build carries the modules it was built with, at their versions, for as l
    const backtick = createRuntime({
      moduleMap,
      installedPackages,
-     load: async (path, init, runtime) => {
-       const response = await runtime.fetch(new URL(path, origin), init);
-       return runtime.exec(await response.text());
-     },
+     origin: "https://api.yourapp.com",
    });
    const variables = { modules: JSON.stringify(backtick.modules) };
    ```
@@ -123,7 +120,7 @@ A test draws a screen with a module map of its own, stand-ins included; its modu
 - `isClientImport`, `ClientImport`: its check and type.
 - `Bundle<T>`: a bundle's code, branded with what it runs to. `bundler.build(…).generate(…)` writes one.
 - `BundleResponse<T>`: a `Response` whose `text()` is a `Bundle<T>`: what the bundler's `render` answers, and what `runtime.fetch<T>` is typed to receive.
-- `createRuntime({ moduleMap, installedPackages, load, fetch? })`: what runs an app's bundles, a `Runtime`. `runtime.modules` is each module it provides at its package's version. `runtime.fetch<T>(url, init?)` is `fetch` with the `x-backtick-modules` header the server bundles for, a `BundleResponse<T>`, as the caller says. `runtime.exec(bundle)` runs a bundle to its value, as a promise, with `require` answered from `moduleMap`; a script runs another bundle with `$runtime.exec`, and the bundles a runtime runs share its cache: what a script makes once, made once per runtime. `runtime.load<T>(input, init?)`, with `fetch`'s arguments, calls the app's `load`, which decides where a bundle comes from and what a refusal or failure does; a script loads one with `$runtime.load`. `runtime.create()` is a new runtime with the same modules and `fetch`, and its own cache, in the same realm: a host gives each app it opens one.
+- `createRuntime({ moduleMap, installedPackages, origin?, fetch? })`: what runs an app's bundles, a `Runtime`. `runtime.modules` is each module it provides at its package's version. `runtime.fetch<T>(url, init?)` is `fetch` with the `x-backtick-modules` header the server bundles for, a `BundleResponse<T>`, as the caller says. `runtime.exec(bundle)` runs a bundle to its value, as a promise, with `require` answered from `moduleMap`; a script runs another bundle with `$runtime.exec`, and the bundles a runtime runs share its cache: what a script makes once, made once per runtime. `runtime.load<T>(input, init?)` fetches the bundle at `input` and runs it, returning its value; a script does the same with `$runtime.load`. Relative URLs resolve against `origin`, your server's URL. A phone needs it, because unlike a web page it has no address of its own to resolve against. Resolving uses the platform's `URL`, which must follow the URL standard: Expo installs one, but React Native's own doesn't reject or resolve relative URLs correctly. To change how bundles are fetched (adding headers, using another protocol, accepting only some origins, or deciding what a refusal does), pass your own `fetch`. `runtime.create()` creates a runtime with the same modules, `fetch` and origin, but its own cache. A host gives each app it opens its own.
 - `SplicesAs<T>`: `T` as a splice checks it, member by member. Used by the bundler to check its input.
 - `createJsxElement`, `isJsxElement`, `JsxElement`, `JsxElementOf`, `ServerComponent`: what a server-side JSX tag evaluates to before bundling, and what a server component answers. Used by the JSX packages' runtimes.
 - `create`, `isClientScript`, `ClientScript`, `ScriptModule`, `Param`: the compiled form of a script, written by the compiler and read by the bundler. Not for application code.

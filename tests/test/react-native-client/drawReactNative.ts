@@ -54,10 +54,6 @@ export async function drawReactNative(name: string, source: string) {
       "react-native": ReactNativeWeb,
     },
     installedPackages: { react: "19.2.3", "react-native": "0.86.3" },
-    load: async (input, init, runtime) => {
-      const response = await runtime.fetch(input, init);
-      return runtime.exec(await response.text());
-    },
   }).exec(built.generate().code);
 
   const container = document.createElement("div");
