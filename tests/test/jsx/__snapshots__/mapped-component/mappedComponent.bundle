@@ -1,5 +1,5 @@
 "use strict";
-const { For: $i0 } = require("solid-js", "For");
+const { For: $i0 } = require("solid-js");
 const $scripts = {
   "l47qabunlqhs:26:4": (module, exports, require) => {
     "use strict";

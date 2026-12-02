@@ -95,7 +95,7 @@ test("a script's import is bundled whatever version of its module the client has
     input: Portal,
     modules: { "solid-js/web": "1.9.14" },
   });
-  assert.match(bundle.generate().code, /require\("solid-js\/web", "Portal"\)/);
+  assert.match(bundle.generate().code, /require\("solid-js\/web"\)/);
 });
 
 test("a module is provided by its own specifier, not its package", async () => {

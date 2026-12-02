@@ -1,6 +1,6 @@
 "use strict";
-const { Switch: $i0 } = require("solid-js", "Switch");
-const { Match: $i1 } = require("solid-js", "Match");
+const { Switch: $i0 } = require("solid-js");
+const { Match: $i1 } = require("solid-js");
 const $scripts = {
   "29sj3igkyu78:28:17": (module, exports, require) => {
     "use strict";

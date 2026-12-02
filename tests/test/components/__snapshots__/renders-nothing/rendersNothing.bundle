@@ -1,5 +1,5 @@
 "use strict";
-const { untrack: $i0 } = require("solid-js", "untrack");
+const { untrack: $i0 } = require("solid-js");
 const $scripts = {
   "10057hli8r1op:13:42": (module, exports, require) => {
     "use strict";

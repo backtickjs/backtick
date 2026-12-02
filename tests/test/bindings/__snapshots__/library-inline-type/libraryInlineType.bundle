@@ -1,5 +1,5 @@
 "use strict";
-const { Button: $i0 } = require("acme-ui", "Button");
+const { Button: $i0 } = require("acme-ui");
 const $scripts = {
   "30to2gbd5zcf7:19:14": (module, exports, require) => {
     "use strict";

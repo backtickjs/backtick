@@ -25,64 +25,6 @@ test("exec runs a bundle with the runtime's modules", async () => {
   assert.equal(value, 42);
 });
 
-test("an export the bundle names that the module lacks fails as the bundle starts", async () => {
-  const runtime = createRuntime({
-    moduleMap: { app: { answer: 41 } },
-    installedPackages: { app: "1.0.0" },
-  });
-  await assert.rejects(
-    runtime.exec(
-      bundle(
-        'const { greet: $i0 } = require("app", "greet");\nmodule.exports = $i0;',
-      ),
-    ),
-    (error) =>
-      error instanceof Error &&
-      error.name === "ClientImportError" &&
-      error.message ===
-        [
-          'The bundle imports `greet` from "app", which app@1.0.0 doesn\'t have.',
-          'Install a version of app that has it for future builds. For builds already out, check `supports("app", range)` on the server and render a fallback.',
-        ].join("\n"),
-  );
-});
-
-test("an export is the module's own, not something on its prototype", async () => {
-  const runtime = createRuntime({
-    moduleMap: { app: { answer: 41 } },
-    installedPackages: { app: "1.0.0" },
-  });
-  await assert.rejects(
-    runtime.exec(
-      bundle(
-        'const { toString: $i0 } = require("app", "toString");\nmodule.exports = $i0;',
-      ),
-    ),
-    { name: "ClientImportError" },
-  );
-});
-
-test("checking an export reads no getter", async () => {
-  let reads = 0;
-  const app = {
-    get answer() {
-      reads++;
-      return 41;
-    },
-  };
-  const runtime = createRuntime({
-    moduleMap: { app },
-    installedPackages: { app: "1.0.0" },
-  });
-  const value = await runtime.exec(
-    bundle<number>(
-      'const { answer: $i0 } = require("app", "answer");\nmodule.exports = $i0 + 1;',
-    ),
-  );
-  assert.equal(value, 42);
-  assert.equal(reads, 1);
-});
-
 test("a module the runtime doesn't provide fails with its name", async () => {
   await assert.rejects(
     createRuntime(empty).exec(bundle('module.exports = require("app");')),

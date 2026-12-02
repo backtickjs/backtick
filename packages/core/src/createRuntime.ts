@@ -67,7 +67,7 @@ export function createRuntime(options: RuntimeOptions): Runtime {
   const { moduleMap, installedPackages, origin } = options;
   const cache = new Map<string, unknown>();
   const modules = versionsOf(moduleMap, installedPackages);
-  const require = requireFrom(moduleMap, modules);
+  const require = requireFrom(moduleMap);
   const transport = options.fetch ?? ((request) => globalThis.fetch(request));
 
   // Handed to every bundle it runs, as `module.runtime`: a script's `$runtime`.
@@ -143,26 +143,16 @@ function packageOf(specifier: string): string {
     .join("/");
 }
 
-// A bundle's `require`: the module, and a check that it has the export.
+// A bundle's `require`, answered from `moduleMap`.
 function requireFrom(
   moduleMap: Readonly<Record<string, object>>,
-  modules: Readonly<Record<string, string>>,
-): (specifier: string, name?: string) => unknown {
-  return (specifier, name) => {
+): (specifier: string) => unknown {
+  return (specifier) => {
     if (!Object.hasOwn(moduleMap, specifier)) {
       throw new Error(
         `The bundle requires "${specifier}", which isn't in the moduleMap the app passes to createRuntime.\nAdd it there for future builds. For builds already out, check \`supports("${specifier}", "*")\` on the server and render a fallback.`,
       );
     }
-    const module = moduleMap[specifier];
-    if (name !== undefined && !Object.hasOwn(module, name)) {
-      const error = new Error(
-        `The bundle imports \`${name}\` from "${specifier}", which ${packageOf(specifier)}@${modules[specifier]} doesn't have.\nInstall a version of ${packageOf(specifier)} that has it for future builds. For builds already out, check \`supports("${packageOf(specifier)}", range)\` on the server and render a fallback.`,
-      );
-      // Named as the server's refusal arrives: the app checks one name.
-      error.name = "ClientImportError";
-      throw error;
-    }
-    return module;
+    return moduleMap[specifier];
   };
 }

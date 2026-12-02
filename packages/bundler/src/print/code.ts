@@ -104,8 +104,7 @@ export function bindImport(
 }
 
 // An import of one export, or the namespace (`*`), by its local name, as a
-// bundle writes it: `const { name: local } = require(from, name);`, the
-// name handed to `require` to check.
+// bundle writes it: `const { name: local } = require(…);`.
 export function requireDeclaration(
   from: string,
   name: string,
@@ -115,5 +114,5 @@ export function requireDeclaration(
     return `const ${local} = require(${string(from)});`;
   }
   const exported = IDENTIFIER.test(name) ? name : string(name);
-  return `const { ${exported}: ${local} } = require(${string(from)}, ${string(name)});`;
+  return `const { ${exported}: ${local} } = require(${string(from)});`;
 }
