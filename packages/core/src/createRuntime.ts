@@ -151,7 +151,8 @@ function requireFrom(
       const error = new Error(
         `The bundle imports \`${name}\` from "${specifier}", which ${packageOf(specifier)}@${modules[specifier]} doesn't have.\nInstall a version of ${packageOf(specifier)} that has it for future builds. For builds already out, check \`supports("${packageOf(specifier)}", range)\` on the server and render a fallback.`,
       );
-      error.name = "MissingExportError";
+      // Named as the server's refusal arrives: the app checks one name.
+      error.name = "ClientImportError";
       throw error;
     }
     return module;

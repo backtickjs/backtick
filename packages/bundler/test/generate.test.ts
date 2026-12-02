@@ -4,7 +4,7 @@ import { createImport, createJsxElement, cs } from "@backtickjs/core";
 import {
   BundlerError,
   bundler,
-  MissingModuleError,
+  ClientImportError,
   supports,
 } from "../dist/index.js";
 
@@ -72,11 +72,10 @@ test("a script's import from a module the client doesn't provide is refused", as
         modules: { "solid-js": "1.9.14" },
       }),
     (error) =>
-      error instanceof MissingModuleError &&
+      error instanceof ClientImportError &&
       error instanceof BundlerError &&
-      error.name === "MissingModuleError" &&
-      error.from === "app" &&
-      error.imported === "greet" &&
+      error.name === "ClientImportError" &&
+      error.clientImport === greet &&
       error.message ===
         [
           'The bundle imports `greet` from "app", which isn\'t in the moduleMap the app passes to createRuntime.',

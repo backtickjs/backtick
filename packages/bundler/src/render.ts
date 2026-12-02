@@ -1,6 +1,6 @@
 import { type BundleResponse, type Client, cs } from "@backtickjs/core";
 import { bundler } from "./bundler.js";
-import { BundlerError, MissingModuleError } from "./errors.js";
+import { BundlerError, ClientImportError } from "./errors.js";
 import type { ModuleVersions } from "./moduleVersions.js";
 
 export interface RenderOptions {
@@ -34,7 +34,7 @@ export type Render = <T>(
  *
  * What the bundler refuses is answered, after `onBundlerError`, with a bundle
  * that throws it, so the app's `exec` throws an `Error` with its `name` and
- * `message`: a 406 for a `MissingModuleError` (the app can't run it, so
+ * `message`: a 406 for a `ClientImportError` (the app can't run it, so
  * it has to update), a 400 for anything else, never stored. An error a server
  * component throws passes through.
  */
@@ -100,7 +100,7 @@ async function responseThatThrows(
   headers.set("content-type", "text/javascript");
   headers.set("cache-control", "no-store");
   return new Response(build.generate().code, {
-    status: error instanceof MissingModuleError ? 406 : 400,
+    status: error instanceof ClientImportError ? 406 : 400,
     headers,
   }) as BundleResponse<never>;
 }

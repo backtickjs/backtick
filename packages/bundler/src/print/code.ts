@@ -1,5 +1,5 @@
 import type { ClientImport } from "@backtickjs/core";
-import { MissingModuleError } from "../errors.js";
+import { ClientImportError } from "../errors.js";
 import type { ModuleVersions } from "../moduleVersions.js";
 
 // What a bundle is written as, and the one place its conventions live: how a
@@ -86,12 +86,13 @@ function member(key: string): string {
 /** An export of a module the client provides, imported by the bundle. */
 export function bindImport(
   imports: BundleImports,
-  { from, name }: ClientImport<unknown>,
+  clientImport: ClientImport<unknown>,
 ): string {
+  const { from, name } = clientImport;
   // The server knows the modules the client provides, by the header it sent;
   // the exports in them, only the client knows, which its `require` checks.
   if (!Object.hasOwn(imports.clientModules, from)) {
-    throw new MissingModuleError(from, name);
+    throw new ClientImportError(clientImport);
   }
   const key = `${from}\0${name}`;
   let entry = imports.locals.get(key);
