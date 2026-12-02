@@ -74,7 +74,7 @@ Spliced values are written into the bundle as data, never as code. What can't cr
 
 ### What a bundle is
 
-The body of a function of `module`, `exports` and `require`, whose `module.exports` is the value: whatever runs it hands it `require`, as a React Native app does through `createRuntime`, or a page with the modules its import map loads.
+The body of a function of `module`, `exports` and `require`, whose `module.exports` is the value, starting with the pragma `// @backtickjs`, which the app checks for: whatever runs it hands it `require`, as a React Native app does through `createRuntime`, or a page with the modules its import map loads.
 
 ### Source maps
 

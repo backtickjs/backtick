@@ -79,6 +79,12 @@ export function createRuntime(options: RuntimeOptions): Runtime {
   const runtime: Runtime = {
     modules,
     async exec<T>(bundle: Bundle<T>): Promise<Awaited<T>> {
+      // Only a prefix, so the bundler can add to the line later.
+      if (!bundle.startsWith("// @backtickjs")) {
+        throw new TypeError(
+          'Not a bundle: it doesn\'t start with "// @backtickjs".',
+        );
+      }
       let run: (...args: unknown[]) => void;
       try {
         run = new Function(

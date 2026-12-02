@@ -91,7 +91,7 @@ test("a request that doesn't say what the app has is answered with a 400 that th
   assert.equal(response.headers.get("content-type"), "text/javascript");
   assert.equal(response.headers.get("cache-control"), "no-store");
   const text = await response.clone().text();
-  assert.ok(text.startsWith('"use strict";\n'));
+  assert.ok(text.startsWith('// @backtickjs\n"use strict";\n'));
   const thrown = await thrownBy(response);
   assert.equal(thrown.name, "BundlerError");
   assert.match(

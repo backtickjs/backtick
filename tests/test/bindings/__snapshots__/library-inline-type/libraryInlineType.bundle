@@ -1,3 +1,4 @@
+// @backtickjs
 "use strict";
 const { Button: $i0 } = require("acme-ui");
 const $scripts = {

@@ -17,7 +17,7 @@ test("the value is `module.exports`, its imports `require` calls", async () => {
   const { code } = bundle.generate();
   assert.match(
     code,
-    /^"use strict";\nconst \{ greet: \$i0 \} = require\("app"\);\n/,
+    /^\/\/ @backtickjs\n"use strict";\nconst \{ greet: \$i0 \} = require\("app"\);\n/,
   );
   assert.match(code, /\nmodule\.exports = \(\$i0\);$/);
   assert.doesNotMatch(code, /^(import|export) /m);

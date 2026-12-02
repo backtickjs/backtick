@@ -1,3 +1,4 @@
+// @backtickjs
 "use strict";
 const $scripts = {
   "3f0us4dfufikl:13:4": (module, exports, require) => {

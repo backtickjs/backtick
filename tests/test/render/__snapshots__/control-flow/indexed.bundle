@@ -1,3 +1,4 @@
+// @backtickjs
 "use strict";
 const { Index: $i0 } = require("solid-js");
 const $scripts = {

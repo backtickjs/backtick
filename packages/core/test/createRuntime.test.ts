@@ -4,7 +4,8 @@ import { type Bundle, createRuntime } from "../dist/index.js";
 
 // Bundles written out as the bundler writes them: CommonJS, `$cached`
 // reading `module.cache` as its runtime hands it.
-const bundle = <T>(code: string) => `"use strict";\n${code}` as Bundle<T>;
+const bundle = <T>(code: string) =>
+  `// @backtickjs\n"use strict";\n${code}` as Bundle<T>;
 const counter = bundle<number>(`
 const $cache = module.cache ?? new Map();
 if (!$cache.has("count")) {
@@ -237,8 +238,7 @@ test("load refuses a response that isn't a bundle", async () => {
   });
   await assert.rejects(runtime.load("https://api.test/home"), {
     name: "TypeError",
-    message:
-      /^The bundle isn't valid JavaScript: "<!doctype html><title>502<\/title>"$/,
+    message: 'Not a bundle: it doesn\'t start with "// @backtickjs".',
   });
 });
 
@@ -333,21 +333,40 @@ test("a created runtime has its runtime's modules and fetch", async () => {
   );
 });
 
-test("exec refuses text that isn't valid JavaScript, naming what it got", async () => {
+test("exec refuses text without the bundler's pragma", async () => {
   const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
-  // What reaches an app besides a bundle: error pages, JSON, plain text.
+  // What reaches an app besides a bundle: error pages, JSON, empty bodies,
+  // some of which would run without a word.
   for (const text of [
     "<!doctype html><title>502</title>",
     '{"error":"invalid_token"}',
     "Internal Server Error",
+    "",
+    "null",
+    '"use strict";\nmodule.exports = 1;',
   ]) {
-    await assert.rejects(
-      () => runtime.exec(text as Bundle<unknown>),
-      (error) =>
-        error instanceof TypeError &&
-        error.cause instanceof SyntaxError &&
-        error.message ===
-          `The bundle isn't valid JavaScript: ${JSON.stringify(text)}`,
-    );
+    await assert.rejects(() => runtime.exec(text as Bundle<unknown>), {
+      name: "TypeError",
+      message: 'Not a bundle: it doesn\'t start with "// @backtickjs".',
+    });
   }
+});
+
+test("exec ignores what follows the pragma", async () => {
+  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
+  const value = await runtime.exec(
+    '// @backtickjs future flags\n"use strict";\nmodule.exports = 1;' as Bundle<number>,
+  );
+  assert.equal(value, 1);
+});
+
+test("exec refuses a bundle with the pragma that isn't valid JavaScript", async () => {
+  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
+  await assert.rejects(
+    () => runtime.exec(bundle("module.exports = <;")),
+    (error) =>
+      error instanceof TypeError &&
+      error.cause instanceof SyntaxError &&
+      error.message.startsWith("The bundle isn't valid JavaScript: "),
+  );
 });

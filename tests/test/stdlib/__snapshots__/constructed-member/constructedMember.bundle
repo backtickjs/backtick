@@ -1,3 +1,4 @@
+// @backtickjs
 "use strict";
 const { createRoot: $i0 } = require("solid-js");
 const { geometry: $i1 } = require("app");

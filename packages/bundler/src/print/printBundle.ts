@@ -48,7 +48,7 @@ const CACHE = `const $cache = module.cache ?? new Map();\n${CACHED}`;
 export function printBundle(tree: BundleTree): { code: string; map: string } {
   const { imports } = tree;
   const module = new ModuleWriter();
-  // Strict, as the scripts are.
+  module.line("// @backtickjs");
   module.line('"use strict";');
   for (const { from, name, local } of imports.locals.values()) {
     module.line(requireDeclaration(from, name, local));
