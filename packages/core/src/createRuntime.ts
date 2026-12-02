@@ -64,9 +64,9 @@ export interface Runtime {
  *     const screen = await runtime.load<ReactNode>("/");
  */
 export function createRuntime(options: RuntimeOptions): Runtime {
-  const { moduleMap, origin } = options;
+  const { moduleMap, installedPackages, origin } = options;
   const cache = new Map<string, unknown>();
-  const modules = versionsOf(moduleMap, options.installedPackages);
+  const modules = versionsOf(moduleMap, installedPackages);
   const require = requireFrom(moduleMap, modules);
   const transport = options.fetch ?? ((request) => globalThis.fetch(request));
 
