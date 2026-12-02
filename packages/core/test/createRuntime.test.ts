@@ -259,10 +259,41 @@ test("load runs a refusal's bundle, whatever its status", async () => {
   });
 });
 
-test("a created runtime keeps its runtime's origin", async () => {
+test("a created runtime keeps its runtime's origin and fetch unless given", async () => {
   const { requests, runtime } = at("https://home.test");
   await runtime.create().load("/");
-  assert.equal(requests[0]!.url, "https://home.test/");
+  await runtime.create({ origin: undefined }).load("/");
+  await runtime.create({ origin: "https://app.test" }).load("/");
+  // A script is untyped: what else it hands create is ignored.
+  const ignoring = runtime.create({ moduleMap: {} } as Parameters<
+    typeof runtime.create
+  >[0]);
+  assert.deepEqual(ignoring.modules, runtime.modules);
+  await ignoring.load("/");
+  assert.deepEqual(
+    requests.map((request) => request.url),
+    [
+      "https://home.test/",
+      "https://home.test/",
+      "https://app.test/",
+      "https://home.test/",
+    ],
+  );
+});
+
+test("a created runtime can send its requests its own way", async () => {
+  const { requests, runtime } = at("https://home.test");
+  const own: Request[] = [];
+  const created = runtime.create({
+    fetch: (request) => {
+      own.push(request);
+      return new Response(bundle("module.exports = 1;"));
+    },
+  });
+  await created.load("/");
+  assert.equal(requests.length, 0);
+  assert.equal(own[0]!.url, "https://home.test/");
+  assert.ok(own[0]!.headers.has("x-backtick-modules"));
 });
 
 test("the app's fetch decides what a refusal does", async () => {

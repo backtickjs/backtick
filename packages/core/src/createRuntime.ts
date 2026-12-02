@@ -1,13 +1,13 @@
 import type { Bundle, BundleResponse } from "./Bundle.js";
 
 export interface RuntimeOptions {
-  // the modules a bundle may require
+  /** The modules a bundle may require. */
   readonly moduleMap: Readonly<Record<string, object>>;
-  // each package's installed version
+  /** Each package's installed version. */
   readonly installedPackages: Readonly<Record<string, string>>;
-  // sends requests; the global `fetch` by default
+  /** Sends each request, as Hono's `app.fetch` does: the global `fetch` by default. */
   readonly fetch?: (request: Request) => Response | Promise<Response>;
-  // your server's URL, which relative URLs resolve against
+  /** Your server's URL, which relative URLs resolve against. */
   readonly origin?: string;
 }
 
@@ -36,8 +36,14 @@ export interface Runtime {
     input: RequestInfo | URL,
     init?: RequestInit,
   ): Promise<Awaited<T>>;
-  /** Creates a runtime with the same modules, `fetch` and origin, but its own cache. */
-  create(): Runtime;
+  /**
+   * Creates a runtime with the same modules but its own cache; `origin` and
+   * `fetch` are this runtime's unless given.
+   */
+  create(options?: {
+    readonly fetch?: (request: Request) => Response | Promise<Response>;
+    readonly origin?: string;
+  }): Runtime;
 }
 
 /**
@@ -103,7 +109,13 @@ export function createRuntime(options: RuntimeOptions): Runtime {
       const response = await runtime.fetch<T>(input, init);
       return runtime.exec(await response.text());
     },
-    create: () => createRuntime(options),
+    create: (overrides) => {
+      return createRuntime({
+        ...options,
+        origin: overrides?.origin ?? options.origin,
+        fetch: overrides?.fetch ?? options.fetch,
+      });
+    },
   };
   return runtime;
 }
