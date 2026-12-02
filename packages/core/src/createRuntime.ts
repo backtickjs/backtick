@@ -131,7 +131,7 @@ function versionsOf(
       const version = installedPackages[packageOf(specifier)];
       if (version === undefined) {
         throw new Error(
-          `The moduleMap offers ${JSON.stringify(specifier)}, but installedPackages has no version of ${packageOf(specifier)}.\nAdd ${packageOf(specifier)} to package.json's dependencies and reinstall, so postinstall writes it to installed-packages.json.`,
+          `The moduleMap offers ${JSON.stringify(specifier)}, but installedPackages has no version of ${packageOf(specifier)}. Add ${packageOf(specifier)} to package.json and reinstall.`,
         );
       }
       return [specifier, version];
@@ -154,7 +154,7 @@ function requireFrom(
   return (specifier) => {
     if (!Object.hasOwn(moduleMap, specifier)) {
       throw new Error(
-        `The bundle requires "${specifier}", which isn't in the moduleMap the app passes to createRuntime.\nAdd it there for future builds. For builds already out, check \`supports("${specifier}", "*")\` on the server and render a fallback.`,
+        `The bundle requires "${specifier}", which isn't in the moduleMap. Add it to the moduleMap you pass to createRuntime.`,
       );
     }
     return moduleMap[specifier];

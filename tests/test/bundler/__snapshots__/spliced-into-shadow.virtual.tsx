@@ -42,7 +42,7 @@ it("refuses a capture spliced where it is shadowed", async () => {
     }),
     {
       message:
-        "Can't thread the capture `total`: nothing encloses this reference to supply it. A fragment carries the bindings it was written under, so this is also what happens when one is spliced somewhere another `total` shadows it: the binding is still there, but no longer reachable by name, and naming it anyway would mean emitting what the source couldn't say.",
+        "Can't thread the capture `total`: no enclosing script supplies it. This also happens when a fragment is spliced where another `total` shadows it.",
     },
   );
 });

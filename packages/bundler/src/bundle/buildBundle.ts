@@ -259,17 +259,15 @@ export async function buildBundle(
         (name === ""
           ? "Can't splice a host function"
           : `Can't splice the host function \`${name}\``) +
-          ": it's host code, and only runs on the host. Write a client " +
-          "function as a script instead: cs`(n: number) => ...`. If it's a " +
-          "server component, draw it with a tag in a braced splice: " +
+          ": it only runs on the host. Write a client function, " +
+          "cs`(n: number) => …`, or draw a server component as a tag, " +
           `\`{\${<${/^[A-Z]/.test(name) ? name : "Name"} />}}\`.`,
       );
     }
     if (typeof spliceable !== "object") {
       throw new BundlerError(
-        "Can't splice a symbol: a bundle can't write one that is the same " +
-          "symbol on the client. Splice a string, and make the symbol from it " +
-          "in a script: cs`Symbol.for($key)`.",
+        "Can't splice a symbol: it can't cross to the client. Splice a " +
+          "string and make the symbol in a script, cs`Symbol.for($key)`.",
       );
     }
     // Only plain objects cross structurally. A class instance would land here
@@ -301,14 +299,9 @@ export async function buildBundle(
       return displayName(key);
     }
     throw new BundlerError(
-      `Can't thread the capture \`${sourceName(key)}\`: nothing encloses ` +
-        "this reference to supply it. A fragment carries the bindings it was " +
-        "written under, so this is also what happens when one is spliced " +
-        "somewhere another `" +
-        sourceName(key) +
-        "` shadows it: the binding is still there, but no longer reachable by " +
-        "name, and naming it anyway would mean emitting what the source " +
-        "couldn't say.",
+      `Can't thread the capture \`${sourceName(key)}\`: no enclosing script ` +
+        "supplies it. This also happens when a fragment is spliced where " +
+        `another \`${sourceName(key)}\` shadows it.`,
     );
   };
 

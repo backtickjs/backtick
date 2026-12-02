@@ -30,7 +30,7 @@ test("a module the runtime doesn't provide fails with its name", async () => {
     createRuntime(empty).exec(bundle('module.exports = require("app");')),
     (error) =>
       error instanceof Error &&
-      /^The bundle requires "app", which isn't in the moduleMap the app passes to createRuntime\./.test(
+      /^The bundle requires "app", which isn't in the moduleMap\. Add it to the moduleMap you pass to createRuntime\.$/.test(
         error.message,
       ),
   );
@@ -58,7 +58,7 @@ test("a created runtime keeps its own values, apart from its runtime's", async (
 test("a module from a package without a version throws as the app starts", () => {
   assert.throws(
     () => createRuntime({ moduleMap: { app: {} }, installedPackages: {} }),
-    /The moduleMap offers "app", but installedPackages has no version of app\.\nAdd app to package\.json's dependencies and reinstall/,
+    /The moduleMap offers "app", but installedPackages has no version of app\. Add app to package\.json and reinstall\.$/,
   );
 });
 

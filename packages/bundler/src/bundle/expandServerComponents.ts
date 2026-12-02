@@ -8,8 +8,8 @@ import {
 import { BundlerError } from "../errors.js";
 
 const CYCLE_ERROR =
-  "Can't splice a value that contains itself: a bundle writes each value " +
-  "out in full, so a cycle never ends. Break the cycle before splicing it.";
+  "Can't splice a value that contains itself. Break the cycle before " +
+  "splicing it.";
 
 // The objects a value is inside of, innermost first. Each branch has its own,
 // so siblings expanding at once never see each other's.

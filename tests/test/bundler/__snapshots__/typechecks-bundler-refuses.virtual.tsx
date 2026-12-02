@@ -46,7 +46,7 @@ interface Link {
 }
 
 const message =
-  "Can't splice a value that contains itself: a bundle writes each value out in full, so a cycle never ends. Break the cycle before splicing it.";
+  "Can't splice a value that contains itself. Break the cycle before splicing it.";
 
 it("an object that contains itself", async () => {
   const link: Link = { name: "a", next: null };
@@ -73,7 +73,7 @@ it("a host function typed as any", async () => {
   const hidden: any = () => 1;
   await assert.rejects(bundle(cs.lift(0 || (() => (cs.splice((hidden)))())())), {
     message:
-      "Can't splice the host function `hidden`: it's host code, and only runs on the host. Write a client function as a script instead: cs`(n: number) => ...`. If it's a server component, draw it with a tag in a braced splice: `{${<Name />}}`.",
+      "Can't splice the host function `hidden`: it only runs on the host. Write a client function, cs`(n: number) => …`, or draw a server component as a tag, `{${<Name />}}`.",
   });
 });
 
@@ -82,7 +82,7 @@ it("a symbol typed as any", async () => {
   const key: any = Symbol("key");
   await assert.rejects(bundle(cs.lift(0 || (() => (cs.splice((key))))())), {
     message:
-      "Can't splice a symbol: a bundle can't write one that is the same symbol on the client. Splice a string, and make the symbol from it in a script: cs`Symbol.for($key)`.",
+      "Can't splice a symbol: it can't cross to the client. Splice a string and make the symbol in a script, cs`Symbol.for($key)`.",
   });
 });
 
@@ -95,9 +95,7 @@ it("an import from a package the app doesn't provide", async () => {
     version: "1.0.0",
   });
   await assert.rejects(bundle(cs.lift(0 || (() => () => (cs.splice((missing)))())())), {
-    message: [
-      'The bundle imports `track` from "analytics", which isn\'t in the moduleMap the app passes to createRuntime.',
-      'Add it there for future builds. For builds already out, check `supports("analytics", "*")` and render a fallback.',
-    ].join("\n"),
+    message:
+      'The bundle imports `track` from "analytics", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("analytics", "*")` for builds already out.',
   });
 });

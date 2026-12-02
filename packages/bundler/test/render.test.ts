@@ -94,7 +94,10 @@ test("a request that doesn't say what the app has is answered with a 400 that th
   assert.ok(text.startsWith('"use strict";\n'));
   const thrown = await thrownBy(response);
   assert.equal(thrown.name, "BundlerError");
-  assert.match(thrown.message, /^x-backtick-modules is missing/);
+  assert.match(
+    thrown.message,
+    /^The request has no x-backtick-modules header\./,
+  );
 });
 
 test("modules that aren't JSON are answered with a 400 that throws why", async () => {
@@ -102,7 +105,7 @@ test("modules that aren't JSON are answered with a 400 that throws why", async (
   assert.equal(response.status, 400);
   assert.ok(error.cause instanceof SyntaxError);
   const { message } = await thrownBy(response);
-  assert.match(message, /^x-backtick-modules isn't JSON: /);
+  assert.match(message, /^The x-backtick-modules header isn't JSON: /);
 });
 
 test("a version that isn't one is answered with a 400 that throws why", async () => {

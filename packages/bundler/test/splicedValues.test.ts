@@ -68,6 +68,6 @@ test("a host function does not", async () => {
   // as a script.
   await assert.rejects(
     () => bundled(cs`${((n: number) => n) as never}`),
-    /Can't splice a host function: it's host code/,
+    /Can't splice a host function: it only runs on the host\./,
   );
 });

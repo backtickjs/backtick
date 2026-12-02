@@ -23,7 +23,7 @@ export function supports(specifier: string, range: string): boolean {
   const modules = building.getStore();
   if (modules === undefined) {
     throw new BundlerError(
-      `supports("${specifier}", "${range}") asks about the client a build is for: call it in a server component, while bundler.build runs it.`,
+      `supports("${specifier}", "${range}") was called outside a build. Call it in a server component, while bundler.build runs it.`,
     );
   }
   const provided = modules[specifier];

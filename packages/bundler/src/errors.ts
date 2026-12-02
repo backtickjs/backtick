@@ -21,10 +21,7 @@ export class ClientImportError extends BundlerError {
   constructor(readonly clientImport: ClientImport<unknown>) {
     const { from, name } = clientImport;
     super(
-      [
-        `The bundle imports \`${name}\` from "${from}", which isn't in the moduleMap the app passes to createRuntime.`,
-        `Add it there for future builds. For builds already out, check \`supports("${from}", "*")\` and render a fallback.`,
-      ].join("\n"),
+      `The bundle imports \`${name}\` from "${from}", which isn't in the app's moduleMap. Add it there, or check \`supports("${from}", "*")\` for builds already out.`,
     );
   }
 }

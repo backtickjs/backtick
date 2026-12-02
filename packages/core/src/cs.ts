@@ -15,10 +15,7 @@ function lift<
     ? NoValue
     : unknown,
 >(_: T): Client<T> {
-  throw new Error(
-    "Don't call `cs.lift` directly; it's used to generate virtual " +
-      "code for the typechecker. Write code using cs`...` instead.",
-  );
+  throw new Error("Don't call `cs.lift` directly: write cs`…` instead.");
 }
 
 // Virtual code only: a host value as the client gets it. What can't be
@@ -27,18 +24,12 @@ function splice<
   // `unknown`, not `Spliceable`, so a literal widens as a `let` would.
   T extends [T] extends [SplicesAs<T>] ? unknown : Spliceable,
 >(_: T): unknown extends Spliced<T> ? any : Spliced<T> {
-  throw new Error(
-    "Don't call `cs.splice` directly; it's used to generate virtual " +
-      "code for the typechecker. Write code using cs`...` instead.",
-  );
+  throw new Error("Don't call `cs.splice` directly: write cs`…` instead.");
 }
 
 // Virtual code only: what the host's `await` gives, for a splice it awaits.
 function awaited<T>(_: T): Awaited<T> {
-  throw new Error(
-    "Don't call `cs.awaited` directly; it's used to generate virtual " +
-      "code for the typechecker. Write code using cs`...` instead.",
-  );
+  throw new Error("Don't call `cs.awaited` directly: write cs`…` instead.");
 }
 
 /**
@@ -51,7 +42,7 @@ function awaited<T>(_: T): Awaited<T> {
 export const cs = Object.assign(
   (_strings: TemplateStringsArray, ..._values: unknown[]): Client<unknown> => {
     throw new Error(
-      "`cs` was not compiled.\nLoad the server with @backtickjs/node-plugin or @backtickjs/bun-plugin, which compile cs`…` as it loads.",
+      "`cs` was not compiled. Load the server with @backtickjs/node-plugin or @backtickjs/bun-plugin.",
     );
   },
   { awaited, create, lift, splice },

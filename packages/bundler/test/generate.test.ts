@@ -77,10 +77,7 @@ test("a script's import from a module the client doesn't provide is refused", as
       error.name === "ClientImportError" &&
       error.clientImport === greet &&
       error.message ===
-        [
-          'The bundle imports `greet` from "app", which isn\'t in the moduleMap the app passes to createRuntime.',
-          'Add it there for future builds. For builds already out, check `supports("app", "*")` and render a fallback.',
-        ].join("\n"),
+        'The bundle imports `greet` from "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
   );
 });
 
@@ -119,7 +116,7 @@ test("a module is provided by its own specifier, not its package", async () => {
   // its package alone isn't the module
   await assert.rejects(
     () => bundler.build({ input: Portal, modules: { "solid-js": "1.9.14" } }),
-    /The bundle imports `Portal` from "solid-js\/web", which isn't in the moduleMap/,
+    /The bundle imports `Portal` from "solid-js\/web", which isn't in the app's moduleMap/,
   );
 });
 
@@ -170,7 +167,7 @@ test("supports is refused outside a build, with no client to ask about", () => {
     () => supports("expo-haptics", "^15"),
     (error) =>
       error instanceof BundlerError &&
-      /call it in a server component, while bundler\.build runs it/.test(
+      /was called outside a build\. Call it in a server component, while bundler\.build runs it/.test(
         error.message,
       ),
   );
