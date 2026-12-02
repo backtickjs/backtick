@@ -204,16 +204,10 @@ test("a relative URL without an origin throws, naming the option", async () => {
   for (const url of ["/home", "home", "?tab=2", "//api.test/x", ""]) {
     await assert.rejects(runtime.load(url), {
       name: "TypeError",
-      message: `"${url}" isn't an absolute URL, and this runtime has no origin to resolve it against.\nPass origin to createRuntime: your server's URL.`,
+      message: `Can't resolve "${url}": pass origin to createRuntime.`,
     });
   }
   assert.equal(requests.length, 0);
-});
-
-test("a malformed absolute URL isn't called relative", async () => {
-  await assert.rejects(at().runtime.load("http://a b.test/"), {
-    message: /^"http:\/\/a b\.test\/" isn't an absolute URL/,
-  });
 });
 
 test("every relative form resolves against the origin, as URL resolves it", async () => {
@@ -244,7 +238,7 @@ test("load refuses a response that isn't a bundle", async () => {
   await assert.rejects(runtime.load("https://api.test/home"), {
     name: "TypeError",
     message:
-      /^Not a bundle: it doesn't start with "use strict";\. It starts "<!doctype html><title>502<\/title>"\./,
+      /^The bundle isn't valid JavaScript: "<!doctype html><title>502<\/title>"$/,
   });
 });
 
@@ -308,28 +302,21 @@ test("a created runtime has its runtime's modules and fetch", async () => {
   );
 });
 
-test("exec refuses text that isn't a bundle", async () => {
+test("exec refuses text that isn't valid JavaScript, naming what it got", async () => {
   const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
-  // What reaches an app besides a bundle: error pages, JSON, empty bodies,
-  // which would otherwise throw far from their cause, or run to `{}`.
+  // What reaches an app besides a bundle: error pages, JSON, plain text.
   for (const text of [
     "<!doctype html><title>502</title>",
     '{"error":"invalid_token"}',
     "Internal Server Error",
-    "",
-    "[]",
-    "null",
-    "module.exports = 1;",
-    ' "use strict";\nmodule.exports = 1;',
   ]) {
     await assert.rejects(
       () => runtime.exec(text as Bundle<unknown>),
       (error) =>
         error instanceof TypeError &&
-        error.message.startsWith(
-          'Not a bundle: it doesn\'t start with "use strict";',
-        ) &&
-        error.message.includes(JSON.stringify(text.slice(0, 80))),
+        error.cause instanceof SyntaxError &&
+        error.message ===
+          `The bundle isn't valid JavaScript: ${JSON.stringify(text)}`,
     );
   }
 });

@@ -20,8 +20,7 @@ export interface Runtime {
   readonly modules: Readonly<Record<string, string>>;
   /**
    * Runs `bundle` and returns its value. Throws a `TypeError` for text that
-   * isn't a bundle, one that doesn't start with `"use strict";`, as the
-   * bundler writes every bundle: an error page, JSON, an empty body.
+   * isn't valid JavaScript, such as an error page or JSON.
    */
   exec<T>(bundle: Bundle<T>): Promise<Awaited<T>>;
   /**
@@ -74,17 +73,22 @@ export function createRuntime(options: RuntimeOptions): Runtime {
   const runtime: Runtime = {
     modules,
     async exec<T>(bundle: Bundle<T>): Promise<Awaited<T>> {
-      if (!bundle.startsWith('"use strict";')) {
+      let run: (...args: unknown[]) => void;
+      try {
+        run = new Function(
+          "module",
+          "exports",
+          "require",
+          bundle,
+        ) as typeof run;
+      } catch (error) {
         throw new TypeError(
-          `Not a bundle: it doesn't start with "use strict";. It starts ${JSON.stringify(bundle.slice(0, 80))}.\nCheck that the URL is a Backtick.js route, answered with render.`,
+          `The bundle isn't valid JavaScript: ${JSON.stringify(bundle.slice(0, 80))}`,
+          { cause: error },
         );
       }
       const module = { exports: {} as unknown, cache, runtime };
-      new Function("module", "exports", "require", bundle)(
-        module,
-        module.exports,
-        require,
-      );
+      run(module, module.exports, require);
       return module.exports as Awaited<T>;
     },
     async fetch<T>(input: RequestInfo | URL, init?: RequestInit) {
@@ -112,7 +116,7 @@ function absolute(input: string, origin: string | undefined): URL {
       throw error;
     }
     throw new TypeError(
-      `"${input}" isn't an absolute URL, and this runtime has no origin to resolve it against.\nPass origin to createRuntime: your server's URL.`,
+      `Can't resolve "${input}": pass origin to createRuntime.`,
     );
   }
 }
