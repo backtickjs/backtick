@@ -89,10 +89,11 @@ export function bindImport(
   clientImport: ClientImport<unknown>,
 ): string {
   const { from, name } = clientImport;
-  // The server knows the modules the client provides, by the header it sent;
-  // the exports in them, only the client knows, which its `require` checks.
+  // The server knows the modules the client provides, by the header it sent.
   if (!Object.hasOwn(imports.clientModules, from)) {
-    throw new ClientImportError(clientImport);
+    throw new ClientImportError(
+      `The bundle imports \`${name}\` from "${from}", which isn't in the app's moduleMap. Add it there, or check \`supports("${from}", "*")\` for builds already out.`,
+    );
   }
   const key = `${from}\0${name}`;
   let entry = imports.locals.get(key);

@@ -1,27 +1,9 @@
-import type { ClientImport } from "@backtickjs/core";
-
-/**
- * What the bundler throws when it refuses its input, such as a value it can't
- * splice. An error a server component throws passes through unchanged.
- * `render` answers it, as a bundle that throws it.
- */
+/** What the bundler throws when it refuses its input; `render` answers it with a 400. */
 export class BundlerError extends Error {
   override name: string = "BundlerError";
 }
 
-/**
- * A client import the client can't run: its module isn't one the client
- * provides. The client can't change, so the server draws it something else:
- * it catches this to answer differently, or branches with `supports` before
- * drawing. `render` answers it with a 406.
- */
+/** A client import the client can't run; `render` answers it with a 406. */
 export class ClientImportError extends BundlerError {
   override name = "ClientImportError";
-
-  constructor(readonly clientImport: ClientImport<unknown>) {
-    const { from, name } = clientImport;
-    super(
-      `The bundle imports \`${name}\` from "${from}", which isn't in the app's moduleMap. Add it there, or check \`supports("${from}", "*")\` for builds already out.`,
-    );
-  }
 }

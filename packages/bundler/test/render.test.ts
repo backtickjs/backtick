@@ -118,7 +118,6 @@ test("a version that isn't one is answered with a 400 that throws why", async ()
 test("a client without a module the bundle needs is answered with a 406 that throws its name", async () => {
   const { response, error } = await refused(request("{}"));
   assert.ok(error instanceof ClientImportError);
-  assert.equal(error.clientImport, greet);
   assert.equal(response.status, 406);
   // The app's runtime runs the refusal: what it throws carries the name.
   const thrown = await thrownBy(response);

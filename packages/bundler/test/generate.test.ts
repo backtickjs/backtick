@@ -75,7 +75,6 @@ test("a script's import from a module the client doesn't provide is refused", as
       error instanceof ClientImportError &&
       error instanceof BundlerError &&
       error.name === "ClientImportError" &&
-      error.clientImport === greet &&
       error.message ===
         'The bundle imports `greet` from "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
   );
