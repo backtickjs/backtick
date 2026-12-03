@@ -95,6 +95,37 @@ test("a script's import is bundled whatever version of its module the client has
   assert.match(bundle.generate().code, /require\("solid-js\/web"\)/);
 });
 
+test("refuseImport refuses an import with its reason, given the app's version", async () => {
+  const Portal = createImport({
+    name: "Portal",
+    from: "solid-js/web",
+    version: "2.0.0",
+  });
+  const asked: unknown[] = [];
+  const build = (reason?: string) =>
+    bundler.build({
+      // twice, to see it's asked once per import
+      input: cs`${[Portal, Portal]}`,
+      modules: { "solid-js/web": "1.9.14" },
+      refuseImport: (clientImport) => {
+        asked.push(clientImport);
+        return reason;
+      },
+    });
+  await build();
+  // the app's version, not the one the server typechecked against
+  assert.deepEqual(asked, [
+    { name: "Portal", from: "solid-js/web", version: "1.9.14" },
+  ]);
+  await assert.rejects(
+    () => build("Portal changed in 1.9.15"),
+    (error) =>
+      error instanceof ClientImportError &&
+      error.message ===
+        'The bundle imports `Portal` from "solid-js/web@1.9.14", refused: Portal changed in 1.9.15',
+  );
+});
+
 test("a module is provided by its own specifier, not its package", async () => {
   const Portal = createImport({
     name: "Portal",

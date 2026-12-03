@@ -11,9 +11,28 @@ export interface BuildOptions<T = unknown> {
   readonly input: Client<T>;
   // The modules the client provides, by specifier, each at its package's
   // exact version: left out of the bundle, which requires them. A script's
-  // import from any other, or needing a version it doesn't have, throws.
+  // import from any other throws.
   readonly modules: ModuleVersions;
+  // Your rule for imports to refuse: see `RefuseImport`. None by default.
+  readonly refuseImport?: RefuseImport;
 }
+
+/**
+ * Your rule for imports to refuse, given each import a bundle reaches and the
+ * client's `version` of its module: return why to refuse it, which throws a
+ * `ClientImportError` with that reason, or nothing to allow it.
+ *
+ *     ({ from, version }) => {
+ *       if (from === "react-native-webview" && semver.satisfies(version, "13.2.x")) {
+ *         return "react-native-webview 13.2.x has a known security flaw";
+ *       }
+ *     }
+ */
+export type RefuseImport = (clientImport: {
+  readonly name: string;
+  readonly from: string;
+  readonly version: string;
+}) => string | undefined;
 
 export interface OutputOptions {
   // A map into the host files, as Rollup's: `"inline"` appends the map to the
@@ -50,7 +69,11 @@ export interface Build<T = unknown> {
  * stays a name a caller can give what comes back.
  */
 export const bundler = {
-  async build<T>({ input, modules }: BuildOptions<T>): Promise<Build<T>> {
+  async build<T>({
+    input,
+    modules,
+    refuseImport,
+  }: BuildOptions<T>): Promise<Build<T>> {
     if (!isModuleVersions(modules)) {
       throw new BundlerError(
         `The modules aren't { specifier: version }: ${JSON.stringify(modules)?.slice(0, 80)}`,
@@ -58,7 +81,9 @@ export const bundler = {
     }
     // Scripts come compiled for their framework when their host was built, so
     // the bundle is only put together: nothing is compiled or parsed here.
-    const tree = await buildingFor(modules, () => buildBundle(input, modules));
+    const tree = await buildingFor(modules, () =>
+      buildBundle(input, modules, refuseImport),
+    );
     return {
       generate: ({ sourcemap = false } = {}) => {
         const printed = printBundle(tree);

@@ -127,6 +127,30 @@ test("a client without a module the bundle needs is answered with a 406 that thr
   assert.equal(thrown.message, error.message);
 });
 
+test("an import refuseImport refuses is answered with a 406 that throws its name", async () => {
+  const heard: BundlerError[] = [];
+  const render = createRender({
+    onBundlerError: (error) => heard.push(error),
+    refuseImport: ({ from, version }) =>
+      from === "app" && version === "1.0.0" ? "app 1.0.0 is unsafe" : undefined,
+  });
+  const response = await render(request(phone), greet);
+  assert.equal(response.status, 406);
+  const thrown = await thrownBy(response);
+  assert.equal(thrown.name, "ClientImportError");
+  assert.equal(
+    thrown.message,
+    'The bundle imports `greet` from "app@1.0.0", refused: app 1.0.0 is unsafe',
+  );
+  assert.ok(heard[0] instanceof ClientImportError);
+  // another version is allowed
+  const allowed = await render(
+    request(JSON.stringify({ app: "1.1.0" })),
+    greet,
+  );
+  assert.equal(allowed.status, 200);
+});
+
 test("what the bundler refuses in the server's code is a 500, and heard", async () => {
   // A client tag drawn on the host: the server's mistake, not the request's.
   const { response, error } = await refused(

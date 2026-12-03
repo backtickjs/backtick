@@ -1,5 +1,5 @@
 import { type BundleResponse, type Client, cs } from "@backtickjs/core";
-import { bundler } from "./bundler.js";
+import { bundler, type RefuseImport } from "./bundler.js";
 import { BundlerError, ClientImportError } from "./errors.js";
 import { isModuleVersions, type ModuleVersions } from "./moduleVersions.js";
 
@@ -11,6 +11,8 @@ export interface RenderOptions {
    * go is a choice; `() => {}` drops them.
    */
   readonly onBundlerError: (error: BundlerError, request: Request) => void;
+  /** Your rule for imports to refuse: see `RefuseImport`. None by default. */
+  readonly refuseImport?: RefuseImport;
 }
 
 /**
@@ -39,7 +41,10 @@ export type Render = <T>(
  * a 500 for anything else the bundler refuses in the server's code. An error a server
  * component throws passes through.
  */
-export function createRender({ onBundlerError }: RenderOptions): Render {
+export function createRender({
+  onBundlerError,
+  refuseImport,
+}: RenderOptions): Render {
   return async function render<T>(
     request: Request,
     input: Client<T>,
@@ -52,7 +57,7 @@ export function createRender({ onBundlerError }: RenderOptions): Render {
       return refuse(error, 400);
     }
     try {
-      const build = await bundler.build({ input, modules });
+      const build = await bundler.build({ input, modules, refuseImport });
       const { code } = build.generate();
       // The route's headers win over these.
       const headers = new Headers({

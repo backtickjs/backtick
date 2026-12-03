@@ -1,5 +1,6 @@
 import type { ClientImport } from "@backtickjs/core";
 import { ClientImportError } from "../errors.js";
+import type { RefuseImport } from "../bundler.js";
 import type { ModuleVersions } from "../moduleVersions.js";
 
 // What a bundle is written as, and the one place its conventions live: how a
@@ -15,14 +16,16 @@ const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 export interface BundleImports {
   readonly locals: Map<string, { from: string; name: string; local: string }>;
   readonly clientModules: ModuleVersions;
+  readonly refuseImport: RefuseImport | undefined;
   // whether a script reads the runtime that ran the bundle, `$runtime`
   runtime: boolean;
 }
 
 export function createBundleImports(
   clientModules: ModuleVersions,
+  refuseImport?: RefuseImport,
 ): BundleImports {
-  return { locals: new Map(), clientModules, runtime: false };
+  return { locals: new Map(), clientModules, refuseImport, runtime: false };
 }
 
 // A string, as a literal: `<` escaped, so no `</script>` or `<!--` appears
@@ -98,6 +101,13 @@ export function bindImport(
   const key = `${from}\0${name}`;
   let entry = imports.locals.get(key);
   if (entry === undefined) {
+    const version = imports.clientModules[from]!;
+    const reason = imports.refuseImport?.({ name, from, version });
+    if (reason !== undefined) {
+      throw new ClientImportError(
+        `The bundle imports \`${name}\` from "${from}@${version}", refused: ${reason}`,
+      );
+    }
     entry = { from, name, local: `$i${imports.locals.size}` };
     imports.locals.set(key, entry);
   }

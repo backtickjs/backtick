@@ -68,6 +68,39 @@ try {
 }
 ```
 
+### `refuseImport`
+
+Your rule for imports to refuse, for what you know about the app's versions: `({ name, from, version }) => string | undefined`, called once per import a bundle reaches, with the app's `version` of `from`. Return why to refuse it, and `build` throws a `ClientImportError` with that reason, as it does for a missing module; return nothing to allow it. None by default. The reason reaches the app in the error's message, so keep it free of anything sensitive.
+
+```ts
+createRender({
+  onBundlerError,
+  refuseImport: ({ name, from, version }) => {
+    // a known security flaw
+    if (
+      from === "react-native-webview" &&
+      semver.satisfies(version, "13.2.x")
+    ) {
+      return "react-native-webview 13.2.x has a known security flaw";
+    }
+    // an export whose props changed
+    if (
+      name === "Marker" &&
+      from === "react-native-maps" &&
+      semver.satisfies(version, "<1.20.0")
+    ) {
+      return "Marker's props changed in 1.20.0";
+    }
+    // builds you no longer support: every screen imports react-native
+    if (from === "react-native" && semver.satisfies(version, "<0.81")) {
+      return "builds before React Native 0.81 are no longer supported";
+    }
+  },
+});
+```
+
+To draw something else for those builds instead of refusing, check with `supports` in a server component.
+
 ### What crosses into a script
 
 Spliced values are written into the bundle as data, never as code. What can't cross, `build` rejects before anything reaches the client.
@@ -82,12 +115,13 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
 
 ## API
 
-- `bundler.build({ input, modules })`: runs the server components in `input` and returns a `Build`. Async. `input` is a `Client<T>`: an element, as `<Home />`, or a script. Plain data is sent as a script, `` cs`${value}` ``.
+- `bundler.build({ input, modules, refuseImport? })`: runs the server components in `input` and returns a `Build`. Async. `input` is a `Client<T>`: an element, as `<Home />`, or a script. Plain data is sent as a script, `` cs`${value}` ``.
 - `Build.generate({ sourcemap })`: writes the bundle; returns `{ code, map }`, where `code` is a `Bundle<T>` (from `@backtickjs/core`) for an `input` of `Client<T>`, which the client runs to a `T`, and `map` is `null` without a source map.
 - `supports(specifier, range)`: in a server component, whether the client being drawn for provides `specifier` at a version in `range`.
 - `BundlerError`: what `build` throws when it refuses its input, such as a value it can't splice. An error a server component throws passes through as it is.
-- `ClientImportError`, a `BundlerError`: what `build` throws for a client import the client can't run.
-- `createRender({ onBundlerError })`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onBundlerError(error, request)` is called with each `BundlerError` `render` answers; it's required, so where refusals go is a choice, and `() => {}` drops them.
+- `ClientImportError`, a `BundlerError`: what `build` throws for a client import the client can't run: its module isn't one the client provides, or `refuseImport` refuses it.
+- `RefuseImport`: the type of `refuseImport`.
+- `createRender({ onBundlerError, refuseImport? })`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onBundlerError(error, request)` is called with each `BundlerError` `render` answers; it's required, so where refusals go is a choice, and `() => {}` drops them.
 - `render(request, input, init?)`: `input`, a `Client<T>`, bundled for the modules the request's `x-backtick-modules` header lists, as CommonJS, which an app runs against its own modules on every platform, as a `BundleResponse<T>` (from `@backtickjs/core`): `text/javascript`, `no-store`, with `init`'s status and headers, which win over its own. A bundle it can't make is answered with a bundle that throws the `BundlerError`, so the app's `exec` throws an `Error` with its `name` and `message`, never stored: a 400 for a missing or unreadable `x-backtick-modules`, a 406 for a `ClientImportError`, and a 500 for anything else the bundler refuses in the server's code. An error a server component throws passes through.
 
   ```tsx

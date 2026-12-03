@@ -4,6 +4,7 @@ export {
   bundler,
   type OutputChunk,
   type OutputOptions,
+  type RefuseImport,
 } from "./bundler.js";
 export { BundlerError, ClientImportError } from "./errors.js";
 export { createRender, type Render, type RenderOptions } from "./render.js";
