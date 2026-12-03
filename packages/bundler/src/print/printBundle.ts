@@ -41,13 +41,17 @@ const CACHE = `const $cache = module.cache ?? new Map();\n${CACHED}`;
  * it `require`, as a React Native app does for the packages it was built
  * with.
  *
- * Its map leads into the host files its scripts were written in: an index
- * map, each script's own map a section where the script stands. What the
- * bundler wrote around the scripts maps to nothing, since no source wrote it.
+ * `withMap` also writes its map into the host files its scripts were written
+ * in: an index map, each script's own map a section where the script stands.
+ * What the bundler wrote around the scripts maps to nothing, since no source
+ * wrote it.
  */
-export function printBundle(tree: BundleTree): { code: string; map: string } {
+export function printBundle(
+  tree: BundleTree,
+  withMap: boolean,
+): { code: string; map?: string } {
   const { imports } = tree;
-  const module = new ModuleWriter();
+  const module = new ModuleWriter(withMap);
   module.line("// @backtickjs");
   module.line('"use strict";');
   for (const { from, name, local } of imports.locals.values()) {
@@ -80,18 +84,29 @@ export function printBundle(tree: BundleTree): { code: string; map: string } {
   // Parenthesized, so a root that is a function isn't a declaration.
   module.write(`module.exports = (${tree.root});`);
 
-  return { code: module.code, map: module.map() };
+  return withMap
+    ? { code: module.code, map: module.map() }
+    : { code: module.code };
 }
 
-// The module's code as it is written, and a map of the scripts in it.
+// The module's code as it is written, and, when asked, a map of the scripts
+// in it.
 class ModuleWriter {
   code = "";
   #line = 0;
   #column = 0;
   #sections: { offset: { line: number; column: number }; map: object }[] = [];
+  readonly #withMap: boolean;
+
+  constructor(withMap: boolean) {
+    this.#withMap = withMap;
+  }
 
   write(text: string): void {
     this.code += text;
+    if (!this.#withMap) {
+      return;
+    }
     const lines = text.split("\n");
     if (lines.length > 1) {
       this.#line += lines.length - 1;
@@ -107,6 +122,10 @@ class ModuleWriter {
 
   // A script's code, its map a section of the module's where it starts.
   script({ code, map }: ScriptModule): void {
+    if (!this.#withMap) {
+      this.write(code);
+      return;
+    }
     this.#sections.push({
       offset: { line: this.#line, column: this.#column },
       map: JSON.parse(map) as object,

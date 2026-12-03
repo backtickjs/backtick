@@ -69,13 +69,10 @@ export async function build<T>({
   const tree = await buildingFor(modules, () =>
     buildBundle(input, modules, refuseImport),
   );
-  const printed = printBundle(tree);
-  if (sourcemap === false) {
-    return { code: printed.code as Bundle<T> };
+  const { code, map } = printBundle(tree, sourcemap === "inline");
+  if (map === undefined) {
+    return { code: code as Bundle<T> };
   }
-  const url = `data:application/json;charset=utf-8,${encodeURIComponent(printed.map)}`;
-  return {
-    code: `${printed.code}\n//# sourceMappingURL=${url}` as Bundle<T>,
-    map: printed.map,
-  };
+  const url = `data:application/json;charset=utf-8,${encodeURIComponent(map)}`;
+  return { code: `${code}\n//# sourceMappingURL=${url}` as Bundle<T>, map };
 }
