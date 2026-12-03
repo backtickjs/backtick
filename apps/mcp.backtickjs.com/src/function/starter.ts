@@ -126,7 +126,7 @@ const RecipePage = cs\`({ recipe }: { recipe: Recipe }) => {
 
 const app = new Hono();
 
-const render = createRender({ onBundlerError: (error) => console.error(error) });
+const render = createRender();
 
 app.get("/", (context) => {
   const origin = new URL(context.req.url).origin;

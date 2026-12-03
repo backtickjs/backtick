@@ -120,7 +120,7 @@ describe("a release", () => {
     assert.equal(answer.status, 406);
     assert.equal(answer.headers.get("content-type"), "text/javascript");
     const refusal = await answer.text();
-    assert.match(refusal, /"UnsupportedImportError"/);
+    assert.match(refusal, /"ClientImportError"/);
     assert.match(refusal, /expo/);
   });
 
@@ -139,7 +139,7 @@ describe("compile", () => {
       .statements.filter(ts.isImportDeclaration)
       .map(({ moduleSpecifier }) => (moduleSpecifier as ts.StringLiteral).text);
     assert.deepEqual([...new Set(imports)], ["node:async_hooks"]);
-    assert.match(code!, /UnsupportedImportError/);
+    assert.match(code!, /ClientImportError/);
     // A guard against a dependency bundled by accident, not a platform limit.
     assert.ok(code!.length < 150_000, `${code!.length} bytes`);
   });

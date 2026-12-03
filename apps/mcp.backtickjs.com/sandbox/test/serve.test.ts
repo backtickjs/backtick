@@ -63,7 +63,7 @@ it("typechecks and checks over HTTP, file after file", async () => {
     );
     const checked = await post("check", { file: app });
     assert.deepEqual(checked.errors, []);
-    assert.match(checked.compiled, /UnsupportedImportError/);
+    assert.match(checked.compiled, /ClientImportError/);
     // what it was built with, at the versions installed
     assert.equal(checked.packages.hono, installed.hono);
     assert.match(checked.packages["@backtickjs/core"], /^\d+\.\d+\.\d+$/);
