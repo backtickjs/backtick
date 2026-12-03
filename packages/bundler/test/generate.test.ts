@@ -191,6 +191,10 @@ test("supports answers for the client a build is for, in a server component", as
   assert.match(newer, /"haptics"/);
   assert.match(older, /"none"/);
   assert.match(without, /"none"/);
+  // a prerelease, as the version it is
+  assert.match(await drawn({ "expo-haptics": "15.1.0-rc.1" }), /"haptics"/);
+  assert.match(await drawn({ "expo-haptics": "15.0.0-rc.1" }), /"haptics"/);
+  assert.match(await drawn({ "expo-haptics": "14.1.0-rc.1" }), /"none"/);
 });
 
 test("supports is refused outside a build, with no client to ask about", () => {

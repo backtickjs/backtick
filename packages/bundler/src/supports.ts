@@ -27,5 +27,10 @@ export function supports(specifier: string, range: string): boolean {
     );
   }
   const provided = modules[specifier];
-  return provided !== undefined && semver.satisfies(provided, range);
+  // A build on a prerelease, such as 0.82.0-rc.1, is compared as the version
+  // it is: semver leaves prereleases out of ranges by default.
+  return (
+    provided !== undefined &&
+    semver.satisfies(provided, range, { includePrerelease: true })
+  );
 }
