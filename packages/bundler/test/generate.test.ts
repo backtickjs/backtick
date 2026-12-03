@@ -19,7 +19,7 @@ test("every bundle starts with its pragma, then strict", async () => {
   const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
   for (const input of [cs`${42}`, greet, cs`$greet("world")`]) {
     const bundle = await bundler.build({ input, modules: { app: "1.0.0" } });
-    for (const sourcemap of [false, "inline", "hidden"] as const) {
+    for (const sourcemap of [false, true]) {
       assert.ok(
         bundle
           .generate({ sourcemap })
@@ -52,13 +52,9 @@ test("a map is written only where one is asked for", async () => {
     code,
     map: null,
   });
-  const { map } = bundle.generate({ sourcemap: "hidden" });
+  const { map } = bundle.generate({ sourcemap: true });
   assert.equal(JSON.parse(map!).version, 3);
-  assert.deepEqual(bundle.generate({ sourcemap: "hidden" }), {
-    code,
-    map,
-  });
-  assert.deepEqual(bundle.generate({ sourcemap: "inline" }), {
+  assert.deepEqual(bundle.generate({ sourcemap: true }), {
     code: `${code}\n//# sourceMappingURL=data:application/json;charset=utf-8,${encodeURIComponent(map!)}`,
     map,
   });

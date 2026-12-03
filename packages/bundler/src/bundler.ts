@@ -34,19 +34,18 @@ export type RefuseImport = (clientImport: {
   readonly version: string;
 }) => string | undefined;
 
-export interface OutputOptions {
-  // A map into the host files, as Rollup's: `"inline"` appends the map to the
-  // code as a `data:` URL, and `"hidden"` answers it alone. None by default.
-  // It carries host files' names and lines, not their content, which stays
-  // the server's.
-  readonly sourcemap?: false | "inline" | "hidden";
+export interface GenerateOptions {
+  // A map into the host files, appended to the code as a `data:` URL and
+  // returned as `map`. None by default. It carries host files' names and
+  // lines, not their content, which stays the server's.
+  readonly sourcemap?: boolean;
 }
 
 /**
  * What `generate` writes: the bundle, which runs to a `T`, and its map where
  * one was asked for.
  */
-export interface OutputChunk<T = unknown> {
+export interface Generated<T = unknown> {
   readonly code: Bundle<T>;
   readonly map: string | null;
 }
@@ -54,7 +53,7 @@ export interface OutputChunk<T = unknown> {
 /** What `build` makes of a value that is a `T` on the client, written out by
  * `generate`. */
 export interface Build<T = unknown> {
-  generate(options?: OutputOptions): OutputChunk<T>;
+  generate(options?: GenerateOptions): Generated<T>;
 }
 
 /**
@@ -62,7 +61,7 @@ export interface Build<T = unknown> {
  * is: a build, then output from it.
  *
  *     const build = await bundler.build({ input: <Home />, modules });
- *     const { code, map } = build.generate({ sourcemap: "hidden" });
+ *     const { code, map } = build.generate({ sourcemap: true });
  *
  * `code` is the bundle, the body of a function of `module`, `exports` and
  * `require`, whose `module.exports` is the value. A namespace rather than a bare function, so `build`
@@ -89,11 +88,8 @@ export const bundler = {
         const printed = printBundle(tree);
         const code = printed.code as Bundle<T>;
         const map = printed.map;
-        if (sourcemap === false) {
+        if (!sourcemap) {
           return { code, map: null };
-        }
-        if (sourcemap === "hidden") {
-          return { code, map };
         }
         const url = `data:application/json;charset=utf-8,${encodeURIComponent(map)}`;
         return {

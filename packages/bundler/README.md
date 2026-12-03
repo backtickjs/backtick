@@ -46,7 +46,7 @@ const build = await bundler.build({
     "react-dom/client": "19.2.3",
   },
 });
-const { code } = build.generate({ sourcemap: "inline" });
+const { code } = build.generate({ sourcemap: true });
 ```
 
 ### `modules`
@@ -111,7 +111,7 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
 
 ### Source maps
 
-`sourcemap: "inline"` appends the map to the code as a `data:` URL; `"hidden"` doesn't. Either way, it is also returned as `map`. The map names your server files and lines, not their content. None by default.
+`sourcemap: true` appends the map to the code as a `data:` URL, and returns it as `map`. Browsers apply it to a bundle's stack traces and in devtools; React Native's Hermes doesn't. The map names your server files and lines, not their content. None by default.
 
 ## API
 
@@ -132,7 +132,7 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
   if (!show) return render(c.req.raw, <NotFound />, { status: 404 });
   ```
 
-- Types: `BuildOptions`, `OutputOptions`, `OutputChunk`, `Build`, `ModuleVersions`.
+- Types: `BuildOptions`, `Build`, `GenerateOptions`, `Generated`, `ModuleVersions`.
 
 ## Related
 
