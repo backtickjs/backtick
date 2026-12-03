@@ -1,4 +1,4 @@
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import {
   type Bundle,
   type Client,
@@ -54,10 +54,13 @@ const moduleMap = {
 export async function bundle<T>(
   value: Client<T>,
 ): Promise<{ code: Bundle<T>; map: string }> {
-  const built = await bundler.build({ input: value, modules });
-  const { code } = built.generate();
-  const { map } = built.generate({ sourcemap: true });
-  return { code, map: map! };
+  const { code, map } = await build({
+    input: value,
+    modules,
+    sourcemap: "inline",
+  });
+  const end = code.lastIndexOf("\n//# sourceMappingURL=");
+  return { code: code.slice(0, end) as Bundle<T>, map: map! };
 }
 
 /**

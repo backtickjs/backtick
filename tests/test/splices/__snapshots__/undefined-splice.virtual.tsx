@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { evaluate } from "../evaluate.ts";
 declare const { createRoot }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 
@@ -30,11 +30,10 @@ describe("a spliced undefined", () => {
   });
 
   it("is written as `undefined`", async () => {
-    const bundle = await bundler.build({
+    const { code } = await build({
       input: cs.lift(0 || (() => (cs.splice([undefined])))()),
       modules: {},
     });
-    const { code } = bundle.generate();
     assert.match(code, /\[undefined\]/);
   });
 });

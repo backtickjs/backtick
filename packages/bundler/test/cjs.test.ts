@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createImport, cs } from "@backtickjs/core";
-import { bundler } from "../dist/index.js";
+import { build } from "../dist/index.js";
 
 const greet = createImport<(name: string) => string>({
   name: "greet",
@@ -10,11 +10,10 @@ const greet = createImport<(name: string) => string>({
 });
 
 test("the value is `module.exports`, its imports `require` calls", async () => {
-  const bundle = await bundler.build({
+  const { code } = await build({
     input: greet,
     modules: { app: "1.0.0" },
   });
-  const { code } = bundle.generate();
   assert.match(
     code,
     /^\/\/ @backtickjs\n"use strict";\nconst \{ greet: \$i0 \} = require\("app"\);\n/,
@@ -26,11 +25,10 @@ test("the value is `module.exports`, its imports `require` calls", async () => {
 // What a client that isn't a browser does with one: hand it `require`, its
 // own packages by name, and read what it exports.
 test("a CommonJS bundle runs with the `require` its client hands it", async () => {
-  const bundle = await bundler.build({
+  const { code } = await build({
     input: cs`${{ greet, name: "world" }}`,
     modules: { app: "1.0.0" },
   });
-  const { code } = bundle.generate();
   const module = { exports: {} as unknown };
   const require = (specifier: string) => {
     assert.equal(specifier, "app");

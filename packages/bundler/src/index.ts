@@ -1,9 +1,7 @@
 export {
-  type Build,
+  build,
   type BuildOptions,
-  bundler,
-  type Generated,
-  type GenerateOptions,
+  type BuildResult,
   type RefuseImport,
 } from "./bundler.js";
 export { BundlerError, ClientImportError } from "./errors.js";

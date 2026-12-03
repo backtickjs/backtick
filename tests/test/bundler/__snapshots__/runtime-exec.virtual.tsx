@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import {
   type Bundle,
   type Client,
@@ -18,11 +18,11 @@ const answer = createImport<number>({
 });
 
 async function bundleCjs<T>(value: Client<T>): Promise<Bundle<T>> {
-  const built = await bundler.build({
+  const { code } = await build({
     input: value,
     modules: { app: "1.0.0" },
   });
-  return built.generate().code;
+  return code;
 }
 
 // A runtime providing `app`, or nothing.

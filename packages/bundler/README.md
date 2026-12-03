@@ -1,6 +1,6 @@
 # @backtickjs/bundler
 
-Turns a screen into one JavaScript file for the client. On each request, your server calls `bundler.build` with a server component; the bundler runs it and the server components it draws, and combines their data with the client scripts they return into a bundle. Scripts were already compiled at build time, so nothing is compiled or parsed per request.
+Turns a screen into one JavaScript file for the client. On each request, your server calls `build` with a server component; the bundler runs it and the server components it draws, and combines their data with the client scripts they return into a bundle. Scripts were already compiled at build time, so nothing is compiled or parsed per request.
 
 ## Install
 
@@ -13,7 +13,7 @@ npm install @backtickjs/bundler @backtickjs/core
 For React Native, write CommonJS and serve it; the app fetches it and runs it with a runtime from `createRuntime`, in `@backtickjs/core`:
 
 ```tsx
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { Home } from "./Home.js";
 
 const modules = {
@@ -23,8 +23,7 @@ const modules = {
 };
 
 // In a request handler:
-const build = await bundler.build({ input: <Home />, modules });
-const { code } = build.generate();
+const { code } = await build({ input: <Home />, modules });
 response.setHeader("content-type", "text/javascript");
 response.end(code);
 ```
@@ -32,21 +31,21 @@ response.end(code);
 For the web, write an ES module whose default export is the value, and load it with `<script type="module">` and an import map for the packages the page provides:
 
 ```tsx
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
 import { createRoot } from "react-dom/client" with { backtick: "client" };
 import { Home } from "./Home.js";
 
 const element = <Home />;
-const build = await bundler.build({
+const { code } = await build({
   input: cs`$createRoot(document.getElementById("app")!).render($element)`,
   modules: {
     react: "19.2.3",
     "react/jsx-runtime": "19.2.3",
     "react-dom/client": "19.2.3",
   },
+  sourcemap: "inline",
 });
-const { code } = build.generate({ sourcemap: true });
 ```
 
 ### `modules`
@@ -58,13 +57,14 @@ The modules the client provides, by specifier, each at the exact version of the 
 A refused import throws `ClientImportError`. The client can't change, so `render` answers it with a 406 whose bundle throws it, which the app answers with a screen asking to update, by the error's `name`, and hands it to `onBundlerError`. A server that draws such a client something else instead catches it around `build`:
 
 ```ts
+let result;
 try {
-  bundle = await bundler.build({ input: <Home />, modules });
+  result = await build({ input: <Home />, modules });
 } catch (error) {
   if (!(error instanceof ClientImportError)) {
     throw error;
   }
-  bundle = await bundler.build({ input: <Simpler />, modules });
+  result = await build({ input: <Simpler />, modules });
 }
 ```
 
@@ -111,12 +111,11 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
 
 ### Source maps
 
-`sourcemap: true` appends the map to the code as a `data:` URL, and returns it as `map`. Browsers apply it to a bundle's stack traces and in devtools; React Native's Hermes doesn't. The map names your server files and lines, not their content. None by default.
+`sourcemap: "inline"` appends the map to the code as a `data:` URL, and returns it as `map`. Browsers apply it to a bundle's stack traces and in devtools; React Native's Hermes doesn't. The map names your server files and lines, not their content. `false` by default.
 
 ## API
 
-- `bundler.build({ input, modules, refuseImport? })`: runs the server components in `input` and returns a `Build`. Async. `input` is a `Client<T>`: an element, as `<Home />`, or a script. Plain data is sent as a script, `` cs`${value}` ``.
-- `Build.generate({ sourcemap })`: writes the bundle; returns `{ code, map }`, where `code` is a `Bundle<T>` (from `@backtickjs/core`) for an `input` of `Client<T>`, which the client runs to a `T`, and `map` is `null` without a source map.
+- `build({ input, modules, refuseImport?, sourcemap? })`: runs the server components in `input` and returns `{ code, map }`. Async. `input` is a `Client<T>`: an element, as `<Home />`, or a script. Plain data is sent as a script, `` cs`${value}` ``. `code` is a `Bundle<T>` (from `@backtickjs/core`), which the client runs to a `T`; `map` is the source map, `undefined` unless `sourcemap` is `"inline"`.
 - `supports(specifier, range)`: in a server component, whether the client being drawn for provides `specifier` at a version in `range`.
 - `BundlerError`: what `build` throws when it refuses its input, such as a value it can't splice. An error a server component throws passes through as it is.
 - `ClientImportError`, a `BundlerError`: what `build` throws for a client import the client can't run: its module isn't one the client provides, or `refuseImport` refuses it.
@@ -132,7 +131,7 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
   if (!show) return render(c.req.raw, <NotFound />, { status: 404 });
   ```
 
-- Types: `BuildOptions`, `Build`, `GenerateOptions`, `Generated`, `ModuleVersions`.
+- Types: `BuildOptions`, `BuildResult`, `ModuleVersions`.
 
 ## Related
 

@@ -71,13 +71,13 @@ export async function Home() {
 On each request, bundle it for the Solid version the page loads, and serve the result as a `<script type="module">`, with an import map that resolves `solid-js`, `solid-js/web` and `solid-js/store`:
 
 ```tsx
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
 import { render } from "solid-js/web" with { backtick: "client" };
 import { Home } from "./Home.js";
 
 const element = <Home />;
-const bundle = await bundler.build({
+const { code } = await build({
   input: cs`$render(() => $element, document.getElementById("app")!)`,
   modules: {
     "solid-js": "1.9.17",
@@ -85,7 +85,6 @@ const bundle = await bundler.build({
     "solid-js/web": "1.9.17",
   },
 });
-const { code } = bundle.generate();
 ```
 
 ## What it exports

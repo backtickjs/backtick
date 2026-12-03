@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
 
 // A server component written as a tag in a script, past the typechecker:
@@ -11,7 +11,7 @@ function Rule() {
 
 it("refuses a server component as a tag in a script", async () => {
   await assert.rejects(
-    bundler.build({
+    build({
       input: cs.lift(0 || (() => (
         <div>
           {/* @ts-expect-error: not assignable to parameter of type 'Spliceable'. */}

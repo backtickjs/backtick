@@ -1,30 +1,30 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { createImport, createRuntime, cs, runtime } from "@backtickjs/core";
 const $module0 = {
-  id: "11j6fmhw74mhk:42:33",
+  id: "1npnale4i85nf:42:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyCoCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module1 = {
-  id: "11j6fmhw74mhk:47:33",
+  id: "1npnale4i85nf:47:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8CoCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module2 = {
-  id: "11j6fmhw74mhk:55:34",
+  id: "1npnale4i85nf:55:34",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsDqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module3 = {
-  id: "11j6fmhw74mhk:56:33",
+  id: "1npnale4i85nf:56:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().exec($splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuDoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAQ,CAACE,IAAI,CAACD,QAAA,EAAM,CAAC","names":["$splice0","$splice1","exec"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   params: [
@@ -34,14 +34,14 @@ const $module3 = {
   scope: "function",
 };
 const $module4 = {
-  id: "11j6fmhw74mhk:62:34",
+  id: "1npnale4i85nf:62:34",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6DqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module5 = {
-  id: "11j6fmhw74mhk:63:33",
+  id: "1npnale4i85nf:63:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().exec($splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8DoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAQ,CAACE,IAAI,CAACD,QAAA,EAAM,CAAC","names":["$splice0","$splice1","exec"],"ignoreList":[],"sources":["bundler/runtime-exec.test.tsx"]}',
   params: [
@@ -57,11 +57,11 @@ const answer = createImport({
   version: "1.0.0",
 });
 async function bundleCjs(value) {
-  const built = await bundler.build({
+  const { code } = await build({
     input: value,
     modules: { app: "1.0.0" },
   });
-  return built.generate().code;
+  return code;
 }
 // A runtime providing `app`, or nothing.
 const withApp = () =>

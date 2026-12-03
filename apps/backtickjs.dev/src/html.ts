@@ -1,9 +1,9 @@
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { readFile } from "node:fs/promises";
 import { ORIGIN, type Page, urlOf } from "./pages.js";
 
 // In development, a map into the host files in each bundle, for devtools.
-const sourcemap = process.env.NODE_ENV !== "production";
+const sourcemap = process.env.NODE_ENV === "production" ? false : "inline";
 
 // The page's CSS, made by the build from the classes the source uses (css.ts).
 const STYLE = await readFile(new URL("style.css", import.meta.url), "utf8");
@@ -13,15 +13,15 @@ type Meta = { path: string | null; title: string; description: string };
 
 // A page drawn in the browser: its component, bundled and drawn by Solid.
 export async function toHtml(page: Page): Promise<string> {
-  const bundle = await bundler.build({
+  const { code } = await build({
     input: page.Page,
     modules: {
       "solid-js": "1.9.17",
       "solid-js/store": "1.9.17",
       "solid-js/web": "1.9.17",
     },
+    sourcemap,
   });
-  const { code } = bundle.generate({ sourcemap });
   return documentOf(
     page,
     `<div id="app"></div>

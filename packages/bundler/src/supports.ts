@@ -14,7 +14,7 @@ export function buildingFor<T>(modules: ModuleVersions, build: () => T): T {
 /**
  * Whether the client the bundler is drawing for provides `specifier` at a
  * version in `range`: the check every import passes, for a server component
- * choosing what to draw for that client. Called while `bundler.build` runs
+ * choosing what to draw for that client. Called while `build` runs
  * server components; outside one, there's no client to ask about.
  *
  *     supports("expo-haptics", "^15") ? cs`…` : cs`…`;
@@ -23,7 +23,7 @@ export function supports(specifier: string, range: string): boolean {
   const modules = building.getStore();
   if (modules === undefined) {
     throw new BundlerError(
-      `supports("${specifier}", "${range}") was called outside a build. Call it in a server component, while bundler.build runs it.`,
+      `supports("${specifier}", "${range}") was called outside a build. Call it in a server component, while build runs it.`,
     );
   }
   const provided = modules[specifier];

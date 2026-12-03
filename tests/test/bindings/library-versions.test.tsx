@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bundler, supports } from "@backtickjs/bundler";
+import { build, supports } from "@backtickjs/bundler";
 import { type Client, type ClientImport, cs } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { Button } from "acme-ui" with { backtick: "client" };
@@ -32,11 +32,11 @@ const solid = {
 };
 
 async function bundleFor(input: Client<unknown>, acme: string) {
-  const built = await bundler.build({
+  const { code } = await build({
     input,
     modules: { ...solid, "acme-ui": acme },
   });
-  return built.generate().code;
+  return code;
 }
 
 describe("two installed versions of one package", () => {

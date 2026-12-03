@@ -15,6 +15,10 @@ export interface BuildOptions<T = unknown> {
   readonly modules: ModuleVersions;
   // Your rule for imports to refuse: see `RefuseImport`. None by default.
   readonly refuseImport?: RefuseImport;
+  // `"inline"` appends a map into the host files to `code` as a `data:` URL,
+  // and returns it as `map`. `false` by default. It carries host files' names
+  // and lines, not their content, which stays the server's.
+  readonly sourcemap?: false | "inline";
 }
 
 /**
@@ -34,69 +38,44 @@ export type RefuseImport = (clientImport: {
   readonly version: string;
 }) => string | undefined;
 
-export interface GenerateOptions {
-  // A map into the host files, appended to the code as a `data:` URL and
-  // returned as `map`. None by default. It carries host files' names and
-  // lines, not their content, which stays the server's.
-  readonly sourcemap?: boolean;
-}
-
-/**
- * What `generate` writes: the bundle, which runs to a `T`, and its map where
- * one was asked for.
- */
-export interface Generated<T = unknown> {
+/** What `build` returns: the bundle, which runs to a `T`, and its map. */
+export interface BuildResult<T = unknown> {
   readonly code: Bundle<T>;
-  readonly map: string | null;
-}
-
-/** What `build` makes of a value that is a `T` on the client, written out by
- * `generate`. */
-export interface Build<T = unknown> {
-  generate(options?: GenerateOptions): Generated<T>;
+  /** The source map as JSON; `undefined` unless `sourcemap` is `"inline"`. */
+  readonly map?: string;
 }
 
 /**
- * What runs your components and hands back what they drew, shaped as Rollup
- * is: a build, then output from it.
+ * Runs your components and returns what they drew as a bundle:
  *
- *     const build = await bundler.build({ input: <Home />, modules });
- *     const { code, map } = build.generate({ sourcemap: true });
+ *     const { code } = await build({ input: <Home />, modules });
  *
- * `code` is the bundle, the body of a function of `module`, `exports` and
- * `require`, whose `module.exports` is the value. A namespace rather than a bare function, so `build`
- * stays a name a caller can give what comes back.
+ * `code` is the body of a function of `module`, `exports` and `require`,
+ * whose `module.exports` is the value.
  */
-export const bundler = {
-  async build<T>({
-    input,
-    modules,
-    refuseImport,
-  }: BuildOptions<T>): Promise<Build<T>> {
-    if (!isModuleVersions(modules)) {
-      throw new BundlerError(
-        `The modules aren't { specifier: version }: ${JSON.stringify(modules)?.slice(0, 80)}`,
-      );
-    }
-    // Scripts come compiled for their framework when their host was built, so
-    // the bundle is only put together: nothing is compiled or parsed here.
-    const tree = await buildingFor(modules, () =>
-      buildBundle(input, modules, refuseImport),
+export async function build<T>({
+  input,
+  modules,
+  refuseImport,
+  sourcemap = false,
+}: BuildOptions<T>): Promise<BuildResult<T>> {
+  if (!isModuleVersions(modules)) {
+    throw new BundlerError(
+      `The modules aren't { specifier: version }: ${JSON.stringify(modules)?.slice(0, 80)}`,
     );
-    return {
-      generate: ({ sourcemap = false } = {}) => {
-        const printed = printBundle(tree);
-        const code = printed.code as Bundle<T>;
-        const map = printed.map;
-        if (!sourcemap) {
-          return { code, map: null };
-        }
-        const url = `data:application/json;charset=utf-8,${encodeURIComponent(map)}`;
-        return {
-          code: `${code}\n//# sourceMappingURL=${url}` as Bundle<T>,
-          map,
-        };
-      },
-    };
-  },
-};
+  }
+  // Scripts come compiled for their framework when their host was built, so
+  // the bundle is only put together: nothing is compiled or parsed here.
+  const tree = await buildingFor(modules, () =>
+    buildBundle(input, modules, refuseImport),
+  );
+  const printed = printBundle(tree);
+  if (sourcemap === false) {
+    return { code: printed.code as Bundle<T> };
+  }
+  const url = `data:application/json;charset=utf-8,${encodeURIComponent(printed.map)}`;
+  return {
+    code: `${printed.code}\n//# sourceMappingURL=${url}` as Bundle<T>,
+    map: printed.map,
+  };
+}

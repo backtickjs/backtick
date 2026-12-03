@@ -2,13 +2,13 @@
 "use strict";
 const { createRoot: $i0 } = require("solid-js");
 const $scripts = {
-  "e7lkecpooul9:43:4": (module, exports, require) => {
+  "1tr4m6zbk7qe8:43:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1) =>
       $splice0()(() => $splice1().label.toUpperCase());
   },
-  "e7lkecpooul9:37:36": (module, exports, require) => {
+  "1tr4m6zbk7qe8:37:36": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => "computed";
@@ -26,10 +26,10 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("e7lkecpooul9:43:4");
-const $cs1 = $script("e7lkecpooul9:37:36");
+const $cs0 = $script("1tr4m6zbk7qe8:43:4");
+const $cs1 = $script("1tr4m6zbk7qe8:37:36");
 const $thunk0 = () => $i0;
-const $value1 = $cached("e7lkecpooul9:37:36", () => $cs1());
+const $value1 = $cached("1tr4m6zbk7qe8:37:36", () => $cs1());
 const $thunk2 = () => ({ label: $value1 });
 const $value3 = $cs0($thunk0, $thunk2);
 module.exports = $value3;

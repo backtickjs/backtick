@@ -1,5 +1,5 @@
 import { type BundleResponse, type Client, cs } from "@backtickjs/core";
-import { bundler, type RefuseImport } from "./bundler.js";
+import { build, type RefuseImport } from "./bundler.js";
 import { BundlerError, ClientImportError } from "./errors.js";
 import { isModuleVersions, type ModuleVersions } from "./moduleVersions.js";
 
@@ -57,8 +57,7 @@ export function createRender({
       return refuse(error, 400);
     }
     try {
-      const build = await bundler.build({ input, modules, refuseImport });
-      const { code } = build.generate();
+      const { code } = await build({ input, modules, refuseImport });
       // The route's headers win over these.
       const headers = new Headers({
         "content-type": "text/javascript",
@@ -118,7 +117,7 @@ async function responseThatThrows(
   init: ResponseInit | undefined,
 ): Promise<BundleResponse<never>> {
   const { name, message } = error;
-  const build = await bundler.build({
+  const { code } = await build({
     input: cs`(() => {
       const error = new Error($message);
       error.name = $name;
@@ -129,7 +128,7 @@ async function responseThatThrows(
   const headers = new Headers(init?.headers);
   headers.set("content-type", "text/javascript");
   headers.set("cache-control", "no-store");
-  return new Response(build.generate().code, {
+  return new Response(code, {
     status,
     headers,
   }) as BundleResponse<never>;

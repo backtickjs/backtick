@@ -1,5 +1,5 @@
 import vm from "node:vm";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { transpile } from "@backtickjs/compiler";
 import * as core from "@backtickjs/core";
 import ts from "typescript";
@@ -59,9 +59,9 @@ export async function compile(test: Test): Promise<Compiled> {
   const script = (module.namespace as { default: core.Client<unknown> })
     .default;
 
-  const built = await bundler.build({
+  const { code: bundle } = await build({
     input: script,
     modules: { test262: "1.0.0" },
   });
-  return { bundle: built.generate().code, imports };
+  return { bundle, imports };
 }

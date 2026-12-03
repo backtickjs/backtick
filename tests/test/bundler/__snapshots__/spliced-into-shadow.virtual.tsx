@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { cs, type Client } from "@backtickjs/core";
 
 // A fragment written under the outer `total`, carried by host code into a hole
@@ -29,7 +29,7 @@ const again = (): Client<number> => {
 
 it("refuses a capture spliced where it is shadowed", async () => {
   await assert.rejects(
-    bundler.build({
+    build({
       input: cs.lift(0 || (() => () => {
         const __cs_total = 1;
         const __cs_first = (cs.splice(keep(cs.lift(0 || (() => __cs_total)()))));

@@ -69,13 +69,13 @@ export async function Home() {
 On each request, bundle it for the React versions the page loads, and serve the result as a `<script type="module">`, with an import map that resolves `react`, `react/jsx-runtime` and `react-dom/client`:
 
 ```tsx
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
 import { createRoot } from "react-dom/client" with { backtick: "client" };
 import { Home } from "./Home.js";
 
 const element = <Home />;
-const bundle = await bundler.build({
+const { code } = await build({
   input: cs`$createRoot(document.getElementById("app")!).render($element)`,
   modules: {
     react: "19.2.3",
@@ -83,7 +83,6 @@ const bundle = await bundler.build({
     "react-dom/client": "19.2.3",
   },
 });
-const { code } = bundle.generate();
 ```
 
 ## What it exports

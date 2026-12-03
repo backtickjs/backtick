@@ -1,4 +1,4 @@
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import type { Client } from "@backtickjs/core";
 import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
 import { style } from "./style.ts";
@@ -9,7 +9,7 @@ export async function toHtml(
   title: string,
   Page: Client<() => JSX.Element>,
 ): Promise<string> {
-  const bundle = await bundler.build({
+  const { code } = await build({
     input: Page,
     modules: {
       "solid-js": "1.9.17",
@@ -18,7 +18,6 @@ export async function toHtml(
       "@supabase/supabase-js": "2.117.2",
     },
   });
-  const { code } = bundle.generate();
   return `<!doctype html>
 <html lang="en">
   <head>

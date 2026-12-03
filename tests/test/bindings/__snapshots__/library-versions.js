@@ -1,7 +1,7 @@
 import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { bundler, supports } from "@backtickjs/bundler";
+import { build, supports } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 const Button = {
@@ -18,14 +18,14 @@ const Button2 = {
 };
 import { evaluate } from "../evaluate.ts";
 const $module0 = {
-  id: "ha0d8sf5idiz:16:6",
+  id: "z8byygyysr74:16:6",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Button2 => (0, web_1.createComponent)($Button2, {\n    tone: "primary",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAeSA,QAAA,IACD,CAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ;IAACE,IAAI;IAAWC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAE/B,EAFVL,QAAA,EAAQ,CAGV","names":["$splice0","$Button2","_$createComponent","tone","onClick","children"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module1 = {
-  id: "ha0d8sf5idiz:21:6",
+  id: "z8byygyysr74:21:6",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Button => (0, web_1.createComponent)($Button, {\n    variant: "primary",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAoBSA,QAAA,IACD,CAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO;IAACE,OAAO;IAAWC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAElC,EAFTL,QAAA,EAAO,CAGT","names":["$splice0","$Button","_$createComponent","variant","onClick","children"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -46,11 +46,11 @@ const solid = {
   "solid-js/web": "1.9.14",
 };
 async function bundleFor(input, acme) {
-  const built = await bundler.build({
+  const { code } = await build({
     input,
     modules: { ...solid, "acme-ui": acme },
   });
-  return built.generate().code;
+  return code;
 }
 describe("two installed versions of one package", () => {
   it("import from the module clients provide, each at its own version", () => {

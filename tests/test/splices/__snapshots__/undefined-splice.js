@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { evaluate } from "../evaluate.ts";
 const createRoot = {
   "@backtickjs": "ClientImport",
@@ -10,7 +10,7 @@ const createRoot = {
   version: "1.9.14",
 };
 const $module0 = {
-  id: "3477fiksrpn1f:13:32",
+  id: "81oha6uqyjqg:13:32",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYmC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAQ,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [
@@ -20,7 +20,7 @@ const $module0 = {
   scope: "function",
 };
 const $module1 = {
-  id: "3477fiksrpn1f:18:35",
+  id: "81oha6uqyjqg:18:35",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBsC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAK,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [
@@ -30,7 +30,7 @@ const $module1 = {
   scope: "function",
 };
 const $module2 = {
-  id: "3477fiksrpn1f:25:36",
+  id: "81oha6uqyjqg:25:36",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwBuC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAK,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [
@@ -40,7 +40,7 @@ const $module2 = {
   scope: "function",
 };
 const $module3 = {
-  id: "3477fiksrpn1f:34:13",
+  id: "81oha6uqyjqg:34:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiCgBA,QAAA,IAAAA,QAAA,EAAc","names":["$splice0"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -71,11 +71,10 @@ describe("a spliced undefined", () => {
     ]);
   });
   it("is written as `undefined`", async () => {
-    const bundle = await bundler.build({
+    const { code } = await build({
       input: cs.create($module3, [[undefined]]),
       modules: {},
     });
-    const { code } = bundle.generate();
     assert.match(code, /\[undefined\]/);
   });
 });

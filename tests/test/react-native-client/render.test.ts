@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { after, it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { transpile } from "@backtickjs/compiler";
 import react from "@backtickjs/jsx-react/plugin";
 import * as React from "react";
@@ -58,7 +58,7 @@ it("draws a server's screen with the app's React Native", async () => {
   writeFileSync(file, host);
   written.push(file);
   const { screen } = (await import(file)) as { screen: Client<ReactNode> };
-  const built = await bundler.build({
+  const { code } = await build({
     input: screen,
     modules: {
       react: "19.2.3",
@@ -66,7 +66,6 @@ it("draws a server's screen with the app's React Native", async () => {
       "react-native": "0.86.3",
     },
   });
-  const { code } = built.generate();
 
   // The app: the bundle run with its packages, `react-native-web` standing in
   // for React Native, and drawn.

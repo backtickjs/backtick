@@ -1,7 +1,7 @@
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { after } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { transpile } from "@backtickjs/compiler";
 import react from "@backtickjs/jsx-react/plugin";
 import { type Client, createRuntime } from "@backtickjs/core";
@@ -39,7 +39,7 @@ export async function drawReactNative(name: string, source: string) {
   writeFileSync(file, host);
   written.push(file);
   const { screen } = (await import(file)) as { screen: Client<ReactNode> };
-  const built = await bundler.build({
+  const { code } = await build({
     input: screen,
     modules: {
       react: "19.2.3",
@@ -54,7 +54,7 @@ export async function drawReactNative(name: string, source: string) {
       "react-native": ReactNativeWeb,
     },
     installedPackages: { react: "19.2.3", "react-native": "0.86.3" },
-  }).exec(built.generate().code);
+  }).exec(code);
 
   const container = document.createElement("div");
   const root = createRoot(container);

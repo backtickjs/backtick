@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import {
   type Client,
   cs,
@@ -69,13 +69,13 @@ export const unchecked = todo satisfies Spliceable;
 
 // A script takes what a splice takes.
 it("bundles an interface spliced into a script", async () => {
-  const bundle = await bundler.build({ input: cs.lift(0 || (() => (cs.splice((todo))))()), modules: {} });
-  assert.match(bundle.generate().code, /"Ship 0\.1\.5"/);
+  const { code } = await build({ input: cs.lift(0 || (() => (cs.splice((todo))))()), modules: {} });
+  assert.match(code, /"Ship 0\.1\.5"/);
 });
 
 // Never called: refused by the types, it would be refused when bundling too.
 export const refusedInput = () =>
-  bundler.build({
+  build({
     // @ts-expect-error: Type 'WithMethod' is not assignable to type 'Spliceable'.
     input: withMethod,
     modules: {},

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { after, it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { type Bundle, createRuntime } from "@backtickjs/core";
 import { transpile } from "@backtickjs/compiler";
 import * as React from "react";
@@ -98,7 +98,7 @@ for (const [what, row] of [
       { plugins: [react()] },
     );
     const { list } = await import(write(`${what}.host.tmp.mjs`, host));
-    const built = await bundler.build({
+    const { code } = await build({
       input: list,
       modules: {
         react: "19.2.3",
@@ -106,7 +106,7 @@ for (const [what, row] of [
         "react-dom/client": "19.2.3",
       },
     });
-    const drawn = await run(built.generate().code);
+    const drawn = await run(code);
 
     const errors: unknown[] = [];
     const error = console.error;
@@ -134,7 +134,7 @@ it("draws a page with React, its state React's", async () => {
     { plugins: [react()] },
   );
   const { page } = await import(write("page.host.tmp.mjs", host));
-  const built = await bundler.build({
+  const { code } = await build({
     input: page,
     modules: {
       react: "19.2.3",
@@ -142,7 +142,7 @@ it("draws a page with React, its state React's", async () => {
       "react-dom/client": "19.2.3",
     },
   });
-  const drawn = await run(built.generate().code);
+  const drawn = await run(code);
 
   const errors: unknown[] = [];
   const error = console.error;

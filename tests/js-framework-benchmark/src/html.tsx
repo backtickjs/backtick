@@ -1,7 +1,7 @@
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { Main } from "./Main.js";
 
-const bundle = await bundler.build({
+const { code } = await build({
   input: Main,
   modules: {
     "solid-js": "1.9.17",
@@ -9,8 +9,6 @@ const bundle = await bundler.build({
     "solid-js/web": "1.9.17",
   },
 });
-
-const { code } = bundle.generate();
 
 export const html = `<!doctype html>
 <html>

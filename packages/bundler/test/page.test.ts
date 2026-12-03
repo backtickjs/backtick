@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createRuntime, cs } from "@backtickjs/core";
-import { bundler } from "../dist/index.js";
+import { build } from "../dist/index.js";
 
 // What a page holds inside a `<script>`: anything that ends it early, or
 // changes where it ends, in any case.
 const closing = /<\/script|<!--/i;
 const hostile = `</script><script>steal()</script> </SCRIPT <!-- --> & "'`;
 
-async function generate(input: Parameters<typeof bundler.build>[0]["input"]) {
-  const built = await bundler.build({ input, modules: {} });
-  return built.generate().code;
+async function generate(input: Parameters<typeof build>[0]["input"]) {
+  const { code } = await build({ input, modules: {} });
+  return code;
 }
 
 test("spliced text never closes a page's script, and still arrives as written", async () => {

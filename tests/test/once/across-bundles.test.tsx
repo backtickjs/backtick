@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { bundler } from "@backtickjs/bundler";
+import { build } from "@backtickjs/bundler";
 import { cs, type Client, createRuntime, type Runtime } from "@backtickjs/core";
 
 // An app's bundles share what its module-level scripts make, as an app's
@@ -14,8 +14,7 @@ async function run<T>(
     installedPackages: {},
   }),
 ): Promise<T> {
-  const bundle = await bundler.build({ input, modules: {} });
-  const { code } = bundle.generate();
+  const { code } = await build({ input, modules: {} });
   return runtime.exec(code) as Promise<T>;
 }
 

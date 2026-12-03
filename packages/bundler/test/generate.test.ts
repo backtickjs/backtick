@@ -3,28 +3,28 @@ import { test } from "node:test";
 import { createImport, createJsxElement, cs } from "@backtickjs/core";
 import {
   BundlerError,
-  bundler,
+  build,
   ClientImportError,
   supports,
 } from "../dist/index.js";
 
 test("the output is a module whose default export is the value", async () => {
-  const bundle = await bundler.build({ input: cs`${42}`, modules: {} });
+  const { code } = await build({ input: cs`${42}`, modules: {} });
   // After the module table, empty, and its `require`.
-  assert.match(bundle.generate().code, /\nconst \$thunk0 = \(\) => \(42\);\n/);
+  assert.match(code, /\nconst \$thunk0 = \(\) => \(42\);\n/);
 });
 
 test("every bundle starts with its pragma, then strict", async () => {
   // What the client's `exec` checks for.
   const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
   for (const input of [cs`${42}`, greet, cs`$greet("world")`]) {
-    const bundle = await bundler.build({ input, modules: { app: "1.0.0" } });
-    for (const sourcemap of [false, true]) {
-      assert.ok(
-        bundle
-          .generate({ sourcemap })
-          .code.startsWith('// @backtickjs\n"use strict";\n'),
-      );
+    for (const sourcemap of [false, "inline"] as const) {
+      const { code } = await build({
+        input,
+        modules: { app: "1.0.0" },
+        sourcemap,
+      });
+      assert.ok(code.startsWith('// @backtickjs\n"use strict";\n'));
     }
   }
 });
@@ -38,23 +38,20 @@ test("the modules are { specifier: version }, as a client sends them", async () 
     { react: "^19.0.0" },
   ]) {
     await assert.rejects(
-      () => bundler.build({ input: cs`${42}`, modules: modules as never }),
+      () => build({ input: cs`${42}`, modules: modules as never }),
       /The modules aren't \{ specifier: version \}/,
     );
   }
 });
 
 test("a map is written only where one is asked for", async () => {
-  const bundle = await bundler.build({ input: cs`${42}`, modules: {} });
-  const { code } = bundle.generate();
-  assert.deepEqual(bundle.generate(), { code, map: null });
-  assert.deepEqual(bundle.generate({ sourcemap: false }), {
-    code,
-    map: null,
-  });
-  const { map } = bundle.generate({ sourcemap: true });
+  const options = { input: cs`${42}`, modules: {} };
+  const { code } = await build(options);
+  assert.deepEqual(await build(options), { code });
+  assert.deepEqual(await build({ ...options, sourcemap: false }), { code });
+  const { map } = await build({ ...options, sourcemap: "inline" });
   assert.equal(JSON.parse(map!).version, 3);
-  assert.deepEqual(bundle.generate({ sourcemap: true }), {
+  assert.deepEqual(await build({ ...options, sourcemap: "inline" }), {
     code: `${code}\n//# sourceMappingURL=data:application/json;charset=utf-8,${encodeURIComponent(map!)}`,
     map,
   });
@@ -64,7 +61,7 @@ test("a script's import from a module the client doesn't provide is refused", as
   const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
   await assert.rejects(
     () =>
-      bundler.build({
+      build({
         input: greet,
         modules: { "solid-js": "1.9.14" },
       }),
@@ -84,11 +81,11 @@ test("a script's import is bundled whatever version of its module the client has
     from: "solid-js/web",
     version: "2.0.0",
   });
-  const bundle = await bundler.build({
+  const { code } = await build({
     input: Portal,
     modules: { "solid-js/web": "1.9.14" },
   });
-  assert.match(bundle.generate().code, /require\("solid-js\/web"\)/);
+  assert.match(code, /require\("solid-js\/web"\)/);
 });
 
 test("refuseImport refuses an import with its reason, given the app's version", async () => {
@@ -98,8 +95,8 @@ test("refuseImport refuses an import with its reason, given the app's version", 
     version: "2.0.0",
   });
   const asked: unknown[] = [];
-  const build = (reason?: string) =>
-    bundler.build({
+  const refusing = (reason?: string) =>
+    build({
       // twice, to see it's asked once per import
       input: cs`${[Portal, Portal]}`,
       modules: { "solid-js/web": "1.9.14" },
@@ -108,13 +105,13 @@ test("refuseImport refuses an import with its reason, given the app's version", 
         return reason;
       },
     });
-  await build();
+  await refusing();
   // the app's version, not the one the server typechecked against
   assert.deepEqual(asked, [
     { name: "Portal", from: "solid-js/web", version: "1.9.14" },
   ]);
   await assert.rejects(
-    () => build("Portal changed in 1.9.15"),
+    () => refusing("Portal changed in 1.9.15"),
     (error) =>
       error instanceof ClientImportError &&
       error.message ===
@@ -133,23 +130,22 @@ test("a module is provided by its own specifier, not its package", async () => {
     from: "@scope/ui/button",
     version: "1.0.0",
   });
-  const bundle = await bundler.build({
+  const { code } = await build({
     input: cs`${[Portal, button]}`,
     modules: { "solid-js/web": "1.9.14", "@scope/ui/button": "1.2.0" },
   });
-  const { code } = bundle.generate();
   assert.match(code, /require\("solid-js\/web"/);
   assert.match(code, /require\("@scope\/ui\/button"/);
   // its package alone isn't the module
   await assert.rejects(
-    () => bundler.build({ input: Portal, modules: { "solid-js": "1.9.14" } }),
+    () => build({ input: Portal, modules: { "solid-js": "1.9.14" } }),
     /The bundle imports `Portal` from "solid-js\/web", which isn't in the app's moduleMap/,
   );
 });
 
 test("what the bundler refuses throws a BundlerError", async () => {
   await assert.rejects(
-    () => bundler.build({ input: Symbol("key") as never, modules: {} }),
+    () => build({ input: Symbol("key") as never, modules: {} }),
     (error) =>
       error instanceof BundlerError &&
       error.name === "BundlerError" &&
@@ -163,7 +159,7 @@ test("what a server component throws passes through as it is", async () => {
     throw failed;
   };
   await assert.rejects(
-    () => bundler.build({ input: createJsxElement(Failing, {}), modules: {} }),
+    () => build({ input: createJsxElement(Failing, {}), modules: {} }),
     (error) => error === failed,
   );
 });
@@ -175,9 +171,7 @@ test("supports answers for the client a build is for, in a server component", as
     return supports("expo-haptics", "^15") ? "haptics" : "none";
   };
   const drawn = async (modules: Record<string, string>) =>
-    (
-      await bundler.build({ input: createJsxElement(Haptics, {}), modules })
-    ).generate().code;
+    (await build({ input: createJsxElement(Haptics, {}), modules })).code;
   // at once, as a server answering three clients: each build its own
   const [newer, older, without] = await Promise.all([
     drawn({ "expo-haptics": "15.0.1" }),
@@ -198,7 +192,7 @@ test("supports is refused outside a build, with no client to ask about", () => {
     () => supports("expo-haptics", "^15"),
     (error) =>
       error instanceof BundlerError &&
-      /was called outside a build\. Call it in a server component, while bundler\.build runs it/.test(
+      /was called outside a build\. Call it in a server component, while build runs it/.test(
         error.message,
       ),
   );
