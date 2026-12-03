@@ -48,7 +48,7 @@ The modules the client provides, by specifier, each at the exact version of the 
 
 `supports(specifier, range)` asks about the client's versions, for a server component choosing what to draw for the client the bundler is drawing for: `supports("expo-haptics", "^15")`. It asks about the modules of the build in progress, so it's called in a server component, while `build` runs it; outside one, it throws. A prerelease, such as `0.82.0-rc.1`, is compared as the version it is.
 
-An import the app can't run throws an `Error` named `ClientImportError`. The app can't change, so `render` answers it with a 406 whose bundle throws an `Error` named `ClientImportError` when the app loads it, for the app's error boundary to ask the user to update. Match it by name, on the server and the app alike: `error.name === "ClientImportError"`.
+An import the app can't run throws an `Error` named `ClientImportError`. The app can't change, so `render` answers it with a 406 whose bundle throws an `Error` named `ClientImportError` when the app loads it. The app's error boundary decides what the user sees; to ask them to update, match it by name, as on the server: `error.name === "ClientImportError"`.
 
 ### `refuseImport`
 

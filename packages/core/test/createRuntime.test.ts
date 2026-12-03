@@ -238,7 +238,7 @@ test("load refuses a response that isn't a bundle", async () => {
   });
   await assert.rejects(runtime.load("https://api.test/home"), {
     name: "TypeError",
-    message: 'Not a bundle: it doesn\'t start with "// @backtickjs".',
+    message: "Not a bundle: the server answered 502.",
   });
 });
 

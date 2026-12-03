@@ -31,7 +31,10 @@ export interface Runtime {
     input: RequestInfo | URL,
     init?: RequestInit,
   ): Promise<BundleResponse<T>>;
-  /** Fetches the bundle at `input` and runs it, returning its value. */
+  /**
+   * Fetches the bundle at `input` and runs it, returning its value. Throws a
+   * `TypeError` with the status for a response that isn't a bundle.
+   */
   load<T = unknown>(
     input: RequestInfo | URL,
     init?: RequestInit,
@@ -113,7 +116,13 @@ export function createRuntime(options: RuntimeOptions): Runtime {
     },
     async load<T>(input: RequestInfo | URL, init?: RequestInit) {
       const response = await runtime.fetch<T>(input, init);
-      return runtime.exec(await response.text());
+      const text = await response.text();
+      if (!text.startsWith("// @backtickjs")) {
+        throw new TypeError(
+          `Not a bundle: the server answered ${response.status}.`,
+        );
+      }
+      return runtime.exec(text as Bundle<T>);
     },
     create: (overrides) => {
       return createRuntime({
