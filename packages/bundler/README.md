@@ -1,6 +1,6 @@
 # @backtickjs/bundler
 
-Turns a screen into one JavaScript file for the client. On each request, your server calls `build` with a server component; the bundler runs it and the server components it draws, and combines their data with the client scripts they return into a bundle. Scripts were already compiled at build time, so nothing is compiled or parsed per request.
+Turns a screen into one JavaScript file for the client. On each request, your server calls `render` with a server component; the bundler runs it and the server components it draws, and combines their data with the client scripts they return into a bundle. Scripts were already compiled at build time, so nothing is compiled or parsed per request.
 
 ## Install
 
@@ -10,22 +10,16 @@ npm install @backtickjs/bundler @backtickjs/core
 
 ## Usage
 
-For React Native, write CommonJS and serve it; the app fetches it and runs it with a runtime from `createRuntime`, in `@backtickjs/core`:
+For React Native, answer each request with `render`; the app fetches the screen with `runtime.fetch` and runs it with `runtime.load`, from `@backtickjs/core`:
 
 ```tsx
-import { build } from "@backtickjs/bundler";
+import { createRender } from "@backtickjs/bundler";
+import { Hono } from "hono";
 import { Home } from "./Home.js";
 
-const modules = {
-  react: "19.2.3",
-  "react/jsx-runtime": "19.2.3",
-  "react-native": "0.86.3",
-};
-
-// In a request handler:
-const { code } = await build({ input: <Home />, modules });
-response.setHeader("content-type", "text/javascript");
-response.end(code);
+const render = createRender();
+const app = new Hono();
+app.get("/", (c) => render(c.req.raw, <Home />));
 ```
 
 For the web, write an ES module whose default export is the value, and load it with `<script type="module">` and an import map for the packages the page provides:
@@ -54,27 +48,16 @@ The modules the client provides, by specifier, each at the exact version of the 
 
 `supports(specifier, range)` asks about the client's versions, for a server component choosing what to draw for the client the bundler is drawing for: `supports("expo-haptics", "^15")`. It asks about the modules of the build in progress, so it's called in a server component, while `build` runs it; outside one, it throws. A prerelease, such as `0.82.0-rc.1`, is compared as the version it is.
 
-A refused import throws `ClientImportError`. The client can't change, so `render` answers it with a 406 whose bundle throws it, which the app answers with a screen asking to update, by the error's `name`, and hands it to `onBundlerError`. A server that draws such a client something else instead catches it around `build`:
-
-```ts
-let result;
-try {
-  result = await build({ input: <Home />, modules });
-} catch (error) {
-  if (!(error instanceof ClientImportError)) {
-    throw error;
-  }
-  result = await build({ input: <Simpler />, modules });
-}
-```
+An import the app can't run throws an `Error` named `ClientImportError`. The app can't change, so `render` answers it with a 406 whose bundle throws an `Error` named `ClientImportError` when the app loads it, for the app's error boundary to ask the user to update. Match it by name, on the server and the app alike: `error.name === "ClientImportError"`.
 
 ### `refuseImport`
 
 Your rule for imports to refuse, for what you know about the app's versions: `({ name, from, version }) => string | undefined`, called once per import a bundle reaches, with the app's `version` of `from`. Return why to refuse it, and `build` throws a `ClientImportError` with that reason, as it does for a missing module; return nothing to allow it. None by default. The reason reaches the app in the error's message, so keep it free of anything sensitive.
 
 ```ts
+import semver from "semver";
+
 createRender({
-  onBundlerError,
   refuseImport: ({ name, from, version }) => {
     // a known security flaw
     if (
@@ -101,6 +84,23 @@ createRender({
 
 To draw something else for those builds instead of refusing, check with `supports` in a server component.
 
+### `onRefusal`
+
+A refusal never reaches your framework's error handler or Sentry: `render` answers with a bundle that throws when the app loads it, so the app's error boundary decides what the user sees, and `onRefusal(error, request)` is where the server hears of it. It's called, and awaited, before each 400 or 406 in `render`'s table, and only observes: the answer doesn't change. By default it logs one line, such as `/settings: The bundle imports …`, with `console.error`; passing one replaces that. A 406 is expected once old builds are out; a 400 is a bug in an app's fetch.
+
+```ts
+createRender({
+  onRefusal: (error, request) => {
+    // old builds asking for screens they can't run: expected
+    if (error.name === "ClientImportError") {
+      return;
+    }
+    // a 400: something fetched without runtime.fetch
+    Sentry.captureException(error, { extra: { url: request.url } });
+  },
+});
+```
+
 ### What crosses into a script
 
 Spliced values are written into the bundle as data, never as code. What can't cross, `build` rejects before anything reaches the client.
@@ -117,19 +117,25 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
 
 - `build({ input, modules, refuseImport?, sourcemap? })`: runs the server components in `input` and returns `{ code, map }`. Async. `input` is a `Client<T>`: an element, as `<Home />`, or a script. Plain data is sent as a script, `` cs`${value}` ``. `code` is a `Bundle<T>` (from `@backtickjs/core`), which the client runs to a `T`; `map` is the source map, `undefined` unless `sourcemap` is `"inline"`.
 - `supports(specifier, range)`: in a server component, whether the client being drawn for provides `specifier` at a version in `range`.
-- `BundlerError`: what `build` throws when it refuses its input, such as a value it can't splice. An error a server component throws passes through as it is.
-- `ClientImportError`, a `BundlerError`: what `build` throws for a client import the client can't run: its module isn't one the client provides, or `refuseImport` refuses it.
+- What `build` throws: an `Error` named `ClientImportError` for a client import the client can't run: its module isn't one the client provides, or `refuseImport` refuses it. What it throws for a mistake in the server's code, such as a value it can't splice, is an `Error` to fix, as is anything a server component throws.
 - `RefuseImport`: the type of `refuseImport`.
-- `createRender({ onBundlerError, refuseImport? })`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onBundlerError(error, request)` is called with each `BundlerError` `render` answers; it's required, so where refusals go is a choice, and `() => {}` drops them.
-- `render(request, input, init?)`: `input`, a `Client<T>`, bundled for the modules the request's `x-backtick-modules` header lists, as CommonJS, which an app runs against its own modules on every platform, as a `BundleResponse<T>` (from `@backtickjs/core`): `text/javascript`, `no-store`, with `init`'s status and headers, which win over its own. A bundle it can't make is answered with a bundle that throws the `BundlerError`, so the app's `exec` throws an `Error` with its `name` and `message`, never stored: a 400 for a missing or unreadable `x-backtick-modules`, a 406 for a `ClientImportError`, and a 500 for anything else the bundler refuses in the server's code. An error a server component throws passes through.
+- `createRender({ onRefusal?, refuseImport? }?)`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onRefusal(error, request)`: see above; one `console.error` line by default.
+- `render(request, input, init?)`: `input`, a `Client<T>`, bundled for the modules the request's `x-backtick-modules` header lists, as a `BundleResponse<T>` (from `@backtickjs/core`): `text/javascript`, `no-store`, with `init`'s status and headers, which win over its own.
 
   ```tsx
-  const render = createRender({
-    onBundlerError: (error) => console.error(error),
-  });
+  const render = createRender();
   app.get("/", (c) => render(c.req.raw, <Home />));
-  if (!show) return render(c.req.raw, <NotFound />, { status: 404 });
+  app.get("*", (c) => render(c.req.raw, <NotFound />, { status: 404 }));
   ```
+
+  A request it can't serve a screen for is refused: after `onRefusal`, it's answered with a bundle, never stored, that throws when the app loads it, so `runtime.load` throws an `Error` with the same `name` and `message`. Those messages reach the app, `refuseImport`'s reasons included.
+
+  | Status | `name`              | What the request got wrong                                                                                            |
+  | ------ | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+  | 400    | `Error`             | No readable `x-backtick-modules` header: fetch with `runtime.fetch`.                                                  |
+  | 406    | `ClientImportError` | An import the app can't run: a module it doesn't have, or one `refuseImport` refuses. The user has to update the app. |
+
+  What the server got wrong, what the bundler rejects and what server components throw alike, is thrown to your framework, as Hono's `onError`.
 
 - Types: `BuildOptions`, `BuildResult`, `ModuleVersions`.
 

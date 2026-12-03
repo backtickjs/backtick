@@ -1,6 +1,6 @@
 import type { ClientImport } from "@backtickjs/core";
-import { ClientImportError } from "../errors.js";
-import type { RefuseImport } from "../bundler.js";
+import { ClientImportError } from "../ClientImportError.js";
+import type { RefuseImport } from "../build.js";
 import type { ModuleVersions } from "../moduleVersions.js";
 
 // What a bundle is written as, and the one place its conventions live: how a

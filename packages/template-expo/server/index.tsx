@@ -9,11 +9,7 @@ import { Home } from "./screens/Home.js";
 import { HowItWorks } from "./screens/HowItWorks.js";
 import { Navigator } from "./screens/Navigator.js";
 
-const onBundlerError = (error: Error, request: Request) => {
-  const path = new URL(request.url).pathname;
-  console.error(`${path}: ${error.message}`);
-};
-const render = createRender({ onBundlerError });
+const render = createRender();
 
 const app = new Hono();
 app.use(cors());

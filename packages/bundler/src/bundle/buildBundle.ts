@@ -8,7 +8,6 @@ import {
   type JsxElement,
 } from "@backtickjs/core";
 
-import { BundlerError } from "../errors.js";
 import { expandServerComponents } from "./expandServerComponents.js";
 import { bindingsOf, capturesOf } from "./params.js";
 import { sourceName } from "./bindingKey.js";
@@ -22,7 +21,7 @@ import {
   object,
 } from "../print/code.js";
 import type { BundleImports } from "../print/code.js";
-import type { RefuseImport } from "../bundler.js";
+import type { RefuseImport } from "../build.js";
 import type { ModuleVersions } from "../moduleVersions.js";
 
 /**
@@ -257,7 +256,7 @@ export async function buildBundle(
     // A server component among them, written as a tag: `<$Rule />`.
     if (typeof spliceable === "function") {
       const { name } = spliceable;
-      throw new BundlerError(
+      throw new Error(
         (name === ""
           ? "Can't splice a host function"
           : `Can't splice the host function \`${name}\``) +
@@ -267,7 +266,7 @@ export async function buildBundle(
       );
     }
     if (typeof spliceable !== "object") {
-      throw new BundlerError(
+      throw new Error(
         "Can't splice a symbol: it can't cross to the client. Splice a " +
           "string and make the symbol in a script, cs`Symbol.for($key)`.",
       );
@@ -280,7 +279,7 @@ export async function buildBundle(
     const prototype = Object.getPrototypeOf(spliceable);
     if (prototype !== Object.prototype && prototype !== null) {
       const name = spliceable.constructor?.name ?? "an unknown class";
-      throw new BundlerError(
+      throw new Error(
         `Can't splice this \`${name}\` instance: only plain objects cross into ` +
           "a client script. Build one with a client function instead.",
       );
@@ -300,7 +299,7 @@ export async function buildBundle(
       scope.read.add(key);
       return displayName(key);
     }
-    throw new BundlerError(
+    throw new Error(
       `Can't thread the capture \`${sourceName(key)}\`: no enclosing script ` +
         "supplies it. This also happens when a fragment is spliced where " +
         `another \`${sourceName(key)}\` shadows it.`,
@@ -339,13 +338,13 @@ export async function buildBundle(
     // one) are client code, so on the host they can't be tags: they are tags
     // in a script.
     if (typeof type === "string") {
-      throw new BundlerError(
+      throw new Error(
         `\`<${type}>\` is drawn by the client, so it belongs in a script: ` +
           `cs\`<${type}>…</${type}>\`.`,
       );
     }
     const tag = isClientImport(type) ? `\`<${type.name}>\`` : "A script";
-    throw new BundlerError(
+    throw new Error(
       `${tag} is a client component, so it can't be a tag on the host. ` +
         "Use it as a tag in a script.",
     );

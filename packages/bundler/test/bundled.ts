@@ -1,5 +1,5 @@
 import type { Client } from "@backtickjs/core";
-import { build } from "../dist/bundler.js";
+import { build } from "../dist/build.js";
 
 // What a server sends, bundled: built with no plugins, so its JSX
 // stays JSX, against the package the tests import from.

@@ -1,12 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createImport, createJsxElement, cs } from "@backtickjs/core";
-import {
-  BundlerError,
-  build,
-  ClientImportError,
-  supports,
-} from "../dist/index.js";
+import { build, supports } from "../dist/index.js";
+import { ClientImportError } from "../dist/ClientImportError.js";
 
 test("the output is a module whose default export is the value", async () => {
   const { code } = await build({ input: cs`${42}`, modules: {} });
@@ -67,7 +63,6 @@ test("a script's import from a module the client doesn't provide is refused", as
       }),
     (error) =>
       error instanceof ClientImportError &&
-      error instanceof BundlerError &&
       error.name === "ClientImportError" &&
       error.message ===
         'The bundle imports `greet` from "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
@@ -143,13 +138,11 @@ test("a module is provided by its own specifier, not its package", async () => {
   );
 });
 
-test("what the bundler refuses throws a BundlerError", async () => {
+test("what the bundler rejects throws an Error that says why", async () => {
   await assert.rejects(
     () => build({ input: Symbol("key") as never, modules: {} }),
     (error) =>
-      error instanceof BundlerError &&
-      error.name === "BundlerError" &&
-      /^Can't splice a symbol/.test(error.message),
+      error instanceof Error && /^Can't splice a symbol/.test(error.message),
   );
 });
 
@@ -187,11 +180,11 @@ test("supports answers for the client a build is for, in a server component", as
   assert.match(await drawn({ "expo-haptics": "14.1.0-rc.1" }), /"none"/);
 });
 
-test("supports is refused outside a build, with no client to ask about", () => {
+test("supports throws outside a build, with no client to ask about", () => {
   assert.throws(
     () => supports("expo-haptics", "^15"),
     (error) =>
-      error instanceof BundlerError &&
+      error instanceof Error &&
       /was called outside a build\. Call it in a server component, while build runs it/.test(
         error.message,
       ),

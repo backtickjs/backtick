@@ -25,9 +25,7 @@ export { eraseDeletedApps } from "./account.js";
 // for the user the phone's access token names.
 export const app = new Hono<{ Variables: { user: string } }>();
 
-const render = createRender({
-  onBundlerError: (error) => console.error(error),
-});
+const render = createRender();
 
 // Nothing of anyone's without a token for this origin: a phone without a
 // session gets sign-in for a screen, and a 401 for anything else, so a delete

@@ -1,6 +1,5 @@
 import type { Bundle, Client } from "@backtickjs/core";
 import { buildBundle } from "./bundle/buildBundle.js";
-import { BundlerError } from "./errors.js";
 import { buildingFor } from "./supports.js";
 import { isModuleVersions, type ModuleVersions } from "./moduleVersions.js";
 import { printBundle } from "./print/printBundle.js";
@@ -60,7 +59,7 @@ export async function build<T>({
   sourcemap = false,
 }: BuildOptions<T>): Promise<BuildResult<T>> {
   if (!isModuleVersions(modules)) {
-    throw new BundlerError(
+    throw new Error(
       `The modules aren't { specifier: version }: ${JSON.stringify(modules)?.slice(0, 80)}`,
     );
   }

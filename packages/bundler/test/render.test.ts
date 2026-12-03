@@ -9,11 +9,8 @@ import {
   cs,
 } from "@backtickjs/core";
 import { Hono } from "hono";
-import {
-  BundlerError,
-  ClientImportError,
-  createRender,
-} from "../dist/index.js";
+import { createRender } from "../dist/index.js";
+import { ClientImportError } from "../dist/ClientImportError.js";
 
 const greet = createImport<(name: string) => string>({
   name: "greet",
@@ -28,20 +25,19 @@ const request = (modules?: string) =>
 
 const phone = JSON.stringify({ app: "1.0.0" });
 
-// Each refusal `render` answers, with its request, as `onBundlerError` hears
-// it.
-const heard: { error: BundlerError; request: Request }[] = [];
+// What `onRefusal` is called with.
+const calls: { error: Error; request: Request }[] = [];
 const render = createRender({
-  onBundlerError: (error, request) => heard.push({ error, request }),
+  onRefusal: (error, request) => calls.push({ error, request }),
 });
 
-// What `render` answers `request` with, and what `onBundlerError` heard.
+// What `render` answers `request` with, and what `onRefusal` was called with.
 async function refused(request: Request, input: Client<unknown> = greet) {
-  heard.length = 0;
+  calls.length = 0;
   const response = await render(request, input);
-  assert.equal(heard.length, 1);
-  assert.equal(heard[0]!.request, request);
-  return { response, error: heard[0]!.error };
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0]!.request, request);
+  return { response, error: calls[0]!.error };
 }
 
 test("a render is its input bundled as CommonJS for the client's modules", async () => {
@@ -49,6 +45,14 @@ test("a render is its input bundled as CommonJS for the client's modules", async
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("content-type"), "text/javascript");
   assert.match(await response.text(), /require\("app"/);
+});
+
+test("a render keeps every cookie the route sets", async () => {
+  const headers = new Headers();
+  headers.append("set-cookie", "a=1");
+  headers.append("set-cookie", "b=2");
+  const response = await render(request(phone), greet, { headers });
+  assert.deepEqual(response.headers.getSetCookie(), ["a=1", "b=2"]);
 });
 
 test("renders are never stored", async () => {
@@ -85,15 +89,14 @@ async function thrownBy(response: Response): Promise<Error> {
 }
 
 test("a request that doesn't say what the app has is answered with a 400 that throws why", async () => {
-  const { response, error } = await refused(request());
-  assert.ok(error instanceof BundlerError);
+  const { response } = await refused(request());
   assert.equal(response.status, 400);
   assert.equal(response.headers.get("content-type"), "text/javascript");
   assert.equal(response.headers.get("cache-control"), "no-store");
   const text = await response.clone().text();
   assert.ok(text.startsWith('// @backtickjs\n"use strict";\n'));
   const thrown = await thrownBy(response);
-  assert.equal(thrown.name, "BundlerError");
+  assert.equal(thrown.name, "Error");
   assert.match(
     thrown.message,
     /^The request has no x-backtick-modules header\./,
@@ -109,10 +112,10 @@ test("modules that aren't JSON are answered with a 400 that throws why", async (
 });
 
 test("a version that isn't one is answered with a 400 that throws why", async () => {
-  const { response, error } = await refused(request('{"app": "not-semver"}'));
+  const { response } = await refused(request('{"app": "not-semver"}'));
   assert.equal(response.status, 400);
   assert.match(
-    error.message,
+    (await thrownBy(response)).message,
     /^The x-backtick-modules header isn't \{ specifier: version \}/,
   );
 });
@@ -128,9 +131,9 @@ test("a client without a module the bundle needs is answered with a 406 that thr
 });
 
 test("an import refuseImport refuses is answered with a 406 that throws its name", async () => {
-  const heard: BundlerError[] = [];
+  const calls: Error[] = [];
   const render = createRender({
-    onBundlerError: (error) => heard.push(error),
+    onRefusal: (error) => calls.push(error),
     refuseImport: ({ from, version }) =>
       from === "app" && version === "1.0.0" ? "app 1.0.0 is unsafe" : undefined,
   });
@@ -142,7 +145,7 @@ test("an import refuseImport refuses is answered with a 406 that throws its name
     thrown.message,
     'The bundle imports `greet` from "app@1.0.0", refused: app 1.0.0 is unsafe',
   );
-  assert.ok(heard[0] instanceof ClientImportError);
+  assert.ok(calls[0] instanceof ClientImportError);
   // another version is allowed
   const allowed = await render(
     request(JSON.stringify({ app: "1.1.0" })),
@@ -151,14 +154,14 @@ test("an import refuseImport refuses is answered with a 406 that throws its name
   assert.equal(allowed.status, 200);
 });
 
-test("what the bundler refuses in the server's code is a 500, and heard", async () => {
+test("what the bundler rejects in the server's code is thrown, not refused", async () => {
   // A client tag drawn on the host: the server's mistake, not the request's.
-  const { response, error } = await refused(
-    request(phone),
-    cs`${createJsxElement("br", {})}`,
+  calls.length = 0;
+  await assert.rejects(
+    () => render(request(phone), cs`${createJsxElement("br", {})}`),
+    (error) => error instanceof Error && /`<br>`/.test(error.message),
   );
-  assert.equal(response.status, 500);
-  assert.match(error.message, /`<br>`/);
+  assert.equal(calls.length, 0);
 });
 
 test("a refusal keeps the route's headers, at its own status", async () => {
@@ -192,10 +195,10 @@ test("a refusal's status line is its own, not the route's", async () => {
   assert.equal(response.statusText, "");
 });
 
-test("a render the bundler accepts isn't heard", async () => {
-  heard.length = 0;
+test("a render that isn't refused calls no onRefusal", async () => {
+  calls.length = 0;
   await render(request(phone), greet);
-  assert.equal(heard.length, 0);
+  assert.equal(calls.length, 0);
 });
 
 test("a refusal is answered on any Fetch server, Hono's default handler included", async () => {
@@ -210,11 +213,44 @@ test("a refusal is answered on any Fetch server, Hono's default handler included
   assert.equal(name, "ClientImportError");
 });
 
-test("what onBundlerError throws is thrown", async () => {
+test("without onRefusal, each is logged as one line", async (t) => {
+  const logged = t.mock.method(console, "error", () => {});
+  await createRender()(request(), greet);
+  await createRender()(request("{}"), greet);
+  assert.deepEqual(
+    logged.mock.calls.map((call) => call.arguments),
+    [
+      [
+        "/: The request has no x-backtick-modules header. Fetch with runtime.fetch, which sends it.",
+      ],
+      [
+        '/: The bundle imports `greet` from "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
+      ],
+    ],
+  );
+});
+
+test("what onRefusal throws is thrown", async () => {
   const failing = createRender({
-    onBundlerError: () => {
+    onRefusal: () => {
       throw new Error("logging is down");
     },
+  });
+  await assert.rejects(() => failing(request("{}"), greet), /logging is down/);
+});
+
+test("an async onRefusal is awaited before the answer", async () => {
+  let reported = false;
+  const reporting = createRender({
+    onRefusal: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      reported = true;
+    },
+  });
+  await reporting(request("{}"), greet);
+  assert.ok(reported);
+  const failing = createRender({
+    onRefusal: () => Promise.reject(new Error("logging is down")),
   });
   await assert.rejects(() => failing(request("{}"), greet), /logging is down/);
 });
@@ -233,8 +269,8 @@ test("a refusal's message and name cross as they are", async () => {
   assert.match(thrown.message, /a "quoted"\nline `ticked` \$\{x\}/);
 });
 
-test("an error a server component throws passes through as it is, unheard", async () => {
-  heard.length = 0;
+test("an error a server component throws passes through as it is", async () => {
+  calls.length = 0;
   const broken = new Error("broken");
   const Broken = () => {
     throw broken;
@@ -243,7 +279,7 @@ test("an error a server component throws passes through as it is, unheard", asyn
     () => render(request(phone), cs`${createJsxElement(Broken, {})}`),
     (error) => error === broken,
   );
-  assert.equal(heard.length, 0);
+  assert.equal(calls.length, 0);
 });
 
 test("an error keeps its name when a minifier renames its class", async () => {

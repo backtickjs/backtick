@@ -1,5 +1,4 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { BundlerError } from "./errors.js";
 import semver from "semver";
 import type { ModuleVersions } from "./moduleVersions.js";
 
@@ -22,7 +21,7 @@ export function buildingFor<T>(modules: ModuleVersions, build: () => T): T {
 export function supports(specifier: string, range: string): boolean {
   const modules = building.getStore();
   if (modules === undefined) {
-    throw new BundlerError(
+    throw new Error(
       `supports("${specifier}", "${range}") was called outside a build. Call it in a server component, while build runs it.`,
     );
   }
