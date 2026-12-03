@@ -18,6 +18,15 @@ it fully native.
 [Website](https://backtickjs.dev) · [Docs](https://backtickjs.dev/docs/) ·
 [VS Code extension](https://marketplace.visualstudio.com/items?itemName=backtickjs.backtick-vscode)
 
+## Quick start
+
+```sh
+npx create-expo-app@latest my-app --template @backtickjs/template-expo
+cd my-app
+npm run server  # your server
+npm start       # your app, in another terminal
+```
+
 ## What it looks like
 
 <picture>
@@ -70,12 +79,3 @@ export default app;
 ```
 
 </details>
-
-## Quick start
-
-```sh
-npx create-expo-app@latest my-app --template @backtickjs/template-expo
-cd my-app
-npm run server  # your server
-npm start       # your app, in another terminal
-```
