@@ -26,4 +26,7 @@ app.get("/how-it-works", (c) => {
 
 app.use("/assets/*", serveStatic({ root: "./server" }));
 
-serve({ fetch: app.fetch, port: 3000 }, () => reloadExpo());
+serve({ fetch: app.fetch, port: 3000 }, () => {
+  console.log("Backtick.js server on port 3000");
+  reloadExpo();
+});
