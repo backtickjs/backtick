@@ -30,7 +30,14 @@
   "engines": {
     "node": ">=24"
   },
+  "scripts": {
+    "format": "prettier --write --ignore-unknown .",
+    "format:check": "prettier --check --ignore-unknown ."
+  },
   "dependencies": {
     "create-expo-app": "^5.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
   }
 }

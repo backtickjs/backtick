@@ -1,0 +1,46 @@
+{
+  "name": "@backtickjs/template-solid",
+  "version": "0.12.0",
+  "description": "Backtick.js's Solid template: a server-driven web app, which create-backtick-app copies",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/backtickjs/backtick.git",
+    "directory": "packages/template-solid"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && node --watch --import @backtickjs/node-plugin server/index.tsx",
+    "build": "rm -rf dist && tspc -p tsconfig.build.json --noCheck && vite build",
+    "start": "node dist/server/index.js",
+    "typecheck": "backtick-tsc --noEmit",
+    "format": "prettier --write --ignore-unknown .",
+    "format:check": "prettier --check --ignore-unknown ."
+  },
+  "dependencies": {
+    "@backtickjs/bundler": "0.12.0",
+    "@backtickjs/core": "0.12.0",
+    "@backtickjs/jsx-solid": "0.12.0",
+    "@backtickjs/node-plugin": "0.12.0",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "solid-js": "1.9.17"
+  },
+  "devDependencies": {
+    "@backtickjs/prettier-plugin": "0.12.0",
+    "@backtickjs/tsc": "0.12.0",
+    "@backtickjs/tspatch-plugin": "0.12.0",
+    "@types/node": "^26.6.11",
+    "prettier": "^3.6.2",
+    "ts-patch": "4.0.1",
+    "typescript": "~6.0.3",
+    "vite": "8.4.1"
+  },
+  "backtick": {
+    "plugins": [
+      "@backtickjs/jsx-solid/plugin"
+    ]
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
