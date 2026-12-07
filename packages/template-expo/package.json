@@ -1,15 +1,15 @@
 {
   "name": "@backtickjs/template-expo",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "private": true,
   "type": "module",
   "main": "client/index.ts",
   "dependencies": {
-    "@backtickjs/bundler": "0.12.0",
-    "@backtickjs/core": "0.12.0",
-    "@backtickjs/expo": "0.12.0",
-    "@backtickjs/jsx-react": "0.12.0",
-    "@backtickjs/node-plugin": "0.12.0",
+    "@backtickjs/bundler": "0.12.1",
+    "@backtickjs/core": "0.12.1",
+    "@backtickjs/expo": "0.12.1",
+    "@backtickjs/jsx-react": "0.12.1",
+    "@backtickjs/node-plugin": "0.12.1",
     "@expo/metro-runtime": "~58.0.17",
     "@hono/node-server": "^2.1.11",
     "@react-navigation/native": "^7.5.2",
@@ -28,8 +28,8 @@
     "react-native-web": "^0.21.4"
   },
   "devDependencies": {
-    "@backtickjs/prettier-plugin": "0.12.0",
-    "@backtickjs/tsc": "0.12.0",
+    "@backtickjs/prettier-plugin": "0.12.1",
+    "@backtickjs/tsc": "0.12.1",
     "@types/node": "^26.6.11",
     "@types/react": "~19.3.0",
     "prettier": "^3.6.2",
