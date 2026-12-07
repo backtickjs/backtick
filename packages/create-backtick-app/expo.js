@@ -10,7 +10,7 @@ export function create(args) {
   const { status } = spawnSync(
     process.execPath,
     [
-      require.resolve("create-expo-app"),
+      require.resolve("create-expo"),
       ...args,
       "--template",
       `@backtickjs/template-expo@${version}`,

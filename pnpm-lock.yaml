@@ -1087,9 +1087,9 @@ importers:
 
   packages/create-backtick-app:
     dependencies:
-      create-expo-app:
-        specifier: ^5.0.0
-        version: 5.0.0
+      create-expo:
+        specifier: ^5.1.10
+        version: 5.1.10
     devDependencies:
       prettier:
         specifier: ^3.6.2
@@ -5857,11 +5857,6 @@ packages:
   core-js-compat@3.50.0:
     resolution: {integrity: sha512-XGpFGbMLHwSt74YLTKho7Ib242qi6O8MSX+sRokV4oz7iKXvQWGYZthjIhjRGMxjzVkAubBO512dKGYcefmX3Q==}
     engines: {node: '>=6.4.0'}
-
-  create-expo-app@5.0.0:
-    resolution: {integrity: sha512-hXTDzZcSqt8lywdJMCuaBpWu8Be9Fv54EW7+2k+WokZsp0dlqi03dRIDpxWKLD0mlFnucitoatH4ne+LVdbIrg==}
-    engines: {node: '>=20.0.0'}
-    hasBin: true
 
   create-expo@5.1.10:
     resolution: {integrity: sha512-EAXkhoGmdx+op1rdiesUsC6DMLGkTG5VdRBsQ6s5Z5f6XxDumRWyumdU6afJTeEvsngcpqls+e5ph2Ch2ci8zA==}
@@ -15000,10 +14995,6 @@ snapshots:
   core-js-compat@3.50.0:
     dependencies:
       browserslist: 4.29.1
-
-  create-expo-app@5.0.0:
-    dependencies:
-      create-expo: 5.1.10
 
   create-expo@5.1.10: {}
 

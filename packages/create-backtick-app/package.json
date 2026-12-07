@@ -40,7 +40,7 @@
     "format:check": "prettier --check --ignore-unknown ."
   },
   "dependencies": {
-    "create-expo-app": "^5.0.0"
+    "create-expo": "^5.1.10"
   },
   "devDependencies": {
     "prettier": "^3.6.2"
