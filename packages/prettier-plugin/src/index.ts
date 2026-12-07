@@ -55,7 +55,7 @@ async function printScript(
     { parser },
   );
   const body = reinjectSplices(
-    stripTrailingSemicolon(docWithPlaceholders),
+    stripLeadingSemicolon(stripTrailingSemicolon(docWithPlaceholders)),
     script,
     expressions,
     print,
@@ -179,6 +179,19 @@ function stripTrailingSemicolon(doc: Doc): Doc {
   if (Array.isArray(doc) && doc.length > 0) {
     const last = doc[doc.length - 1];
     return [...doc.slice(0, -1), stripTrailingSemicolon(last)];
+  }
+  return doc;
+}
+
+// With `semi: false`, Prettier guards a statement that starts with `(`, `[`,
+// `<` or the like with a leading `;`. A script is never preceded by another
+// statement, so drop the guard when it is the very first thing printed.
+function stripLeadingSemicolon(doc: Doc): Doc {
+  if (typeof doc === "string") {
+    return doc.replace(/^;/, "");
+  }
+  if (Array.isArray(doc) && doc.length > 0) {
+    return [stripLeadingSemicolon(doc[0]), ...doc.slice(1)];
   }
   return doc;
 }

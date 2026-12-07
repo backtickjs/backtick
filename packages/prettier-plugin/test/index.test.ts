@@ -26,6 +26,11 @@ const parserByExtension: Record<string, string> = {
   ".jsx": "babel",
 };
 
+// Prettier options a fixture is formatted with, besides its parser.
+const optionsByFixture: Record<string, prettier.Options> = {
+  "semi-false.tsx": { semi: false },
+};
+
 const fixtureNames = readdirSync(fixturesDir)
   .filter((file) => extname(file) in parserByExtension)
   .sort();
@@ -35,8 +40,10 @@ describe("format", () => {
     it(name, async () => {
       const input = readFileSync(join(fixturesDir, name), "utf8");
       const parser = parserByExtension[extname(name)];
+      const options = optionsByFixture[name];
 
       const formatted = await prettier.format(input, {
+        ...options,
         parser,
         plugins: [plugin],
       });
@@ -45,6 +52,7 @@ describe("format", () => {
 
       // Formatting must be idempotent.
       const reformatted = await prettier.format(formatted, {
+        ...options,
         parser,
         plugins: [plugin],
       });
