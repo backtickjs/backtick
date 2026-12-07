@@ -10,7 +10,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "lib": ["esnext", "dom"],
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "jsx": "react-jsx",
     "jsxImportSource": "@backtickjs/jsx-solid"
   },
