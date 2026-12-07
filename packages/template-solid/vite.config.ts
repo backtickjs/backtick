@@ -6,7 +6,7 @@ export default defineConfig({
     target: "esnext",
     manifest: true,
     rolldownOptions: {
-      input: { client: "client/index.ts" },
+      input: { client: "client/index.ts", styles: "client/styles.css" },
     },
   },
 });
