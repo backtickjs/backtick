@@ -1,12 +1,7 @@
 {
   "name": "@backtickjs/template-solid",
   "version": "0.12.0",
-  "description": "Backtick.js's Solid template: a server-driven web app, which create-backtick-app copies",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/backtickjs/backtick.git",
-    "directory": "packages/template-solid"
-  },
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite build && node --watch --import @backtickjs/node-plugin server/index.tsx",

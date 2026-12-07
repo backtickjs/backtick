@@ -27,9 +27,7 @@ export function create(args, packageManager) {
   renameSync(join(target, "gitignore"), join(target, ".gitignore"));
 
   const file = join(target, "package.json");
-  const { description, repository, ...json } = JSON.parse(
-    readFileSync(file, "utf8"),
-  );
+  const json = JSON.parse(readFileSync(file, "utf8"));
   json.name = basename(target);
   json.version = "0.0.0";
   writeFileSync(file, `${JSON.stringify(json, null, 2)}\n`);
