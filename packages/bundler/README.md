@@ -17,8 +17,8 @@ import { createRender } from "@backtickjs/bundler";
 import { Hono } from "hono";
 import { Home } from "./Home.js";
 
-const render = createRender();
 const app = new Hono();
+const render = createRender();
 app.get("/", (c) => render(c.req.raw, <Home />));
 ```
 
