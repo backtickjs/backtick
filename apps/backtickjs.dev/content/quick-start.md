@@ -3,7 +3,7 @@ In two steps, you'll have an Expo app on your phone where every screen comes fro
 ## 1. Create your app
 
 ```sh
-npx create-expo-app@latest my-app --template @backtickjs/template-expo
+npx create-backtick-app@latest my-app --template expo
 cd my-app
 ```
 

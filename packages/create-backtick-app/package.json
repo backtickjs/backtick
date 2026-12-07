@@ -29,13 +29,13 @@
     "index.js",
     "expo.js",
     "solid.js",
-    "template"
+    "templates"
   ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "prepack": "rm -rf template && rsync -a --exclude-from=../template-solid/.npmignore --exclude .npmignore ../template-solid/ template/",
+    "prepack": "rm -rf templates && mkdir templates && for template in expo solid; do rsync -a --exclude-from=../template-$template/.npmignore --exclude .npmignore ../template-$template/ templates/$template/; done",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown ."
   },

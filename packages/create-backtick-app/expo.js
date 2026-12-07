@@ -1,8 +1,8 @@
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { version } = require("./package.json");
 
 export const description = "React Native, with Expo";
 
@@ -13,7 +13,7 @@ export function create(args) {
       require.resolve("create-expo"),
       ...args,
       "--template",
-      `@backtickjs/template-expo@${version}`,
+      fileURLToPath(new URL("templates/expo", import.meta.url)),
     ],
     { stdio: "inherit" },
   );

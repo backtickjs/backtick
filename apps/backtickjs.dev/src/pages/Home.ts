@@ -2,7 +2,7 @@ import { html, raw } from "hono/html";
 import { chrome } from "../chrome.js";
 import { toStaticHtml } from "../html.js";
 
-const COMMAND = "npx create-expo-app@latest -t @backtickjs/template-expo";
+const COMMAND = "npx create-backtick-app@latest --template expo";
 const PROMPT =
   "Create a new Backtick.js app by following https://backtickjs.dev/docs/";
 

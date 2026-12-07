@@ -21,7 +21,7 @@ it fully native.
 ## Quick start
 
 ```sh
-npx create-expo-app@latest my-app --template @backtickjs/template-expo
+npx create-backtick-app@latest my-app --template expo
 cd my-app
 npm run server  # your server
 npm start       # your app, in another terminal

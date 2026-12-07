@@ -23,7 +23,9 @@ export function create(args, packageManager) {
     process.exit(1);
   }
 
-  cpSync(new URL("template", import.meta.url), target, { recursive: true });
+  cpSync(new URL("templates/solid", import.meta.url), target, {
+    recursive: true,
+  });
   renameSync(join(target, "gitignore"), join(target, ".gitignore"));
 
   const file = join(target, "package.json");
