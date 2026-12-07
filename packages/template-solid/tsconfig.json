@@ -3,8 +3,7 @@
     // Imports kept as written: a name a page only splices looks unused to
     // TypeScript, which would otherwise drop its import.
     "verbatimModuleSyntax": true,
-    "module": "esnext",
-    "moduleResolution": "bundler",
+    "module": "nodenext",
     "target": "esnext",
     "strict": true,
     "noEmit": true,

@@ -1,9 +1,8 @@
 {
   "compilerOptions": {
     "verbatimModuleSyntax": true,
-    "module": "ESNext",
+    "module": "NodeNext",
     "target": "ESNext",
-    "moduleResolution": "Bundler",
     "noEmit": true,
     // `@tailwindcss/node` 4.3.3 publishes declarations that import files it
     // does not ship.

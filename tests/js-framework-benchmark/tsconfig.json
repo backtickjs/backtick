@@ -1,9 +1,8 @@
 {
   "compilerOptions": {
     "verbatimModuleSyntax": true,
-    "module": "ESNext",
+    "module": "NodeNext",
     "target": "ESNext",
-    "moduleResolution": "Bundler",
     "rootDir": "src",
     "outDir": "dist",
     "sourceMap": true,

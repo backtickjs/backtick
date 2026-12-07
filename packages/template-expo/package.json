@@ -1,6 +1,7 @@
 {
   "name": "@backtickjs/template-expo",
   "version": "0.12.0",
+  "type": "module",
   "description": "Backtick.js's Expo template: a server-driven copy of create-expo-app's starter",
   "repository": {
     "type": "git",
