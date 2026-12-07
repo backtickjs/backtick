@@ -27,7 +27,13 @@ const embed: NonNullable<Printer["embed"]> = (
   options: Options,
 ) => {
   const node = path.node;
-  if (node?.type === "TaggedTemplateExpression") {
+  // Checked before parsing, so a file without a `cs` script is never parsed
+  // with TypeScript. The compiler recognizes scripts by this same tag.
+  if (
+    node?.type === "TaggedTemplateExpression" &&
+    node.tag.type === "Identifier" &&
+    node.tag.name === "cs"
+  ) {
     const script = scriptsByStart(options).get(startOf(node));
     if (script) {
       const fileName = filepathOf(options) ?? "input.tsx";
