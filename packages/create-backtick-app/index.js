@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { version } = require("./package.json");
+
+const { status } = spawnSync(
+  process.execPath,
+  [
+    require.resolve("create-expo-app"),
+    ...process.argv.slice(2),
+    "--template",
+    `@backtickjs/template-expo@${version}`,
+  ],
+  { stdio: "inherit" },
+);
+process.exit(status ?? 1);

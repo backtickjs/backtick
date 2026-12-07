@@ -1,0 +1,36 @@
+{
+  "name": "create-backtick-app",
+  "version": "0.12.0",
+  "description": "Creates a Backtick.js app: pnpm create backtick-app my-app",
+  "keywords": [
+    "backtick",
+    "server-driven-ui",
+    "create",
+    "template",
+    "expo",
+    "react-native"
+  ],
+  "homepage": "https://backtickjs.dev",
+  "bugs": {
+    "url": "https://github.com/backtickjs/backtick/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/backtickjs/backtick.git",
+    "directory": "packages/create-backtick-app"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-backtick-app": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "create-expo-app": "^5.0.0"
+  }
+}
