@@ -8,7 +8,8 @@
     "create",
     "template",
     "expo",
-    "react-native"
+    "react-native",
+    "solid"
   ],
   "homepage": "https://backtickjs.dev",
   "bugs": {
@@ -25,12 +26,16 @@
     "create-backtick-app": "./index.js"
   },
   "files": [
-    "index.js"
+    "index.js",
+    "expo.js",
+    "solid.js",
+    "template"
   ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
+    "prepack": "rm -rf template && rsync -a --exclude-from=../template-solid/.npmignore --exclude .npmignore ../template-solid/ template/",
     "format": "prettier --write --ignore-unknown .",
     "format:check": "prettier --check --ignore-unknown ."
   },
