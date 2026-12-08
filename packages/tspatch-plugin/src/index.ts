@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { pluginsFrom, transform } from "@backtickjs/compiler";
+import { pluginsFrom, scriptTransformer } from "@backtickjs/compiler";
 import type { PluginConfig, TransformerExtras } from "ts-patch";
 import type ts from "typescript";
 
@@ -42,7 +42,7 @@ export default function transformer(
     packageJson,
     createRequire(path.resolve(root, "package.json")),
   );
-  return transform(
+  return scriptTransformer(
     ts,
     (diagnostic) => {
       addDiagnostic(diagnostic);

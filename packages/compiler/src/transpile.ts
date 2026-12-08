@@ -1,19 +1,19 @@
 import type { Plugin } from "@backtickjs/core";
 import type ts from "typescript";
-import { transform } from "./transform.js";
+import { scriptTransformer } from "./scriptTransformer.js";
 
 export interface TranspileOptions {
   readonly fileName: string;
   readonly sourceText: string;
   readonly jsxImportSource: string;
   readonly plugins?: readonly Plugin[];
-  /** See `TransformOptions.sourceName`. */
+  /** See `ScriptTransformerOptions.sourceName`. */
   readonly sourceName?: (fileName: string) => string;
   readonly addDiagnostic?: (diagnostic: ts.Diagnostic) => void;
 }
 
 /**
- * One standalone file, run through the transform.
+ * One standalone file, run through `scriptTransformer`.
  *
  * The options are here because a file standing alone has nobody to ask for
  * them. Everywhere a project is being built there is a `tsconfig.json` and the
@@ -58,7 +58,7 @@ export function transpile(
       verbatimModuleSyntax: true,
     },
     transformers: {
-      before: [transform(ts, addDiagnostic, { sourceName, plugins })],
+      before: [scriptTransformer(ts, addDiagnostic, { sourceName, plugins })],
     },
   });
   return outputText;

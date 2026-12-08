@@ -18,7 +18,7 @@ export function emitScripts(
   ts: typeof import("typescript"),
   fileName: string,
   sourceText: string,
-  // Its framework's plugins (see `TransformOptions.plugins`).
+  // Its framework's plugins (see `ScriptTransformerOptions.plugins`).
   plugins: readonly Plugin[] = [],
 ): EmittedScriptAt[] {
   const file = rewriteFile(ts, parseSourceText(ts, fileName, sourceText));

@@ -6,7 +6,7 @@ import {
 } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { compileModule, pluginsFrom } from "@backtickjs/compiler";
+import { compileFile, pluginsFrom } from "@backtickjs/compiler";
 import ts from "typescript";
 
 // Node's module hooks, registered by `index.ts`. The framework's compile steps
@@ -49,7 +49,7 @@ export const load: LoadHookSync = (url, context, nextLoad) => {
   const file = fileURLToPath(url);
   const fileName =
     path.relative(process.cwd(), file).split(path.sep).join("/") || file;
-  const source = compileModule(ts, fileName, readFileSync(file, "utf8"), {
+  const source = compileFile(ts, fileName, readFileSync(file, "utf8"), {
     plugins,
   });
   return { format: "module", source, shortCircuit: true };

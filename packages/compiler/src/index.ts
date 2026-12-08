@@ -8,11 +8,14 @@ export type { ClientScript, ParsedFile, Splice } from "./parseFile.js";
 export { parseSourceFile, parseSourceText } from "./parseFile.js";
 export { type ResolvedParam, resolveBindings } from "./resolveBindings.js";
 export {
-  type CompileModuleOptions,
-  compileModule,
+  type CompileFileOptions,
+  compileFile,
   pluginsFrom,
-} from "./compileModule.js";
-export { type TransformOptions, transform } from "./transform.js";
+} from "./compileFile.js";
+export {
+  type ScriptTransformerOptions,
+  scriptTransformer,
+} from "./scriptTransformer.js";
 export { type TranspileOptions, transpile } from "./transpile.js";
 export { mangle, unmangle } from "./unmangle.js";
 export type { Virtualized } from "./virtualize.js";

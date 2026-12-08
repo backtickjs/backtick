@@ -172,7 +172,7 @@ export function runtimeClientImport(
   return bindingsOf(ts, declaration)
     .filter(({ isType }) => !isType)
     .map(({ name, local }) =>
-      // Still the import it replaces, which `transform` places scripts after.
+      // Still the import it replaces, which `scriptTransformer` places scripts after.
       ts.setOriginalNode(
         f.createVariableStatement(
           undefined,

@@ -1,6 +1,6 @@
 import type { Plugin } from "@backtickjs/core";
 import type ts from "typescript";
-import { transform } from "./transform.js";
+import { scriptTransformer } from "./scriptTransformer.js";
 
 // A loader's compile of one file, as a runtime runs it: Node's, Bun's. The
 // loader reads the file and loads what comes back; this does the rest, the
@@ -27,7 +27,7 @@ export function pluginsFrom(
   );
 }
 
-export interface CompileModuleOptions {
+export interface CompileFileOptions {
   /** The framework's plugins, as `pluginsFrom` makes them. */
   readonly plugins: readonly Plugin[];
   /** Transforms run after Backtick.js's, as a runtime needs its own. */
@@ -41,11 +41,11 @@ export interface CompileModuleOptions {
  * Throws the compiler's errors: a refused script is emitted with `null` where
  * its code was, so it must not load.
  */
-export function compileModule(
+export function compileFile(
   ts: typeof import("typescript"),
   fileName: string,
   source: string,
-  { plugins, before = [] }: CompileModuleOptions,
+  { plugins, before = [] }: CompileFileOptions,
 ): string {
   const diagnostics: ts.Diagnostic[] = [];
   const { outputText } = ts.transpileModule(source, {
@@ -53,7 +53,7 @@ export function compileModule(
     compilerOptions: compilerOptionsFor(ts, directoryOf(fileName)),
     transformers: {
       before: [
-        transform(ts, (diagnostic) => diagnostics.push(diagnostic), {
+        scriptTransformer(ts, (diagnostic) => diagnostics.push(diagnostic), {
           plugins,
         }),
         ...before,

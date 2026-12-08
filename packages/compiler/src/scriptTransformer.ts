@@ -11,7 +11,7 @@ import { parseSourceFile } from "./parseFile.js";
 import { rewriteFile } from "./rewriteFile.js";
 import { createCall, moduleDeclaration } from "./rewriteScript.js";
 
-export interface TransformOptions {
+export interface ScriptTransformerOptions {
   /**
    * What a script's source map names its host file, given TypeScript's name for
    * it: for a build whose file names are paths on its own machine. By default,
@@ -26,10 +26,13 @@ export interface TransformOptions {
   readonly plugins?: readonly Plugin[];
 }
 
-export function transform(
+export function scriptTransformer(
   ts: typeof import("typescript"),
   addDiagnostic?: (diagnostic: ts.Diagnostic) => void,
-  { sourceName = (fileName) => fileName, plugins = [] }: TransformOptions = {},
+  {
+    sourceName = (fileName) => fileName,
+    plugins = [],
+  }: ScriptTransformerOptions = {},
 ): ts.TransformerFactory<ts.SourceFile> {
   return (context) => (sourceFile) => {
     const parsedFile = parseSourceFile(ts, sourceFile);

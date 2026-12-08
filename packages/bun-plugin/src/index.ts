@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { compileModule, pluginsFrom } from "@backtickjs/compiler";
+import { compileFile, pluginsFrom } from "@backtickjs/compiler";
 import { plugin } from "bun";
 import ts from "typescript";
 
@@ -53,7 +53,7 @@ plugin({
       const fileName =
         path.relative(process.cwd(), args.path).split(path.sep).join("/") ||
         args.path;
-      const code = compileModule(ts, fileName, source, { plugins });
+      const code = compileFile(ts, fileName, source, { plugins });
 
       return {
         contents: ascii(stampBun(code)),

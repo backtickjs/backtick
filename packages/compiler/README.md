@@ -6,8 +6,8 @@ It finds each script in a source file, resolves its splices, compiles the script
 
 ## API
 
-- `transform`: a TypeScript transformer that replaces each `cs` with its compiled script, running a framework's plugins over it.
-- `compileModule`: compiles one TypeScript file, its scripts included, to an ES module with an inline source map, using the nearest `tsconfig.json`. What the Node and Bun plugins call.
+- `scriptTransformer`: a TypeScript transformer that replaces each `cs` with its compiled script, running a framework's plugins over it.
+- `compileFile`: compiles one TypeScript file, its scripts included, to an ES module with an inline source map, using the nearest `tsconfig.json`. What the Node and Bun plugins call.
 - `pluginsFrom`: loads the framework plugins a project names in `package.json` (`"backtick": { "plugins": [...] }`).
 - `transpile`: compiles one standalone file with fixed options, for tests and the playground.
 - `parseSourceFile`, `parseSourceText`: find the scripts and splices in a file.
