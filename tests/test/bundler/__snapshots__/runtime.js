@@ -48,16 +48,9 @@ const $module5 = {
   scope: "function",
 };
 // What an app provides, for a bundle to import.
-const answer = createImport({
-  name: "answer",
-  from: "app",
-  version: "1.0.0",
-});
+const answer = createImport({ name: "answer", from: "app", version: "1.0.0" });
 async function bundleOf(value) {
-  const { code } = await build({
-    input: value,
-    modules: { app: "1.0.0" },
-  });
+  const { code } = await build({ input: value, modules: { app: "1.0.0" } });
   return code;
 }
 // A runtime providing `app`, whose requests are recorded and answered with

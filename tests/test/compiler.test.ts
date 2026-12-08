@@ -37,7 +37,11 @@ async function emit(fileName: string, sourceText: string): Promise<string> {
   });
   // The compiled host file prints as long lines; formatted, the snapshot
   // reads like code.
-  return prettier.format(outputText, { parser: "typescript" });
+  return prettier.format(outputText, {
+    parser: "typescript",
+    // One rule for every object, however the compile left it.
+    objectWrap: "collapse",
+  });
 }
 
 // Written as given: each artifact is text meant to be read in its own file.

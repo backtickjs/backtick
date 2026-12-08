@@ -23,9 +23,7 @@ const $module1 = {
 };
 // A member of a host value as a tag: the value handed over whole, and the tag
 // read off it on the client.
-const ui = {
-  Badge: cs.create($module0, []),
-};
+const ui = { Badge: cs.create($module0, []) };
 const page = cs.create($module1, [ui, ui]);
 it("memberTag", async (t) => {
   await snapshotCase(t, "memberTag", page);
