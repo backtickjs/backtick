@@ -7,7 +7,7 @@ export { flattenScripts } from "./flattenScripts.js";
 export type { ClientScript, ParsedFile, Splice } from "./parseFile.js";
 export { parseSourceFile, parseSourceText } from "./parseFile.js";
 export { type ResolvedParam, resolveBindings } from "./resolveBindings.js";
-export type { Plugin, Plugins } from "./compileScript.js";
+export type { Plugins } from "./compileScript.js";
 export {
   type CompileModuleOptions,
   compileModule,

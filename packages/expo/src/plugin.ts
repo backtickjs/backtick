@@ -1,4 +1,5 @@
 import { createRequire } from "node:module";
+import type { TransformHook } from "@backtickjs/core";
 
 // What this uses of Babel, which the app's `expo` brings with its preset.
 interface Babel {
@@ -19,10 +20,7 @@ interface Babel {
  *
  * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-react-native/plugin", "@backtickjs/expo/plugin"] }`.
  */
-export default function expo(): (
-  code: string,
-  id: string,
-) => { code: string; map: string } {
+export default function expo(): TransformHook {
   const fromExpo = createRequire(
     createRequire(import.meta.url).resolve("expo/package.json"),
   );

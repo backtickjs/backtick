@@ -1,5 +1,6 @@
+import type { TransformHook } from "@backtickjs/core";
 import type ts from "typescript";
-import type { Plugin, Plugins } from "./compileScript.js";
+import type { Plugins } from "./compileScript.js";
 import { transform } from "./transform.js";
 
 // A loader's compile of one file, as a runtime runs it: Node's, Bun's. The
@@ -8,7 +9,7 @@ import { transform } from "./transform.js";
 
 /** A compile step's module, as Babel's presets are: its default export makes the step. */
 interface PluginModule {
-  default: () => Plugin;
+  default: () => TransformHook;
 }
 
 /**

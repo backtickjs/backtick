@@ -47,3 +47,7 @@ export {
   isClientScript,
   type Param,
 } from "./ClientScript.js";
+
+// What a framework's plugin compiles with: the plugin makes it, the compiler
+// runs it.
+export type { TransformHook } from "./TransformHook.js";

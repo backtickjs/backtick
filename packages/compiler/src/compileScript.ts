@@ -1,20 +1,11 @@
 import remapping from "@jridgewell/remapping";
+import type { TransformHook } from "@backtickjs/core";
 import type ts from "typescript";
 import type { EmittedScript } from "./emitScript.js";
 
-/**
- * A framework's compile step: a module in, the module it compiles to out, with
- * its map into the module it was given. `@backtickjs/jsx-solid`'s `solid()` is one.
- * Synchronous, as a TypeScript transformer is.
- */
-export type Plugin = (
-  code: string,
-  id: string,
-) => { code: string; map: string };
-
 /** A framework's compile steps: `client`, over each script. */
 export interface Plugins {
-  readonly client?: readonly Plugin[];
+  readonly client?: readonly TransformHook[];
 }
 
 /**
@@ -28,7 +19,7 @@ export function compileScript(
   ts: typeof import("typescript"),
   script: EmittedScript,
   sourceName: string,
-  plugins: readonly Plugin[],
+  plugins: readonly TransformHook[],
 ): EmittedScript {
   let code = `export default (\n${script.code}\n);`;
   const maps = [down(renamed(script.map, sourceName))];

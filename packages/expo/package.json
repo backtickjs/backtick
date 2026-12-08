@@ -47,6 +47,9 @@
     "clean": "rm -rf node_modules dist .turbo",
     "prepack": "cp ../../LICENSE ."
   },
+  "dependencies": {
+    "@backtickjs/core": "0.12.3"
+  },
   "peerDependencies": {
     "expo": "*"
   },

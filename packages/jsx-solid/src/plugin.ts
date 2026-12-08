@@ -1,18 +1,14 @@
 import { transformSync } from "@babel/core";
+import type { TransformHook } from "@backtickjs/core";
 import preset from "babel-preset-solid";
 
 /**
  * Solid's compiler as a build's compile step: a script's module, its JSX as
- * Solid's template and DOM code, importing from `solid-js/web`. Typed by its
- * shape, which is the compiler's `Plugin`, so this package needn't depend on the
- * compiler.
+ * Solid's template and DOM code, importing from `solid-js/web`.
  *
  * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-solid/plugin"] }`.
  */
-export default function solid(): (
-  code: string,
-  id: string,
-) => { code: string; map: string } {
+export default function solid(): TransformHook {
   return (code, id) => {
     const result = transformSync(code, {
       filename: id,

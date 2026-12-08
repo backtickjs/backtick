@@ -1,6 +1,7 @@
 import assert from "node:assert";
 import { describe, it } from "node:test";
-import { emitScripts, type Plugin } from "@backtickjs/compiler";
+import type { TransformHook } from "@backtickjs/core";
+import { emitScripts } from "@backtickjs/compiler";
 import { addMapping, GenMapping, toEncodedMap } from "@jridgewell/gen-mapping";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 import ts from "typescript";
@@ -55,7 +56,7 @@ describe("a tag spliced, `<$Card>`", () => {
 
 // A framework's compile step, as Solid's is: an import and a declaration of
 // its own above the module it was given, which it maps column for column.
-const plugin: Plugin = (code, id) => {
+const plugin: TransformHook = (code, id) => {
   const map = new GenMapping({ file: id });
   code.split("\n").forEach((line, index) => {
     for (let column = 0; column < line.length; column++) {

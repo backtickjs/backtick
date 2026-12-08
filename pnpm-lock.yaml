@@ -1096,6 +1096,10 @@ importers:
         version: 3.8.4
 
   packages/expo:
+    dependencies:
+      '@backtickjs/core':
+        specifier: 0.12.3
+        version: link:../core
     devDependencies:
       '@types/node':
         specifier: ^25.9.1

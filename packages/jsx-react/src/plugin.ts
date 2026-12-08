@@ -1,17 +1,14 @@
+import type { TransformHook } from "@backtickjs/core";
 import ts from "typescript";
 
 /**
  * React's JSX transform as a build's compile step: a script's module, its JSX
  * as calls of `react/jsx-runtime`'s `jsx`, written by TypeScript's own
- * `react-jsx` emit. Typed by its shape, which is the compiler's `Plugin`, so
- * this package needn't depend on the compiler.
+ * `react-jsx` emit.
  *
  * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-react/plugin"] }`.
  */
-export default function react(): (
-  code: string,
-  id: string,
-) => { code: string; map: string } {
+export default function react(): TransformHook {
   return (code, id) => {
     const { outputText, sourceMapText } = ts.transpileModule(code, {
       fileName: id,

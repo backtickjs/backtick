@@ -5,7 +5,8 @@ import {
   runtimeClientImport,
   installedModule,
 } from "./clientImports.js";
-import { compileScript, type Plugin } from "./compileScript.js";
+import type { TransformHook } from "@backtickjs/core";
+import { compileScript } from "./compileScript.js";
 import { parseSourceFile } from "./parseFile.js";
 import { rewriteFile } from "./rewriteFile.js";
 import { createCall, moduleDeclaration } from "./rewriteScript.js";
@@ -22,7 +23,7 @@ export interface TransformOptions {
    * `@backtickjs/jsx-solid`'s `solid()`. None by default, which leaves a script's JSX for a
    * bundle's own plugins.
    */
-  readonly plugins?: readonly Plugin[];
+  readonly plugins?: readonly TransformHook[];
 }
 
 export function transform(
