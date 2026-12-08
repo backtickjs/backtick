@@ -39,18 +39,18 @@ describe("a host file's JSX", () => {
     assert.match(code, /code: ".*<b>\{1\}<\/b>.*",/);
   });
 
-  it("keeps a loader's source map inline, its source included", () => {
-    const code = compileFile(ts, `${import.meta.dirname}/host.tsx`, source, {
-      transforms: [],
-    });
-    const map = JSON.parse(
-      Buffer.from(
-        code.match(
-          /\n\/\/# sourceMappingURL=data:application\/json;base64,(.*)$/,
-        )![1]!,
-        "base64",
-      ).toString(),
-    ) as { sources: string[]; sourcesContent: string[] };
+  it("comes with its source map, its source included", () => {
+    const { code, map: mapText } = compileFile(
+      ts,
+      `${import.meta.dirname}/host.tsx`,
+      source,
+      { transforms: [] },
+    );
+    assert.doesNotMatch(code, /sourceMappingURL/);
+    const map = JSON.parse(mapText) as {
+      sources: string[];
+      sourcesContent: string[];
+    };
     assert.deepEqual(map.sources, ["host.tsx"]);
     assert.equal(map.sourcesContent[0], source);
   });

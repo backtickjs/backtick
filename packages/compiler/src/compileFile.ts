@@ -34,9 +34,15 @@ export interface CompileFileOptions {
   readonly before?: readonly ts.TransformerFactory<ts.SourceFile>[];
 }
 
+/** A compiled file, and its source map, sources included. */
+export interface CompiledFile {
+  readonly code: string;
+  readonly map: string;
+}
+
 /**
- * A TypeScript file, its `cs` scripts included, as an ES module with its
- * source map inline, compiled with the `tsconfig.json` nearest it, as `tsc`
+ * A TypeScript file, its `cs` scripts included, as an ES module and its
+ * source map, compiled with the `tsconfig.json` nearest it, as `tsc`
  * and editors find one, so an app and its server can each have their own.
  * Throws the compiler's errors: a refused script is emitted with `null` where
  * its code was, so it must not load.
@@ -46,9 +52,9 @@ export function compileFile(
   fileName: string,
   source: string,
   { transforms, before = [] }: CompileFileOptions,
-): string {
+): CompiledFile {
   const diagnostics: ts.Diagnostic[] = [];
-  const { outputText } = ts.transpileModule(source, {
+  const { outputText, sourceMapText } = ts.transpileModule(source, {
     fileName,
     compilerOptions: compilerOptionsFor(ts, directoryOf(fileName)),
     transformers: {
@@ -73,7 +79,10 @@ export function compileFile(
       }),
     );
   }
-  return outputText;
+  return {
+    code: outputText.replace(/\n\/\/# sourceMappingURL=.*$/, ""),
+    map: sourceMapText!,
+  };
 }
 
 // Read once per config, however many files share it.
@@ -112,10 +121,10 @@ function compilerOptionsFor(
       // The config's to change: its target sets semantics, as class fields'.
       target: ts.ScriptTarget.ESNext,
       ...compiling,
-      // The loader's: it loads an ES module, its source map inline.
+      // The loader's: it loads an ES module, and its source map.
       module: ts.ModuleKind.ESNext,
-      sourceMap: false,
-      inlineSourceMap: true,
+      sourceMap: true,
+      inlineSourceMap: false,
       inlineSources: true,
     };
     optionsByConfig.set(configPath, options);

@@ -5,21 +5,21 @@ Solid's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-c
 ## Install
 
 ```sh
-npm install solid-js @backtickjs/jsx-solid @backtickjs/core @backtickjs/bundler @backtickjs/node-plugin
-npm install -D @backtickjs/tsc
+npm install solid-js @backtickjs/jsx-solid @backtickjs/core @backtickjs/bundler
+npm install -D vite vite-plugin-solid @backtickjs/vite-plugin @backtickjs/tsc
 ```
 
 The [repository's README](https://github.com/backtickjs/backtick#packages) says what each package is.
 
 ## Setup
 
-In `tsconfig.json`, point JSX at this package and keep imports as written:
+In `tsconfig.json`, point JSX at this package, leave it as written for Solid's compiler, and keep imports as written:
 
 ```jsonc
 {
   "compilerOptions": {
     "verbatimModuleSyntax": true,
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "jsxImportSource": "@backtickjs/jsx-solid",
   },
 }
@@ -37,7 +37,20 @@ In `package.json`, name the compile plugin:
 }
 ```
 
-Run your server with `node --import @backtickjs/node-plugin server/index.tsx`.
+In `vite.config.ts`, compile the scripts with Backtick.js's plugin, then the rest with Solid's, pointed at this package's runtime:
+
+```ts
+import backtick from "@backtickjs/vite-plugin";
+import { defineConfig } from "vite";
+import solid from "vite-plugin-solid";
+
+export default defineConfig({
+  plugins: [
+    backtick(),
+    solid({ solid: { moduleName: "@backtickjs/jsx-solid/jsx-runtime" } }),
+  ],
+});
+```
 
 ## Usage
 

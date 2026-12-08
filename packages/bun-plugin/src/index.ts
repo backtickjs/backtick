@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { compileFile, transformsFrom } from "@backtickjs/compiler";
+import {
+  type CompiledFile,
+  compileFile,
+  transformsFrom,
+} from "@backtickjs/compiler";
 import { plugin } from "bun";
 import ts from "typescript";
 
@@ -53,10 +57,10 @@ plugin({
       const fileName =
         path.relative(process.cwd(), args.path).split(path.sep).join("/") ||
         args.path;
-      const code = compileFile(ts, fileName, source, { transforms });
+      const compiled = compileFile(ts, fileName, source, { transforms });
 
       return {
-        contents: ascii(stampBun(code)),
+        contents: ascii(stampBun(compiled)),
         loader: args.path.endsWith(".tsx") ? "jsx" : "js",
       };
     });
@@ -86,17 +90,9 @@ function ascii(code: string): string {
 // Bun reads the pragma only on the very first line, so it's written into the
 // text rather than onto the first statement, where a leading comment would push
 // it down. The map gains an empty first line to match.
-const MAP = "//# sourceMappingURL=data:application/json;base64,";
-
-function stampBun(code: string): string {
-  const at = code.lastIndexOf(MAP);
-  if (at === -1) {
-    return `// @bun\n${code}`;
-  }
-  const map = JSON.parse(
-    Buffer.from(code.slice(at + MAP.length).trim(), "base64").toString("utf8"),
-  ) as { mappings: string };
-  map.mappings = `;${map.mappings}`;
-  const encoded = Buffer.from(JSON.stringify(map)).toString("base64");
-  return `// @bun\n${code.slice(0, at)}${MAP}${encoded}\n`;
+function stampBun({ code, map }: CompiledFile): string {
+  const parsed = JSON.parse(map) as { mappings: string };
+  parsed.mappings = `;${parsed.mappings}`;
+  const encoded = Buffer.from(JSON.stringify(parsed)).toString("base64");
+  return `// @bun\n${code}\n//# sourceMappingURL=data:application/json;base64,${encoded}\n`;
 }

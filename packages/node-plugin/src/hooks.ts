@@ -49,8 +49,10 @@ export const load: LoadHookSync = (url, context, nextLoad) => {
   const file = fileURLToPath(url);
   const fileName =
     path.relative(process.cwd(), file).split(path.sep).join("/") || file;
-  const source = compileFile(ts, fileName, readFileSync(file, "utf8"), {
+  const { code, map } = compileFile(ts, fileName, readFileSync(file, "utf8"), {
     transforms,
   });
+  // The map inline, where Node's `--enable-source-maps` reads it.
+  const source = `${code}\n//# sourceMappingURL=data:application/json;base64,${Buffer.from(map).toString("base64")}`;
   return { format: "module", source, shortCircuit: true };
 };

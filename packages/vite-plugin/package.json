@@ -1,0 +1,65 @@
+{
+  "name": "@backtickjs/vite-plugin",
+  "version": "0.12.3",
+  "description": "Compiles a Backtick.js project's client scripts in a Vite build, before the framework's own Vite plugin",
+  "keywords": [
+    "backtick",
+    "server-driven-ui",
+    "server-components",
+    "vite",
+    "vite-plugin"
+  ],
+  "homepage": "https://backtickjs.dev",
+  "bugs": {
+    "url": "https://github.com/backtickjs/backtick/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/backtickjs/backtick.git",
+    "directory": "packages/vite-plugin"
+  },
+  "license": "MIT",
+  "author": "Jean-François Bisson <jf@backtickjs.com>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/._cache",
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "format": "prettier --write --ignore-unknown .",
+    "format:check": "prettier --check --ignore-unknown .",
+    "clean": "rm -rf node_modules dist .turbo",
+    "prepack": "cp ../../LICENSE ."
+  },
+  "dependencies": {
+    "@backtickjs/compiler": "0.12.3"
+  },
+  "peerDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.0.0"
+  },
+  "devDependencies": {
+    "@backtickjs/core": "0.12.3",
+    "@types/node": "^25.9.1",
+    "prettier": "^3.6.2",
+    "typescript": "^6.0.3",
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": ">=22.15"
+  }
+}

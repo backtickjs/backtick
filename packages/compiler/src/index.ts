@@ -8,6 +8,7 @@ export type { ClientScript, ParsedFile, Splice } from "./parseFile.js";
 export { parseSourceFile, parseSourceText } from "./parseFile.js";
 export { type ResolvedParam, resolveBindings } from "./resolveBindings.js";
 export {
+  type CompiledFile,
   type CompileFileOptions,
   compileFile,
   transformsFrom,

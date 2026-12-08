@@ -1,0 +1,5 @@
+{
+  // The host file's JSX left for the framework's plugin, as Solid's own
+  // projects leave it.
+  "compilerOptions": { "jsx": "preserve", "verbatimModuleSyntax": true }
+}
