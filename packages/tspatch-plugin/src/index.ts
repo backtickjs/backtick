@@ -38,7 +38,7 @@ export default function transformer(
   const packageJson = readFileSync(path.join(root, "package.json"), "utf8");
   const { name } = JSON.parse(packageJson) as { name: string };
   // Loaded as the project resolves them, at once, as a transformer is.
-  const plugins = pluginsFrom(
+  const { client } = pluginsFrom(
     packageJson,
     createRequire(path.resolve(root, "package.json")),
   );
@@ -51,7 +51,7 @@ export default function transformer(
     {
       sourceName: (fileName) =>
         path.posix.join(name, path.posix.relative(root, fileName)),
-      plugins,
+      plugins: client,
     },
   );
 }

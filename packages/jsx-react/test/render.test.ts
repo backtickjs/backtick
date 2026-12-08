@@ -89,14 +89,12 @@ for (const [what, row] of [
   ],
 ]) {
   it(`keys what ${what} draws`, async () => {
-    const host = transpile(
-      ts,
-      "list.tsx",
-      listSource(row!),
-      "@backtickjs/jsx-react",
-      undefined,
-      { plugins: [react()] },
-    );
+    const host = transpile(ts, {
+      fileName: "list.tsx",
+      sourceText: listSource(row!),
+      jsxImportSource: "@backtickjs/jsx-react",
+      plugins: { client: [react()] },
+    });
     const { list } = await import(write(`${what}.host.tmp.mjs`, host));
     const { code } = await build({
       input: list,
@@ -125,14 +123,12 @@ for (const [what, row] of [
 }
 
 it("draws a page with React, its state React's", async () => {
-  const host = transpile(
-    ts,
-    "page.tsx",
-    source,
-    "@backtickjs/jsx-react",
-    undefined,
-    { plugins: [react()] },
-  );
+  const host = transpile(ts, {
+    fileName: "page.tsx",
+    sourceText: source,
+    jsxImportSource: "@backtickjs/jsx-react",
+    plugins: { client: [react()] },
+  });
   const { page } = await import(write("page.host.tmp.mjs", host));
   const { code } = await build({
     input: page,

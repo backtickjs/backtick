@@ -30,14 +30,12 @@ const compileErrorsDir = "compile-errors";
 
 // What `tsxHooks.ts` runs the file as, made readable.
 async function emit(fileName: string, sourceText: string): Promise<string> {
-  const outputText = transpile(
-    ts,
+  const outputText = transpile(ts, {
     fileName,
     sourceText,
-    "@backtickjs/jsx-solid",
-    undefined,
-    { plugins: [solid()] },
-  );
+    jsxImportSource: "@backtickjs/jsx-solid",
+    plugins: { client: [solid()] },
+  });
   // The compiled host file prints as long lines; formatted, the snapshot
   // reads like code.
   return prettier.format(outputText, { parser: "typescript" });

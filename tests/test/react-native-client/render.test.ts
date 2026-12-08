@@ -46,14 +46,12 @@ after(() => written.forEach((file) => rmSync(file)));
 
 it("draws a server's screen with the app's React Native", async () => {
   // The server: the screen compiled, run, and bundled for the app.
-  const host = transpile(
-    ts,
-    "screen.tsx",
-    source,
-    "@backtickjs/jsx-react-native",
-    undefined,
-    { plugins: [react()] },
-  );
+  const host = transpile(ts, {
+    fileName: "screen.tsx",
+    sourceText: source,
+    jsxImportSource: "@backtickjs/jsx-react-native",
+    plugins: { client: [react()] },
+  });
   const file = join(import.meta.dirname, "screen.host.tmp.mjs");
   writeFileSync(file, host);
   written.push(file);

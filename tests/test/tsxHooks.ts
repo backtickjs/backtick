@@ -25,14 +25,12 @@ export const load: LoadHook = async (url, context, nextLoad) => {
   const fileName = relative(testsRoot, path);
   return {
     format: "module",
-    source: transpile(
-      ts,
+    source: transpile(ts, {
       fileName,
       sourceText,
-      "@backtickjs/jsx-solid",
-      undefined,
-      { plugins: [solid()] },
-    ),
+      jsxImportSource: "@backtickjs/jsx-solid",
+      plugins: { client: [solid()] },
+    }),
     shortCircuit: true,
   };
 };

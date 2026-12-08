@@ -12,6 +12,11 @@ export type Plugin = (
   id: string,
 ) => { code: string; map: string };
 
+/** A framework's compile steps: `client`, over each script. */
+export interface Plugins {
+  readonly client?: readonly Plugin[];
+}
+
 /**
  * A script as a build writes it: the module whose default export it is,
  * through each plugin in turn, then a module table's entry,

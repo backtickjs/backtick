@@ -1,5 +1,16 @@
 import type ts from "typescript";
-import { type TransformOptions, transform } from "./transform.js";
+import type { Plugins } from "./compileScript.js";
+import { transform } from "./transform.js";
+
+export interface TranspileOptions {
+  readonly fileName: string;
+  readonly sourceText: string;
+  readonly jsxImportSource: string;
+  readonly plugins?: Plugins;
+  /** See `TransformOptions.sourceName`. */
+  readonly sourceName?: (fileName: string) => string;
+  readonly addDiagnostic?: (diagnostic: ts.Diagnostic) => void;
+}
 
 /**
  * One standalone file, run through the transform.
@@ -27,11 +38,14 @@ import { type TransformOptions, transform } from "./transform.js";
  */
 export function transpile(
   ts: typeof import("typescript"),
-  fileName: string,
-  sourceText: string,
-  jsxImportSource: string,
-  addDiagnostic?: (diagnostic: ts.Diagnostic) => void,
-  options?: TransformOptions,
+  {
+    fileName,
+    sourceText,
+    jsxImportSource,
+    plugins = {},
+    sourceName,
+    addDiagnostic,
+  }: TranspileOptions,
 ): string {
   const { outputText } = ts.transpileModule(sourceText, {
     fileName,
@@ -43,7 +57,11 @@ export function transpile(
       sourceMap: false,
       verbatimModuleSyntax: true,
     },
-    transformers: { before: [transform(ts, addDiagnostic, options)] },
+    transformers: {
+      before: [
+        transform(ts, addDiagnostic, { sourceName, plugins: plugins.client }),
+      ],
+    },
   });
   return outputText;
 }

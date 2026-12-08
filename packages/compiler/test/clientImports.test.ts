@@ -12,13 +12,13 @@ function compile(
   fileName = "test.tsx",
 ): { code: string; messages: string[] } {
   const messages: string[] = [];
-  const code = transpile(
-    ts,
+  const code = transpile(ts, {
     fileName,
-    declaration,
-    "@backtickjs/core",
-    (diagnostic) => messages.push(String(diagnostic.messageText)),
-  );
+    sourceText: declaration,
+    jsxImportSource: "@backtickjs/core",
+    addDiagnostic: (diagnostic) =>
+      messages.push(String(diagnostic.messageText)),
+  });
   return { code, messages };
 }
 

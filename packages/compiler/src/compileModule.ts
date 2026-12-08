@@ -1,5 +1,5 @@
 import type ts from "typescript";
-import type { Plugin } from "./compileScript.js";
+import type { Plugin, Plugins } from "./compileScript.js";
 import { transform } from "./transform.js";
 
 // A loader's compile of one file, as a runtime runs it: Node's, Bun's. The
@@ -22,18 +22,20 @@ interface PluginModule {
 export function pluginsFrom(
   packageJson: string,
   require: (specifier: string) => unknown,
-): Plugin[] {
+): Plugins {
   const { backtick } = JSON.parse(packageJson) as {
     backtick?: { plugins?: readonly string[] };
   };
-  return (backtick?.plugins ?? []).map((specifier) =>
-    (require(specifier) as PluginModule).default(),
-  );
+  return {
+    client: (backtick?.plugins ?? []).map((specifier) =>
+      (require(specifier) as PluginModule).default(),
+    ),
+  };
 }
 
 export interface CompileModuleOptions {
   /** The framework's compile steps, as `pluginsFrom` makes them. */
-  readonly plugins: readonly Plugin[];
+  readonly plugins: Plugins;
   /** Transforms run after Backtick.js's, as a runtime needs its own. */
   readonly before?: readonly ts.TransformerFactory<ts.SourceFile>[];
 }
@@ -58,7 +60,7 @@ export function compileModule(
     transformers: {
       before: [
         transform(ts, (diagnostic) => diagnostics.push(diagnostic), {
-          plugins,
+          plugins: plugins.client,
         }),
         ...before,
       ],

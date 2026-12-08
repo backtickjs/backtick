@@ -25,16 +25,12 @@ after(() => written.forEach((file) => rmSync(file)));
 // `react-native-web` in place of React Native, and drawn. `press` taps what
 // has a `testID`.
 export async function drawReactNative(name: string, source: string) {
-  const host = transpile(
-    ts,
-    `${name}.tsx`,
-    source,
-    "@backtickjs/jsx-react-native",
-    undefined,
-    {
-      plugins: [react()],
-    },
-  );
+  const host = transpile(ts, {
+    fileName: `${name}.tsx`,
+    sourceText: source,
+    jsxImportSource: "@backtickjs/jsx-react-native",
+    plugins: { client: [react()] },
+  });
   const file = join(import.meta.dirname, `${name}.host.tmp.mjs`);
   writeFileSync(file, host);
   written.push(file);

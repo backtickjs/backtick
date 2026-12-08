@@ -27,19 +27,18 @@ export async function compile(test: Test): Promise<Compiled> {
   ].join("\n");
 
   const refused: string[] = [];
-  const code = transpile(
-    ts,
-    `${test.path}.ts`,
-    host,
-    "@backtickjs/core",
-    (diagnostic) => {
+  const code = transpile(ts, {
+    fileName: `${test.path}.ts`,
+    sourceText: host,
+    jsxImportSource: "@backtickjs/core",
+    addDiagnostic: (diagnostic) => {
       if (diagnostic.category === ts.DiagnosticCategory.Error) {
         refused.push(
           ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"),
         );
       }
     },
-  );
+  });
   if (refused.length > 0) {
     return { refused };
   }

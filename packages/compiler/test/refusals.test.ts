@@ -6,13 +6,13 @@ import ts from "typescript";
 // What compiling a file holding the script `body` reports.
 function refusals(body: string): string[] {
   const messages: string[] = [];
-  transpile(
-    ts,
-    "test.tsx",
-    `import { cs } from "@backtickjs/core";\nexport default cs\`${body}\`;`,
-    "@backtickjs/core",
-    (diagnostic) => messages.push(String(diagnostic.messageText)),
-  );
+  transpile(ts, {
+    fileName: "test.tsx",
+    sourceText: `import { cs } from "@backtickjs/core";\nexport default cs\`${body}\`;`,
+    jsxImportSource: "@backtickjs/core",
+    addDiagnostic: (diagnostic) =>
+      messages.push(String(diagnostic.messageText)),
+  });
   return messages;
 }
 
@@ -53,13 +53,13 @@ describe("refusals", () => {
   });
 
   it("a script warned about is still compiled", () => {
-    const output = transpile(
-      ts,
-      "test.tsx",
-      'import { cs } from "@backtickjs/core";\n' +
+    const output = transpile(ts, {
+      fileName: "test.tsx",
+      sourceText:
+        'import { cs } from "@backtickjs/core";\n' +
         "export default cs`(s: string) => /\\\\B(?=\\\\d{3})/.test(s)`;",
-      "@backtickjs/core",
-    );
+      jsxImportSource: "@backtickjs/core",
+    });
     assert.doesNotMatch(output, /cs\s*`/);
   });
 
