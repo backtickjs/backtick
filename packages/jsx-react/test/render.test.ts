@@ -92,7 +92,6 @@ for (const [what, row] of [
     const host = transpile(ts, {
       fileName: "list.tsx",
       sourceText: listSource(row!),
-      jsxImportSource: "@backtickjs/jsx-react",
       plugins: [react()],
     });
     const { list } = await import(write(`${what}.host.tmp.mjs`, host));
@@ -126,7 +125,6 @@ it("draws a page with React, its state React's", async () => {
   const host = transpile(ts, {
     fileName: "page.tsx",
     sourceText: source,
-    jsxImportSource: "@backtickjs/jsx-react",
     plugins: [react()],
   });
   const { page } = await import(write("page.host.tmp.mjs", host));

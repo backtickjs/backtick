@@ -28,7 +28,6 @@ export const load: LoadHook = async (url, context, nextLoad) => {
     source: transpile(ts, {
       fileName,
       sourceText,
-      jsxImportSource: "@backtickjs/jsx-solid",
       plugins: [solid()],
     }),
     shortCircuit: true,

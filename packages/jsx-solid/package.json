@@ -61,7 +61,8 @@
     "babel-preset-solid": "1.9.12"
   },
   "peerDependencies": {
-    "solid-js": "^1.9.14"
+    "solid-js": "^1.9.14",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
     "@backtickjs/prettier-plugin": "0.12.3",

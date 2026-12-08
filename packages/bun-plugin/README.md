@@ -33,7 +33,7 @@ bun --watch --preload @backtickjs/bun-plugin server/index.tsx
 What it does:
 
 - Compiles every `.ts` and `.tsx` file outside `node_modules`, each with the `tsconfig.json` nearest to it, so a server and an app beside it can each have their own. (Bun alone reads only the root `tsconfig.json`.)
-- Compiles each `cs` script in those files, with the framework compile steps named in `package.json` (below). A script the compiler refuses throws its error, and the file doesn't load.
+- Compiles each file's JSX and each of its `cs` scripts with the framework plugins named in `package.json` (below). A script the compiler refuses throws its error, and the file doesn't load.
 
 ## Configuration
 

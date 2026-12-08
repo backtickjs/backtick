@@ -1,5 +1,7 @@
 import type { Plugin } from "@backtickjs/core";
 import type ts from "typescript";
+import remapping from "@jridgewell/remapping";
+import { runTransforms } from "./runTransforms.js";
 import { scriptTransformer } from "./scriptTransformer.js";
 
 // A loader's compile of one file, as a runtime runs it: Node's, Bun's. The
@@ -48,7 +50,7 @@ export function compileFile(
   { plugins, before = [] }: CompileFileOptions,
 ): string {
   const diagnostics: ts.Diagnostic[] = [];
-  const { outputText } = ts.transpileModule(source, {
+  const { outputText, sourceMapText } = ts.transpileModule(source, {
     fileName,
     compilerOptions: compilerOptionsFor(ts, directoryOf(fileName)),
     transformers: {
@@ -73,7 +75,15 @@ export function compileFile(
       }),
     );
   }
-  return outputText;
+  const { code, maps } = runTransforms(
+    outputText.replace(/\n\/\/# sourceMappingURL=.*$/, ""),
+    fileName,
+    plugins.map(({ server }) => server),
+  );
+  // Chained as an array, not by source name: Babel names a map's source by
+  // the id's basename.
+  const map = remapping([...maps, sourceMapText!], () => null).toString();
+  return `${code}\n//# sourceMappingURL=data:application/json;base64,${Buffer.from(map).toString("base64")}`;
 }
 
 // Read once per config, however many files share it.
@@ -112,8 +122,9 @@ function compilerOptionsFor(
       ...compiling,
       module: ts.ModuleKind.ESNext,
       target: ts.ScriptTarget.ESNext,
-      sourceMap: false,
-      inlineSourceMap: true,
+      // JSX is the server hooks' to compile.
+      jsx: ts.JsxEmit.Preserve,
+      sourceMap: true,
       inlineSources: true,
     };
     optionsByConfig.set(configPath, options);

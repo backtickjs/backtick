@@ -33,7 +33,6 @@ async function emit(fileName: string, sourceText: string): Promise<string> {
   const outputText = transpile(ts, {
     fileName,
     sourceText,
-    jsxImportSource: "@backtickjs/jsx-solid",
     plugins: [solid()],
   });
   // The compiled host file prints as long lines; formatted, the snapshot

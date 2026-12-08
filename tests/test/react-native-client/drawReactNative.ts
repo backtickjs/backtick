@@ -28,7 +28,6 @@ export async function drawReactNative(name: string, source: string) {
   const host = transpile(ts, {
     fileName: `${name}.tsx`,
     sourceText: source,
-    jsxImportSource: "@backtickjs/jsx-react-native",
     plugins: [react()],
   });
   const file = join(import.meta.dirname, `${name}.host.tmp.mjs`);

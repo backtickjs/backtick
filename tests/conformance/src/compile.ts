@@ -30,7 +30,6 @@ export async function compile(test: Test): Promise<Compiled> {
   const code = transpile(ts, {
     fileName: `${test.path}.ts`,
     sourceText: host,
-    jsxImportSource: "@backtickjs/core",
     addDiagnostic: (diagnostic) => {
       if (diagnostic.category === ts.DiagnosticCategory.Error) {
         refused.push(

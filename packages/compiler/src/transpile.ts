@@ -1,11 +1,11 @@
 import type { Plugin } from "@backtickjs/core";
 import type ts from "typescript";
+import { runTransforms } from "./runTransforms.js";
 import { scriptTransformer } from "./scriptTransformer.js";
 
 export interface TranspileOptions {
   readonly fileName: string;
   readonly sourceText: string;
-  readonly jsxImportSource: string;
   readonly plugins?: readonly Plugin[];
   /** See `ScriptTransformerOptions.sourceName`. */
   readonly sourceName?: (fileName: string) => string;
@@ -32,16 +32,14 @@ export interface TranspileOptions {
  * cannot rewrite. A caller that needs something runnable without a module
  * loader transpiles this again, to `require`/`exports`, in a second pass.
  *
- * `jsxImportSource` is the caller's, and the only one that is: which target a
- * file draws with is not something a compiler knows, and a default here would
- * be this package naming one target's package for every file it ever sees.
+ * Its JSX is left as JSX for the plugins' server hooks: which framework a file
+ * draws with is not something a compiler knows.
  */
 export function transpile(
   ts: typeof import("typescript"),
   {
     fileName,
     sourceText,
-    jsxImportSource,
     plugins = [],
     sourceName,
     addDiagnostic,
@@ -52,8 +50,7 @@ export function transpile(
     compilerOptions: {
       target: ts.ScriptTarget.ESNext,
       module: ts.ModuleKind.ESNext,
-      jsx: ts.JsxEmit.ReactJSX,
-      jsxImportSource,
+      jsx: ts.JsxEmit.Preserve,
       sourceMap: false,
       verbatimModuleSyntax: true,
     },
@@ -61,5 +58,9 @@ export function transpile(
       before: [scriptTransformer(ts, addDiagnostic, { sourceName, plugins })],
     },
   });
-  return outputText;
+  return runTransforms(
+    outputText,
+    fileName,
+    plugins.map(({ server }) => server),
+  ).code;
 }

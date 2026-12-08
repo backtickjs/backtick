@@ -124,7 +124,7 @@ A test draws a screen with a module map of its own, stand-ins included; its modu
 - `SplicesAs<T>`: `T` as a splice checks it, member by member. Used by the bundler to check its input.
 - `createJsxElement`, `isJsxElement`, `JsxElement`, `JsxElementOf`, `ServerComponent`: what a server-side JSX tag evaluates to before bundling, and what a server component answers. Used by the JSX packages' runtimes.
 - `create`, `isClientScript`, `ClientScript`, `ScriptModule`, `Param`: the compiled form of a script, written by the compiler and read by the bundler. Not for application code.
-- `Plugin`, `TransformHook`: what a plugin module listed in `package.json`'s `backtick.plugins` makes, `{ client }`, a transform hook `(code, id) => { code, map }` as Rollup's `transform` hook. The compiler runs `client` over each script. For writing a framework's plugin, not for application code.
+- `Plugin`, `TransformHook`: what a plugin module listed in `package.json`'s `backtick.plugins` makes, `{ client, server }`, each a transform hook `(code, id) => { code, map }` as Rollup's `transform` hook. The compiler runs `client` over each script and `server` over the host file's JSX. For writing a framework's plugin, not for application code.
 
 ## Related
 

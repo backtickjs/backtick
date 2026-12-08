@@ -9,7 +9,6 @@ function refusals(body: string): string[] {
   transpile(ts, {
     fileName: "test.tsx",
     sourceText: `import { cs } from "@backtickjs/core";\nexport default cs\`${body}\`;`,
-    jsxImportSource: "@backtickjs/core",
     addDiagnostic: (diagnostic) =>
       messages.push(String(diagnostic.messageText)),
   });
@@ -58,7 +57,6 @@ describe("refusals", () => {
       sourceText:
         'import { cs } from "@backtickjs/core";\n' +
         "export default cs`(s: string) => /\\\\B(?=\\\\d{3})/.test(s)`;",
-      jsxImportSource: "@backtickjs/core",
     });
     assert.doesNotMatch(output, /cs\s*`/);
   });

@@ -15,7 +15,6 @@ function compile(
   const code = transpile(ts, {
     fileName,
     sourceText: declaration,
-    jsxImportSource: "@backtickjs/core",
     addDiagnostic: (diagnostic) =>
       messages.push(String(diagnostic.messageText)),
   });
