@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -51,7 +50,7 @@ async function Default() {
   runs = runs + 1;
   return cs.create($module0, []);
 }
-const theme = cs.create($module1, [_$createComponent(Default, {})]);
+const theme = cs.create($module1, [<Default />]);
 const twice = cs.create($module2, [theme, theme]);
 describe("a server component in a script", () => {
   it("runs once for the bundle", async () => {

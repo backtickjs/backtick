@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -31,7 +30,7 @@ async function Stamp() {
   runs = runs + 1;
   return cs.create($module0, [runs]);
 }
-const stamp = _$createComponent(Stamp, {});
+const stamp = <Stamp />;
 const twice = cs.create($module1, [stamp, stamp]);
 it("an element drawn twice runs its component once", async () => {
   const { container } = render(await evaluate(() => twice));

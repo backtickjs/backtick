@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -52,11 +51,7 @@ async function Held({ again }) {
 }
 const held = cs.create($module1, [
   createSignal,
-  _$createComponent(Held, {
-    get again() {
-      return cs.create($module2, []);
-    },
-  }),
+  <Held again={cs.create($module2, [])} />,
 ]);
 describe("a server component that reads a signal as it sets up", () => {
   it("is built once", async () => {

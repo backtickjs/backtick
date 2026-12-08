@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -42,10 +41,7 @@ it("componentHostProps", async (t) => {
     t,
     "componentHostProps",
     cs.create($module1, [
-      _$createComponent(Swatch, {
-        palette: new Palette("danger"),
-        label: () => "one",
-      }),
+      <Swatch palette={new Palette("danger")} label={() => "one"} />,
     ]),
   );
 });

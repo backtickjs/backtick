@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -104,8 +103,8 @@ const page = () =>
   cs.create($module4, [
     createSignal,
     cs.create($module5, []),
-    _$createComponent(Card, { title: "element" }),
-    _$createComponent(Card, { title: shared }),
+    <Card title="element" />,
+    <Card title={shared} />,
     doubled,
     pair,
     shared,
@@ -118,8 +117,6 @@ it("bundles the same every time, with scripts in it", async () => {
   // Other bundles in between, sharing its scripts and components.
   await code(cs.create($module6, [doubled]));
   await code(cs.create($module7, [pair, shared]));
-  await code(
-    cs.create($module8, [_$createComponent(Card, { title: "other" })]),
-  );
+  await code(cs.create($module8, [<Card title="other" />]));
   assert.equal(await code(page()), first);
 });

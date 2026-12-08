@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -52,7 +51,7 @@ const $module3 = {
 async function Ring() {
   return cs.create($module0, []);
 }
-const SvgNamespace = cs.create($module1, [_$createComponent(Ring, {}), For]);
+const SvgNamespace = cs.create($module1, [<Ring />, For]);
 it("svgNamespace", async (t) => {
   await snapshotCase(t, "svgNamespace", cs.create($module2, [SvgNamespace]));
 });

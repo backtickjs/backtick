@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 const createSignal = {
@@ -34,5 +33,5 @@ async function ScriptRows() {
   return cs.create($module1, [build, build]);
 }
 it("ScriptRows", async (t) => {
-  await snapshotCase(t, "ScriptRows", _$createComponent(ScriptRows, {}));
+  await snapshotCase(t, "ScriptRows", <ScriptRows />);
 });

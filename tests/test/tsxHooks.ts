@@ -2,13 +2,16 @@ import { readFile } from "node:fs/promises";
 import type { LoadHook, ResolveHook } from "node:module";
 import { dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { transformSync } from "@babel/core";
 import { transpile } from "@backtickjs/compiler";
 import solid from "@backtickjs/jsx-solid/plugin";
+import preset from "babel-preset-solid";
 import ts from "typescript";
 
 // A `.tsx` test file, compiled the way a project's own build compiles one: its
-// JSX and `cs` scripts through the Backtick compiler, each script then through
-// Solid's. Node strips types from `.ts` itself, and runs no `.tsx` at all.
+// `cs` scripts through the Backtick compiler, each then through Solid's, and
+// the rest, its JSX, by Solid's server rendering, as `vite-plugin-solid` would
+// with `moduleName`. Node strips types from `.ts` itself, and runs no `.tsx`.
 //
 // Diagnostics are left to the typecheck suite, as a build would leave them to
 // the editor: a test file that has some still runs.
@@ -25,11 +28,23 @@ export const load: LoadHook = async (url, context, nextLoad) => {
   const fileName = relative(testsRoot, path);
   return {
     format: "module",
-    source: transpile(ts, {
-      fileName,
-      sourceText,
-      plugins: [solid()],
-    }),
+    source: transformSync(
+      transpile(ts, { fileName, sourceText, plugins: [solid()] }),
+      {
+        filename: fileName,
+        babelrc: false,
+        configFile: false,
+        presets: [
+          [
+            preset,
+            {
+              moduleName: "@backtickjs/jsx-solid/jsx-runtime",
+              generate: "ssr",
+            },
+          ],
+        ],
+      },
+    )!.code!,
     shortCircuit: true,
   };
 };

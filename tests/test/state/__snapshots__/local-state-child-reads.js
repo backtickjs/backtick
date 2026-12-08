@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -91,22 +90,14 @@ const ReadingRow = async ({ id, selected }) =>
   cs.create($module0, [selected, id, id, selected, selected, id]);
 const ReadingPanel = cs.create($module1, [
   createSignal,
-  _$createComponent(ReadingRow, {
-    get id() {
-      return cs.create($module2, []);
-    },
-    get selected() {
-      return cs.create($module3, []);
-    },
-  }),
-  _$createComponent(ReadingRow, {
-    get id() {
-      return cs.create($module4, []);
-    },
-    get selected() {
-      return cs.create($module5, []);
-    },
-  }),
+  <ReadingRow
+    id={cs.create($module2, [])}
+    selected={cs.create($module3, [])}
+  />,
+  <ReadingRow
+    id={cs.create($module4, [])}
+    selected={cs.create($module5, [])}
+  />,
 ]);
 // What one `ReadingRow` draws, in the three positions it read the signal from: a
 // prop, a text child, and a branch.

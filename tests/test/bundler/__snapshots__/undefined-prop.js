@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -36,19 +35,14 @@ async function Pill({ label, buttonRef }) {
 }
 describe("an undefined prop", () => {
   it("lets a component forward an optional prop it wasn't given", async () => {
-    render(await evaluate(() => _$createComponent(Pill, { label: "plain" })));
+    render(await evaluate(() => <Pill label="plain" />));
     assert.ok(screen.getByRole("button", { name: "plain" }));
   });
   it("still reaches the element when it is given", async () => {
     render(
-      await evaluate(() =>
-        _$createComponent(Pill, {
-          label: "focused",
-          get buttonRef() {
-            return cs.create($module1, [onMount]);
-          },
-        }),
-      ),
+      await evaluate(() => (
+        <Pill label="focused" buttonRef={cs.create($module1, [onMount])} />
+      )),
     );
     assert.equal(document.activeElement, screen.getByRole("button"));
   });

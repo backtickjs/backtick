@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -28,8 +27,6 @@ it("mappedComponents", async (t) => {
   await snapshotCase(
     t,
     "mappedComponents",
-    cs.create($module1, [
-      componentLabels.map((item) => _$createComponent(Row, { label: item })),
-    ]),
+    cs.create($module1, [componentLabels.map((item) => <Row label={item} />)]),
   );
 });

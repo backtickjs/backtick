@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -16,9 +15,5 @@ async function Absent() {
   return null;
 }
 it("rendersNothing", async (t) => {
-  await snapshotCase(
-    t,
-    "rendersNothing",
-    cs.create($module0, [_$createComponent(Absent, {})]),
-  );
+  await snapshotCase(t, "rendersNothing", cs.create($module0, [<Absent />]));
 });

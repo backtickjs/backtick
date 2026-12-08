@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -41,9 +40,6 @@ it("componentAnswersChildren", async (t) => {
   await snapshotCase(
     t,
     "componentAnswersChildren",
-    cs.create($module2, [
-      _$createComponent(Label, {}),
-      _$createComponent(Pair, {}),
-    ]),
+    cs.create($module2, [<Label />, <Pair />]),
   );
 });

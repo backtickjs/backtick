@@ -1,6 +1,6 @@
 # @backtickjs/jsx-solid
 
-Solid's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against Solid's own types, and a compile plugin that runs Solid's compiler at build time: on each script for the browser, and on your server components' JSX for server rendering. Solid itself is imported for the client, as any other package is: `import { createSignal } from "solid-js" with { backtick: "client" }`. Solid is a peer dependency: this package is built against Solid 1.9.14, and works with any later 1.x.
+Solid's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against Solid's own types, and a compile plugin that runs Solid's compiler on each script at build time, for the browser. Solid itself is imported for the client, as any other package is: `import { createSignal } from "solid-js" with { backtick: "client" }`. Solid is a peer dependency: this package is built against Solid 1.9.14, and works with any later 1.x.
 
 ## Install
 
@@ -25,7 +25,7 @@ In `tsconfig.json`, point JSX at this package and keep imports as written:
 }
 ```
 
-`verbatimModuleSyntax` keeps the import of a name you only splice, such as a client component from another file, which TypeScript would otherwise drop as unused. `"jsx": "react-jsx"` is for editors and type checking; with the plugin, Solid's compiler compiles all JSX: server components' for server rendering, scripts' for the browser.
+`verbatimModuleSyntax` keeps the import of a name you only splice, such as a client component from another file, which TypeScript would otherwise drop as unused. With the plugin, Solid's compiler compiles each script's JSX for the browser.
 
 In `package.json`, name the compile plugin:
 
@@ -90,7 +90,7 @@ const { code } = await build({
 ## What it exports
 
 - `@backtickjs/jsx-solid/jsx-runtime` and `@backtickjs/jsx-solid/jsx-dev-runtime`: the JSX runtime for server components, and its `JSX` namespace.
-- `@backtickjs/jsx-solid/plugin`: the compile plugin, Solid's compiler (`babel-preset-solid`): server rendering for server components, DOM output for scripts.
+- `@backtickjs/jsx-solid/plugin`: the compile plugin, Solid's compiler (`babel-preset-solid`): DOM output for scripts.
 
 ## Related
 

@@ -1,4 +1,3 @@
-import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -50,7 +49,7 @@ const $module4 = {
 // and calling what that named — and this is the case it existed for.
 const HeldRow = async () => cs.create($module0, []);
 const heldElement = cs.create($module1, [cs.create($module2, [])]);
-const heldComponent = cs.create($module3, [_$createComponent(HeldRow, {})]);
+const heldComponent = cs.create($module3, [<HeldRow />]);
 it("treeInVariable", async (t) => {
   await snapshotCase(
     t,
