@@ -1,5 +1,4 @@
 import {
-  createJsxElement,
   cs,
   isClientValue,
   type Client,
@@ -336,33 +335,6 @@ export declare namespace JSX {
   export type MathMLElementTags = Solid.MathMLElementTags;
   export type IntrinsicElements = Solid.IntrinsicElements;
 }
-
-/**
- * `<>` and `<Fragment>`, as `solid-js/h/jsx-runtime` types it. Always an
- * array, so a single child that is a script stays a child, read where it
- * stands, rather than a script the fragment drew.
- */
-export function Fragment(props: { children?: unknown }): Client<Solid.Element> {
-  // The bundler writes the array as it is: a Solid array element.
-  return [props.children] as unknown as Client<Solid.Element>;
-}
-
-// A server component's element: what it answers, read untracked, as Solid runs
-// a component, so what it reads while it sets up doesn't build it again where
-// it stands. `untrack` rather than Solid's `createComponent`, which would make
-// a computation where the answer is made at load, outside every root.
-export function jsx(
-  type: JSX.ElementType,
-  props: unknown,
-): Client<Solid.Element> {
-  // Core's element, as this package types it: a stand-in for a Solid element.
-  const element = createJsxElement(type, props) as Client<Solid.Element>;
-  return cs`$untrack(() => $element)`;
-}
-
-export const jsxs = jsx;
-// What a development build of the JSX transform calls, as Bun does.
-export const jsxDEV = jsx;
 
 // What a host file imports once Solid's server compile, with this module as
 // its `moduleName`, compiles it: Solid's server rendering as it is, but for

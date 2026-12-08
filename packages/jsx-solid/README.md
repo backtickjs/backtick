@@ -102,7 +102,7 @@ const { code } = await build({
 
 ## What it exports
 
-- `@backtickjs/jsx-solid/jsx-runtime` and `@backtickjs/jsx-solid/jsx-dev-runtime`: the JSX runtime for server components, and its `JSX` namespace.
+- `@backtickjs/jsx-solid/jsx-runtime`: the JSX runtime for server components, Solid's compiler's `moduleName`, and its `JSX` namespace.
 - `@backtickjs/jsx-solid/plugin`: the compile plugin, Solid's compiler (`babel-preset-solid`): DOM output for scripts.
 
 ## Related
