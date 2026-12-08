@@ -69,6 +69,11 @@ export async function expandServerComponents(
     return made;
   };
 
+  // A value still coming, as an async component's answer: what it settles to.
+  if (spliceable instanceof Promise) {
+    return expandServerComponents(await spliceable, ancestors, shared);
+  }
+
   if (isJsxElement(spliceable)) {
     const { type } = spliceable;
     // A tag the client draws is left for rendering to refuse.

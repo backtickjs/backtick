@@ -17,6 +17,16 @@ test("a plain object crosses member by member", async () => {
   );
 });
 
+test("a promise crosses as what it settles to", async () => {
+  // An async component's tag, where the JSX runtime runs the component when
+  // the tag is made: typed as the element it makes, so only a tag splices one.
+  const row = Promise.resolve({ label: "row", count: 3 }) as never;
+  assert.match(
+    await bundled(cs`${row}`),
+    /^const \$thunk0 = \(\) => \(\{ label: "row", count: 3 \}\);$/m,
+  );
+});
+
 test("a `__proto__` key crosses as a member, not as a prototype", async () => {
   // As `JSON.parse` makes one from a user's input: an own key, which a bare or
   // quoted `__proto__:` in an object literal would turn into the prototype.
