@@ -1165,6 +1165,37 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  packages/jsx-react-native:
+    dependencies:
+      '@backtickjs/core':
+        specifier: 0.12.2
+        version: link:../core
+      '@backtickjs/jsx-react':
+        specifier: 0.12.2
+        version: link:../jsx-react
+    devDependencies:
+      '@backtickjs/compiler':
+        specifier: 0.12.2
+        version: link:../compiler
+      '@backtickjs/prettier-plugin':
+        specifier: 0.12.2
+        version: link:../prettier-plugin
+      '@types/node':
+        specifier: ^25.9.1
+        version: 25.9.1
+      '@types/react':
+        specifier: 19.2.18
+        version: 19.2.18
+      prettier:
+        specifier: ^3.6.2
+        version: 3.8.4
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   packages/jsx-solid:
     dependencies:
       '@babel/core':
@@ -1305,9 +1336,9 @@ importers:
       '@backtickjs/expo':
         specifier: 0.12.2
         version: link:../expo
-      '@backtickjs/jsx-react':
+      '@backtickjs/jsx-react-native':
         specifier: 0.12.2
-        version: link:../jsx-react
+        version: link:../jsx-react-native
       '@backtickjs/node-plugin':
         specifier: 0.12.2
         version: link:../node-plugin
@@ -1511,6 +1542,9 @@ importers:
       '@backtickjs/jsx-react':
         specifier: 0.12.2
         version: link:../packages/jsx-react
+      '@backtickjs/jsx-react-native':
+        specifier: 0.12.2
+        version: link:../packages/jsx-react-native
       '@backtickjs/jsx-solid':
         specifier: 0.12.2
         version: link:../packages/jsx-solid
@@ -4599,6 +4633,7 @@ packages:
   '@secretlint/secretlint-rule-preset-recommend@10.2.2':
     resolution: {integrity: sha512-K3jPqjva8bQndDKJqctnGfwuAxU2n9XNCPtbXVI5JvC7FnQiNg/yWlQPbMUlBXtBoBGFYp08A94m6fvtc9v+zA==}
     engines: {node: '>=20.0.0'}
+    deprecated: Built into secretlint v14 and later. Remove this package; the rule id still works. https://github.com/secretlint/secretlint/blob/HEAD/docs/rules/preset-recommend.md
 
   '@secretlint/source-creator@10.2.2':
     resolution: {integrity: sha512-h6I87xJfwfUTgQ7irWq7UTdq/Bm1RuQ/fYhA3dtTIAop5BwSFmZyrchph4WcoEvbN460BWKmk4RYSvPElIIvxw==}

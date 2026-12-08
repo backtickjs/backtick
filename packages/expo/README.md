@@ -26,7 +26,10 @@ Without Expo running, as on a deployed server, it does nothing.
 // package.json
 {
   "backtick": {
-    "plugins": ["@backtickjs/jsx-react/plugin", "@backtickjs/expo/plugin"]
+    "plugins": [
+      "@backtickjs/jsx-react-native/plugin",
+      "@backtickjs/expo/plugin"
+    ]
   }
 }
 ```

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { after, it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { transpile } from "@backtickjs/compiler";
-import react from "@backtickjs/jsx-react/plugin";
+import react from "@backtickjs/jsx-react-native/plugin";
 import * as React from "react";
 import type { ReactNode } from "react";
 import { type Client, createRuntime } from "@backtickjs/core";
@@ -50,7 +50,7 @@ it("draws a server's screen with the app's React Native", async () => {
     ts,
     "screen.tsx",
     source,
-    "@backtickjs/jsx-react",
+    "@backtickjs/jsx-react-native",
     undefined,
     { plugins: [react()] },
   );

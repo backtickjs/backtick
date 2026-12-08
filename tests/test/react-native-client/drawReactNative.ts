@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { after } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { transpile } from "@backtickjs/compiler";
-import react from "@backtickjs/jsx-react/plugin";
+import react from "@backtickjs/jsx-react-native/plugin";
 import { type Client, createRuntime } from "@backtickjs/core";
 import * as React from "react";
 import type { ReactNode } from "react";
@@ -29,7 +29,7 @@ export async function drawReactNative(name: string, source: string) {
     ts,
     `${name}.tsx`,
     source,
-    "@backtickjs/jsx-react",
+    "@backtickjs/jsx-react-native",
     undefined,
     {
       plugins: [react()],

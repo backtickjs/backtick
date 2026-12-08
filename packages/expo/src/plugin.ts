@@ -17,7 +17,7 @@ interface Babel {
  * platform is given: `process.env.EXPO_OS` is `null` in one, and
  * `Platform.OS` says the platform.
  *
- * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-react/plugin", "@backtickjs/expo/plugin"] }`.
+ * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-react-native/plugin", "@backtickjs/expo/plugin"] }`.
  */
 export default function expo(): (
   code: string,
