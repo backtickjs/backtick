@@ -27,6 +27,7 @@ const testFiles = readdirSync(testsRoot, { recursive: true, encoding: "utf8" })
 // The files whose scripts the compiler must refuse. Only their diagnostics are
 // recorded: what a refused script compiles to means nothing.
 const compileErrorsDir = "compile-errors";
+const typecheckErrorsDir = "typecheck-errors";
 
 // What `tsxHooks.ts` runs the file as, made readable.
 async function emit(fileName: string, sourceText: string): Promise<string> {
@@ -87,7 +88,11 @@ describe("compile the .tsx tests", () => {
         renderMappings(fileName, virtualCode, sourceText, mappings),
         "sourcemap",
       );
-      record(await emit(fileName, sourceText), "js");
+      // A file that doesn't typecheck isn't promised to compile: what it
+      // compiles to is no fact about it.
+      if (dirname(fileName) !== typecheckErrorsDir) {
+        record(await emit(fileName, sourceText), "js");
+      }
       // What each script compiles to for the client, and where its code maps
       // back to in this file.
       const scripts = emitScripts(ts, fileName, sourceText);
