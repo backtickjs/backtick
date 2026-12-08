@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server/dev.ts",
+    "dev": "vite",
     "build": "rm -rf dist && vite build",
     "start": "node dist/server/index.js",
     "typecheck": "backtick-tsc --noEmit",
@@ -23,6 +23,7 @@
     "@backtickjs/prettier-plugin": "0.12.3",
     "@backtickjs/tsc": "0.12.3",
     "@backtickjs/vite-plugin": "0.12.3",
+    "@hono/vite-dev-server": "0.26.1",
     "@types/node": "^26.6.11",
     "prettier": "^3.6.2",
     "typescript": "~6.0.3",

@@ -1,4 +1,5 @@
 import backtick from "@backtickjs/vite-plugin";
+import devServer from "@hono/vite-dev-server";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 
@@ -8,6 +9,8 @@ export default defineConfig({
     // the server's JSX drawn by `@backtickjs/jsx-solid`.
     backtick(),
     solid({ solid: { moduleName: "@backtickjs/jsx-solid/jsx-runtime" } }),
+    // `vite` serves the app's routes, compiled again where they changed.
+    devServer({ entry: "server/app.tsx" }),
   ],
   // `vite build` builds both, the client and the server.
   builder: {},

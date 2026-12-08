@@ -1,6 +1,6 @@
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { app } from "./app.js";
+import app from "./app.js";
 
 // The app in production: its routes, then the client's built files.
 app.use(
