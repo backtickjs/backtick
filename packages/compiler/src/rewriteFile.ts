@@ -2,7 +2,6 @@ import type ts from "typescript";
 import type { Diagnostic } from "./diagnostics.js";
 import { flattenScripts } from "./flattenScripts.js";
 import { hashText } from "./hashText.js";
-import { hostElementDiagnostics } from "./hostElements.js";
 import type { ParsedFile } from "./parseFile.js";
 import { type BindingResolution, resolveBindings } from "./resolveBindings.js";
 import { type RewrittenScript, rewriteScript } from "./rewriteScript.js";
@@ -49,7 +48,6 @@ export function rewriteFile(
     diagnostics.push(...rewritten.diagnostics);
   }
 
-  diagnostics.push(...hostElementDiagnostics(ts, sourceFile));
   diagnostics.push(...splicesReadEarly(ts, parsedFile));
 
   return { sourceFile, scripts, bindings, hostReferences, diagnostics };

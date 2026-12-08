@@ -50,12 +50,7 @@ function check(name: string): { compiler: string[]; types: string[] } {
 
 describe("as a jsxImportSource", () => {
   it("types host JSX with no intrinsic elements", () => {
-    const { compiler, types } = check("host.tsx");
-    assert.deepEqual(types, []);
-    // The compiler refuses a host `<div>` on any target, for now.
-    assert.deepEqual(compiler, [
-      "`<div>` is drawn by the client, so it belongs in a script: cs`<div>…</div>`.",
-    ]);
+    assert.deepEqual(check("host.tsx"), { compiler: [], types: [] });
   });
 
   it("types a script's JSX with no intrinsic elements", () => {
