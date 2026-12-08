@@ -9,3 +9,12 @@ declare const ClientBrand: unique symbol;
 export interface Client<T> {
   readonly [ClientBrand]: T;
 }
+
+/**
+ * Whether a value is one core brands as a client value: a script, a client
+ * import, an element a JSX runtime described, or `runtime`. Checks the brand
+ * they share, so a kind added later is one too.
+ */
+export function isClientValue(value: unknown): value is Client<unknown> {
+  return typeof value === "object" && value !== null && "@backtickjs" in value;
+}

@@ -114,6 +114,7 @@ A test draws a screen with a module map of its own, stand-ins included; its modu
 
 - `cs`: the tag for client scripts. Compiled at build time; throws if called uncompiled.
 - `Client<T>`: the type of a script that stands for a `T` on the client.
+- `isClientValue`: whether a value is a client value: a script, a client import, a JSX element or `runtime`.
 - `Spliceable`: what a server may splice into a script.
 - `Spliced<T>`: what a spliceable value becomes on the client (`Client<U>` becomes `U`; arrays and objects map member by member).
 - `createImport<T>({ name, from, version })`: an export of a module the client provides, as a value a script can splice.
