@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite build && node --watch --import @backtickjs/node-plugin server/index.tsx",
-    "build": "rm -rf dist && tspc -p tsconfig.build.json --noCheck && vite build",
+    "dev": "node server/dev.ts",
+    "build": "rm -rf dist && vite build",
     "start": "node dist/server/index.js",
     "typecheck": "backtick-tsc --noEmit",
     "format": "prettier --write --ignore-unknown .",
@@ -15,7 +15,6 @@
     "@backtickjs/bundler": "0.12.3",
     "@backtickjs/core": "0.12.3",
     "@backtickjs/jsx-solid": "0.12.3",
-    "@backtickjs/node-plugin": "0.12.3",
     "@hono/node-server": "^2.1.11",
     "hono": "^4.13.23",
     "solid-js": "1.9.17"
@@ -23,12 +22,12 @@
   "devDependencies": {
     "@backtickjs/prettier-plugin": "0.12.3",
     "@backtickjs/tsc": "0.12.3",
-    "@backtickjs/tspatch-plugin": "0.12.3",
+    "@backtickjs/vite-plugin": "0.12.3",
     "@types/node": "^26.6.11",
     "prettier": "^3.6.2",
-    "ts-patch": "4.0.1",
     "typescript": "~6.0.3",
-    "vite": "8.4.1"
+    "vite": "8.4.1",
+    "vite-plugin-solid": "2.11.17"
   },
   "backtick": {
     "plugins": [

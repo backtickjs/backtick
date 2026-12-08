@@ -9,8 +9,9 @@
     "noEmit": true,
     "skipLibCheck": true,
     "lib": ["esnext", "dom"],
-    "types": ["node"],
-    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    // Left as written for Solid's compiler, as Solid's own projects leave it.
+    "jsx": "preserve",
     "jsxImportSource": "@backtickjs/jsx-solid"
   },
   "include": ["client", "server", "vite.config.ts"]

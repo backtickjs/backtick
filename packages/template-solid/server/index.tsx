@@ -1,21 +1,8 @@
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { Hono } from "hono";
-import { compress } from "hono/compress";
-import { toHtml } from "./html.js";
-import { Home } from "./pages/Home.js";
-import { HowItWorks } from "./pages/HowItWorks.js";
+import { app } from "./app.js";
 
-const app = new Hono();
-app.use(compress());
-
-app.get("/", async (c) => {
-  return c.html(await toHtml("Backtick.js", <Home />));
-});
-app.get("/how-it-works", async (c) => {
-  return c.html(await toHtml("How it works", <HowItWorks />));
-});
-
+// The app in production: its routes, then the client's built files.
 app.use(
   "/assets/*",
   serveStatic({
