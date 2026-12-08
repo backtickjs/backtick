@@ -1,6 +1,6 @@
 {
   "name": "@backtickjs/core",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "description": "The cs tag for Backtick.js client scripts, and the types for the values that cross from server to client",
   "keywords": [
     "backtick",

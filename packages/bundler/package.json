@@ -1,6 +1,6 @@
 {
   "name": "@backtickjs/bundler",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "description": "Runs Backtick.js server components and bundles a screen per request: one JavaScript file for the client",
   "keywords": [
     "backtick",
@@ -49,13 +49,13 @@
     "prepack": "cp ../../LICENSE ."
   },
   "dependencies": {
-    "@backtickjs/core": "0.12.2",
+    "@backtickjs/core": "0.12.3",
     "semver": "^7.8.1"
   },
   "devDependencies": {
-    "@backtickjs/node-plugin": "0.12.2",
-    "@backtickjs/tsc": "0.12.2",
-    "@backtickjs/tspatch-plugin": "0.12.2",
+    "@backtickjs/node-plugin": "0.12.3",
+    "@backtickjs/tsc": "0.12.3",
+    "@backtickjs/tspatch-plugin": "0.12.3",
     "@types/semver": "^7.8.0",
     "hono": "^4.13.13",
     "prettier": "^3.6.2",
