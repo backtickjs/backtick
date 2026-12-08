@@ -93,7 +93,7 @@ for (const [what, row] of [
       fileName: "list.tsx",
       sourceText: listSource(row!),
       jsxImportSource: "@backtickjs/jsx-react",
-      plugins: { client: [react()] },
+      plugins: [react()],
     });
     const { list } = await import(write(`${what}.host.tmp.mjs`, host));
     const { code } = await build({
@@ -127,7 +127,7 @@ it("draws a page with React, its state React's", async () => {
     fileName: "page.tsx",
     sourceText: source,
     jsxImportSource: "@backtickjs/jsx-react",
-    plugins: { client: [react()] },
+    plugins: [react()],
   });
   const { page } = await import(write("page.host.tmp.mjs", host));
   const { code } = await build({

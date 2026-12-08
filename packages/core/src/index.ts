@@ -50,4 +50,5 @@ export {
 
 // What a framework's plugin compiles with: the plugin makes it, the compiler
 // runs it.
+export type { Plugin } from "./Plugin.js";
 export type { TransformHook } from "./TransformHook.js";

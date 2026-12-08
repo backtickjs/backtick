@@ -1,20 +1,14 @@
-import type { TransformHook } from "@backtickjs/core";
+import type { Plugin } from "@backtickjs/core";
 import type ts from "typescript";
-import type { Plugins } from "./compileScript.js";
 import { transform } from "./transform.js";
 
 // A loader's compile of one file, as a runtime runs it: Node's, Bun's. The
 // loader reads the file and loads what comes back; this does the rest, the
 // same way for every runtime.
 
-/** A compile step's module, as Babel's presets are: its default export makes the step. */
-interface PluginModule {
-  default: () => TransformHook;
-}
-
 /**
- * The framework's compile steps a project names in its `package.json`, made
- * with the project's own `require`:
+ * The plugins a project names in its `package.json`, made with the project's
+ * own `require`:
  *
  * ```json
  * "backtick": { "plugins": ["@backtickjs/jsx-react/plugin"] }
@@ -23,20 +17,19 @@ interface PluginModule {
 export function pluginsFrom(
   packageJson: string,
   require: (specifier: string) => unknown,
-): Plugins {
+): Plugin[] {
   const { backtick } = JSON.parse(packageJson) as {
     backtick?: { plugins?: readonly string[] };
   };
-  return {
-    client: (backtick?.plugins ?? []).map((specifier) =>
-      (require(specifier) as PluginModule).default(),
-    ),
-  };
+  return (backtick?.plugins ?? []).map((specifier) =>
+    // Its default export makes the plugin, as a Babel preset's does.
+    (require(specifier) as { default: () => Plugin }).default(),
+  );
 }
 
 export interface CompileModuleOptions {
-  /** The framework's compile steps, as `pluginsFrom` makes them. */
-  readonly plugins: Plugins;
+  /** The framework's plugins, as `pluginsFrom` makes them. */
+  readonly plugins: readonly Plugin[];
   /** Transforms run after Backtick.js's, as a runtime needs its own. */
   readonly before?: readonly ts.TransformerFactory<ts.SourceFile>[];
 }
@@ -61,7 +54,7 @@ export function compileModule(
     transformers: {
       before: [
         transform(ts, (diagnostic) => diagnostics.push(diagnostic), {
-          plugins: plugins.client,
+          plugins,
         }),
         ...before,
       ],

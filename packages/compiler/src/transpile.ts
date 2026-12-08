@@ -1,12 +1,12 @@
+import type { Plugin } from "@backtickjs/core";
 import type ts from "typescript";
-import type { Plugins } from "./compileScript.js";
 import { transform } from "./transform.js";
 
 export interface TranspileOptions {
   readonly fileName: string;
   readonly sourceText: string;
   readonly jsxImportSource: string;
-  readonly plugins?: Plugins;
+  readonly plugins?: readonly Plugin[];
   /** See `TransformOptions.sourceName`. */
   readonly sourceName?: (fileName: string) => string;
   readonly addDiagnostic?: (diagnostic: ts.Diagnostic) => void;
@@ -42,7 +42,7 @@ export function transpile(
     fileName,
     sourceText,
     jsxImportSource,
-    plugins = {},
+    plugins = [],
     sourceName,
     addDiagnostic,
   }: TranspileOptions,
@@ -58,9 +58,7 @@ export function transpile(
       verbatimModuleSyntax: true,
     },
     transformers: {
-      before: [
-        transform(ts, addDiagnostic, { sourceName, plugins: plugins.client }),
-      ],
+      before: [transform(ts, addDiagnostic, { sourceName, plugins })],
     },
   });
   return outputText;

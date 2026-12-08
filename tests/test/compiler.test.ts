@@ -34,7 +34,7 @@ async function emit(fileName: string, sourceText: string): Promise<string> {
     fileName,
     sourceText,
     jsxImportSource: "@backtickjs/jsx-solid",
-    plugins: { client: [solid()] },
+    plugins: [solid()],
   });
   // The compiled host file prints as long lines; formatted, the snapshot
   // reads like code.

@@ -1,4 +1,4 @@
-import type { TransformHook } from "@backtickjs/core";
+import type { Plugin } from "@backtickjs/core";
 import { compileScript } from "./compileScript.js";
 import type { EmittedScript } from "./emitScript.js";
 import { parseSourceText } from "./parseFile.js";
@@ -18,8 +18,8 @@ export function emitScripts(
   ts: typeof import("typescript"),
   fileName: string,
   sourceText: string,
-  // Its framework's compile steps (see `TransformOptions.plugins`).
-  plugins: readonly TransformHook[] = [],
+  // Its framework's plugins (see `TransformOptions.plugins`).
+  plugins: readonly Plugin[] = [],
 ): EmittedScriptAt[] {
   const file = rewriteFile(ts, parseSourceText(ts, fileName, sourceText));
   return Array.from(file.scripts)

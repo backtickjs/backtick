@@ -29,11 +29,11 @@ describe("reloadExpo", () => {
   });
 });
 
-describe("the Babel step", () => {
-  const step = expo();
+describe("the Babel transform", () => {
+  const transform = expo().client!;
 
   it("moves an async arrow's default parameter into its body, for Hermes V1", () => {
-    const { code } = step(
+    const { code } = transform(
       "export default async (path, init = {}) => [await path, init];",
       "script.jsx",
     );
@@ -42,7 +42,7 @@ describe("the Babel step", () => {
   });
 
   it("keeps the script's imports, its modern syntax, and its platform checks", () => {
-    const { code, map } = step(
+    const { code, map } = transform(
       `import { Platform } from "react-native";
 export default (props) => [Platform.OS, props?.x ?? 0, { ...props }];`,
       "script.jsx",

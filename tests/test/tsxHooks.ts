@@ -29,7 +29,7 @@ export const load: LoadHook = async (url, context, nextLoad) => {
       fileName,
       sourceText,
       jsxImportSource: "@backtickjs/jsx-solid",
-      plugins: { client: [solid()] },
+      plugins: [solid()],
     }),
     shortCircuit: true,
   };

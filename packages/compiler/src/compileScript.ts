@@ -1,12 +1,7 @@
 import remapping from "@jridgewell/remapping";
-import type { TransformHook } from "@backtickjs/core";
+import type { Plugin } from "@backtickjs/core";
 import type ts from "typescript";
 import type { EmittedScript } from "./emitScript.js";
-
-/** A framework's compile steps: `client`, over each script. */
-export interface Plugins {
-  readonly client?: readonly TransformHook[];
-}
 
 /**
  * A script as a build writes it: the module whose default export it is,
@@ -19,12 +14,15 @@ export function compileScript(
   ts: typeof import("typescript"),
   script: EmittedScript,
   sourceName: string,
-  plugins: readonly TransformHook[],
+  plugins: readonly Plugin[],
 ): EmittedScript {
   let code = `export default (\n${script.code}\n);`;
   const maps = [down(renamed(script.map, sourceName))];
-  for (const plugin of plugins) {
-    const compiled = plugin(code, `${sourceName}.jsx`);
+  for (const { client } of plugins) {
+    if (client === undefined) {
+      continue;
+    }
+    const compiled = client(code, `${sourceName}.jsx`);
     code = compiled.code;
     maps.unshift(compiled.map);
   }
