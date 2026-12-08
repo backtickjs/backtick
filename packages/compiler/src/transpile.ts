@@ -7,6 +7,11 @@ export interface TranspileOptions {
   readonly fileName: string;
   readonly sourceText: string;
   readonly plugins?: readonly Plugin[];
+  /**
+   * What the file's `tsconfig.json` would say, as its JSX: `{ jsx, jsxImportSource }`.
+   * The module stays ESNext, and imports are kept as written.
+   */
+  readonly compilerOptions?: ts.CompilerOptions;
   /** See `ScriptTransformerOptions.sourceName`. */
   readonly sourceName?: (fileName: string) => string;
   readonly addDiagnostic?: (diagnostic: ts.Diagnostic) => void;
@@ -32,8 +37,8 @@ export interface TranspileOptions {
  * cannot rewrite. A caller that needs something runnable without a module
  * loader transpiles this again, to `require`/`exports`, in a second pass.
  *
- * Its JSX is left as JSX for the plugins' server hooks: which framework a file
- * draws with is not something a compiler knows.
+ * Its JSX compiles as `compilerOptions` says, as a project's `tsconfig.json`
+ * would, then by the plugins' server hooks; left as JSX without a `jsx`.
  */
 export function transpile(
   ts: typeof import("typescript"),
@@ -41,6 +46,7 @@ export function transpile(
     fileName,
     sourceText,
     plugins = [],
+    compilerOptions = {},
     sourceName,
     addDiagnostic,
   }: TranspileOptions,
@@ -48,9 +54,11 @@ export function transpile(
   const { outputText } = ts.transpileModule(sourceText, {
     fileName,
     compilerOptions: {
+      // The config's to change, as in `compileFile`.
       target: ts.ScriptTarget.ESNext,
+      ...compilerOptions,
+      // Fixed: the script transform needs them (above).
       module: ts.ModuleKind.ESNext,
-      jsx: ts.JsxEmit.Preserve,
       sourceMap: false,
       verbatimModuleSyntax: true,
     },

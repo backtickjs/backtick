@@ -29,6 +29,10 @@ export async function drawReactNative(name: string, source: string) {
     fileName: `${name}.tsx`,
     sourceText: source,
     plugins: [react()],
+    compilerOptions: {
+      jsx: ts.JsxEmit.ReactJSX,
+      jsxImportSource: "@backtickjs/jsx-react-native",
+    },
   });
   const file = join(import.meta.dirname, `${name}.host.tmp.mjs`);
   writeFileSync(file, host);

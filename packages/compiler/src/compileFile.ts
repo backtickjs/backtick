@@ -119,11 +119,11 @@ function compilerOptionsFor(
       ...compiling
     } = fromConfig;
     options = {
-      ...compiling,
-      module: ts.ModuleKind.ESNext,
+      // The config's to change: its target sets semantics, as class fields'.
       target: ts.ScriptTarget.ESNext,
-      // JSX is the server hooks' to compile.
-      jsx: ts.JsxEmit.Preserve,
+      ...compiling,
+      // The loader's: it loads an ES module, its source map inline.
+      module: ts.ModuleKind.ESNext,
       sourceMap: true,
       inlineSources: true,
     };

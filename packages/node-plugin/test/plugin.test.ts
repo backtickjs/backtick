@@ -22,6 +22,11 @@ test("a .tsx file compiles, and a `.js` import finds it", async () => {
   assert.equal(answer, 42);
 });
 
+test("a file's JSX compiles as its nearest tsconfig.json says", async () => {
+  const { element } = await import("./fixtures/jsx/element.tsx");
+  assert.deepEqual(element, { tag: "b", children: ["bold"] });
+});
+
 test("a .tsx entry starts in a package that isn't an ES module one", () => {
   // Run as a project runs its server, in a process of its own: Node takes the
   // entry for CommonJS, then finds its `import`s.

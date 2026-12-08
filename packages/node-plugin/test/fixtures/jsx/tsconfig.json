@@ -1,0 +1,4 @@
+{
+  // JSX as this folder's config says, as `tsc` compiles it.
+  "compilerOptions": { "jsx": "react", "jsxFactory": "h" }
+}

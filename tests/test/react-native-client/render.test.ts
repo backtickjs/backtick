@@ -50,6 +50,10 @@ it("draws a server's screen with the app's React Native", async () => {
     fileName: "screen.tsx",
     sourceText: source,
     plugins: [react()],
+    compilerOptions: {
+      jsx: ts.JsxEmit.ReactJSX,
+      jsxImportSource: "@backtickjs/jsx-react-native",
+    },
   });
   const file = join(import.meta.dirname, "screen.host.tmp.mjs");
   writeFileSync(file, host);

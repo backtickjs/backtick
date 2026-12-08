@@ -25,7 +25,7 @@ node --watch --enable-source-maps --import @backtickjs/node-plugin server/index.
 What it does:
 
 - Compiles every `.ts` and `.tsx` file outside `node_modules`, each with the `tsconfig.json` nearest to it, so a server and an app beside it can each have their own.
-- Compiles each file's JSX and each of its `cs` scripts with the framework plugins named in `package.json` (below). A script the compiler refuses throws its error, and the file doesn't load.
+- Compiles each file's JSX as its nearest `tsconfig.json` says, as `tsc` would: React's with `"jsx": "react-jsx"`. Each `cs` script is compiled with the framework plugins named in `package.json` (below). A script the compiler refuses throws its error, and the file doesn't load.
 - Resolves a relative `./Home.js` import to `./Home.ts` or `./Home.tsx` when no `.js` file exists, as TypeScript writes imports of files it compiles.
 - Answers `require` as well as `import`, so a server file starts in a package without `"type": "module"`.
 
