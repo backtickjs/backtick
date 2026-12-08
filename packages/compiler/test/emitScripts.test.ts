@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { describe, it } from "node:test";
-import type { Plugin } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import { emitScripts } from "@backtickjs/compiler";
 import { addMapping, GenMapping, toEncodedMap } from "@jridgewell/gen-mapping";
 import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
@@ -56,28 +56,26 @@ describe("a tag spliced, `<$Card>`", () => {
 
 // A framework's compile step, as Solid's is: an import and a declaration of
 // its own above the module it was given, which it maps column for column.
-const plugin: Plugin = {
-  client: (code, id) => {
-    const map = new GenMapping({ file: id });
-    code.split("\n").forEach((line, index) => {
-      for (let column = 0; column < line.length; column++) {
-        addMapping(map, {
-          generated: { line: index + 3, column },
-          source: id,
-          original: { line: index + 1, column },
-        });
-      }
-    });
-    return {
-      code: `import { x } from "lib";\nconst y = x;\n${code}`,
-      map: JSON.stringify(toEncodedMap(map)),
-    };
-  },
+const transform: TransformHook = (code, id) => {
+  const map = new GenMapping({ file: id });
+  code.split("\n").forEach((line, index) => {
+    for (let column = 0; column < line.length; column++) {
+      addMapping(map, {
+        generated: { line: index + 3, column },
+        source: id,
+        original: { line: index + 1, column },
+      });
+    }
+  });
+  return {
+    code: `import { x } from "lib";\nconst y = x;\n${code}`,
+    map: JSON.stringify(toEncodedMap(map)),
+  };
 };
 
-describe("emitScripts with plugins", () => {
+describe("emitScripts with transforms", () => {
   it("compiles each script to a module table's entry, mapped into the host file", () => {
-    const [script] = emitScripts(ts, "host.tsx", host, [plugin]);
+    const [script] = emitScripts(ts, "host.tsx", host, [transform]);
     // A CommonJS body: its import a `require`, its declarations scoped to it.
     assert.strictEqual(
       script?.code,

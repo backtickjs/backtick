@@ -6,13 +6,13 @@ import {
 } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { compileFile, pluginsFrom } from "@backtickjs/compiler";
+import { compileFile, transformsFrom } from "@backtickjs/compiler";
 import ts from "typescript";
 
 // Node's module hooks, registered by `index.ts`. The framework's compile steps
 // are read once, from the project's `package.json`.
 const packageJson = path.join(process.cwd(), "package.json");
-const plugins = pluginsFrom(
+const transforms = transformsFrom(
   readFileSync(packageJson, "utf8"),
   createRequire(packageJson),
 );
@@ -50,7 +50,7 @@ export const load: LoadHookSync = (url, context, nextLoad) => {
   const fileName =
     path.relative(process.cwd(), file).split(path.sep).join("/") || file;
   const source = compileFile(ts, fileName, readFileSync(file, "utf8"), {
-    plugins,
+    transforms,
   });
   return { format: "module", source, shortCircuit: true };
 };

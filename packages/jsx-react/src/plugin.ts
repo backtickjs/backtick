@@ -1,4 +1,4 @@
-import type { Plugin } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import ts from "typescript";
 
 /**
@@ -9,22 +9,20 @@ import ts from "typescript";
  *
  * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-react/plugin"] }`.
  */
-export default function react(): Plugin {
-  return {
-    client: (code, id) => {
-      const { outputText, sourceMapText } = ts.transpileModule(code, {
-        fileName: id,
-        compilerOptions: {
-          jsx: ts.JsxEmit.ReactJSX,
-          module: ts.ModuleKind.ESNext,
-          target: ts.ScriptTarget.ESNext,
-          sourceMap: true,
-        },
-      });
-      return {
-        code: outputText.replace(/\n\/\/# sourceMappingURL=.*$/, ""),
-        map: sourceMapText!,
-      };
-    },
+export default function react(): TransformHook {
+  return (code, id) => {
+    const { outputText, sourceMapText } = ts.transpileModule(code, {
+      fileName: id,
+      compilerOptions: {
+        jsx: ts.JsxEmit.ReactJSX,
+        module: ts.ModuleKind.ESNext,
+        target: ts.ScriptTarget.ESNext,
+        sourceMap: true,
+      },
+    });
+    return {
+      code: outputText.replace(/\n\/\/# sourceMappingURL=.*$/, ""),
+      map: sourceMapText!,
+    };
   };
 }

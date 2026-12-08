@@ -10,7 +10,7 @@ export { type ResolvedParam, resolveBindings } from "./resolveBindings.js";
 export {
   type CompileFileOptions,
   compileFile,
-  pluginsFrom,
+  transformsFrom,
 } from "./compileFile.js";
 export {
   type ScriptTransformerOptions,

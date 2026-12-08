@@ -1,12 +1,12 @@
 import remapping from "@jridgewell/remapping";
-import type { Plugin } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import type ts from "typescript";
 import type { EmittedScript } from "./emitScript.js";
 import { runTransforms } from "./runTransforms.js";
 
 /**
  * A script as a build writes it: the module whose default export it is,
- * through each plugin's client hook in turn, then a module table's entry,
+ * through each transform in turn, then a module table's entry,
  * `(module, exports, require) => { … }`, as webpack and Metro write one: its
  * body the module as CommonJS, JSX kept where no plugin compiled it, its map
  * chained onto the script's own and naming the host file `sourceName`.
@@ -15,12 +15,12 @@ export function compileScript(
   ts: typeof import("typescript"),
   script: EmittedScript,
   sourceName: string,
-  plugins: readonly Plugin[],
+  transforms: readonly TransformHook[],
 ): EmittedScript {
   const { code, maps } = runTransforms(
     `export default (\n${script.code}\n);`,
     `${sourceName}.jsx`,
-    plugins.map(({ client }) => client),
+    transforms,
   );
   maps.push(down(renamed(script.map, sourceName)));
   // The module as CommonJS, by TypeScript: its imports `require` calls, its

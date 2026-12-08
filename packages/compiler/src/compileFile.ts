@@ -1,7 +1,5 @@
-import type { Plugin } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import type ts from "typescript";
-import remapping from "@jridgewell/remapping";
-import { runTransforms } from "./runTransforms.js";
 import { scriptTransformer } from "./scriptTransformer.js";
 
 // A loader's compile of one file, as a runtime runs it: Node's, Bun's. The
@@ -9,29 +7,29 @@ import { scriptTransformer } from "./scriptTransformer.js";
 // same way for every runtime.
 
 /**
- * The plugins a project names in its `package.json`, made with the project's
- * own `require`:
+ * The transforms of the plugins a project names in its `package.json`, each
+ * made with the project's own `require`:
  *
  * ```json
  * "backtick": { "plugins": ["@backtickjs/jsx-react/plugin"] }
  * ```
  */
-export function pluginsFrom(
+export function transformsFrom(
   packageJson: string,
   require: (specifier: string) => unknown,
-): Plugin[] {
+): TransformHook[] {
   const { backtick } = JSON.parse(packageJson) as {
     backtick?: { plugins?: readonly string[] };
   };
   return (backtick?.plugins ?? []).map((specifier) =>
     // Its default export makes the plugin, as a Babel preset's does.
-    (require(specifier) as { default: () => Plugin }).default(),
+    (require(specifier) as { default: () => TransformHook }).default(),
   );
 }
 
 export interface CompileFileOptions {
-  /** The framework's plugins, as `pluginsFrom` makes them. */
-  readonly plugins: readonly Plugin[];
+  /** The framework's transforms, as `transformsFrom` makes them. */
+  readonly transforms: readonly TransformHook[];
   /** Transforms run after Backtick.js's, as a runtime needs its own. */
   readonly before?: readonly ts.TransformerFactory<ts.SourceFile>[];
 }
@@ -47,16 +45,16 @@ export function compileFile(
   ts: typeof import("typescript"),
   fileName: string,
   source: string,
-  { plugins, before = [] }: CompileFileOptions,
+  { transforms, before = [] }: CompileFileOptions,
 ): string {
   const diagnostics: ts.Diagnostic[] = [];
-  const { outputText, sourceMapText } = ts.transpileModule(source, {
+  const { outputText } = ts.transpileModule(source, {
     fileName,
     compilerOptions: compilerOptionsFor(ts, directoryOf(fileName)),
     transformers: {
       before: [
         scriptTransformer(ts, (diagnostic) => diagnostics.push(diagnostic), {
-          plugins,
+          transforms,
         }),
         ...before,
       ],
@@ -75,15 +73,7 @@ export function compileFile(
       }),
     );
   }
-  const { code, maps } = runTransforms(
-    outputText.replace(/\n\/\/# sourceMappingURL=.*$/, ""),
-    fileName,
-    plugins.map(({ server }) => server),
-  );
-  // Chained as an array, not by source name: Babel names a map's source by
-  // the id's basename.
-  const map = remapping([...maps, sourceMapText!], () => null).toString();
-  return `${code}\n//# sourceMappingURL=data:application/json;base64,${Buffer.from(map).toString("base64")}`;
+  return outputText;
 }
 
 // Read once per config, however many files share it.
@@ -124,7 +114,8 @@ function compilerOptionsFor(
       ...compiling,
       // The loader's: it loads an ES module, its source map inline.
       module: ts.ModuleKind.ESNext,
-      sourceMap: true,
+      sourceMap: false,
+      inlineSourceMap: true,
       inlineSources: true,
     };
     optionsByConfig.set(configPath, options);

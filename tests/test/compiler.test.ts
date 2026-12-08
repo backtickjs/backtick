@@ -34,7 +34,7 @@ async function emit(fileName: string, sourceText: string): Promise<string> {
   const outputText = transpile(ts, {
     fileName,
     sourceText,
-    plugins: [solid()],
+    transforms: [solid()],
   });
   // The compiled host file prints as long lines; formatted, the snapshot
   // reads like code.

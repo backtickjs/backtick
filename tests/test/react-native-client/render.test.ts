@@ -49,7 +49,7 @@ it("draws a server's screen with the app's React Native", async () => {
   const host = transpile(ts, {
     fileName: "screen.tsx",
     sourceText: source,
-    plugins: [react()],
+    transforms: [react()],
     compilerOptions: {
       jsx: ts.JsxEmit.ReactJSX,
       jsxImportSource: "@backtickjs/jsx-react-native",

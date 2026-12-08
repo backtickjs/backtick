@@ -1,4 +1,4 @@
-import type { Plugin } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import react from "@backtickjs/jsx-react/plugin";
 
 /**
@@ -7,6 +7,6 @@ import react from "@backtickjs/jsx-react/plugin";
  *
  * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-react-native/plugin"] }`.
  */
-export default function reactNative(): Plugin {
+export default function reactNative(): TransformHook {
   return react();
 }

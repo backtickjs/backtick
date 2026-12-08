@@ -364,8 +364,9 @@ export const jsxs = jsx;
 // What a development build of the JSX transform calls, as Bun does.
 export const jsxDEV = jsx;
 
-// What a host file compiled by the plugin's server hook imports: Solid's
-// server rendering as it is, but for `createComponent`.
+// What a host file imports once Solid's server compile, with this module as
+// its `moduleName`, compiles it: Solid's server rendering as it is, but for
+// `createComponent`.
 export * from "solid-js/web";
 
 /**

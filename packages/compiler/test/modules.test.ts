@@ -1,7 +1,6 @@
 import assert from "node:assert";
 import { describe, it } from "node:test";
 import { compileFile, transpile } from "@backtickjs/compiler";
-import { addMapping, GenMapping, toEncodedMap } from "@jridgewell/gen-mapping";
 import ts from "typescript";
 
 describe("a script's module", () => {
@@ -27,59 +26,22 @@ describe("a script's module", () => {
   });
 });
 
-describe("a server hook", () => {
+describe("a host file's JSX", () => {
   const source = [
     `import { cs } from "@backtickjs/core";`,
     "const Counter = cs`<b>{1}</b>`;",
     `export const page = <main>{Counter}</main>;`,
   ].join("\n");
 
-  // Writes `<main>` as a call, as React's JSX transform would.
-  const server = (code: string) => ({
-    code: code.replace("<main>{Counter}</main>", `h("main", Counter)`),
-    map: JSON.stringify({
-      version: 3,
-      sources: ["x"],
-      names: [],
-      mappings: "",
-    }),
-  });
-
-  it("is given the host's JSX as JSX, and a script's in a string", () => {
-    const seen: string[] = [];
-    const code = transpile(ts, {
-      fileName: "host.tsx",
-      sourceText: source,
-      plugins: [
-        {
-          server: (code, id) => {
-            seen.push(code);
-            assert.equal(id, "host.tsx");
-            return server(code);
-          },
-        },
-      ],
-    });
-    assert.match(seen[0]!, /export const page = <main>\{Counter\}<\/main>;/);
-    assert.match(seen[0]!, /code: ".*<b>\{1\}<\/b>.*",/);
-    assert.match(code, /export const page = h\("main", Counter\);/);
+  it("is left as JSX without a `jsx`, and a script's is in a string", () => {
+    const code = transpile(ts, { fileName: "host.tsx", sourceText: source });
+    assert.match(code, /export const page = <main>\{Counter\}<\/main>;/);
+    assert.match(code, /code: ".*<b>\{1\}<\/b>.*",/);
   });
 
   it("keeps a loader's source map inline, its source included", () => {
-    // A hook that changes nothing, with a map saying so, line for line.
-    const identity = (code: string, id: string) => {
-      const map = new GenMapping({ file: id });
-      code.split("\n").forEach((_, line) => {
-        addMapping(map, {
-          generated: { line: line + 1, column: 0 },
-          source: id,
-          original: { line: line + 1, column: 0 },
-        });
-      });
-      return { code, map: JSON.stringify(toEncodedMap(map)) };
-    };
     const code = compileFile(ts, `${import.meta.dirname}/host.tsx`, source, {
-      plugins: [{ server: identity }],
+      transforms: [],
     });
     const map = JSON.parse(
       Buffer.from(

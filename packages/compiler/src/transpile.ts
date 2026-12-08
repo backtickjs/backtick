@@ -1,12 +1,11 @@
-import type { Plugin } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import type ts from "typescript";
-import { runTransforms } from "./runTransforms.js";
 import { scriptTransformer } from "./scriptTransformer.js";
 
 export interface TranspileOptions {
   readonly fileName: string;
   readonly sourceText: string;
-  readonly plugins?: readonly Plugin[];
+  readonly transforms?: readonly TransformHook[];
   /**
    * What the file's `tsconfig.json` would say, as its JSX: `{ jsx, jsxImportSource }`.
    * The module stays ESNext, and imports are kept as written.
@@ -38,14 +37,14 @@ export interface TranspileOptions {
  * loader transpiles this again, to `require`/`exports`, in a second pass.
  *
  * Its JSX compiles as `compilerOptions` says, as a project's `tsconfig.json`
- * would, then by the plugins' server hooks; left as JSX without a `jsx`.
+ * would; left as JSX without a `jsx`.
  */
 export function transpile(
   ts: typeof import("typescript"),
   {
     fileName,
     sourceText,
-    plugins = [],
+    transforms = [],
     compilerOptions = {},
     sourceName,
     addDiagnostic,
@@ -63,12 +62,10 @@ export function transpile(
       verbatimModuleSyntax: true,
     },
     transformers: {
-      before: [scriptTransformer(ts, addDiagnostic, { sourceName, plugins })],
+      before: [
+        scriptTransformer(ts, addDiagnostic, { sourceName, transforms }),
+      ],
     },
   });
-  return runTransforms(
-    outputText,
-    fileName,
-    plugins.map(({ server }) => server),
-  ).code;
+  return outputText;
 }

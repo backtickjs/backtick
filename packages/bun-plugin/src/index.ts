@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { compileFile, pluginsFrom } from "@backtickjs/compiler";
+import { compileFile, transformsFrom } from "@backtickjs/compiler";
 import { plugin } from "bun";
 import ts from "typescript";
 
 const packageJson = path.join(process.cwd(), "package.json");
-const plugins = pluginsFrom(
+const transforms = transformsFrom(
   readFileSync(packageJson, "utf8"),
   createRequire(packageJson),
 );
@@ -53,7 +53,7 @@ plugin({
       const fileName =
         path.relative(process.cwd(), args.path).split(path.sep).join("/") ||
         args.path;
-      const code = compileFile(ts, fileName, source, { plugins });
+      const code = compileFile(ts, fileName, source, { transforms });
 
       return {
         contents: ascii(stampBun(code)),

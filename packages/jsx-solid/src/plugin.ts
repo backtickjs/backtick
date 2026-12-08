@@ -1,5 +1,5 @@
 import { transformSync } from "@babel/core";
-import type { Plugin, TransformHook } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import preset from "babel-preset-solid";
 
 /**
@@ -10,17 +10,15 @@ import preset from "babel-preset-solid";
  *
  * Listed in `package.json`: `"backtick": { "plugins": ["@backtickjs/jsx-solid/plugin"] }`.
  */
-export default function solid(): Plugin {
-  return { client: solidDom };
+export default function solid(): TransformHook {
+  return (code, id) => {
+    const result = transformSync(code, {
+      filename: id,
+      babelrc: false,
+      configFile: false,
+      sourceMaps: true,
+      presets: [[preset, { moduleName: "solid-js/web", generate: "dom" }]],
+    })!;
+    return { code: result.code!, map: JSON.stringify(result.map) };
+  };
 }
-
-const solidDom: TransformHook = (code, id) => {
-  const result = transformSync(code, {
-    filename: id,
-    babelrc: false,
-    configFile: false,
-    sourceMaps: true,
-    presets: [[preset, { moduleName: "solid-js/web", generate: "dom" }]],
-  })!;
-  return { code: result.code!, map: JSON.stringify(result.map) };
-};

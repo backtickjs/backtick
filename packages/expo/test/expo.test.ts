@@ -30,7 +30,7 @@ describe("reloadExpo", () => {
 });
 
 describe("the Babel transform", () => {
-  const transform = expo().client!;
+  const transform = expo();
 
   it("moves an async arrow's default parameter into its body, for Hermes V1", () => {
     const { code } = transform(

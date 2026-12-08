@@ -29,7 +29,7 @@ export const load: LoadHook = async (url, context, nextLoad) => {
   return {
     format: "module",
     source: transformSync(
-      transpile(ts, { fileName, sourceText, plugins: [solid()] }),
+      transpile(ts, { fileName, sourceText, transforms: [solid()] }),
       {
         filename: fileName,
         babelrc: false,

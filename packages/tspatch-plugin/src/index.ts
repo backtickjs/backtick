@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { pluginsFrom, scriptTransformer } from "@backtickjs/compiler";
+import { transformsFrom, scriptTransformer } from "@backtickjs/compiler";
 import type { PluginConfig, TransformerExtras } from "ts-patch";
 import type ts from "typescript";
 
@@ -38,7 +38,7 @@ export default function transformer(
   const packageJson = readFileSync(path.join(root, "package.json"), "utf8");
   const { name } = JSON.parse(packageJson) as { name: string };
   // Loaded as the project resolves them, at once, as a transformer is.
-  const plugins = pluginsFrom(
+  const transforms = transformsFrom(
     packageJson,
     createRequire(path.resolve(root, "package.json")),
   );
@@ -51,7 +51,7 @@ export default function transformer(
     {
       sourceName: (fileName) =>
         path.posix.join(name, path.posix.relative(root, fileName)),
-      plugins,
+      transforms,
     },
   );
 }

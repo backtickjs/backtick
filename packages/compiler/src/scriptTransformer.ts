@@ -5,7 +5,7 @@ import {
   runtimeClientImport,
   installedModule,
 } from "./clientImports.js";
-import type { Plugin } from "@backtickjs/core";
+import type { TransformHook } from "@backtickjs/core";
 import { compileScript } from "./compileScript.js";
 import { parseSourceFile } from "./parseFile.js";
 import { rewriteFile } from "./rewriteFile.js";
@@ -19,11 +19,11 @@ export interface ScriptTransformerOptions {
    */
   readonly sourceName?: (fileName: string) => string;
   /**
-   * The framework's plugins, whose client hooks run in series over each
-   * script: `@backtickjs/jsx-solid`'s `solid()`. None by default, which leaves
-   * a script's JSX for a bundle's own plugins.
+   * The framework's transforms, run in series over each script:
+   * `@backtickjs/jsx-solid`'s `solid()`. None by default, which leaves a
+   * script's JSX for a bundle's own plugins.
    */
-  readonly plugins?: readonly Plugin[];
+  readonly transforms?: readonly TransformHook[];
 }
 
 export function scriptTransformer(
@@ -31,7 +31,7 @@ export function scriptTransformer(
   addDiagnostic?: (diagnostic: ts.Diagnostic) => void,
   {
     sourceName = (fileName) => fileName,
-    plugins = [],
+    transforms = [],
   }: ScriptTransformerOptions = {},
 ): ts.TransformerFactory<ts.SourceFile> {
   return (context) => (sourceFile) => {
@@ -68,7 +68,7 @@ export function scriptTransformer(
     const byStart = new Map<number, ts.Node>();
     for (const [template, { runtime }] of rewrittenFile.scripts) {
       if (runtime !== null) {
-        const compiled = compileScript(ts, runtime.emitted, name, plugins);
+        const compiled = compileScript(ts, runtime.emitted, name, transforms);
         const moduleName = `$module${modules.length}`;
         modules.push(moduleDeclaration(ts, moduleName, runtime, compiled));
         byStart.set(
