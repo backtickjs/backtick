@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -28,12 +28,12 @@ async function Inner() {
   return cs.create($module0, []);
 }
 async function Outer() {
-  return _jsx(Inner, {});
+  return _$createComponent(Inner, {});
 }
 it("componentNesting", async (t) => {
   await snapshotCase(
     t,
     "componentNesting",
-    cs.create($module1, [_jsx(Outer, {})]),
+    cs.create($module1, [_$createComponent(Outer, {})]),
   );
 });

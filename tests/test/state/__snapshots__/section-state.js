@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -62,7 +62,11 @@ async function Section({ title }) {
 }
 const Parent = cs.create($module2, [
   createSignal,
-  _jsx(Section, { title: cs.create($module3, []) }),
+  _$createComponent(Section, {
+    get title() {
+      return cs.create($module3, []);
+    },
+  }),
 ]);
 it("a server component's client child keeps its state", async () => {
   render(await evaluate(() => cs.create($module4, [Parent])));

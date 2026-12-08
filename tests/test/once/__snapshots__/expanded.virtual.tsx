@@ -19,7 +19,6 @@ const twice = cs.lift(0 || (() => [(cs.splice((theme))), (cs.splice((theme)))])(
 
 describe("a server component in a script", () => {
   it("runs once for the bundle", async () => {
-    runs = 0;
     const pair = (await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((twice)))))()))) as unknown as [
       { fallback: string },
       { fallback: string },

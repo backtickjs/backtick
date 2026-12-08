@@ -19,7 +19,6 @@ const twice = cs`[$theme, $theme]`;
 
 describe("a server component in a script", () => {
   it("runs once for the bundle", async () => {
-    runs = 0;
     const pair = (await evaluate(cs`$createRoot(() => $twice)`)) as unknown as [
       { fallback: string },
       { fallback: string },

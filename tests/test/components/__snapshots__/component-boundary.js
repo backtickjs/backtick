@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -35,8 +35,8 @@ it("componentBoundary", async (t) => {
     t,
     "componentBoundary",
     cs.create($module1, [
-      _jsx(TextLabel, { text: "one" }),
-      _jsx(TextLabel, { text: "two" }),
+      _$createComponent(TextLabel, { text: "one" }),
+      _$createComponent(TextLabel, { text: "two" }),
     ]),
   );
 });

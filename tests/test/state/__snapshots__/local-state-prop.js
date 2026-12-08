@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -69,8 +69,16 @@ const SharedCounter = async ({ size }) =>
   cs.create($module0, [size, size, size]);
 const SharingPanel = cs.create($module1, [
   createSignal,
-  _jsx(SharedCounter, { size: cs.create($module2, []) }),
-  _jsx(SharedCounter, { size: cs.create($module3, []) }),
+  _$createComponent(SharedCounter, {
+    get size() {
+      return cs.create($module2, []);
+    },
+  }),
+  _$createComponent(SharedCounter, {
+    get size() {
+      return cs.create($module3, []);
+    },
+  }),
 ]);
 describe("local state", () => {
   it("a signal passed as a prop is one storage, shared by both children", async () => {

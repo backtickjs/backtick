@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
@@ -41,6 +41,9 @@ it("componentAnswersChildren", async (t) => {
   await snapshotCase(
     t,
     "componentAnswersChildren",
-    cs.create($module2, [_jsx(Label, {}), _jsx(Pair, {})]),
+    cs.create($module2, [
+      _$createComponent(Label, {}),
+      _$createComponent(Pair, {}),
+    ]),
   );
 });

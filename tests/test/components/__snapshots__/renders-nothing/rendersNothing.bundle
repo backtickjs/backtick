@@ -1,6 +1,5 @@
 // @backtickjs
 "use strict";
-const { untrack: $i0 } = require("solid-js");
 const $scripts = {
   "10057hli8r1op:13:42": (module, exports, require) => {
     "use strict";
@@ -14,11 +13,6 @@ const $scripts = {
         (0, web_2.insert)(_el$, $splice0);
         return _el$;
       })();
-  },
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
   },
 };
 const $script = (id) => {
@@ -34,10 +28,6 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script("10057hli8r1op:13:42");
-const $cs1 = $script("o9e7zz7zzcul:356:9");
-const $thunk0 = () => $i0;
-const $thunk1 = () => null;
-const $value2 = $cs1($thunk0, $thunk1);
-const $thunk3 = () => $value2;
-const $value4 = $cs0($thunk3);
-module.exports = $value4;
+const $thunk0 = () => null;
+const $value1 = $cs0($thunk0);
+module.exports = $value1;

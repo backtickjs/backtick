@@ -1,11 +1,15 @@
 import {
   createJsxElement,
   cs,
+  isClientValue,
   type Client,
   type JsxElementOf,
   type ServerComponent,
 } from "@backtickjs/core";
-import type { JSX as Solid } from "solid-js";
+import {
+  type JSX as Solid,
+  createComponent as solidCreateComponent,
+} from "solid-js";
 import { untrack } from "solid-js" with { backtick: "client" };
 
 export declare namespace JSX {
@@ -345,8 +349,8 @@ export function Fragment(props: { children?: unknown }): Client<Solid.Element> {
 
 // A server component's element: what it answers, read untracked, as Solid runs
 // a component, so what it reads while it sets up doesn't build it again where
-// it stands. `untrack` rather than `createComponent`, which would make a
-// computation where the answer is made at load, outside every root.
+// it stands. `untrack` rather than Solid's `createComponent`, which would make
+// a computation where the answer is made at load, outside every root.
 export function jsx(
   type: JSX.ElementType,
   props: unknown,
@@ -359,3 +363,36 @@ export function jsx(
 export const jsxs = jsx;
 // What a development build of the JSX transform calls, as Bun does.
 export const jsxDEV = jsx;
+
+// What a host file compiled by the plugin's server hook imports: Solid's
+// server rendering as it is, but for `createComponent`.
+export * from "solid-js/web";
+
+/**
+ * A component's tag, `<Panel />`, as Solid's server compile writes it:
+ * Solid's own `createComponent`, which runs the component now. Only a result
+ * Solid has no meaning for is changed: a client value is set up untracked where
+ * it's spliced, as Solid runs a component's body; a promise, once it settles.
+ */
+export function createComponent<Props extends object>(
+  type: (
+    props: Props,
+  ) => Solid.Element | ReturnType<ServerComponent<Solid.Element>>,
+  props: Props,
+): JSX.Element {
+  // Solid's types know only components that draw, not a server one.
+  const result = solidCreateComponent(type as never, props as never) as unknown;
+  return (
+    result instanceof Promise ? result.then(untracked) : untracked(result)
+  ) as JSX.Element;
+}
+
+// What a server component returns, a client value or `null`: a client value
+// made one set up untracked where it's spliced.
+function untracked(result: unknown): unknown {
+  if (!isClientValue(result)) {
+    return result;
+  }
+  const value = result as Client<unknown>;
+  return cs`$untrack(() => $value)`;
+}

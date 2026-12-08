@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -54,7 +54,11 @@ async function Compare({ value }) {
 }
 const Parent = cs.create($module1, [
   createSignal,
-  _jsx(Compare, { value: cs.create($module2, []) }),
+  _$createComponent(Compare, {
+    get value() {
+      return cs.create($module2, []);
+    },
+  }),
 ]);
 it("a prop read twice is evaluated twice", async () => {
   render(await evaluate(() => cs.create($module3, [Parent])));

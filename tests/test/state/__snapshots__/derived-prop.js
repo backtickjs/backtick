@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -51,7 +51,11 @@ async function Label({ text }) {
 // again each time the label is drawn, so it follows the count.
 const Counter = cs.create($module1, [
   createSignal,
-  _jsx(Label, { text: cs.create($module2, []) }),
+  _$createComponent(Label, {
+    get text() {
+      return cs.create($module2, []);
+    },
+  }),
 ]);
 // `react-native-client/derived-prop.test.ts` is the same in React.
 it("a prop derived from a signal follows it", async () => {

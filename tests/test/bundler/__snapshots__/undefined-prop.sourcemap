@@ -11,7 +11,7 @@ ref                   → ref
 =                     → =
 {                     → {
 (cs.splice(           →  [-semantic -navigation]
-(ref)                 → $ref
+(buttonRef)           → $buttonRef
 ))                    →  [-semantic -navigation]
 }                     → }
 >                     → >

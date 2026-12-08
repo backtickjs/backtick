@@ -25,7 +25,6 @@ const twice = cs.lift(0 || (() => (
 ))());
 
 it("an element drawn twice runs its component once", async () => {
-  runs = 0;
   const { container } = render(await evaluate(() => twice));
   assert.equal(runs, 1);
   assert.equal(container.textContent, "1");

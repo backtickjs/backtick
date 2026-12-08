@@ -10,13 +10,13 @@ import { evaluate } from "../evaluate.ts";
 // prop.
 async function Pill({
   label,
-  ref,
+  buttonRef,
 }: {
   label: string;
-  ref?: Client<(element: HTMLButtonElement) => void>;
+  buttonRef?: Client<(element: HTMLButtonElement) => void>;
 }) {
   // A component, drawn where the element stands, as its ref acts on mount.
-  return cs`() => <button ref={$ref}>{$label}</button>`;
+  return cs`() => <button ref={$buttonRef}>{$label}</button>`;
 }
 
 describe("an undefined prop", () => {
@@ -28,7 +28,10 @@ describe("an undefined prop", () => {
   it("still reaches the element when it is given", async () => {
     render(
       await evaluate(() => (
-        <Pill label="focused" ref={cs`(el) => $onMount(() => el.focus())`} />
+        <Pill
+          label="focused"
+          buttonRef={cs`(el) => $onMount(() => el.focus())`}
+        />
       )),
     );
     assert.equal(document.activeElement, screen.getByRole("button"));

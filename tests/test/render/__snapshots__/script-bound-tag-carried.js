@@ -1,4 +1,4 @@
-import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
+import { createComponent as _$createComponent } from "@backtickjs/jsx-solid/jsx-runtime";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
@@ -75,7 +75,11 @@ async function Panel(props) {
 // carries. The tag holds children too, read through the same record.
 const ScriptBoundTagCarried = cs.create($module2, [
   createSignal,
-  _jsx(Panel, { body: cs.create($module3, []) }),
+  _$createComponent(Panel, {
+    get body() {
+      return cs.create($module3, []);
+    },
+  }),
 ]);
 it("scriptBoundTagCarried", async (t) => {
   await snapshotCase(
