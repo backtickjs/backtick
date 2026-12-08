@@ -1,6 +1,6 @@
 {
   "name": "create-backtick-app",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "description": "Creates a Backtick.js app: pnpm create backtick-app my-app",
   "keywords": [
     "backtick",
