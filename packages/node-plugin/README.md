@@ -43,7 +43,7 @@ Name your framework's compile steps in the project's `package.json`:
 
 Use `@backtickjs/jsx-solid/plugin` for Solid. The steps are loaded once, at startup, with the project's own `require`.
 
-Compiler options come from the nearest `tsconfig.json`, following `extends`. The plugin always emits ES modules (`ESNext`) with an inline source map, and ignores `outDir`, `rootDir` and other output-location options.
+Compiler options come from the nearest `tsconfig.json`, following `extends`. The plugin always emits ES modules with an inline source map, for the config's `target` (`ESNext` if it sets none), and ignores `outDir`, `rootDir` and other output-location options.
 
 ## Notes
 

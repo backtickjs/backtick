@@ -42,6 +42,13 @@ test("a .tsx entry starts in a package that isn't an ES module one", () => {
   assert.equal(stdout, "42\n");
 });
 
+test("a file compiles for its tsconfig.json's target", async () => {
+  // Below ES2022, a class field is assigned, as `tsc` writes it, so a setter
+  // its base class has runs.
+  const { labels } = await import("./fixtures/target/fields.ts");
+  assert.deepEqual(labels, ["panel"]);
+});
+
 test("a stack trace points at the line written, in the file written", async () => {
   const { throwsOnLine6, throwsOnLine7 } = await import("./fixtures/stack.ts");
   for (const [fail, line] of [

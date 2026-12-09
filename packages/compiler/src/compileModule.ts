@@ -113,9 +113,11 @@ function compilerOptionsFor(
       ...compiling
     } = fromConfig;
     options = {
+      // The config's to change, as `tsc` would compile it: a target sets what
+      // code means, as class fields'.
+      target: ts.ScriptTarget.ESNext,
       ...compiling,
       module: ts.ModuleKind.ESNext,
-      target: ts.ScriptTarget.ESNext,
       sourceMap: false,
       inlineSourceMap: true,
       inlineSources: true,
