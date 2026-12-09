@@ -51,16 +51,16 @@ importers:
   apps/auth.backtickjs.com:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/core
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/jsx-solid
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tsc
       '@hono/node-server':
         specifier: ^2.1.4
@@ -85,7 +85,7 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tspatch-plugin
       esbuild:
         specifier: 0.28.0
@@ -110,7 +110,7 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/prettier-plugin
       '@cloudflare/workers-types':
         specifier: 5.20261018.1
@@ -131,13 +131,13 @@ importers:
   apps/backtickjs.com:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/core
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/jsx-solid
       '@tailwindcss/node':
         specifier: ^4.3.3
@@ -159,13 +159,13 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tsc
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tspatch-plugin
       '@hono/node-server':
         specifier: ^2.1.4
@@ -186,16 +186,16 @@ importers:
   apps/backtickjs.dev:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/core
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/jsx-solid
       '@backtickjs/vscode-extension':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../vscode-extension
       '@shikijs/colorized-brackets':
         specifier: ^4.5.0
@@ -235,16 +235,16 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/prettier-plugin
       '@backtickjs/template-expo':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/template-expo
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tsc
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tspatch-plugin
       '@hono/node-server':
         specifier: ^2.1.4
@@ -268,16 +268,16 @@ importers:
   apps/mcp.backtickjs.com:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/core
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/jsx-solid
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tsc
       '@hono/node-server':
         specifier: ^2.1.4
@@ -323,7 +323,7 @@ importers:
         version: 4.6.7
     devDependencies:
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tspatch-plugin
       '@types/qrcode':
         specifier: ^1.5.6
@@ -339,25 +339,25 @@ importers:
     dependencies:
       '@backtickjs/bundler':
         specifier: 0.12.3
-        version: link:../../../packages/bundler
+        version: 0.12.3(typescript@6.0.3)
       '@backtickjs/compiler':
         specifier: 0.12.3
-        version: link:../../../packages/compiler
+        version: 0.12.3(typescript@6.0.3)
       '@backtickjs/core':
         specifier: 0.12.3
-        version: link:../../../packages/core
+        version: 0.12.3(typescript@6.0.3)
       '@backtickjs/expo':
         specifier: 0.12.3
-        version: link:../../../packages/expo
+        version: 0.12.3(expo@58.0.23)
       '@backtickjs/jsx-react-native':
         specifier: 0.12.3
-        version: link:../../../packages/jsx-react-native
+        version: 0.12.3(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
       '@backtickjs/node-plugin':
         specifier: 0.12.3
-        version: link:../../../packages/node-plugin
+        version: 0.12.3(typescript@6.0.3)
       '@backtickjs/tsc':
         specifier: 0.12.3
-        version: link:../../../packages/tsc
+        version: 0.12.3(typescript@6.0.3)
       '@expo/ui':
         specifier: 58.0.27
         version: 58.0.27(@babel/core@7.29.7)(expo@58.0.23)(react-dom@19.3.0(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)
@@ -639,19 +639,19 @@ importers:
   apps/shell:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/core
       '@backtickjs/expo':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/expo
       '@backtickjs/jsx-react':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/jsx-react
       '@backtickjs/vscode-extension':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../vscode-extension
       '@expo/ui':
         specifier: ~58.0.27
@@ -931,13 +931,13 @@ importers:
         version: 6.0.3
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tsc
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tspatch-plugin
       '@testing-library/react-native':
         specifier: 14.1.0
@@ -964,11 +964,11 @@ importers:
   apps/vscode-extension:
     dependencies:
       '@backtickjs/typescript-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/typescript-plugin
     devDependencies:
       '@backtickjs/language-server':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/language-server
       '@types/vscode':
         specifier: ^1.120.0
@@ -1004,11 +1004,11 @@ importers:
   packages/bun-plugin:
     dependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
     devDependencies:
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       '@types/bun':
         specifier: ^1.3.14
@@ -1023,20 +1023,20 @@ importers:
   packages/bundler:
     dependencies:
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       semver:
         specifier: ^7.8.1
         version: 7.8.1
     devDependencies:
       '@backtickjs/node-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../node-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tsc
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tspatch-plugin
       '@types/semver':
         specifier: ^7.8.0
@@ -1067,7 +1067,7 @@ importers:
         version: 0.3.31
     devDependencies:
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       prettier:
         specifier: ^3.6.2
@@ -1119,23 +1119,23 @@ importers:
   packages/jsx-react:
     dependencies:
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
     devDependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../bundler
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tsc
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tspatch-plugin
       '@types/react':
         specifier: 19.2.18
@@ -1168,17 +1168,17 @@ importers:
   packages/jsx-react-native:
     dependencies:
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       '@backtickjs/jsx-react':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../jsx-react
     devDependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../prettier-plugin
       '@types/node':
         specifier: ^25.9.1
@@ -1202,20 +1202,20 @@ importers:
         specifier: ^7.29.7
         version: 7.29.7
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       babel-preset-solid:
         specifier: 1.9.12
         version: 1.9.12(@babel/core@7.29.7)(solid-js@1.9.14)
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tsc
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tspatch-plugin
       '@types/babel__core':
         specifier: ^7.20.5
@@ -1236,7 +1236,7 @@ importers:
   packages/language-plugin:
     dependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
       '@volar/language-core':
         specifier: ^2.4.28
@@ -1255,7 +1255,7 @@ importers:
   packages/language-server:
     dependencies:
       '@backtickjs/language-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../language-plugin
       '@volar/language-server':
         specifier: ^2.4.28
@@ -1271,10 +1271,10 @@ importers:
   packages/language-service:
     dependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
       '@backtickjs/language-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../language-plugin
       '@volar/language-core':
         specifier: ^2.4.28
@@ -1290,11 +1290,11 @@ importers:
   packages/node-plugin:
     dependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
     devDependencies:
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       '@types/node':
         specifier: ^25.9.1
@@ -1309,7 +1309,7 @@ importers:
   packages/prettier-plugin:
     dependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
     devDependencies:
       '@types/estree':
@@ -1328,19 +1328,19 @@ importers:
   packages/template-expo:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       '@backtickjs/expo':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../expo
       '@backtickjs/jsx-react-native':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../jsx-react-native
       '@backtickjs/node-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../node-plugin
       '@expo/metro-runtime':
         specifier: ~58.0.17
@@ -1392,10 +1392,10 @@ importers:
         version: 0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tsc
       '@types/node':
         specifier: ^26.6.11
@@ -1413,16 +1413,16 @@ importers:
   packages/template-solid:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../jsx-solid
       '@backtickjs/node-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../node-plugin
       '@hono/node-server':
         specifier: ^2.1.11
@@ -1435,13 +1435,13 @@ importers:
         version: 1.9.17
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tsc
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../tspatch-plugin
       '@types/node':
         specifier: ^26.6.11
@@ -1462,13 +1462,13 @@ importers:
   packages/tsc:
     dependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
       '@backtickjs/language-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../language-plugin
       '@backtickjs/language-service':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../language-service
       '@volar/typescript':
         specifier: ^2.4.28
@@ -1484,7 +1484,7 @@ importers:
   packages/tspatch-plugin:
     dependencies:
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../compiler
     devDependencies:
       prettier:
@@ -1500,10 +1500,10 @@ importers:
   packages/typescript-plugin:
     dependencies:
       '@backtickjs/language-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../language-plugin
       '@backtickjs/language-service':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../language-service
       '@volar/language-core':
         specifier: ^2.4.28
@@ -1513,10 +1513,10 @@ importers:
         version: 2.4.28
     devDependencies:
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../core
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../jsx-solid
       prettier:
         specifier: ^3.6.2
@@ -1531,28 +1531,28 @@ importers:
   tests:
     devDependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/bundler
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/compiler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/core
       '@backtickjs/jsx-react':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/jsx-react
       '@backtickjs/jsx-react-native':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/jsx-react-native
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/jsx-solid
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../packages/tsc
       '@jridgewell/trace-mapping':
         specifier: ^0.3.31
@@ -1606,13 +1606,13 @@ importers:
   tests/conformance:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/bundler
       '@backtickjs/compiler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/compiler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/core
       typescript:
         specifier: ^6.0.3
@@ -1622,7 +1622,7 @@ importers:
         version: 2.9.1
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/prettier-plugin
       '@types/node':
         specifier: ^25.9.1
@@ -1640,26 +1640,26 @@ importers:
   tests/js-framework-benchmark:
     dependencies:
       '@backtickjs/bundler':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/bundler
       '@backtickjs/core':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/core
       '@backtickjs/jsx-solid':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/jsx-solid
       '@backtickjs/tspatch-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tspatch-plugin
       solid-js:
         specifier: 1.9.17
         version: 1.9.17
     devDependencies:
       '@backtickjs/prettier-plugin':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/prettier-plugin
       '@backtickjs/tsc':
-        specifier: 0.12.3
+        specifier: 0.13.0
         version: link:../../packages/tsc
       ts-patch:
         specifier: ^4.0.1
@@ -2205,6 +2205,61 @@ packages:
   '@babel/types@7.29.8':
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
+
+  '@backtickjs/bundler@0.12.3':
+    resolution: {integrity: sha512-7bnqwYlWcTUCflitS2zxxsVwUkn0St/dYYsXpKN9+29Rj0EQWGBWz9COtOhU6BhhCVAONqdFMIsfMLRp80hLog==}
+
+  '@backtickjs/compiler@0.12.3':
+    resolution: {integrity: sha512-F8WCNj6XN2abtKxPRO2v0/g6enAMkUqeOhUmJYvV27ej+rxPa1205XGySlswAAjc6D3XLvSeG+naayF40/ljjA==}
+    peerDependencies:
+      typescript: ^6.0.3
+
+  '@backtickjs/core@0.12.3':
+    resolution: {integrity: sha512-UysRwrSKAEZ634qIQVwVUdWWYcOROjI9hyt71l8F2VOTDfPzZ+7joraQKw4elnRH4tBTkRVhxA9tI8ZhS0hVjw==}
+    hasBin: true
+    peerDependencies:
+      typescript: ^6.0.3
+
+  '@backtickjs/expo@0.12.3':
+    resolution: {integrity: sha512-gqQsco6FbpPBSYn5CFjMqOWpC/yFpW1fp/h/uIwMhwMnMsieVsUFrI8PsTPIAE3ODRa2HLvJlUNWL4o3PPVSfg==}
+    peerDependencies:
+      expo: '*'
+
+  '@backtickjs/jsx-react-native@0.12.3':
+    resolution: {integrity: sha512-66cJdn7iWsTa2Gm7a/z1mGocW86Y7XX69Ar2VOBxGHwV2C/Zt/jwIeRtH9Sx+PNPVyvG5eGzoXa9AMFCBGp5HQ==}
+    peerDependencies:
+      '@types/react': ^19.2.18
+      react: ^19.2.3
+      typescript: ^6.0.3
+
+  '@backtickjs/jsx-react@0.12.3':
+    resolution: {integrity: sha512-Ki3x60C5TKLPP9PCOinbpuvOdaGRgPxSugT+KG0zOQIpW60bDBCKV59UL/vojX4of3rO+YLfDfCLyWQCfZwXJA==}
+    peerDependencies:
+      '@types/react': ^19.2.18
+      react: ^19.2.3
+      typescript: ^6.0.3
+
+  '@backtickjs/language-plugin@0.12.3':
+    resolution: {integrity: sha512-L1OMVHySDEeAy9MCXXmNo84pIoHLtaizx6/X+a9c4SqR5XHmphwXytl5xPl5w6KN5EQ9BHFqAwachD7cfrkhZg==}
+    peerDependencies:
+      typescript: ^6.0.3
+
+  '@backtickjs/language-service@0.12.3':
+    resolution: {integrity: sha512-FvnbukH3e2+8u0LqeFU+qTE10Swmh8nc5SxBb5HNlXYMMwDuGf4hGZZjZvruTV1ZEqyursJYV18vIdibzZFrPw==}
+    peerDependencies:
+      typescript: ^6.0.3
+
+  '@backtickjs/node-plugin@0.12.3':
+    resolution: {integrity: sha512-7CsIoTa5lW3yDpAVPXKB5wer0tDRft1Mltf7Tc6Vl2o6nwqsQhS6Ims0mX2geTwnKLfosfmDp1mugzdxihs9mQ==}
+    engines: {node: '>=22.15'}
+    peerDependencies:
+      typescript: ^6.0.3
+
+  '@backtickjs/tsc@0.12.3':
+    resolution: {integrity: sha512-/IhPCPV4jnTtPejvXJ+LITFNWcqKqvOBHIIbXslg5XG0QhwPhgX15rCRPCu9rbbMfWCbFOw0XYCFruwG4GO0FA==}
+    hasBin: true
+    peerDependencies:
+      typescript: ^6.0.3
 
   '@bcoe/v8-coverage@0.2.3':
     resolution: {integrity: sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==}
@@ -7120,6 +7175,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -10836,6 +10892,69 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
+
+  '@backtickjs/bundler@0.12.3(typescript@6.0.3)':
+    dependencies:
+      '@backtickjs/core': 0.12.3(typescript@6.0.3)
+      semver: 7.8.5
+    transitivePeerDependencies:
+      - typescript
+
+  '@backtickjs/compiler@0.12.3(typescript@6.0.3)':
+    dependencies:
+      '@jridgewell/gen-mapping': 0.3.13
+      '@jridgewell/remapping': 2.3.5
+      '@jridgewell/trace-mapping': 0.3.31
+      typescript: 6.0.3
+
+  '@backtickjs/core@0.12.3(typescript@6.0.3)':
+    dependencies:
+      typescript: 6.0.3
+
+  '@backtickjs/expo@0.12.3(expo@58.0.23)':
+    dependencies:
+      expo: 58.0.23(@babel/core@7.29.7)(@expo/dom-webview@57.0.1)(@expo/metro-runtime@58.0.17)(expo-router@58.0.30)(react-dom@19.3.0(react@19.3.0))(react-native-web@0.21.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-native-webview@14.0.1(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native-worklets@0.13.0(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7)(@react-native/metro-config@0.88.1(@babel/core@7.29.7))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
+
+  '@backtickjs/jsx-react-native@0.12.3(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
+    dependencies:
+      '@backtickjs/core': 0.12.3(typescript@6.0.3)
+      '@backtickjs/jsx-react': 0.12.3(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)
+      '@types/react': 19.3.0
+      react: 19.3.0
+      typescript: 6.0.3
+
+  '@backtickjs/jsx-react@0.12.3(@types/react@19.3.0)(react@19.3.0)(typescript@6.0.3)':
+    dependencies:
+      '@backtickjs/core': 0.12.3(typescript@6.0.3)
+      '@types/react': 19.3.0
+      react: 19.3.0
+      typescript: 6.0.3
+
+  '@backtickjs/language-plugin@0.12.3(typescript@6.0.3)':
+    dependencies:
+      '@backtickjs/compiler': 0.12.3(typescript@6.0.3)
+      '@volar/language-core': 2.4.28
+      typescript: 6.0.3
+
+  '@backtickjs/language-service@0.12.3(typescript@6.0.3)':
+    dependencies:
+      '@backtickjs/compiler': 0.12.3(typescript@6.0.3)
+      '@backtickjs/language-plugin': 0.12.3(typescript@6.0.3)
+      '@volar/language-core': 2.4.28
+      typescript: 6.0.3
+
+  '@backtickjs/node-plugin@0.12.3(typescript@6.0.3)':
+    dependencies:
+      '@backtickjs/compiler': 0.12.3(typescript@6.0.3)
+      typescript: 6.0.3
+
+  '@backtickjs/tsc@0.12.3(typescript@6.0.3)':
+    dependencies:
+      '@backtickjs/compiler': 0.12.3(typescript@6.0.3)
+      '@backtickjs/language-plugin': 0.12.3(typescript@6.0.3)
+      '@backtickjs/language-service': 0.12.3(typescript@6.0.3)
+      '@volar/typescript': 2.4.28
+      typescript: 6.0.3
 
   '@bcoe/v8-coverage@0.2.3': {}
 

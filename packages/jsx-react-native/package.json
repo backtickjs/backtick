@@ -1,6 +1,6 @@
 {
   "name": "@backtickjs/jsx-react-native",
-  "version": "0.12.3",
+  "version": "0.13.0",
   "description": "React Native's JSX for Backtick.js: React's JSX runtime and compile plugin, typed with no intrinsic elements",
   "keywords": [
     "backtick",
@@ -58,8 +58,8 @@
     "prepack": "cp ../../LICENSE ."
   },
   "dependencies": {
-    "@backtickjs/core": "0.12.3",
-    "@backtickjs/jsx-react": "0.12.3"
+    "@backtickjs/core": "0.13.0",
+    "@backtickjs/jsx-react": "0.13.0"
   },
   "peerDependencies": {
     "react": "^19.2.3",
@@ -67,8 +67,8 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@backtickjs/compiler": "0.12.3",
-    "@backtickjs/prettier-plugin": "0.12.3",
+    "@backtickjs/compiler": "0.13.0",
+    "@backtickjs/prettier-plugin": "0.13.0",
     "@types/node": "^25.9.1",
     "@types/react": "19.2.18",
     "prettier": "^3.6.2",
