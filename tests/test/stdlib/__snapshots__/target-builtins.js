@@ -31,11 +31,7 @@ const $module1 = {
 // What a client provides beside Solid: a module an app adds, and the names it
 // exports, imported the way Solid's own are. `app` is an entry of the import
 // map the tests resolve with (`tsxHooks.ts`), as it would be of a page's.
-const greet = createImport({
-  name: "greet",
-  from: "app",
-  version: "1.0.0",
-});
+const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
 const storage = createImport({
   name: "storage",
   from: "app",

@@ -53,10 +53,7 @@ const $module5 = {
 // runtime of its own has its own.
 async function run(
   input,
-  runtime = createRuntime({
-    moduleMap: {},
-    installedPackages: {},
-  }),
+  runtime = createRuntime({ moduleMap: {}, installedPackages: {} }),
 ) {
   const { code } = await build({ input, modules: {} });
   return runtime.exec(code);
@@ -65,10 +62,7 @@ const store = cs.create($module0, []);
 const home = cs.create($module1, [store]);
 const details = cs.create($module2, [store]);
 it("two bundles of an app share a value", async () => {
-  const runtime = createRuntime({
-    moduleMap: {},
-    installedPackages: {},
-  });
+  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
   const homeStore = await run(home, runtime);
   const detailsStore = await run(details, runtime);
   assert.equal(homeStore, detailsStore);
@@ -84,10 +78,7 @@ function box() {
 const a = box();
 const b = box();
 it("a value made in a function is each bundle's own", async () => {
-  const runtime = createRuntime({
-    moduleMap: {},
-    installedPackages: {},
-  });
+  const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
   const [first, second] = await run(cs.create($module4, [a, b]), runtime);
   assert.notEqual(first, second);
   const [again] = await run(cs.create($module5, [a]), runtime);

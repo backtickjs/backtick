@@ -51,16 +51,9 @@ const $module5 = {
   scope: "function",
 };
 // What an app provides beside Solid, for a bundle to import.
-const answer = createImport({
-  name: "answer",
-  from: "app",
-  version: "1.0.0",
-});
+const answer = createImport({ name: "answer", from: "app", version: "1.0.0" });
 async function bundleCjs(value) {
-  const { code } = await build({
-    input: value,
-    modules: { app: "1.0.0" },
-  });
+  const { code } = await build({ input: value, modules: { app: "1.0.0" } });
   return code;
 }
 // A runtime providing `app`, or nothing.
@@ -70,10 +63,7 @@ const withApp = () =>
     installedPackages: { app: "1.0.0" },
   });
 const withNothing = () =>
-  createRuntime({
-    moduleMap: {},
-    installedPackages: {},
-  });
+  createRuntime({ moduleMap: {}, installedPackages: {} });
 describe("a runtime's exec", () => {
   it("runs CommonJS with require answered from the module map", async () => {
     const root = await bundleCjs(cs.create($module0, [answer]));

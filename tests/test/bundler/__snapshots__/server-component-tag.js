@@ -23,10 +23,7 @@ function Rule() {
 }
 it("refuses a server component as a tag in a script", async () => {
   await assert.rejects(
-    build({
-      input: cs.create($module1, [Rule]),
-      modules: {},
-    }),
+    build({ input: cs.create($module1, [Rule]), modules: {} }),
     {
       message:
         "Can't splice the host function `Rule`: it only runs on the host. Write a client function, cs`(n: number) => …`, or draw a server component as a tag, `{${<Rule />}}`.",
