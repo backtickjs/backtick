@@ -82,10 +82,13 @@ async function thrownBy(response: Response): Promise<Error> {
     moduleMap: {},
     installedPackages: {},
   });
-  return runtime.exec((await response.text()) as Bundle<never>).then(
-    () => assert.fail("ran"),
-    (error: unknown) => error as Error,
-  );
+  const text = await response.text();
+  try {
+    runtime.exec(text as Bundle<never>);
+  } catch (error) {
+    return error as Error;
+  }
+  assert.fail("ran");
 }
 
 test("a request that doesn't say what the app has is answered with a 400 that throws why", async () => {

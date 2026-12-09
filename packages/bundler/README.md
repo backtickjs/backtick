@@ -22,7 +22,7 @@ const render = createRender();
 app.get("/", (c) => render(c.req.raw, <Home />));
 ```
 
-For the web, write an ES module whose default export is the value, and load it with `<script type="module">` and an import map for the packages the page provides:
+For the web, serve the bundle in the page as text, and run it with `createRuntime` from `@backtickjs/core`, whose `moduleMap` holds the packages the page loads:
 
 ```tsx
 import { build } from "@backtickjs/bundler";

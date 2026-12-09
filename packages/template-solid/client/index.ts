@@ -13,5 +13,5 @@ const runtime = createRuntime({
 });
 
 const bundle = document.getElementById("bundle")!.textContent;
-const page = await runtime.exec(bundle as Bundle<() => Solid.JSX.Element>);
+const page = runtime.exec(bundle as Bundle<() => Solid.JSX.Element>);
 SolidWeb.render(page, document.body);

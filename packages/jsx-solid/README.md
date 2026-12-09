@@ -68,7 +68,7 @@ export async function Home() {
 }
 ```
 
-On each request, bundle it for the Solid version the page loads, and serve the result as a `<script type="module">`, with an import map that resolves `solid-js`, `solid-js/web` and `solid-js/store`:
+On each request, bundle it for the Solid version the page loads, serve the bundle in the page as text, and run it with `createRuntime`, whose `moduleMap` holds `solid-js`, `solid-js/web` and `solid-js/store`:
 
 ```tsx
 import { build } from "@backtickjs/bundler";

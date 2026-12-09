@@ -3,35 +3,35 @@ import { it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { cs, createRuntime } from "@backtickjs/core";
 const $module0 = {
-  id: "2do2t1v7r3knd:21:14",
+  id: "2x47gaiubs1cg:21:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    count: 0\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBiB,OAAC;IAAEA,KAAK,EAAE;CAAG,CAAC","names":["count"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   params: [],
   scope: "module",
 };
 const $module1 = {
-  id: "2do2t1v7r3knd:22:13",
+  id: "2x47gaiubs1cg:22:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqBgBA,QAAA,IAAAA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "module",
 };
 const $module2 = {
-  id: "2do2t1v7r3knd:23:16",
+  id: "2x47gaiubs1cg:23:16",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsBmBA,QAAA,IAAAA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "module",
 };
 const $module3 = {
-  id: "2do2t1v7r3knd:42:9",
+  id: "2x47gaiubs1cg:42:9",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    label: "box"\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyCY,OAAC;IAAEA,KAAK,EAAE;CAAO,CAAC","names":["label"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   params: [],
   scope: "function",
 };
 const $module4 = {
-  id: "2do2t1v7r3knd:52:36",
+  id: "2x47gaiubs1cg:52:36",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => [$splice0(), $splice1()];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmDuC,CAAAA,QAAA,EAAAC,QAAA,MAACD,QAAA,EAAE,EAAEC,QAAA,EAAE,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   params: [
@@ -41,7 +41,7 @@ const $module4 = {
   scope: "function",
 };
 const $module5 = {
-  id: "2do2t1v7r3knd:54:28",
+  id: "2x47gaiubs1cg:54:28",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => [$splice0()];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqD+BA,QAAA,KAACA,QAAA,EAAE,CAAC","names":["$splice0"],"ignoreList":[],"sources":["once/across-bundles.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

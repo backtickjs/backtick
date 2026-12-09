@@ -68,7 +68,7 @@ export async function Home() {
 }
 ```
 
-On each request, bundle it for the React versions the page loads, and serve the result as a `<script type="module">`, with an import map that resolves `react`, `react/jsx-runtime` and `react-dom/client`:
+On each request, bundle it for the React versions the page loads, serve the bundle in the page as text, and run it with `createRuntime`, whose `moduleMap` holds `react`, `react/jsx-runtime` and `react-dom/client`:
 
 ```tsx
 import { build } from "@backtickjs/bundler";

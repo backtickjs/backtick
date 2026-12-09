@@ -15,7 +15,7 @@ async function run<T>(
   }),
 ): Promise<T> {
   const { code } = await build({ input, modules: {} });
-  return runtime.exec(code) as Promise<T>;
+  return runtime.exec(code) as T;
 }
 
 const store = cs`({ count: 0 })`;

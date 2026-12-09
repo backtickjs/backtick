@@ -58,7 +58,7 @@ describe("$runtime", () => {
     const root = await bundleOf(
       cs.lift(0 || (() => (cs.splice((runtime))).load("https://app.example/screen"))()),
     );
-    assert.equal(await await app.exec(root), 42);
+    assert.equal(await app.exec(root), 42);
     assert.equal(
       requests[0]!.headers.get("x-backtick-modules"),
       '{"app":"1.0.0"}',
@@ -69,7 +69,7 @@ describe("$runtime", () => {
     const inner = await bundleOf(cs.lift(0 || (() => (cs.splice((runtime))))()));
     const { runtime: app } = appRuntime({});
     const outer = await bundleOf(cs.lift(0 || (() => (cs.splice((runtime))).exec((cs.splice((inner)))))()));
-    assert.equal(await await app.exec(outer), app);
+    assert.equal(app.exec(outer), app);
   });
 
   it("throws as the bundle starts where nothing provides one", async () => {

@@ -4,7 +4,7 @@ import { type Bundle, createRuntime, cs } from "@backtickjs/core";
 import { bundled } from "./bundled.ts";
 
 // A bundle, run as an app runs it, with nothing else to require.
-const run = (code: string): Promise<unknown> =>
+const run = (code: string): unknown =>
   createRuntime({
     moduleMap: {},
     installedPackages: {},
@@ -26,7 +26,7 @@ test("a `__proto__` key crosses as a member, not as a prototype", async () => {
     code,
     /^const \$thunk0 = \(\) => \(\{ \["__proto__"\]: \{ admin: true \} \}\);$/m,
   );
-  const crossed = (await run(code)) as { admin?: unknown };
+  const crossed = run(code) as { admin?: unknown };
   assert.equal(Object.getPrototypeOf(crossed), Object.prototype);
   assert.deepEqual(Object.keys(crossed), ["__proto__"]);
   assert.equal(crossed.admin, undefined);
@@ -41,7 +41,7 @@ test("a string with line or paragraph separators crosses escaped", async () => {
     code,
     /^const \$thunk0 = \(\) => \("line\\u2028paragraph\\u2029end"\);$/m,
   );
-  const crossed = await run(code);
+  const crossed = run(code);
   assert.equal(crossed, value);
 });
 

@@ -17,7 +17,7 @@ test("spliced text never closes a page's script, and still arrives as written", 
   const code = await generate(cs`${hostile}`);
   assert.doesNotMatch(code, closing);
   assert.equal(
-    await createRuntime({
+    createRuntime({
       moduleMap: {},
       installedPackages: {},
     }).exec(code),
@@ -30,7 +30,7 @@ test("a spliced object's keys never close a page's script either", async () => {
   const code = await generate(cs`${value}`);
   assert.doesNotMatch(code, closing);
   assert.deepEqual(
-    await createRuntime({
+    createRuntime({
       moduleMap: {},
       installedPackages: {},
     }).exec(code),

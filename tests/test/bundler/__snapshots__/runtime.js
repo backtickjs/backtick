@@ -3,28 +3,28 @@ import { describe, it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { createImport, createRuntime, cs, runtime } from "@backtickjs/core";
 const $module0 = {
-  id: "evgiftwumnyy:56:34",
+  id: "2dmhgo4ku8a3s:56:34",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuDqCA,QAAA,IAAAA,QAAA,EAAO,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module1 = {
-  id: "evgiftwumnyy:59:6",
+  id: "2dmhgo4ku8a3s:59:6",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().load("https://app.example/screen");\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0DSA,QAAA,IAAAA,QAAA,EAAQ,CAACC,IAAI,CAAC,4BAA4B,CAAC","names":["$splice0","load"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module2 = {
-  id: "evgiftwumnyy:69:33",
+  id: "2dmhgo4ku8a3s:69:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoEoCA,QAAA,IAAAA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module3 = {
-  id: "evgiftwumnyy:71:33",
+  id: "2dmhgo4ku8a3s:71:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().exec($splice1());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsEoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAQ,CAACE,IAAI,CAACD,QAAA,EAAM,CAAC","names":["$splice0","$splice1","exec"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [
@@ -34,14 +34,14 @@ const $module3 = {
   scope: "function",
 };
 const $module4 = {
-  id: "evgiftwumnyy:76:32",
+  id: "2dmhgo4ku8a3s:76:32",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2EmCA,QAAA,UAAMA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   scope: "function",
 };
 const $module5 = {
-  id: "evgiftwumnyy:84:39",
+  id: "2dmhgo4ku8a3s:84:39",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmF0C,OAAC","names":[],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [],
@@ -82,7 +82,7 @@ describe("$runtime", () => {
     const screen = await bundleOf(cs.create($module0, [answer]));
     const { runtime: app, requests } = appRuntime({ "/screen": screen });
     const root = await bundleOf(cs.create($module1, [runtime]));
-    assert.equal(await await app.exec(root), 42);
+    assert.equal(await app.exec(root), 42);
     assert.equal(
       requests[0].headers.get("x-backtick-modules"),
       '{"app":"1.0.0"}',
@@ -92,7 +92,7 @@ describe("$runtime", () => {
     const inner = await bundleOf(cs.create($module2, [runtime]));
     const { runtime: app } = appRuntime({});
     const outer = await bundleOf(cs.create($module3, [runtime, inner]));
-    assert.equal(await await app.exec(outer), app);
+    assert.equal(app.exec(outer), app);
   });
   it("throws as the bundle starts where nothing provides one", async () => {
     const root = await bundleOf(cs.create($module4, [runtime]));

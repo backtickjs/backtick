@@ -15,20 +15,28 @@ module.exports = ++$cache.get("count").count;
 `);
 const empty = { moduleMap: {}, installedPackages: {} };
 
-test("exec runs a bundle with the runtime's modules", async () => {
+test("exec runs a bundle with the runtime's modules", () => {
   const runtime = createRuntime({
     moduleMap: { app: { answer: 41 } },
     installedPackages: { app: "1.0.0" },
   });
-  const value = await runtime.exec(
+  const value = runtime.exec(
     bundle<number>('module.exports = require("app").answer + 1;'),
   );
   assert.equal(value, 42);
 });
 
-test("a module the runtime doesn't provide fails with its name", async () => {
-  await assert.rejects(
-    createRuntime(empty).exec(bundle('module.exports = require("app");')),
+test("exec answers a root that is a promise as that promise", async () => {
+  const value = createRuntime(empty).exec(
+    bundle<Promise<number>>("module.exports = Promise.resolve(42);"),
+  );
+  assert.ok(value instanceof Promise);
+  assert.equal(await value, 42);
+});
+
+test("a module the runtime doesn't provide fails with its name", () => {
+  assert.throws(
+    () => createRuntime(empty).exec(bundle('module.exports = require("app");')),
     (error) =>
       error instanceof Error &&
       /^The bundle requires "app", which isn't in the moduleMap\. Add it to the moduleMap you pass to createRuntime\.$/.test(
@@ -37,23 +45,23 @@ test("a module the runtime doesn't provide fails with its name", async () => {
   );
 });
 
-test("the bundles a runtime runs share its cache", async () => {
+test("the bundles a runtime runs share its cache", () => {
   const runtime = createRuntime(empty);
-  assert.equal(await runtime.exec(counter), 1);
-  assert.equal(await runtime.exec(counter), 2);
+  assert.equal(runtime.exec(counter), 1);
+  assert.equal(runtime.exec(counter), 2);
 });
 
-test("two runtimes keep their own cache", async () => {
-  assert.equal(await createRuntime(empty).exec(counter), 1);
-  assert.equal(await createRuntime(empty).exec(counter), 1);
+test("two runtimes keep their own cache", () => {
+  assert.equal(createRuntime(empty).exec(counter), 1);
+  assert.equal(createRuntime(empty).exec(counter), 1);
 });
 
-test("a created runtime keeps its own values, apart from its runtime's", async () => {
+test("a created runtime keeps its own values, apart from its runtime's", () => {
   const runtime = createRuntime(empty);
-  assert.equal(await runtime.exec(counter), 1);
+  assert.equal(runtime.exec(counter), 1);
   const created = runtime.create();
-  assert.equal(await created.exec(counter), 1);
-  assert.equal(await runtime.exec(counter), 2);
+  assert.equal(created.exec(counter), 1);
+  assert.equal(runtime.exec(counter), 2);
 });
 
 test("a module from a package without a version throws as the app starts", () => {
@@ -117,7 +125,7 @@ test("what fetch answers runs with exec", async () => {
     () => new Response(bundle('module.exports = require("app").answer + 1;')),
   );
   const response = await runtime.fetch<number>("https://api.test/");
-  assert.equal(await runtime.exec(await response.text()), 42);
+  assert.equal(runtime.exec(await response.text()), 42);
 });
 
 test("load, fetching then running, sends the runtime's modules", async () => {
@@ -326,14 +334,12 @@ test("a created runtime has its runtime's modules and fetch", async () => {
     },
   );
   assert.equal(
-    await created.exec(
-      bundle<number>('module.exports = require("app").answer + 1;'),
-    ),
+    created.exec(bundle<number>('module.exports = require("app").answer + 1;')),
     42,
   );
 });
 
-test("exec refuses text without the bundler's pragma", async () => {
+test("exec refuses text without the bundler's pragma", () => {
   const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
   // What reaches an app besides a bundle: error pages, JSON, empty bodies,
   // some of which would run without a word.
@@ -345,24 +351,24 @@ test("exec refuses text without the bundler's pragma", async () => {
     "null",
     '"use strict";\nmodule.exports = 1;',
   ]) {
-    await assert.rejects(() => runtime.exec(text as Bundle<unknown>), {
+    assert.throws(() => runtime.exec(text as Bundle<unknown>), {
       name: "TypeError",
       message: 'Not a bundle: it doesn\'t start with "// @backtickjs".',
     });
   }
 });
 
-test("exec ignores what follows the pragma", async () => {
+test("exec ignores what follows the pragma", () => {
   const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
-  const value = await runtime.exec(
+  const value = runtime.exec(
     '// @backtickjs future flags\n"use strict";\nmodule.exports = 1;' as Bundle<number>,
   );
   assert.equal(value, 1);
 });
 
-test("exec refuses a bundle with the pragma that isn't valid JavaScript", async () => {
+test("exec refuses a bundle with the pragma that isn't valid JavaScript", () => {
   const runtime = createRuntime({ moduleMap: {}, installedPackages: {} });
-  await assert.rejects(
+  assert.throws(
     () => runtime.exec(bundle("module.exports = <;")),
     (error) =>
       error instanceof TypeError &&

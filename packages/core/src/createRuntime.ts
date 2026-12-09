@@ -19,10 +19,11 @@ export interface Runtime {
   /** Each module it provides, at its package's version. */
   readonly modules: Readonly<Record<string, string>>;
   /**
-   * Runs `bundle` and returns its value. Throws a `TypeError` for text that
-   * isn't valid JavaScript, such as an error page or JSON.
+   * Runs `bundle` and returns its value, as it is: a promise if its root is
+   * one. Throws a `TypeError` for text that isn't valid JavaScript, such as
+   * an error page or JSON.
    */
-  exec<T>(bundle: Bundle<T>): Promise<Awaited<T>>;
+  exec<T>(bundle: Bundle<T>): T;
   /**
    * `fetch`, plus the `x-backtick-modules` header. Its body is typed as a
    * bundle that runs to a `T`, as the caller says: nothing checks it.
@@ -81,7 +82,7 @@ export function createRuntime(options: RuntimeOptions): Runtime {
   // Handed to every bundle it runs, as `module.runtime`: a script's `$runtime`.
   const runtime: Runtime = {
     modules,
-    async exec<T>(bundle: Bundle<T>): Promise<Awaited<T>> {
+    exec<T>(bundle: Bundle<T>): T {
       // Only a prefix, so the bundler can add to the line later.
       if (!bundle.startsWith("// @backtickjs")) {
         throw new TypeError(
@@ -104,7 +105,7 @@ export function createRuntime(options: RuntimeOptions): Runtime {
       }
       const module = { exports: {} as unknown, cache, runtime };
       run(module, module.exports, require);
-      return module.exports as Awaited<T>;
+      return module.exports as T;
     },
     async fetch<T>(input: RequestInfo | URL, init?: RequestInit) {
       const request = new Request(
