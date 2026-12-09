@@ -98,11 +98,9 @@ export async function toHtml({
         },
       });
 
-      const bundle = document.getElementById("bundle");
-      const page = await runtime.exec(bundle.textContent);
-
-      const app = document.getElementById("app");
-      SolidWeb.render(page, app);
+      const bundle = document.getElementById("bundle").textContent;
+      const page = runtime.exec(bundle);
+      SolidWeb.render(page, document.getElementById("app"));
     </script>
   </body>
 </html>`;

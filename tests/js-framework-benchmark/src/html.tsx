@@ -47,11 +47,9 @@ export const html = `<!doctype html>
         },
       });
 
-      const bundle = document.getElementById("bundle");
-      const page = await runtime.exec(bundle.textContent);
-
-      const main = document.getElementById("main");
-      SolidWeb.render(page, main);
+      const bundle = document.getElementById("bundle").textContent;
+      const page = runtime.exec(bundle);
+      SolidWeb.render(page, document.getElementById("main"));
     </script>
   </body>
 </html>
