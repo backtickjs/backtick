@@ -1,5 +1,5 @@
-import clientScript from "@backtickjs/vscode-extension/syntaxes/client-script.injection.json" with { type: "json" };
-import splice from "@backtickjs/vscode-extension/syntaxes/splice.injection.json" with { type: "json" };
+import clientScript from "../vendor/client-script.injection.json" with { type: "json" };
+import splice from "../vendor/splice.injection.json" with { type: "json" };
 import { transformerColorizedBrackets } from "@shikijs/colorized-brackets";
 import {
   createHighlighter,
@@ -7,10 +7,10 @@ import {
   type ThemedToken,
 } from "shiki";
 
-// Code coloured as in VS Code, as backtickjs.com colours it
-// (apps/backtickjs.com/src/highlight.ts): its default dark theme, its bracket
-// pair colours, and the editor extension's grammars, so a `cs` template reads
-// as TSX and its splices as splices.
+// Code coloured as in VS Code, as backtickjs.dev colours it
+// (apps/backtickjs.dev/src/highlight.ts): its default dark theme, its bracket
+// pair colours, and the editor extension's grammars (copied into vendor/), so
+// a `cs` template reads as TSX and its splices as splices.
 export const theme = "dark-plus";
 
 // Made on the first source shown, not on every cold start of the home.
