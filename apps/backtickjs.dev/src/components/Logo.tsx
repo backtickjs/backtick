@@ -7,8 +7,8 @@ import { LOGO_HEIGHT, LOGO_PATHS, LOGO_WIDTH } from "../marks.js";
 // which is what reserves the space while the page is still drawing.
 export const Logo = cs`(props: { width?: number }) => (
   <svg
-    width={props.width ?? 172}
-    height={Math.round(((props.width ?? 172) * $LOGO_HEIGHT) / $LOGO_WIDTH)}
+    width={props.width ?? 195}
+    height={Math.round(((props.width ?? 195) * $LOGO_HEIGHT) / $LOGO_WIDTH)}
     class="block h-auto"
     viewBox={"0 0 " + $LOGO_WIDTH + " " + $LOGO_HEIGHT}
     fill="currentColor"
