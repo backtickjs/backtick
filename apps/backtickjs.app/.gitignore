@@ -1,3 +1,0 @@
-.env*.local
-# `wrangler dev`'s local state
-.wrangler/

@@ -1,16 +1,9 @@
 // Moves the release to a new version: every project at the current one (the
-// packages, and what's versioned with them) and every reference to one,
-// except the sandbox's, which follows a release once it's on npm.
+// packages, and what's versioned with them) and every reference to one.
 // `pnpm bump 0.3.1`.
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
-import {
-  consumers,
-  dependencyFields,
-  projects,
-  released,
-  root,
-} from "./workspace.mjs";
+import { dependencyFields, projects, released, root } from "./workspace.mjs";
 
 const next = process.argv[2];
 if (!/^\d+\.\d+\.\d+$/.test(next ?? "")) {
@@ -25,8 +18,7 @@ const bumped = new Set(
     .map(({ json }) => json.name),
 );
 
-for (const { path, file, json } of projects) {
-  if (consumers.has(path)) continue;
+for (const { file, json } of projects) {
   if (bumped.has(json.name)) json.version = next;
   for (const field of dependencyFields) {
     for (const name of Object.keys(json[field] ?? {})) {

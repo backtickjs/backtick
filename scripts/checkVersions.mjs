@@ -1,14 +1,11 @@
 // Enforces lockstep versioning: every `@backtickjs/*` package under
 // `packages/` shares one version, and every reference to a workspace project,
-// anywhere in the workspace, is exactly its version, linked to it. The MCP's
-// sandbox is the exception: it's deployed from npm, so it names versions
-// already published and moves to a new one after its release.
+// anywhere in the workspace, is exactly its version, linked to it.
 //
 // The plugins are published separately from core but are only ever compatible
 // with the core they were built against, so a version that drifts is a bug
 // users hit at runtime, not a cosmetic inconsistency.
 import {
-  consumers,
   dependencyFields,
   projects,
   released,
@@ -39,8 +36,7 @@ const [expected] = versions.keys();
 
 // One form for every reference to a workspace project: its exact version, as
 // `"@backtickjs/core": "0.1.8"`. Released together, they're installed together.
-for (const { path, file, json } of projects) {
-  if (consumers.has(path)) continue;
+for (const { file, json } of projects) {
   for (const field of dependencyFields) {
     for (const [name, range] of Object.entries(json[field] ?? {})) {
       if (!versionOf.has(name) || range === versionOf.get(name)) continue;
@@ -55,8 +51,7 @@ for (const { path, file, json } of projects) {
 // And each of those references linked to the project itself: a range the
 // local version doesn't satisfy would be installed from npm without a word,
 // and tests would run against what's published rather than what's here.
-for (const { path, file, ...resolved } of projects) {
-  if (consumers.has(path)) continue;
+for (const { file, ...resolved } of projects) {
   for (const field of [
     "dependencies",
     "devDependencies",

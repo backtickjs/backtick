@@ -1,5 +1,5 @@
 // The workspace as the version scripts see it: `checkVersions.mjs` checks it
-// and `bump.mjs` rewrites it, from the same projects and the same exception.
+// and `bump.mjs` rewrites it, from the same projects.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -24,12 +24,6 @@ export const versionOf = new Map(
     .filter(({ name }) => name)
     .map(({ name, version }) => [name, version]),
 );
-
-// Installed from npm where it's deployed, so held to published versions
-// instead: it moves to a new one after its release.
-export const consumers = new Set([
-  join(root, "apps/mcp.backtickjs.com/sandbox"),
-]);
 
 // What's released is where it lives, so a new package is covered without
 // being listed here.
