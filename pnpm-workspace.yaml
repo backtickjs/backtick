@@ -1,8 +1,7 @@
 packages:
   # What is published: the packages, all at one version.
   - "packages/*"
-  # Built here and never published to npm: the website and the editor
-  # extension.
+  # Deployed, not released: the website.
   - "apps/*"
   - "tests"
   # A stand-in third-party library the tests bind to.

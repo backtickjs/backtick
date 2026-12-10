@@ -21,7 +21,7 @@
     { "path": "packages/jsx-react" },
     { "path": "packages/jsx-react-native" },
     { "path": "packages/jsx-solid" },
-    { "path": "apps/vscode-extension" },
+    { "path": "packages/vscode-extension" },
     { "path": "tests" }
   ]
 }

@@ -9,7 +9,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/backtickjs/backtick",
-    "directory": "apps/vscode-extension"
+    "directory": "packages/vscode-extension"
   },
   "bugs": {
     "url": "https://github.com/backtickjs/backtick/issues"

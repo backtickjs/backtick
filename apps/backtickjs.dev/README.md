@@ -1,6 +1,6 @@
 # backtickjs.dev
 
-The framework's website and docs, at `https://backtickjs.dev`. One of the hosts in `apps/` (see `apps/README.md`).
+The framework's website and docs, at `https://backtickjs.dev`.
 
 It's a Hono app (`src/app.tsx`). The home page and the docs (the Markdown in `content/`) are served as plain HTML, so readers, agents and search engines all get the whole page; the home page's small script only adds the copy buttons and the network log. The 404 page is a Backtick.js app itself: Solid scripts, bundled and drawn by Solid in the browser.
 
@@ -10,4 +10,4 @@ It's a Hono app (`src/app.tsx`). The home page and the docs (the Markdown in `co
 
 ## Setting up
 
-The Vercel project `backtickjs-dev`, with this folder as its root directory and the domain `backtickjs.dev`. A push to `main` deploys it (see `apps/README.md`, Deploying).
+The Vercel project `backtickjs-dev`, with this folder as its root directory and the domain `backtickjs.dev`. A push to `main` deploys it when this folder, a workspace package it depends on, or its part of the lockfile changed (the `ignoreCommand` in `vercel.json`), and it goes live once CI's `check` passes on that commit.
