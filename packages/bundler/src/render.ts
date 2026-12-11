@@ -5,18 +5,21 @@ import { isModuleVersions, type ModuleVersions } from "./moduleVersions.js";
 
 export interface RenderOptions {
   /**
-   * The modules the client that sent `request` provides, or an `Error` to
-   * refuse it with a 400, its name and message sent to the app. By default,
-   * the `x-backtick-modules` header `runtime.fetch` sends. What this throws
-   * is thrown.
+   * The modules the client that sent `request` provides. By default, those
+   * the `x-backtick-modules` header `runtime.fetch` sends lists. What it
+   * throws refuses the request with a 400.
    *
-   *     getModules: async (request) =>
-   *       (await builds.get(request.headers.get("x-build-id"))) ??
-   *       new Error("Unknown build: update the app.")
+   *     getModules: (request) => {
+   *       const modules = builds.get(request.headers.get("x-build-id"));
+   *       if (modules === undefined) {
+   *         throw new Error("Unknown build: update the app.");
+   *       }
+   *       return modules;
+   *     }
    */
   readonly getModules?: (
     request: Request,
-  ) => ModuleVersions | Error | Promise<ModuleVersions | Error>;
+  ) => ModuleVersions | Promise<ModuleVersions>;
   /**
    * Called, and awaited, before each refusal: a 400 or a 406. Nothing is
    * thrown on the server, so this is where it sees one. Logs one line by default.
@@ -43,8 +46,9 @@ export type Render = <T>(
  *     app.get("/", (c) => render(c.req.raw, <Home />));
  *
  * A request it can't serve a screen for is refused with a bundle that throws
- * when the app loads it: a 400 for a bad `x-backtick-modules` header, a 406
- * for a `ClientImportError`. The server's own errors are thrown.
+ * when the app loads it: a 400 for what `getModules` throws, such as for a
+ * bad `x-backtick-modules` header, a 406 for a `ClientImportError`. The
+ * server's own errors are thrown.
  */
 export function createRender({
   getModules = modulesFromHeader,
@@ -56,9 +60,14 @@ export function createRender({
     input: Client<T>,
     init?: ResponseInit,
   ): Promise<BundleResponse<T>> {
-    const modules = await getModules(request);
-    if (modules instanceof Error) {
-      return refuse(modules, 400);
+    let modules: ModuleVersions;
+    try {
+      modules = await getModules(request);
+    } catch (error) {
+      return refuse(
+        error instanceof Error ? error : new Error(String(error)),
+        400,
+      );
     }
     try {
       const { code } = await build({ input, modules, refuseImport });
@@ -104,11 +113,11 @@ export function createRender({
   };
 }
 
-// The modules the app says it has, or why the header can't say.
-function modulesFromHeader(request: Request): ModuleVersions | Error {
+// The modules the app says it has.
+function modulesFromHeader(request: Request): ModuleVersions {
   const header = request.headers.get("x-backtick-modules");
   if (header === null) {
-    return new Error(
+    throw new Error(
       "The request has no x-backtick-modules header. Fetch with runtime.fetch, which sends it.",
     );
   }
@@ -116,13 +125,13 @@ function modulesFromHeader(request: Request): ModuleVersions | Error {
   try {
     modules = JSON.parse(header);
   } catch (error) {
-    return new Error(
+    throw new Error(
       `The x-backtick-modules header isn't JSON: ${(error as SyntaxError).message} Send it with runtime.fetch.`,
       { cause: error },
     );
   }
   if (!isModuleVersions(modules)) {
-    return new Error(
+    throw new Error(
       `The x-backtick-modules header isn't { specifier: version }: ${header.slice(0, 80)}`,
     );
   }

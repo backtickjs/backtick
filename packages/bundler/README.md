@@ -86,13 +86,17 @@ To draw something else for those builds instead of refusing, check with `support
 
 ### `getModules`
 
-The modules of the client a request is from, `(request) => ModuleVersions | Error`, sync or async. By default, the `x-backtick-modules` header `runtime.fetch` sends. Pass one when the server knows them another way, such as by a build id the app sends. Return an `Error` to refuse the request with a 400; its name and message reach the app, so keep them free of anything sensitive. What it throws is thrown.
+The modules of the client a request is from, `(request) => ModuleVersions`, sync or async. By default, those the `x-backtick-modules` header `runtime.fetch` sends lists. Pass one when the server knows them another way, such as by a build id the app sends. What it throws refuses the request with a 400, so the app's error boundary gets it; its message reaches the app, so keep it free of anything sensitive.
 
 ```ts
 createRender({
-  getModules: async (request) =>
-    (await builds.get(request.headers.get("x-build-id"))) ??
-    new Error("Unknown build: update the app."),
+  getModules: (request) => {
+    const modules = builds.get(request.headers.get("x-build-id"));
+    if (modules === undefined) {
+      throw new Error("Unknown build: update the app.");
+    }
+    return modules;
+  },
 });
 ```
 
@@ -140,11 +144,11 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
   app.get("*", (c) => render(c.req.raw, <NotFound />, { status: 404 }));
   ```
 
-  A request it can't serve a screen for is refused: after `onRefusal`, it's answered with a bundle, never stored, that throws when the app loads it, so `runtime.load` throws an `Error` with the same `name` and `message`. Those messages reach the app, `refuseImport`'s reasons and `getModules`' errors included.
+  A request it can't serve a screen for is refused: after `onRefusal`, it's answered with a bundle, never stored, that throws when the app loads it, so `runtime.load` throws an `Error` with the same `name` and `message`. Those messages reach the app, `refuseImport`'s reasons and what `getModules` throws included.
 
   | Status | `name`              | What the request got wrong                                                                                            |
   | ------ | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
-  | 400    | its own             | `getModules` returned an `Error`. By default: no readable `x-backtick-modules` header, so fetch with `runtime.fetch`. |
+  | 400    | its own             | What `getModules` threw. By default: no readable `x-backtick-modules` header, so fetch with `runtime.fetch`.          |
   | 406    | `ClientImportError` | An import the app can't run: a module it doesn't have, or one `refuseImport` refuses. The user has to update the app. |
 
   What the server got wrong, what the bundler rejects and what server components throw alike, is thrown to your framework, as Hono's `onError`.
