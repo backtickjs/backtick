@@ -84,6 +84,16 @@ createRender({
 
 To draw something else for those builds instead of refusing, check with `supports` in a server component.
 
+### `getModules`
+
+The modules of the client a request is from, `(request) => ModuleVersions`, sync or async. By default, the `x-backtick-modules` header `runtime.fetch` sends, a bad one answered with a 400. Pass one when the server already knows them, as for a web client it ships itself. What it throws is thrown.
+
+```ts
+createRender({
+  getModules: () => ({ "solid-js": "1.9.17", "solid-js/web": "1.9.17" }),
+});
+```
+
 ### `onRefusal`
 
 A refusal never reaches your framework's error handler or Sentry: `render` answers with a bundle that throws when the app loads it, so the app's error boundary decides what the user sees, and `onRefusal(error, request)` is where the server hears of it. It's called, and awaited, before each 400 or 406 in `render`'s table, and only observes: the answer doesn't change. By default it logs one line, such as `/settings: The bundle imports …`, with `console.error`; passing one replaces that. A 406 is expected once old builds are out; a 400 is a bug in an app's fetch.
@@ -119,8 +129,8 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
 - `supports(specifier, range)`: in a server component, whether the client being drawn for provides `specifier` at a version in `range`.
 - What `build` throws: an `Error` named `ClientImportError` for a client import the client can't run: its module isn't one the client provides, or `refuseImport` refuses it. What it throws for a mistake in the server's code, such as a value it can't splice, is an `Error` to fix, as is anything a server component throws.
 - `RefuseImport`: the type of `refuseImport`.
-- `createRender({ onRefusal?, refuseImport? }?)`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onRefusal(error, request)`: see above; one `console.error` line by default.
-- `render(request, input, init?)`: `input`, a `Client<T>`, bundled for the modules the request's `x-backtick-modules` header lists, as a `BundleResponse<T>` (from `@backtickjs/core`): `text/javascript`, `no-store`, with `init`'s status and headers, which win over its own.
+- `createRender({ getModules?, onRefusal?, refuseImport? }?)`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onRefusal(error, request)`: see above; one `console.error` line by default.
+- `render(request, input, init?)`: `input`, a `Client<T>`, bundled for the modules `getModules` gives, by default those the request's `x-backtick-modules` header lists, as a `BundleResponse<T>` (from `@backtickjs/core`): `text/javascript`, `no-store`, with `init`'s status and headers, which win over its own.
 
   ```tsx
   const render = createRender();

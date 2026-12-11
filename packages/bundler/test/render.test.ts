@@ -123,6 +123,31 @@ test("a version that isn't one is answered with a 400 that throws why", async ()
   );
 });
 
+test("getModules gives the client's modules in place of the header", async () => {
+  const seen: Request[] = [];
+  const render = createRender({
+    getModules: async (request) => {
+      seen.push(request);
+      return { app: "1.0.0" };
+    },
+  });
+  const sent = request();
+  const response = await render(sent, cs`$greet("world")`);
+  assert.equal(response.status, 200);
+  assert.deepEqual(seen, [sent]);
+  assert.match(await response.text(), /require\("app"/);
+});
+
+test("what getModules throws is thrown", async () => {
+  const failing = new Error("no modules");
+  const render = createRender({
+    getModules: () => {
+      throw failing;
+    },
+  });
+  await assert.rejects(render(request(phone), greet), failing);
+});
+
 test("a client without a module the bundle needs is answered with a 406 that throws its name", async () => {
   const { response, error } = await refused(request("{}"));
   assert.ok(error instanceof ClientImportError);
