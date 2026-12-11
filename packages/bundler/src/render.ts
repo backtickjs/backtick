@@ -5,15 +5,18 @@ import { isModuleVersions, type ModuleVersions } from "./moduleVersions.js";
 
 export interface RenderOptions {
   /**
-   * The modules the client that sent `request` provides. By default, the
-   * `x-backtick-modules` header `runtime.fetch` sends, a bad one refused with
-   * a 400. What this throws is thrown.
+   * The modules the client that sent `request` provides, or an `Error` to
+   * refuse it with a 400, its name and message sent to the app. By default,
+   * the `x-backtick-modules` header `runtime.fetch` sends. What this throws
+   * is thrown.
    *
-   *     getModules: () => ({ "solid-js": "1.9.17", "solid-js/web": "1.9.17" })
+   *     getModules: async (request) =>
+   *       (await builds.get(request.headers.get("x-build-id"))) ??
+   *       new Error("Unknown build: update the app.")
    */
   readonly getModules?: (
     request: Request,
-  ) => ModuleVersions | Promise<ModuleVersions>;
+  ) => ModuleVersions | Error | Promise<ModuleVersions | Error>;
   /**
    * Called, and awaited, before each refusal: a 400 or a 406. Nothing is
    * thrown on the server, so this is where it sees one. Logs one line by default.
@@ -44,7 +47,7 @@ export type Render = <T>(
  * for a `ClientImportError`. The server's own errors are thrown.
  */
 export function createRender({
-  getModules,
+  getModules = modulesFromHeader,
   onRefusal = logRefusal,
   refuseImport,
 }: RenderOptions = {}): Render {
@@ -53,10 +56,7 @@ export function createRender({
     input: Client<T>,
     init?: ResponseInit,
   ): Promise<BundleResponse<T>> {
-    const modules =
-      getModules === undefined
-        ? modulesFromHeader(request)
-        : await getModules(request);
+    const modules = await getModules(request);
     if (modules instanceof Error) {
       return refuse(modules, 400);
     }

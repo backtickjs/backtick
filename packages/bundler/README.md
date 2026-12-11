@@ -86,17 +86,19 @@ To draw something else for those builds instead of refusing, check with `support
 
 ### `getModules`
 
-The modules of the client a request is from, `(request) => ModuleVersions`, sync or async. By default, the `x-backtick-modules` header `runtime.fetch` sends, a bad one answered with a 400. Pass one when the server already knows them, as for a web client it ships itself. What it throws is thrown.
+The modules of the client a request is from, `(request) => ModuleVersions | Error`, sync or async. By default, the `x-backtick-modules` header `runtime.fetch` sends. Pass one when the server knows them another way, such as by a build id the app sends. Return an `Error` to refuse the request with a 400; its name and message reach the app, so keep them free of anything sensitive. What it throws is thrown.
 
 ```ts
 createRender({
-  getModules: () => ({ "solid-js": "1.9.17", "solid-js/web": "1.9.17" }),
+  getModules: async (request) =>
+    (await builds.get(request.headers.get("x-build-id"))) ??
+    new Error("Unknown build: update the app."),
 });
 ```
 
 ### `onRefusal`
 
-A refusal never reaches your framework's error handler or Sentry: `render` answers with a bundle that throws when the app loads it, so the app's error boundary decides what the user sees, and `onRefusal(error, request)` is where the server hears of it. It's called, and awaited, before each 400 or 406 in `render`'s table, and only observes: the answer doesn't change. By default it logs one line, such as `/settings: The bundle imports …`, with `console.error`; passing one replaces that. A 406 is expected once old builds are out; a 400 is a bug in an app's fetch.
+A refusal never reaches your framework's error handler or Sentry: `render` answers with a bundle that throws when the app loads it, so the app's error boundary decides what the user sees, and `onRefusal(error, request)` is where the server hears of it. It's called, and awaited, before each 400 or 406 in `render`'s table, and only observes: the answer doesn't change. By default it logs one line, such as `/settings: The bundle imports …`, with `console.error`; passing one replaces that. A 406 is expected once old builds are out; a 400 from the default `getModules` is a bug in an app's fetch.
 
 ```ts
 createRender({
@@ -138,11 +140,11 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
   app.get("*", (c) => render(c.req.raw, <NotFound />, { status: 404 }));
   ```
 
-  A request it can't serve a screen for is refused: after `onRefusal`, it's answered with a bundle, never stored, that throws when the app loads it, so `runtime.load` throws an `Error` with the same `name` and `message`. Those messages reach the app, `refuseImport`'s reasons included.
+  A request it can't serve a screen for is refused: after `onRefusal`, it's answered with a bundle, never stored, that throws when the app loads it, so `runtime.load` throws an `Error` with the same `name` and `message`. Those messages reach the app, `refuseImport`'s reasons and `getModules`' errors included.
 
   | Status | `name`              | What the request got wrong                                                                                            |
   | ------ | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
-  | 400    | `Error`             | No readable `x-backtick-modules` header: fetch with `runtime.fetch`.                                                  |
+  | 400    | its own             | `getModules` returned an `Error`. By default: no readable `x-backtick-modules` header, so fetch with `runtime.fetch`. |
   | 406    | `ClientImportError` | An import the app can't run: a module it doesn't have, or one `refuseImport` refuses. The user has to update the app. |
 
   What the server got wrong, what the bundler rejects and what server components throw alike, is thrown to your framework, as Hono's `onError`.

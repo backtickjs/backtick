@@ -138,6 +138,22 @@ test("getModules gives the client's modules in place of the header", async () =>
   assert.match(await response.text(), /require\("app"/);
 });
 
+test("an Error getModules returns is answered with a 400 that throws it", async () => {
+  const unknown = new Error("Unknown build: update the app.");
+  unknown.name = "UnknownBuildError";
+  const calls: Error[] = [];
+  const render = createRender({
+    getModules: async () => unknown,
+    onRefusal: (error) => calls.push(error),
+  });
+  const response = await render(request(), greet);
+  assert.equal(response.status, 400);
+  assert.deepEqual(calls, [unknown]);
+  const thrown = await thrownBy(response);
+  assert.equal(thrown.name, "UnknownBuildError");
+  assert.equal(thrown.message, unknown.message);
+});
+
 test("what getModules throws is thrown", async () => {
   const failing = new Error("no modules");
   const render = createRender({
