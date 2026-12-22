@@ -346,11 +346,11 @@ importers:
         specifier: 0.13.0
         version: link:../compiler
       '@volar/language-core':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
     devDependencies:
       '@volar/typescript':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       prettier:
         specifier: ^3.6.2
@@ -365,7 +365,7 @@ importers:
         specifier: 0.13.0
         version: link:../language-plugin
       '@volar/language-server':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       vscode-uri:
         specifier: ^3.0.8
@@ -384,7 +384,7 @@ importers:
         specifier: 0.13.0
         version: link:../language-plugin
       '@volar/language-core':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
     devDependencies:
       prettier:
@@ -578,7 +578,7 @@ importers:
         specifier: 0.13.0
         version: link:../language-service
       '@volar/typescript':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
     devDependencies:
       prettier:
@@ -613,10 +613,10 @@ importers:
         specifier: 0.13.0
         version: link:../language-service
       '@volar/language-core':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       '@volar/typescript':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
     devDependencies:
       '@backtickjs/core':
@@ -648,10 +648,10 @@ importers:
         specifier: ^1.120.0
         version: 1.125.0
       '@volar/language-server':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       '@volar/vscode':
-        specifier: ^2.4.28
+        specifier: ~2.4.28
         version: 2.4.28
       '@vscode/vsce':
         specifier: ^4.0.0

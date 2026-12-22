@@ -55,7 +55,7 @@
     "@backtickjs/compiler": "0.13.0",
     "@backtickjs/language-service": "0.13.0",
     "@backtickjs/language-plugin": "0.13.0",
-    "@volar/typescript": "^2.4.28"
+    "@volar/typescript": "~2.4.28"
   },
   "peerDependencies": {
     "typescript": "^6.0.3"

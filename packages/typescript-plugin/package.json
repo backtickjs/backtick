@@ -51,8 +51,8 @@
   "dependencies": {
     "@backtickjs/language-plugin": "0.13.0",
     "@backtickjs/language-service": "0.13.0",
-    "@volar/language-core": "^2.4.28",
-    "@volar/typescript": "^2.4.28"
+    "@volar/language-core": "~2.4.28",
+    "@volar/typescript": "~2.4.28"
   },
   "devDependencies": {
     "@backtickjs/core": "0.13.0",

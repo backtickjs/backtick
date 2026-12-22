@@ -48,10 +48,10 @@
   },
   "dependencies": {
     "@backtickjs/compiler": "0.13.0",
-    "@volar/language-core": "^2.4.28"
+    "@volar/language-core": "~2.4.28"
   },
   "devDependencies": {
-    "@volar/typescript": "^2.4.28",
+    "@volar/typescript": "~2.4.28",
     "prettier": "^3.6.2",
     "typescript": "^6.0.3"
   },
