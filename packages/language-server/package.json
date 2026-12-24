@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@backtickjs/language-plugin": "0.13.0",
-    "@volar/language-server": "^2.4.28",
+    "@volar/language-server": "~2.4.28",
     "vscode-uri": "^3.0.8"
   },
   "devDependencies": {
