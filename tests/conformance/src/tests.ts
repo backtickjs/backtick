@@ -62,6 +62,9 @@ export function notApplicable(test: Test): string | null {
   if (test.source.includes("`") || test.source.includes("${")) {
     return "a template literal: a script holds none";
   }
+  if (importsDynamically(test.source)) {
+    return "import(): a script can't use it, as React Native can't run it";
+  }
   if (test.source.includes("$262.agent")) {
     return "$262.agent: no agents in this runner";
   }
@@ -74,6 +77,16 @@ export function notApplicable(test: Test): string | null {
     return `${unbindable}: a splice no host binding can answer`;
   }
   return null;
+}
+
+// Whether a test calls `import()`, read as code: many only name it in a comment.
+function importsDynamically(source: string): boolean {
+  const file = ts.createSourceFile("test.js", source, ts.ScriptTarget.Latest);
+  const visit = (node: ts.Node): boolean =>
+    (ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword) ||
+    (ts.forEachChild(node, visit) ?? false);
+  return visit(file);
 }
 
 // The `$` names a test reads, each a splice in a script. Read with

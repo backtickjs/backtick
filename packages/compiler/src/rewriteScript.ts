@@ -322,10 +322,7 @@ function unsplicedSpans(
     }));
 }
 
-// What a script may not write though TypeScript would read it: a name it
-// declares where it can't, a tag naming what it doesn't declare, and a splice
-// it can't spell unbraced. And what it likely didn't mean: a regex escaped as
-// if in a string.
+// What a script may not write, though TypeScript would read it.
 function refusals(
   ts: typeof import("typescript"),
   script: ClientScript,
@@ -402,6 +399,15 @@ function refusals(
             `used as a tag is spliced: \`<$${written}>\`.`,
         );
       }
+    }
+    // Hermes can't parse it, so a phone would refuse the whole bundle.
+    if (node.kind === ts.SyntaxKind.ImportKeyword) {
+      refuse(
+        node.parent,
+        "A `cs` client script can't use `import()`: React Native can't run " +
+          "it. For one of the app's packages, use `require`, e.g. " +
+          'require("react-native").',
+      );
     }
     // A script is code as written, not a string the host's template escapes:
     // a regex's `\\d` is a backslash and a `d`. Warned, not refused: that's

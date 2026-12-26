@@ -33,14 +33,12 @@ export function compileScript(
     maps.unshift(compiled.map);
   }
   // The module as CommonJS, by TypeScript: its imports `require` calls, its
-  // default export `exports.default`, so it runs as a function's body. As
-  // Node's CommonJS, which keeps a dynamic `import()` one, as it would be in
-  // the same code written by hand, not a `require` of the module table.
+  // default export `exports.default`, so it runs as a function's body.
   const output = ts.transpileModule(code, {
     fileName: "module.jsx",
     compilerOptions: {
       jsx: ts.JsxEmit.Preserve,
-      module: ts.ModuleKind.NodeNext,
+      module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ESNext,
       sourceMap: true,
     },

@@ -154,4 +154,25 @@ describe("refusals", () => {
         "reserved in module code.",
     ]);
   });
+
+  it("`import()` is refused", () => {
+    for (const body of [
+      'async () => (await import("react")).default',
+      "(url: string) => import(url)",
+    ]) {
+      assert.deepStrictEqual(
+        refusals(body),
+        [
+          "A `cs` client script can't use `import()`: React Native can't run " +
+            "it. For one of the app's packages, use `require`, e.g. " +
+            'require("react-native").',
+        ],
+        body,
+      );
+    }
+    assert.deepStrictEqual(
+      refusals('(react: typeof import("react")) => react.version'),
+      [],
+    );
+  });
 });
