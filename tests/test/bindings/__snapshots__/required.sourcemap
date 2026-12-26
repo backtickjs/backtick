@@ -1,0 +1,169 @@
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"acme-ui"             → "acme-ui"
+("acme-ui")           → ("acme-ui")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"react"               → "react"
+("react")             → ("react")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+__cs_dom              → dom
+:                     → :
+                      →  
+boolean               → boolean
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+if                    → if
+                      →  
+(                     → (
+__cs_dom              → dom
+)                     → )
+                      →  
+{                     → {
+\n                    → \n    
+return                → return
+                      →  
+require               → require [+semantic -navigation]
+"react-dom"           → "react-dom"
+("react-dom")         → ("react-dom")
+.                     → .
+version               → version
+;                     → ;
+\n                    → \n  
+}                     → }
+                      →  
+else                  → else
+                      →  
+{                     → {
+\n                    → \n    
+return                → return
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"react"               → "react"
+("react")             → ("react")
+.                     → .
+version               → version
+)())                  → ` [-semantic -navigation]
+))                    →  [-semantic -navigation]
+;                     → ;
+\n                    → \n  
+}                     → }
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+\n                    → \n            
+(Acme)                → $Acme [-highlight]
+$Acme                 → $Acme [-semantic -navigation]
+.Button               → .Button
+variant               → variant
+=                     → =
+"ghost"               → "ghost"
+                      →  
+onClick               → onClick
+=                     → =
+{                     → {
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+}                     → }
+}                     → }
+>                     → >
+\n                    → \n              
+Save\n                → Save\n            
+$Acme                 → $Acme [-semantic -navigation]
+.Button               → .Button
+)(cs.splice(          →  [-semantic -navigation]
+(Acme)                → $Acme.Button [-highlight]
+))                    →  [-semantic -navigation]
+\n                    → \n          
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n      
+const                 → const
+                      →  
+__cs_require          → require
+                      →  
+=                     → =
+                      →  
+(                     → (
+__cs_name             → name
+:                     → :
+                      →  
+string                → string
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+(                     → (
+{                     → {
+                      →  
+version               → version
+:                     → :
+                      →  
+"the script's"        → "the script's"
+                      →  
+}                     → }
+)                     → )
+;                     → ;
+\n                    → \n      
+return                → return
+                      →  
+[                     → [
+\n                    → \n        
+__cs_require          → require
+(                     → (
+"x"                   → "x"
+)                     → )
+.                     → .
+version               → version
+,                     → ,
+\n                    → \n        
+(cs.splice(           →  [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+__cs_require          → require
+(                     → (
+"y"                   → "y"
+)                     → )
+.                     → .
+version               → version
+)())                  → ` [-semantic -navigation]
+))                    →  [-semantic -navigation]
+,                     → ,
+\n                    → \n        
+(cs.splice(           →  [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(React)               → $React
+))                    →  [-semantic -navigation]
+.                     → .
+version               → version
+)())                  → ` [-semantic -navigation]
+))                    →  [-semantic -navigation]
+,                     → ,
+\n                    → \n      
+]                     → ]
+;                     → ;
+\n                    → \n    
+}                     → }
+)())                  → ` [-semantic -navigation]

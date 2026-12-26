@@ -1,0 +1,17 @@
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"react"               → "react"
+("react")             → ("react")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"not-installed"       → "not-installed"
+("not-installed")     → ("not-installed")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(React)               → $React
+))                    →  [-semantic -navigation]
+.                     → .
+nope                  → nope
+)())                  → ` [-semantic -navigation]

@@ -32,6 +32,11 @@ function awaited<T>(_: T): Awaited<T> {
   throw new Error("Don't call `cs.awaited` directly: write cs`…` instead.");
 }
 
+// Virtual code only: `require("x")`, typed as the module it names.
+function require<Module>(_: string): Module {
+  throw new Error("Don't call `cs.require` directly: write cs`…` instead.");
+}
+
 /**
  * A client script: code written on the host that runs on the client.
  *
@@ -45,5 +50,5 @@ export const cs = Object.assign(
       "`cs` was not compiled. Load the server with @backtickjs/node-plugin or @backtickjs/bun-plugin.",
     );
   },
-  { awaited, create, lift, splice },
+  { awaited, create, lift, require, splice },
 );

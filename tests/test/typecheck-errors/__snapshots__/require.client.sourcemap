@@ -1,0 +1,19 @@
+// 5:15
+() => require  → 5:18 require("react")`;…
+(              → 5:25 (
+"react"        → 5:26 "react"
+)              → 5:33 )
+);             → 5:34 `;…
+
+// 8:24
+() => require    → 8:27 require("not-installed")`;…
+(                → 8:34 (
+"not-installed"  → 8:35 "not-installed"
+)                → 8:50 )
+);               → 8:51 `;…
+
+// 11:25
+($splice0) => $splice0()  → 11:28 $React.nope`;…
+.                         → 11:34 .
+nope                      → 11:35 nope
+);                        → 11:39 `;…

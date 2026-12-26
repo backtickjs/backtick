@@ -1,0 +1,129 @@
+// 8:14
+() => require  → 8:17 require("acme-ui")`;…
+(              → 8:24 (
+"acme-ui"      → 8:25 "acme-ui"
+)              → 8:34 )
+);             → 8:35 `;…
+
+// 9:15
+() => require  → 9:18 require("react")`;…
+(              → 9:25 (
+"react"        → 9:26 "react"
+)              → 9:33 )
+);             → 9:34 `;…
+
+// 11:14
+($splice0) => (  → 11:17 (dom:…
+dom              → 11:18 dom
+)                → 11:30 ) 
+=>               → 11:32 =>
+ {               → 11:34  {
+if (             → 12:3 if (
+dom              → 12:7 dom
+)                → 12:10 ) 
+{                → 12:12 {
+return           → 13:5 return 
+require          → 13:12 require
+(                → 13:19 (
+"react-dom"      → 13:20 "react-dom"
+)                → 13:31 )
+.                → 13:32 .
+version          → 13:33 version
+;                → 13:40 ;
+}                → 14:3 }
+{                → 14:10 {
+return           → 15:5 return 
+$splice0()       → 15:12 ${cs`require("react").version`};…
+;                → 15:43 ;
+}                → 16:3 }
+}                → 17:1 }
+);               → 17:2 `;…
+
+// 15:14
+() => require  → 15:17 require("react").version`};…
+(              → 15:24 (
+"react"        → 15:25 "react"
+)              → 15:32 )
+.              → 15:33 .
+version        → 15:34 version
+);             → 15:41 `};…
+
+// 24:11
+($splice0) => (  → 24:14 (…
+($Acme => <      → 25:13 <$Acme.Button…
+$Acme            → 25:14 $Acme
+.                → 25:19 .
+Button           → 25:20 Button
+variant          → 25:27 variant
+=                → 25:34 =
+"ghost"          → 25:35 "ghost"
+onClick          → 25:43 onClick
+=                → 25:50 =
+{                → 25:51 {
+()               → 25:52 () 
+=>               → 25:55 =>
+ {               → 25:57  {}}>…
+}                → 25:59 }
+}                → 25:60 }
+>                → 25:61 >
+</               → 27:13 </
+$Acme            → 27:15 $Acme
+.                → 27:20 .
+Button           → 27:21 Button
+>                → 27:27 >
+)(               → 27:28 …
+$splice0()       → 25:14 $Acme.Button…
+)                → 25:19 .Button…
+)                → 27:28 …
+);               → 28:12 `,…
+
+// 49:23
+($splice0, $splice1) => ()   → 49:26 ()…
+=>                           → 49:29 =>
+ {                           → 49:31  {
+const                        → 50:7 const 
+require                      → 50:13 require
+ =                           → 50:20  = 
+(                            → 50:23 (
+name                         → 50:24 name
+)                            → 50:36 ) 
+=>                           → 50:38 =>
+(                            → 50:41 (
+{                            → 50:42 { 
+version                      → 50:44 version
+:                            → 50:51 : 
+"the script's"               → 50:53 "the script's"
+ }                           → 50:67  }
+)                            → 50:69 )
+;                            → 50:70 ;
+return                       → 51:7 return 
+[                            → 51:14 [
+require                      → 52:9 require
+(                            → 52:16 (
+"x"                          → 52:17 "x"
+)                            → 52:20 )
+.                            → 52:21 .
+version                      → 52:22 version
+,                            → 52:29 ,
+$splice0(require)            → 53:9 ${cs`require("y").version`},…
+,                            → 53:36 ,
+$splice1(require)            → 54:9 ${cs`$React.version`},…
+,                            → 54:30 ,
+;                            → 55:8 ;
+}                            → 56:5 }
+);                           → 56:6 `;…
+
+// 53:11
+($capture0) => $capture0  → 53:14 require("y").version`},…
+(                         → 53:21 (
+"y"                       → 53:22 "y"
+)                         → 53:25 )
+.                         → 53:26 .
+version                   → 53:27 version
+);                        → 53:34 `},…
+
+// 54:11
+($splice0) => $splice0()  → 54:14 $React.version`},…
+.                         → 54:20 .
+version                   → 54:21 version
+);                        → 54:28 `},…

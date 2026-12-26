@@ -316,3 +316,41 @@ describe("a client import in the editor", () => {
     assert.deepEqual(definitions("$tsVersion", 3), ["clientImports.ts"]);
   });
 });
+
+describe("a required module in the editor", () => {
+  const fixture = join(import.meta.dirname, "fixtures", "requires.ts");
+  const source = readFileSync(fixture, "utf8");
+  const service = languageServiceFor(fixture);
+
+  it("has the types of the package it names", () => {
+    const at = source.indexOf("createProgram") + 2;
+    const info = service.getQuickInfoAtPosition(fixture, at);
+    const shown = info?.displayParts?.map(({ text }) => text).join("");
+    assert.match(shown ?? "", /createProgram\(/);
+    const [definition] = service.getDefinitionAtPosition(fixture, at) ?? [];
+    assert.match(definition?.fileName ?? "", /typescript\.d\.ts$/);
+  });
+
+  it("goes from the package's name to its types", () => {
+    const start = source.indexOf('"typescript"');
+    const found = service.getDefinitionAndBoundSpan(fixture, start + 3);
+    assert.deepEqual(
+      found?.definitions?.map(({ fileName }) => fileName.split("/").pop()),
+      ["typescript.d.ts"],
+    );
+    // What the editor underlines: the name, with or without its quotes.
+    const { textSpan } = found!;
+    assert.match(
+      source.slice(textSpan.start, textSpan.start + textSpan.length),
+      /^"?typescript"?$/,
+    );
+  });
+
+  it("completes its exports", () => {
+    const at = source.indexOf("$TS.") + "$TS.".length;
+    const names = service
+      .getCompletionsAtPosition(fixture, at, undefined)
+      ?.entries.map(({ name }) => name);
+    assert.ok(names?.includes("createProgram"));
+  });
+});

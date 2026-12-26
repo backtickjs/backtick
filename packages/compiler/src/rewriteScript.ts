@@ -11,6 +11,7 @@ import { isComponentTag } from "./isComponentTag.js";
 import { call } from "./nodeFactory.js";
 import type { ClientScript } from "./parseFile.js";
 import type { BindingResolution, ResolvedParam } from "./resolveBindings.js";
+import { readsRequire, requiredPackage } from "./requires.js";
 import type { SourceRange } from "./SourceRange.js";
 import { tagRoot } from "./tagRoot.js";
 
@@ -89,6 +90,7 @@ export function rewriteScript(
   clientScript: ClientScript,
   fileHash: string,
   bindings: BindingResolution,
+  hostReferences: Set<ts.Identifier>,
   params: readonly ResolvedParam[] = [],
 ): RewrittenScript {
   const { sourceFile, sourceNode, fileWithPlaceholders } = clientScript;
@@ -179,7 +181,7 @@ export function rewriteScript(
   // Nor is a script that writes what it can't: emitting it may not be
   // possible, as a declared `$` name is a splice, not a name. A warning
   // alone is the script's to keep: it's compiled, and the warning goes with it.
-  const refused = refusals(ts, clientScript, bindings);
+  const refused = refusals(ts, clientScript, bindings, hostReferences);
   if (
     refused.some(
       (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error,
@@ -327,8 +329,10 @@ function refusals(
   ts: typeof import("typescript"),
   script: ClientScript,
   bindings: BindingResolution,
+  hostReferences: Set<ts.Identifier>,
 ): Diagnostic[] {
   const diagnostics: Diagnostic[] = [];
+  const resolved = { bindings, hostReferences };
   const refuse = (node: ts.Node, message: string): void => {
     diagnostics.push({
       range: script.toSourceRange(node),
@@ -406,6 +410,17 @@ function refusals(
         node.parent,
         "A `cs` client script can't use `import()`: React Native can't run " +
           "it. For one of the app's packages, use `require`, e.g. " +
+          'require("react-native").',
+      );
+    }
+    // Left to TypeScript, Node's types would make it `any`.
+    if (
+      readsRequire(ts, node, resolved) &&
+      requiredPackage(ts, node.parent, resolved) === undefined
+    ) {
+      refuse(
+        node,
+        "`require` takes a package's name, written out, e.g. " +
           'require("react-native").',
       );
     }

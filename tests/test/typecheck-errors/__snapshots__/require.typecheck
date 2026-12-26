@@ -1,0 +1,3 @@
+8:35 error TS2307: Cannot find module 'not-installed' or its corresponding type declarations.
+11:35 error TS2339: Property 'nope' does not exist on type 'typeof React'.
+14:31 error TS2339: Property 'useState' does not exist on type 'Client<typeof React>'.

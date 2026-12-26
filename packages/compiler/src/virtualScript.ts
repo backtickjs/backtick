@@ -4,6 +4,7 @@ import type { ClientScript, Splice } from "./parseFile.js";
 import type { RewrittenFile } from "./rewriteFile.js";
 import type { Segment } from "./segmentsToString.js";
 import { inTypePosition } from "./inTypePosition.js";
+import { requiredPackage } from "./requires.js";
 import { tagRoot } from "./tagRoot.js";
 import { mangle } from "./unmangle.js";
 
@@ -18,6 +19,10 @@ const REPORTED: CodeInformation = { semantic: false, navigation: false };
 const TAG_NAME: CodeInformation = {
   semantic: { shouldHighlight: () => false },
 };
+
+// `require`, typed by a function of ours: hover shows it, but its definition
+// isn't where the script's `require` is from.
+const REQUIRE: CodeInformation = { semantic: true, navigation: false };
 
 /**
  * A script as the typechecker reads it: its text as written, wrapped in
@@ -73,6 +78,20 @@ export function virtualScript(
       isHostTag(node)
     ) {
       hostTag(node);
+      return;
+    }
+    // `require("x")` as `cs.require<typeof import("x")>("x")`, the name in the
+    // type mapped to the one written, so a missing package is reported
+    // there, and its definition is the package's.
+    const required = requiredPackage(ts, node, { bindings, hostReferences });
+    if (required !== undefined) {
+      const { expression } = node as ts.CallExpression;
+      added("cs.");
+      mapped("require", expression, REQUIRE);
+      added("<typeof import(");
+      mapped(required.getText(file), required);
+      added(")>");
+      verbatim(expression.getEnd(), node.getEnd());
       return;
     }
     const children = node.getChildren(file);

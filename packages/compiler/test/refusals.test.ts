@@ -175,4 +175,32 @@ describe("refusals", () => {
       [],
     );
   });
+
+  it("`require` of anything but a package's name is refused", () => {
+    for (const body of [
+      "(name: string) => require(name)",
+      'require("./file.js")',
+      'require<{ a: 1 }>("react")',
+      'require?.("react")',
+      'require.resolve("react")',
+      "(() => { const load = require; })()",
+      "({ require })",
+    ]) {
+      assert.deepStrictEqual(
+        refusals(body),
+        [
+          "`require` takes a package's name, written out, e.g. " +
+            'require("react-native").',
+        ],
+        body,
+      );
+    }
+    for (const body of [
+      'require("@acme/ui/button")',
+      "(require: (n: number) => number) => require(1)",
+      "(o: any) => { const { require: r } = o; return o.require(r); }",
+    ]) {
+      assert.deepStrictEqual(refusals(body), [], body);
+    }
+  });
 });
