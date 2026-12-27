@@ -26,25 +26,20 @@ For the web, serve the bundle in the page as text, and run it with `createRuntim
 
 ```tsx
 import { build } from "@backtickjs/bundler";
-import { cs } from "@backtickjs/core";
-import { createRoot } from "react-dom/client" with { backtick: "client" };
 import { Home } from "./Home.js";
 
-const element = <Home />;
 const { code } = await build({
-  input: cs`$createRoot(document.getElementById("app")!).render($element)`,
-  modules: {
-    react: "19.2.3",
-    "react/jsx-runtime": "19.2.3",
-    "react-dom/client": "19.2.3",
-  },
+  input: <Home />,
+  modules: { react: "19.2.3", "react/jsx-runtime": "19.2.3" },
   sourcemap: "inline",
 });
 ```
 
+In the page, `runtime.exec(bundle)` returns the element to draw, as [`@backtickjs/jsx-react`](https://github.com/backtickjs/backtick/tree/main/packages/jsx-react#usage) shows.
+
 ### `modules`
 
-The modules the client provides, by specifier, each at the exact version of the package it comes from: `"react-dom/client": "19.2.3"`. The server decides which to bundle for: one app version, or the ones each build sends, as [`@backtickjs/core`](https://github.com/backtickjs/backtick/tree/main/packages/core#every-build-in-users-hands) puts them together. Those modules are left out of the bundle, which requires them. `build` rejects a script that imports from any other module.
+The modules the client provides, by specifier, each at the exact version of the package it comes from: `"react/jsx-runtime": "19.2.3"`. The server decides which to bundle for: one app version, or the ones each build sends, as [`@backtickjs/core`](https://github.com/backtickjs/backtick/tree/main/packages/core#every-build-in-users-hands) puts them together. Those modules are left out of the bundle, which requires them. `build` rejects a script that requires any other module.
 
 `supports(specifier, range)` asks about the client's versions, for a server component choosing what to draw for the client the bundler is drawing for: `supports("expo-haptics", "^15")`. It asks about the modules of the build in progress, so it's called in a server component, while `build` runs it; outside one, it throws. A prerelease, such as `0.82.0-rc.1`, is compared as the version it is.
 
@@ -66,7 +61,7 @@ createRender({
     ) {
       return "react-native-webview 13.2.x has a known security flaw";
     }
-    // builds you no longer support: every screen imports react-native
+    // builds you no longer support: every screen requires react-native
     if (specifier === "react-native" && semver.satisfies(version, "<0.81")) {
       return "builds before React Native 0.81 are no longer supported";
     }

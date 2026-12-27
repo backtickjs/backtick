@@ -1,6 +1,6 @@
 # @backtickjs/jsx-solid
 
-Solid's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against Solid's own types, and a compile plugin that runs Solid's compiler on each script at build time. Solid itself is imported for the client, as any other package is: `import { createSignal } from "solid-js" with { backtick: "client" }`. Solid is a peer dependency: this package is built against Solid 1.9.14, and works with any later 1.x.
+Solid's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against Solid's own types, and a compile plugin that runs Solid's compiler on each script at build time. Solid itself is required in a script, as any other package is: `` const Solid = cs`require("solid-js")` ``. Solid is a peer dependency: this package is built against Solid 1.9.14, and works with any later 1.x.
 
 ## Install
 
@@ -41,15 +41,16 @@ Run your server with `node --import @backtickjs/node-plugin server/index.tsx`.
 
 ## Usage
 
-A client component, with Solid's signal imported for the client, and a server component that draws it beside a server value:
+A client component, with a signal from Solid, and a server component that draws it beside a server value:
 
 ```tsx
 // server/Home.tsx
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
+
+const Solid = cs`require("solid-js")`;
 
 const Counter = cs`() => {
-  const [count, setCount] = $createSignal(0);
+  const [count, setCount] = $Solid.createSignal(0);
   return (
     <button onClick={() => setCount(count() + 1)}>
       Clicked {count()} times
@@ -73,12 +74,12 @@ On each request, bundle it for the Solid version the page loads, serve the bundl
 ```tsx
 import { build } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
-import { render } from "solid-js/web" with { backtick: "client" };
 import { Home } from "./Home.js";
 
+const SolidWeb = cs`require("solid-js/web")`;
 const element = <Home />;
 const { code } = await build({
-  input: cs`$render(() => $element, document.getElementById("app")!)`,
+  input: cs`$SolidWeb.render(() => $element, document.getElementById("app")!)`,
   modules: {
     "solid-js": "1.9.17",
     "solid-js/store": "1.9.17",

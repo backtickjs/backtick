@@ -1,14 +1,14 @@
 # @backtickjs/jsx-react
 
-React's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against React's own types, and a compile plugin that runs React's JSX transform on each script at build time. React itself is imported for the client, as React Native and any other package is: `import { useState } from "react" with { backtick: "client" }`. React is a peer dependency: this package is built against React 19.2.3, and works with any later 19.x.
+React's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against React's own types, and a compile plugin that runs React's JSX transform on each script at build time. React itself is required in a script, as React Native and any other package is: `` const React = cs`require("react")` ``. React is a peer dependency: this package is built against React 19.2.3, and works with any later 19.x.
 
 For React Native, use [`@backtickjs/jsx-react-native`](https://github.com/backtickjs/backtick/tree/main/packages/jsx-react-native): the same JSX, typed without the web's elements.
 
 ## Install
 
 ```sh
-npm install react @backtickjs/jsx-react @backtickjs/core @backtickjs/bundler @backtickjs/node-plugin
-npm install -D @types/react @backtickjs/tsc
+npm install react react-dom @backtickjs/jsx-react @backtickjs/core @backtickjs/bundler @backtickjs/node-plugin
+npm install -D @types/react @types/react-dom @backtickjs/tsc
 ```
 
 The [repository's README](https://github.com/backtickjs/backtick#packages) says what each package is.
@@ -43,15 +43,16 @@ Run your server with `node --import @backtickjs/node-plugin server/index.tsx`.
 
 ## Usage
 
-A client component, with React's hook imported for the client, and a server component that draws it beside a server value:
+A client component, with a hook from React, and a server component that draws it beside a server value:
 
 ```tsx
 // server/Home.tsx
 import { cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
+
+const React = cs`require("react")`;
 
 const Counter = cs`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
     <button onClick={() => setCount(count + 1)}>Clicked {count} times</button>
   );
@@ -68,23 +69,34 @@ export async function Home() {
 }
 ```
 
-On each request, bundle it for the React versions the page loads, serve the bundle in the page as text, and run it with `createRuntime`, whose `moduleMap` holds `react`, `react/jsx-runtime` and `react-dom/client`:
+On each request, bundle it for the React versions the page loads, serve the bundle in the page as text, and run it with `createRuntime`, whose `moduleMap` holds `react` and `react/jsx-runtime`:
 
 ```tsx
 import { build } from "@backtickjs/bundler";
-import { cs } from "@backtickjs/core";
-import { createRoot } from "react-dom/client" with { backtick: "client" };
 import { Home } from "./Home.js";
 
-const element = <Home />;
 const { code } = await build({
-  input: cs`$createRoot(document.getElementById("app")!).render($element)`,
-  modules: {
-    react: "19.2.3",
-    "react/jsx-runtime": "19.2.3",
-    "react-dom/client": "19.2.3",
-  },
+  input: <Home />,
+  modules: { react: "19.2.3", "react/jsx-runtime": "19.2.3" },
 });
+```
+
+In the page, run it and draw it:
+
+```ts
+import { type Bundle, createRuntime } from "@backtickjs/core";
+import * as React from "react";
+import { createRoot } from "react-dom/client";
+import * as JsxRuntime from "react/jsx-runtime";
+
+const runtime = createRuntime({
+  moduleMap: { react: React, "react/jsx-runtime": JsxRuntime },
+  installedPackages: { react: "19.2.3" },
+});
+
+const bundle = document.getElementById("bundle")!.textContent;
+const page = runtime.exec(bundle as Bundle<React.ReactNode>);
+createRoot(document.getElementById("app")!).render(page);
 ```
 
 ## What it exports

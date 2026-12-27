@@ -43,17 +43,16 @@ import { cs } from "@backtickjs/core";
 import { Hono } from "hono";
 import { db } from "./db.js";
 
-// Use in cs`…`, with $.
-import { useState } from "react" with { backtick: "client" };
-import { Pressable, Text } from "react-native" with { backtick: "client" };
+const React = cs`require("react")`;
+const RN = cs`require("react-native")`;
 
 // Runs on the phone.
 const Like = cs`(props: { count: number }) => {
-  const [count, setCount] = $useState(props.count);
+  const [count, setCount] = $React.useState(props.count);
   return (
-    <$Pressable onPress={() => setCount(count + 1)}>
-      <$Text>♥ {count}</$Text>
-    </$Pressable>
+    <$RN.Pressable onPress={() => setCount(count + 1)}>
+      <$RN.Text>♥ {count}</$RN.Text>
+    </$RN.Pressable>
   );
 }`;
 
@@ -62,7 +61,7 @@ async function Post({ id }: { id: string }) {
   const { title, likes } = await db.posts.get(id);
   return cs`(
     <>
-      <$Text>{$title}</$Text>
+      <$RN.Text>{$title}</$RN.Text>
       <$Like count={$likes} />
     </>
   )`;
