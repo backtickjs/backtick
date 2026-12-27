@@ -1,54 +1,65 @@
-// 24:30
-($splice0, $splice1, $splice2, $splice3, $splice4) => ()   → 24:33 ()…
-=>                                                         → 24:36 =>
- {                                                         → 24:38  {
-const                                                      → 25:3 const 
-[                                                          → 25:9 [
-n                                                          → 25:10 n
-,                                                          → 25:11 , 
-setN                                                       → 25:13 setN
-]                                                          → 25:17 ]
- =                                                         → 25:18  = 
-$splice0()                                                 → 25:21 $createSignal($five);…
-(                                                          → 25:34 (
-$splice1()                                                 → 25:35 $five);…
-)                                                          → 25:40 )
-;                                                          → 25:41 ;
-setN                                                       → 26:3 setN
-(                                                          → 26:7 (
-6                                                          → 26:8 6
-)                                                          → 26:9 )
-;                                                          → 26:10 ;
-const                                                      → 27:3 const 
-[                                                          → 27:9 [
-c                                                          → 27:10 c
-,                                                          → 27:11 , 
-setC                                                       → 27:13 setC
-]                                                          → 27:17 ]
- =                                                         → 27:18  = 
-$splice2()                                                 → 27:21 $createSignal(${Color.Red});…
-(                                                          → 27:34 (
-$splice3()                                                 → 27:35 ${Color.Red});…
-)                                                          → 27:47 )
-;                                                          → 27:48 ;
-setC                                                       → 28:3 setC
-(                                                          → 28:7 (
-$splice4()                                                 → 28:8 ${Color.Blue});…
-)                                                          → 28:21 )
-;                                                          → 28:22 ;
-return                                                     → 29:3 return 
-[                                                          → 29:10 [
-n                                                          → 29:11 n
-()                                                         → 29:12 ()
-,                                                          → 29:14 , 
-c                                                          → 29:16 c
-()                                                         → 29:17 ()
-]                                                          → 29:19 ]
-;                                                          → 29:20 ;
-}                                                          → 30:1 }
-);                                                         → 30:2 `;…
+// 5:15
+() => require  → 5:18 require("solid-js")`;…
+(              → 5:25 (
+"solid-js"     → 5:26 "solid-js"
+)              → 5:36 )
+);             → 5:37 `;…
 
-// 33:49
-($splice0) => $splice0()  → 33:52 $splicedLiteralWidens()`);…
-()                        → 33:73 ()
-);                        → 33:75 `);…
+// 25:30
+($splice0, $splice1, $splice2, $splice3, $splice4) => ()   → 25:33 ()…
+=>                                                         → 25:36 =>
+ {                                                         → 25:38  {
+const                                                      → 26:3 const 
+[                                                          → 26:9 [
+n                                                          → 26:10 n
+,                                                          → 26:11 , 
+setN                                                       → 26:13 setN
+]                                                          → 26:17 ]
+ =                                                         → 26:18  = 
+$splice0()                                                 → 26:21 $Solid.createSignal($five);…
+.                                                          → 26:27 .
+createSignal                                               → 26:28 createSignal
+(                                                          → 26:40 (
+$splice1()                                                 → 26:41 $five);…
+)                                                          → 26:46 )
+;                                                          → 26:47 ;
+setN                                                       → 27:3 setN
+(                                                          → 27:7 (
+6                                                          → 27:8 6
+)                                                          → 27:9 )
+;                                                          → 27:10 ;
+const                                                      → 28:3 const 
+[                                                          → 28:9 [
+c                                                          → 28:10 c
+,                                                          → 28:11 , 
+setC                                                       → 28:13 setC
+]                                                          → 28:17 ]
+ =                                                         → 28:18  = 
+$splice2()                                                 → 28:21 $Solid.createSignal(${Color.Red});…
+.                                                          → 28:27 .
+createSignal                                               → 28:28 createSignal
+(                                                          → 28:40 (
+$splice3()                                                 → 28:41 ${Color.Red});…
+)                                                          → 28:53 )
+;                                                          → 28:54 ;
+setC                                                       → 29:3 setC
+(                                                          → 29:7 (
+$splice4()                                                 → 29:8 ${Color.Blue});…
+)                                                          → 29:21 )
+;                                                          → 29:22 ;
+return                                                     → 30:3 return 
+[                                                          → 30:10 [
+n                                                          → 30:11 n
+()                                                         → 30:12 ()
+,                                                          → 30:14 , 
+c                                                          → 30:16 c
+()                                                         → 30:17 ()
+]                                                          → 30:19 ]
+;                                                          → 30:20 ;
+}                                                          → 31:1 }
+);                                                         → 31:2 `;…
+
+// 34:49
+($splice0) => $splice0()  → 34:52 $splicedLiteralWidens()`);…
+()                        → 34:73 ()
+);                        → 34:75 `);…

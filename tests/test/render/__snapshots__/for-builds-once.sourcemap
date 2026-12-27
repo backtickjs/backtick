@@ -1,4 +1,9 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 __cs_props            → props
 :                     → :
@@ -34,8 +39,10 @@ __cs_setItems         → setItems
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 <                     → <
 string                → string
 [                     → [
@@ -95,8 +102,11 @@ __cs_setItems         → setItems
 \n\n                  → \n\n  
 return                → return
                       →  
-(For)                 → $For [-highlight]
-$For                  → $For [-semantic -navigation]
+(                     → (
+\n                    → \n    
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 each                  → each
 =                     → =
 {                     → {
@@ -126,10 +136,13 @@ __cs_item             → item
 em                    → em
 >                     → >
 }                     → }
-$For                  → $For [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 )(cs.splice(          →  [-semantic -navigation]
-(For)                 → $For [-highlight]
+(Solid)               → $Solid.For [-highlight]
 ))                    →  [-semantic -navigation]
+\n                    → \n  
+)                     → )
 ;                     → ;
 \n                    → \n
 }                     → }
@@ -154,8 +167,10 @@ __cs_setAsked         → setAsked
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 0                     → 0
 )                     → )

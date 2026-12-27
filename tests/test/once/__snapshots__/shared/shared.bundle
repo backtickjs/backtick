@@ -1,8 +1,7 @@
 // @backtickjs
 "use strict";
-const { createSignal: $i0 } = require("solid-js");
 const $scripts = {
-  "23tqo0znkbbpj:20:15": (module, exports, require) => {
+  "1mvwm543il5d8:21:15": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -32,7 +31,7 @@ const $scripts = {
         return _el$;
       })();
   },
-  "23tqo0znkbbpj:15:14": (module, exports, require) => {
+  "1mvwm543il5d8:16:14": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -45,12 +44,17 @@ const $scripts = {
         return _el$;
       })();
   },
-  "23tqo0znkbbpj:13:14": (module, exports, require) => {
+  "1mvwm543il5d8:14:14": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0()(0);
+    exports.default = ($splice0) => $splice0().createSignal(0);
   },
-  "23tqo0znkbbpj:16:13": (module, exports, require) => {
+  "1mvwm543il5d8:9:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
+  },
+  "1mvwm543il5d8:17:13": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -77,18 +81,20 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("23tqo0znkbbpj:20:15");
-const $cs1 = $script("23tqo0znkbbpj:15:14");
-const $cs2 = $script("23tqo0znkbbpj:13:14");
-const $cs3 = $script("23tqo0znkbbpj:16:13");
-const $thunk0 = () => $i0;
-const $value1 = $cached("23tqo0znkbbpj:13:14", () => $cs2($thunk0));
-const $thunk2 = () => $value1;
-const $value3 = $cached("23tqo0znkbbpj:15:14", () => $cs1($thunk2));
-const $thunk4 = () => $value3;
-const $value5 = $cached("23tqo0znkbbpj:16:13", () => $cs3($thunk2, $thunk2));
-const $thunk6 = () => $value5;
-const $value7 = $cached("23tqo0znkbbpj:20:15", () =>
-  $cs0($thunk4, $thunk4, $thunk6),
+const $cs0 = $script("1mvwm543il5d8:21:15");
+const $cs1 = $script("1mvwm543il5d8:16:14");
+const $cs2 = $script("1mvwm543il5d8:14:14");
+const $cs3 = $script("1mvwm543il5d8:9:14");
+const $cs4 = $script("1mvwm543il5d8:17:13");
+const $value0 = $cached("1mvwm543il5d8:9:14", () => $cs3());
+const $thunk1 = () => $value0;
+const $value2 = $cached("1mvwm543il5d8:14:14", () => $cs2($thunk1));
+const $thunk3 = () => $value2;
+const $value4 = $cached("1mvwm543il5d8:16:14", () => $cs1($thunk3));
+const $thunk5 = () => $value4;
+const $value6 = $cached("1mvwm543il5d8:17:13", () => $cs4($thunk3, $thunk3));
+const $thunk7 = () => $value6;
+const $value8 = $cached("1mvwm543il5d8:21:15", () =>
+  $cs0($thunk5, $thunk5, $thunk7),
 );
-module.exports = $value7;
+module.exports = $value8;

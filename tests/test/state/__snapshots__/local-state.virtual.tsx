@@ -1,17 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSignal }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { drawn, fontSize } from "./dom.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // A signal a script declares, read and written by what it draws. The script
 // owns the storage, so the display and the handler are two readers of one
 // binding and share one signal: its getter is an input — a value that
 // re-evaluates when the signal changes — and its setter an effect.
 const Stepper = cs.lift(0 || (() => () => {
-  const [__cs_size, __cs_setSize] = (cs.splice((createSignal)))(16);
+  const [__cs_size, __cs_setSize] = (cs.splice((Solid))).createSignal(16);
   return (
     <span
       style={"font-size: " + __cs_size() + "px"}

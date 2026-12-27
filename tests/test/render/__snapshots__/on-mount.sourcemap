@@ -1,4 +1,9 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  
@@ -18,16 +23,20 @@ __cs_setCount         → setCount
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 0                     → 0
 )                     → )
 ;                     → ;
 \n                    → \n        
 (cs.splice(           →  [-semantic -navigation]
-(onMount)             → $onMount
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+onMount               → onMount
 (                     → (
 (                     → (
 )                     → )
@@ -103,8 +112,10 @@ __cs_setSaid          → setSaid
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 "not yet"             → "not yet"
 )                     → )
@@ -126,8 +137,10 @@ onclick               → onclick
 =>                    → =>
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(onMount)             → $onMount
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+onMount               → onMount
 (                     → (
 (                     → (
 )                     → )

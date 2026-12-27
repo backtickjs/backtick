@@ -1,4 +1,14 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js/web"        → "solid-js/web"
+("solid-js/web")      → ("solid-js/web")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  
@@ -18,8 +28,10 @@ __cs_setIds           → setIds
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 <                     → <
 number                → number
 [                     → [
@@ -83,8 +95,9 @@ clear                 → clear
 span                  → span
 >                     → >
 \n                    → \n      
-(For)                 → $For [-highlight]
-$For                  → $For [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 each                  → each
 =                     → =
 {                     → {
@@ -93,6 +106,7 @@ __cs_ids              → ids
 )                     → )
 }                     → }
 >                     → >
+\n                    → \n        
 {                     → {
 (                     → (
 __cs_id               → id
@@ -118,9 +132,11 @@ __cs_id               → id
 span                  → span
 >                     → >
 }                     → }
-$For                  → $For [-semantic -navigation]
+\n                    → \n      
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 )(cs.splice(          →  [-semantic -navigation]
-(For)                 → $For [-highlight]
+(Solid)               → $Solid.For [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n    
 <                     → <
@@ -140,8 +156,10 @@ $Rows                 → $Rows [-semantic -navigation]
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (cs.splice(           →  [-semantic -navigation]
-(createRoot)          → $createRoot
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createRoot            → createRoot
 (                     → (
 (                     → (
 __cs_dispose          → dispose
@@ -177,8 +195,10 @@ getElementById        → getElementById
 ;                     → ;
 \n                    → \n    
 (cs.splice(           →  [-semantic -navigation]
-(insert)              → $insert
+(SolidWeb)            → $SolidWeb
 ))                    →  [-semantic -navigation]
+.                     → .
+insert                → insert
 (                     → (
 __cs_parent           → parent
 ,                     → ,

@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSignal, For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn, text } from "./dom.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // A keyed list driven by a signal. Every write hands back a new array of new
 // rows, so nothing about the list is the object it was — the keys are the only
 // thing saying which row is which.
 const SwappableRows = cs.lift(0 || (() => () => {
-  const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
+  const [__cs_ids, __cs_setIds] = (cs.splice((Solid))).createSignal<number[]>([1, 2, 3]);
   const __cs_swap = () => {
     const __cs_held = __cs_ids();
     __cs_setIds(__cs_held.with(0, __cs_held[2]).with(2, __cs_held[0]));
@@ -23,7 +24,9 @@ const SwappableRows = cs.lift(0 || (() => () => {
       <span onclick={__cs_swap}>swap</span>
       <span onclick={__cs_drop}>drop</span>
       <div>
-        {(void (For), (($For) => <$For each={__cs_ids()}>{(__cs_id: number) => <span>{"row " + __cs_id}</span>}</$For>)(cs.splice((For))))}
+        {(void (Solid), (($Solid) => <$Solid.For each={__cs_ids()}>
+          {(__cs_id: number) => <span>{"row " + __cs_id}</span>}
+        </$Solid.For>)(cs.splice((Solid))))}
       </div>
     </div>
   );

@@ -1,131 +1,140 @@
-// 12:23
-($splice0) => ()   → 12:26 ()…
-=>                 → 12:29 =>
- {                 → 12:31  {
-const              → 13:3 const 
-[                  → 13:9 [
-said               → 13:10 said
-,                  → 13:14 , 
-setSaid            → 13:16 setSaid
-]                  → 13:23 ]
- =                 → 13:24  = 
-$splice0()         → 13:27 $createSignal("");…
-(                  → 13:40 (
-""                 → 13:41 ""
-)                  → 13:43 )
-;                  → 13:44 ;
-return             → 15:3 return 
-(                  → 15:10 (
-<                  → 16:5 <
-form               → 16:6 form
-onsubmit           → 17:7 onsubmit
-=                  → 17:15 =
-{                  → 17:16 {
-(                  → 17:17 (
-event              → 17:18 event
-)                  → 17:23 ) 
-=>                 → 17:25 =>
- {                 → 17:27  {
-event              → 18:9 event
-.                  → 18:14 .
-preventDefault     → 18:15 preventDefault
-()                 → 18:29 ()
-;                  → 18:31 ;
-setSaid            → 19:9 setSaid
-(                  → 19:16 (
-event              → 19:17 event
-.                  → 19:22 .
-type               → 19:23 type
- +                 → 19:27  + 
-" "                → 19:30 " "
- +                 → 19:33  + 
-event              → 19:36 event
-.                  → 19:41 .
-cancelable         → 19:42 cancelable
-)                  → 19:52 )
-;                  → 19:53 ;
-}                  → 20:7 }
-}                  → 20:8 }
->                  → 20:9 …
-<                  → 22:7 <
-textarea           → 22:8 textarea
-oninput            → 22:17 oninput
-=                  → 22:24 =
-{                  → 22:25 {
-(                  → 22:26 (
-event              → 22:27 event
-)                  → 22:32 ) 
-=>                 → 22:34 =>
-setSaid            → 22:37 setSaid
-(                  → 22:44 (
-event              → 22:45 event
-.                  → 22:50 .
-currentTarget      → 22:51 currentTarget
-.                  → 22:64 .
-value              → 22:65 value
-)                  → 22:70 )
-}                  → 22:71 }
-/>                 → 22:72  />…
+// 5:15
+() => require  → 5:18 require("solid-js")`;…
+(              → 5:25 (
+"solid-js"     → 5:26 "solid-js"
+)              → 5:36 )
+);             → 5:37 `;…
+
+// 13:23
+($splice0) => ()   → 13:26 ()…
+=>                 → 13:29 =>
+ {                 → 13:31  {
+const              → 14:3 const 
+[                  → 14:9 [
+said               → 14:10 said
+,                  → 14:14 , 
+setSaid            → 14:16 setSaid
+]                  → 14:23 ]
+ =                 → 14:24  = 
+$splice0()         → 14:27 $Solid.createSignal("");…
+.                  → 14:33 .
+createSignal       → 14:34 createSignal
+(                  → 14:46 (
+""                 → 14:47 ""
+)                  → 14:49 )
+;                  → 14:50 ;
+return             → 16:3 return 
+(                  → 16:10 (
+<                  → 17:5 <
+form               → 17:6 form
+onsubmit           → 18:7 onsubmit
+=                  → 18:15 =
+{                  → 18:16 {
+(                  → 18:17 (
+event              → 18:18 event
+)                  → 18:23 ) 
+=>                 → 18:25 =>
+ {                 → 18:27  {
+event              → 19:9 event
+.                  → 19:14 .
+preventDefault     → 19:15 preventDefault
+()                 → 19:29 ()
+;                  → 19:31 ;
+setSaid            → 20:9 setSaid
+(                  → 20:16 (
+event              → 20:17 event
+.                  → 20:22 .
+type               → 20:23 type
+ +                 → 20:27  + 
+" "                → 20:30 " "
+ +                 → 20:33  + 
+event              → 20:36 event
+.                  → 20:41 .
+cancelable         → 20:42 cancelable
+)                  → 20:52 )
+;                  → 20:53 ;
+}                  → 21:7 }
+}                  → 21:8 }
+>                  → 21:9 …
 <                  → 23:7 <
-input              → 23:8 input
-oninput            → 23:14 oninput
-=                  → 23:21 =
-{                  → 23:22 {
-(                  → 23:23 (
-event              → 23:24 event
-)                  → 23:29 ) 
-=>                 → 23:31 =>
-setSaid            → 23:34 setSaid
-(                  → 23:41 (
-event              → 23:42 event
-.                  → 23:47 .
-currentTarget      → 23:48 currentTarget
-.                  → 23:61 .
-value              → 23:62 value
-)                  → 23:67 )
-}                  → 23:68 }
-/>                 → 23:69  />…
+textarea           → 23:8 textarea
+oninput            → 23:17 oninput
+=                  → 23:24 =
+{                  → 23:25 {
+(                  → 23:26 (
+event              → 23:27 event
+)                  → 23:32 ) 
+=>                 → 23:34 =>
+setSaid            → 23:37 setSaid
+(                  → 23:44 (
+event              → 23:45 event
+.                  → 23:50 .
+currentTarget      → 23:51 currentTarget
+.                  → 23:64 .
+value              → 23:65 value
+)                  → 23:70 )
+}                  → 23:71 }
+/>                 → 23:72  />…
 <                  → 24:7 <
-button             → 24:8 button
-onclick            → 25:9 onclick
-=                  → 25:16 =
-{                  → 25:17 {
-(                  → 25:18 (
-event              → 25:19 event
-)                  → 25:24 ) 
-=>                 → 25:26 =>
-setSaid            → 26:11 setSaid
+input              → 24:8 input
+oninput            → 24:14 oninput
+=                  → 24:21 =
+{                  → 24:22 {
+(                  → 24:23 (
+event              → 24:24 event
+)                  → 24:29 ) 
+=>                 → 24:31 =>
+setSaid            → 24:34 setSaid
+(                  → 24:41 (
+event              → 24:42 event
+.                  → 24:47 .
+currentTarget      → 24:48 currentTarget
+.                  → 24:61 .
+value              → 24:62 value
+)                  → 24:67 )
+}                  → 24:68 }
+/>                 → 24:69  />…
+<                  → 25:7 <
+button             → 25:8 button
+onclick            → 26:9 onclick
+=                  → 26:16 =
+{                  → 26:17 {
 (                  → 26:18 (
 event              → 26:19 event
-.                  → 26:24 .
-clientX            → 26:25 clientX
- +                 → 26:32  + 
-" "                → 26:35 " "
- +                 → 26:38  + 
-event              → 26:41 event
-.                  → 26:46 .
-currentTarget      → 26:47 currentTarget
-.                  → 26:60 .
-tagName            → 26:61 tagName
-)                  → 26:68 )
-}                  → 27:9 }
->                  → 27:10 …
-{                  → 29:9 {
-said               → 29:10 said
-()                 → 29:14 ()
-}                  → 29:16 }
-</                 → 30:7 </
-button             → 30:9 button
->                  → 30:15 >
-</                 → 31:5 </
-form               → 31:7 form
->                  → 31:11 >
-)                  → 31:12 …
-;                  → 32:4 ;
-}                  → 33:1 }
-);                 → 33:2 `;…
+)                  → 26:24 ) 
+=>                 → 26:26 =>
+setSaid            → 27:11 setSaid
+(                  → 27:18 (
+event              → 27:19 event
+.                  → 27:24 .
+clientX            → 27:25 clientX
+ +                 → 27:32  + 
+" "                → 27:35 " "
+ +                 → 27:38  + 
+event              → 27:41 event
+.                  → 27:46 .
+currentTarget      → 27:47 currentTarget
+.                  → 27:60 .
+tagName            → 27:61 tagName
+)                  → 27:68 )
+}                  → 28:9 }
+>                  → 28:10 …
+{                  → 30:9 {
+said               → 30:10 said
+()                 → 30:14 ()
+}                  → 30:16 }
+</                 → 31:7 </
+button             → 31:9 button
+>                  → 31:15 >
+</                 → 32:5 </
+form               → 32:7 form
+>                  → 32:11 >
+)                  → 32:12 …
+;                  → 33:4 ;
+}                  → 34:1 }
+);                 → 34:2 `;…
 
-// 36:42
-($splice0) => $splice0()  → 36:45 $eventHandlers()`);…
-()                        → 36:59 ()
-);                        → 36:61 `);…
+// 37:42
+($splice0) => $splice0()  → 37:45 $eventHandlers()`);…
+()                        → 37:59 ()
+);                        → 37:61 `);…

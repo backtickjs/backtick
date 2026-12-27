@@ -8,22 +8,24 @@ import { drawReactNative } from "./drawReactNative.ts";
 // follows the count.
 const source = `
 import { type Client, cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
-import { Pressable, Text, View } from "react-native" with { backtick: "client" };
+
+const React = cs\`require("react")\`;
+
+const RN = cs\`require("react-native")\`;
 
 async function Label({ text }: { text: Client<string> }) {
-  return cs\`<$Text>{$text}</$Text>\`;
+  return cs\`<$RN.Text>{$text}</$RN.Text>\`;
 }
 
 const Counter = cs\`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
-    <$View>
-      <$Pressable testID="add" onPress={() => setCount(count + 1)}>
-        <$Text>add</$Text>
-      </$Pressable>
+    <$RN.View>
+      <$RN.Pressable testID="add" onPress={() => setCount(count + 1)}>
+        <$RN.Text>add</$RN.Text>
+      </$RN.Pressable>
       {\${<Label text={cs\`"Count: " + count\`} />}}
-    </$View>
+    </$RN.View>
   );
 }\`;
 

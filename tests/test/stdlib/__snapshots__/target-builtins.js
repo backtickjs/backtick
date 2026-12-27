@@ -2,27 +2,18 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs, createImport } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
-const createRoot = {
-  "@backtickjs": "ClientImport",
-  name: "createRoot",
-  from: "solid-js",
-  version: "1.9.14",
-};
 const $module0 = {
-  id: "kbqs3c8161y2:25:32",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1()());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwBmC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAM,EAAE,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
-  params: [
-    { kind: "splice", bindings: [] },
-    { kind: "splice", bindings: [] },
-  ],
-  dependencies: [],
-  scope: "function",
+  id: "1d8524hzs2o4p:6:14",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAKiB,MAAAA,OAAO,CAAC,UAAU,CAAC","names":["require"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
+  params: [],
+  dependencies: ["solid-js"],
+  scope: "module",
 };
 const $module1 = {
-  id: "kbqs3c8161y2:32:21",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1().get("greeting"));\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+BwB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAQ,CAACC,GAAG,CAAC,UAAU,CAAC,CAAC","names":["$splice0","$splice1","get"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
+  id: "1d8524hzs2o4p:27:21",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().createRoot(() => $splice1()());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BwB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,UAAU,CAAC,MAAMD,QAAA,EAAM,EAAE,CAAC","names":["$splice0","$splice1","createRoot"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -30,6 +21,18 @@ const $module1 = {
   dependencies: [],
   scope: "function",
 };
+const $module2 = {
+  id: "1d8524hzs2o4p:36:21",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().createRoot(() => $splice1().get("greeting"));\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmCwB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,UAAU,CAAC,MAAMD,QAAA,EAAQ,CAACE,GAAG,CAAC,UAAU,CAAC,CAAC","names":["$splice0","$splice1","createRoot","get"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
+  params: [
+    { kind: "splice", bindings: [] },
+    { kind: "splice", bindings: [] },
+  ],
+  dependencies: [],
+  scope: "function",
+};
+const Solid = cs.create($module0, []);
 // What a client provides beside Solid: a module an app adds, and the names it
 // exports, imported the way Solid's own are. `app` is an entry of the import
 // map the tests resolve with (`tsxHooks.ts`), as it would be of a page's.
@@ -43,17 +46,11 @@ describe("a module an app provides", () => {
   // Reached by splicing the value `createImport` made, which a bundle imports
   // from that specifier.
   it("is what that specifier resolves to", async () => {
-    assert.equal(
-      await evaluate(cs.create($module0, [createRoot, greet])),
-      "hello",
-    );
+    assert.equal(await evaluate(cs.create($module1, [Solid, greet])), "hello");
   });
   it("holds what the module exports, whatever kind of value that is", async () => {
     // Grouping is done by the value a name holds rather than by a dot in the
     // name: `$storage.get(…)` is a member read on a plain object.
-    assert.equal(
-      await evaluate(cs.create($module1, [createRoot, storage])),
-      "hei",
-    );
+    assert.equal(await evaluate(cs.create($module2, [Solid, storage])), "hei");
   });
 });

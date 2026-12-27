@@ -1,15 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import {
-  createMemo,
-  createSignal,
-  onCleanup,
-  onMount,
-} from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // Each script logs where it runs, so a test counts the runs by counting the
 // logs.
@@ -33,7 +29,7 @@ describe("onCleanup", () => {
     const { unmount } = render(
       await evaluate(
         cs`() => {
-          $onCleanup(() => window.console.log());
+          $Solid.onCleanup(() => window.console.log());
           return <p>drawn</p>;
         }`,
       ),
@@ -47,9 +43,9 @@ describe("onCleanup", () => {
     render(
       await evaluate(
         cs`() => {
-          const [n, setN] = $createSignal(1);
-          const doubled = $createMemo(() => {
-            $onCleanup(() => window.console.log());
+          const [n, setN] = $Solid.createSignal(1);
+          const doubled = $Solid.createMemo(() => {
+            $Solid.onCleanup(() => window.console.log());
             return n() * 2;
           });
           return <button onclick={() => setN(n() + 1)}>{doubled()}</button>;
@@ -81,11 +77,11 @@ describe("onCleanup", () => {
     const { unmount } = render(
       await evaluate(
         cs`() => {
-          const [timer, setTimer] = $createSignal(0);
-          $onMount(() => {
+          const [timer, setTimer] = $Solid.createSignal(0);
+          $Solid.onMount(() => {
             setTimer(window.setInterval(() => window.console.log(), 5));
           });
-          $onCleanup(() => window.clearInterval(timer()));
+          $Solid.onCleanup(() => window.clearInterval(timer()));
           return <p>ticking</p>;
         }`,
       ),
@@ -104,7 +100,9 @@ describe("onCleanup", () => {
       await evaluate(
         cs`() => {
           return (
-            <button onclick={() => $onCleanup(() => window.console.log())}>
+            <button
+              onclick={() => $Solid.onCleanup(() => window.console.log())}
+            >
               press
             </button>
           );

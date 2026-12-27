@@ -1,32 +1,35 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-const For = {
-  "@backtickjs": "ClientImport",
-  name: "For",
-  from: "solid-js",
-  version: "1.9.14",
-};
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "l47qabunlqhs:26:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = ($splice0, $splice1, $splice2) => (() => {\n    var _el$ = _tmpl$();\n    (0, web_3.insert)(_el$, () => ($For => (0, web_2.createComponent)($For, {\n        get each() {\n            return $splice1();\n        },\n        children: row => $splice2(row)\n    }))($splice0()));\n    return _el$;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAyBO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAEC,CAAAG,IAAA,IAAAC,yBAAA,EAACD,IAAI;QAAA,IAACE,IAAIA;YAAA,OAAEP,QAAA,EAAK;QAAA;QAAAQ,QAAA,EACbC,GAAW,IAAKR,QAAA,CAAAQ,GAAA;KAAkC,CAC/C,EAFNV,QAAA,EAAI,CAGP;IAAA,OAAAG,IAAA;AAAA,IACD","names":["$splice0","$splice1","$splice2","_el$","_tmpl$","_$insert","$For","_$createComponent","each","children","row"],"ignoreList":[],"sources":["jsx/mapped-component.test.tsx"]}',
+  id: "28f9mypm55ee:5:14",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAIiB,MAAAA,OAAO,CAAC,UAAU,CAAC","names":["require"],"ignoreList":[],"sources":["jsx/mapped-component.test.tsx"]}',
+  params: [],
+  dependencies: ["solid-js"],
+  scope: "module",
+};
+const $module1 = {
+  id: "28f9mypm55ee:27:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = ($splice0, $splice1, $splice2) => (() => {\n    var _el$ = _tmpl$();\n    (0, web_3.insert)(_el$, () => ($Solid => (0, web_2.createComponent)($Solid.For, {\n        get each() {\n            return $splice1();\n        },\n        children: row => $splice2(row)\n    }))($splice0()));\n    return _el$;\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBA0BO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAEC,CAAAG,MAAA,IAAAC,yBAAA,EAACD,MAAM,CAACE,GAAG;QAAA,IAACC,IAAIA;YAAA,OAAER,QAAA,EAAK;QAAA;QAAAS,QAAA,EACnBC,GAAW,IAAKT,QAAA,CAAAS,GAAA;KAAkC,CACzC,EAFZX,QAAA,EAAM,CAGT;IAAA,OAAAG,IAAA;AAAA,IACD","names":["$splice0","$splice1","$splice2","_el$","_tmpl$","_$insert","$Solid","_$createComponent","For","each","children","row"],"ignoreList":[],"sources":["jsx/mapped-component.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
-    { kind: "splice", bindings: ["row$l47qabunlqhs$0"] },
+    { kind: "splice", bindings: ["row$28f9mypm55ee$0"] },
   ],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const $module1 = {
-  id: "l47qabunlqhs:29:30",
+const $module2 = {
+  id: "28f9mypm55ee:30:30",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = $capture0 => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, "row " + $capture0);\n    return _el$;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA4BiCA,SAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAO,MAAM,GAAGD,SAAG;IAAA,OAAAC,IAAA;AAAA,IAAQ","names":["$capture0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["jsx/mapped-component.test.tsx"]}',
-  params: [{ kind: "capture", key: "row$l47qabunlqhs$0" }],
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA6BiCA,SAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAO,MAAM,GAAGD,SAAG;IAAA,OAAAC,IAAA;AAAA,IAAQ","names":["$capture0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["jsx/mapped-component.test.tsx"]}',
+  params: [{ kind: "capture", key: "row$28f9mypm55ee$0" }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
+const Solid = cs.create($module0, []);
 // One element template, expanded once per row on the client: the splice hole
 // sits inside a `.map` callback, so it is reached once per iteration and each
 // expansion must see its own `row`.
@@ -46,6 +49,6 @@ it("mappedComponent", async (t) => {
   await snapshotCase(
     t,
     "mappedComponent",
-    cs.create($module0, [For, rows, cs.create($module1, [])]),
+    cs.create($module1, [Solid, rows, cs.create($module2, [])]),
   );
 });

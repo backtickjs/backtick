@@ -1,37 +1,40 @@
 import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-const createSignal = {
-  "@backtickjs": "ClientImport",
-  name: "createSignal",
-  from: "solid-js",
-  version: "1.9.14",
-};
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "9l2hikxn3ft7:13:16",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<em>`);\nexports.default = $splice0 => () => {\n    const [n, setN] = $splice0()(2);\n    return (() => {\n        var _el$ = _tmpl$();\n        (0, web_2.insert)(_el$, n);\n        return _el$;\n    })();\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAYmBA,QAAA;IACjB,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGF,QAAA,EAAa,CAAC,CAAC,CAAC;IAClC;QAAA,IAAAG,IAAA,GAAAC,MAAA;QAAAC,gBAAA,EAAAF,IAAA,EAAYF,CAAC;QAAA,OAAAE,IAAA;IAAA;AACf,CAAC","names":["$splice0","n","setN","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
+  id: "10a8l5j56ja6b:5:14",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAIiB,MAAAA,OAAO,CAAC,UAAU,CAAC","names":["require"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
+  params: [],
+  dependencies: ["solid-js"],
+  scope: "module",
+};
+const $module1 = {
+  id: "10a8l5j56ja6b:14:16",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<em>`);\nexports.default = $splice0 => () => {\n    const [n, setN] = $splice0().createSignal(2);\n    return (() => {\n        var _el$ = _tmpl$();\n        (0, web_2.insert)(_el$, n);\n        return _el$;\n    })();\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAamBA,QAAA;IACjB,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGF,QAAA,EAAM,CAACG,YAAY,CAAC,CAAC,CAAC;IACxC;QAAA,IAAAC,IAAA,GAAAC,MAAA;QAAAC,gBAAA,EAAAF,IAAA,EAAYH,CAAC;QAAA,OAAAG,IAAA;IAAA;AACf,CAAC","names":["$splice0","n","setN","createSignal","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "module",
 };
-const $module1 = {
-  id: "9l2hikxn3ft7:19:9",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Counter => (0, web_1.createComponent)($Counter, {}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAkBYA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Counter","_$createComponent"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
-  params: [{ kind: "splice", bindings: [] }],
-  dependencies: ["solid-js/web"],
-  scope: "function",
-};
 const $module2 = {
-  id: "9l2hikxn3ft7:26:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = $splice0 => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, $splice0);\n    return _el$;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAyBOA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAMD,QAAA;IAAA,OAAAC,IAAA;AAAA,IAAqB","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
+  id: "10a8l5j56ja6b:20:9",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Counter => (0, web_1.createComponent)($Counter, {}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAmBYA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Counter","_$createComponent"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
+const $module3 = {
+  id: "10a8l5j56ja6b:27:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = $splice0 => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, $splice0);\n    return _el$;\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA0BOA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAMD,QAAA;IAAA,OAAAC,IAAA;AAAA,IAAqB","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
+  params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
+  scope: "function",
+};
+const Solid = cs.create($module0, []);
 // A component whose whole body is client code answers with the script rather
 // than a drawing the host made: it declares its own storage and draws from it,
 // and there is nothing left for the host to build.
@@ -39,14 +42,14 @@ const $module2 = {
 // Expanded in value position, which is what admits it: a script that draws
 // answers with what it drew, where an action answers with nothing and would
 // draw nothing.
-const Counter = cs.create($module0, [createSignal]);
+const Counter = cs.create($module1, [Solid]);
 async function Panel() {
-  return cs.create($module1, [Counter]);
+  return cs.create($module2, [Counter]);
 }
 it("componentAnswersScript", async (t) => {
   await snapshotCase(
     t,
     "componentAnswersScript",
-    cs.create($module2, [_jsx(Panel, {})]),
+    cs.create($module3, [_jsx(Panel, {})]),
   );
 });

@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal, For } from "solid-js" with { backtick: "client" };
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A type the host declared, named from inside a script: as a type argument, as
 // a parameter annotation, and as what a `let` was said to hold.
@@ -16,7 +17,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 type Row = { id: number; label: string };
 
 const Rows = cs`() => {
-  const [rows, setRows] = $createSignal<Row[]>([]);
+  const [rows, setRows] = $Solid.createSignal<Row[]>([]);
   const add = (row: Row) => {
     setRows([row]);
   };
@@ -27,7 +28,9 @@ const Rows = cs`() => {
     <div>
       <span onclick={() => add({ id: 1, label: "one" })}>add</span>
       <div>
-        <$For each={rows()}>{(row: Row) => <span>{label(row)}</span>}</$For>
+        <$Solid.For each={rows()}>
+          {(row: Row) => <span>{label(row)}</span>}
+        </$Solid.For>
       </div>
     </div>
   );

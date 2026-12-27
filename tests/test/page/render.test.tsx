@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { type Client, cs } from "@backtickjs/core";
 import type { JSXElement } from "solid-js";
-import { render } from "solid-js/web" with { backtick: "client" };
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
+
+const SolidWeb = cs`require("solid-js/web")`;
 
 // Text a page's markup would end early on, were the bundle written into it.
 const text = `& < > " ' </script> <!-- -->`;
@@ -22,7 +23,10 @@ async function draw(element: Client<JSXElement>): Promise<Element> {
   document.body.append(container);
   drawn.push(container);
   await evaluate(
-    cs`$render(() => $element, document.getElementById($id) as HTMLElement)`,
+    cs`$SolidWeb.render(
+      () => $element,
+      document.getElementById($id) as HTMLElement,
+    )`,
   );
   return container;
 }

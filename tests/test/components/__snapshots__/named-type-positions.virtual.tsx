@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSignal, For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // A type the host declared, named from inside a script: as a type argument, as
 // a parameter annotation, and as what a `let` was said to hold.
@@ -16,7 +17,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 type Row = { id: number; label: string };
 
 const Rows = cs.lift(0 || (() => () => {
-  const [__cs_rows, __cs_setRows] = (cs.splice((createSignal)))<Row[]>([]);
+  const [__cs_rows, __cs_setRows] = (cs.splice((Solid))).createSignal<Row[]>([]);
   const __cs_add = (__cs_row: Row) => {
     __cs_setRows([__cs_row]);
   };
@@ -27,7 +28,9 @@ const Rows = cs.lift(0 || (() => () => {
     <div>
       <span onclick={() => __cs_add({ id: 1, label: "one" })}>add</span>
       <div>
-        {(void (For), (($For) => <$For each={__cs_rows()}>{(__cs_row: Row) => <span>{__cs_label(__cs_row)}</span>}</$For>)(cs.splice((For))))}
+        {(void (Solid), (($Solid) => <$Solid.For each={__cs_rows()}>
+          {(__cs_row: Row) => <span>{__cs_label(__cs_row)}</span>}
+        </$Solid.For>)(cs.splice((Solid))))}
       </div>
     </div>
   );

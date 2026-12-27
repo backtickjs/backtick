@@ -1,4 +1,9 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  
@@ -53,7 +58,7 @@ __cs_at               → at
 return                → return
                       →  
 {                     → {
-                      →  
+\n                    → \n        
 id                    → id
 :                     → :
                       →  
@@ -63,13 +68,15 @@ __cs_from             → from
                       →  
 __cs_at               → at
 ,                     → ,
-                      →  
+\n                    → \n        
 label                 → label
 :                     → :
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 "row "                → "row "
                       →  
@@ -83,7 +90,8 @@ __cs_from             → from
 __cs_at               → at
 )                     → )
 )                     → )
-                      →  
+,                     → ,
+\n                    → \n      
 }                     → }
 ;                     → ;
 \n                    → \n    
@@ -106,8 +114,10 @@ __cs_setHeld          → setHeld
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 __cs_build            → build
 (                     → (
@@ -132,8 +142,9 @@ class                 → class
 "rows"                → "rows"
 >                     → >
 \n                    → \n        
-(For)                 → $For [-highlight]
-$For                  → $For [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 each                  → each
 =                     → =
 {                     → {
@@ -195,9 +206,10 @@ li                    → li
 )                     → )
 }                     → }
 \n                    → \n        
-$For                  → $For [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 )(cs.splice(          →  [-semantic -navigation]
-(For)                 → $For [-highlight]
+(Solid)               → $Solid.For [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n      
 <                     → <

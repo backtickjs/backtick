@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal, onMount } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // `ref` hands a script the element it is written on.
 describe("ref", () => {
@@ -12,9 +13,8 @@ describe("ref", () => {
     render(
       await evaluate(
         cs`() => {
-          const [field, setField] = $createSignal<HTMLInputElement | null>(
-            null,
-          );
+          const [field, setField] =
+            $Solid.createSignal<HTMLInputElement | null>(null);
           return (
             <div>
               <input aria-label="name" ref={(element) => setField(element)} />
@@ -35,7 +35,7 @@ describe("ref", () => {
           return (
             <input
               aria-label="name"
-              ref={(element) => $onMount(() => element.focus())}
+              ref={(element) => $Solid.onMount(() => element.focus())}
             />
           );
         }`,
@@ -71,8 +71,8 @@ describe("ref", () => {
       render(
         await evaluate(
           cs`() => {
-            const [shown, setShown] = $createSignal(true);
-            const [n, setN] = $createSignal(0);
+            const [shown, setShown] = $Solid.createSignal(true);
+            const [n, setN] = $Solid.createSignal(0);
             return (
               <div>
                 <button onclick={() => setN(n() + 1)}>{"n " + n()}</button>

@@ -1,21 +1,22 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal, For } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A client component defined on the host as a script, and used as a tag in
 // another: typed by its own signature, and drawn by the client.
 const Badge = cs`(props: { n: number }) => <b>{"badge " + props.n}</b>`;
 
 const Badges = cs`() => {
-  const [scale, setScale] = $createSignal(1);
+  const [scale, setScale] = $Solid.createSignal(1);
   return (
     <div>
-      <$For each={[1, 2]}>{(n) => <$Badge n={n * scale()} />}</$For>
+      <$Solid.For each={[1, 2]}>{(n) => <$Badge n={n * scale()} />}</$Solid.For>
       <button onclick={() => setScale(scale() * 2)}>double</button>
     </div>
   );

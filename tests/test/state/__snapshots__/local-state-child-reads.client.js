@@ -1,4 +1,11 @@
-// 26:7
+// 10:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 27:7
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -10,12 +17,12 @@ exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5) 
   </div>));
 }
 
-// 35:22
+// 36:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1, $splice2) => () => {
-    const selected = $splice0()(0);
+    const selected = $splice0().createSignal(0);
     return (<div>
       <span onclick={() => selected[1](1)}>select</span>
       {$splice1(selected)}
@@ -24,25 +31,11 @@ exports.default = (($splice0, $splice1, $splice2) => () => {
 });
 }
 
-// 40:27
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => 0);
-}
-
-// 40:44
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($capture0) => $capture0);
-}
-
 // 41:27
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => 1);
+exports.default = (() => 0);
 }
 
 // 41:44
@@ -52,14 +45,28 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($capture0) => $capture0);
 }
 
-// 64:30
+// 42:27
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => 1);
+}
+
+// 42:44
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($capture0) => $capture0);
+}
+
+// 65:30
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($ReadingPanel => <$ReadingPanel />)($splice0()));
 }
 
-// 83:41
+// 84:41
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs, createImport } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
-declare const { createRoot }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // What a client provides beside Solid: a module an app adds, and the names it
 // exports, imported the way Solid's own are. `app` is an entry of the import
@@ -22,14 +23,17 @@ describe("a module an app provides", () => {
   // Reached by splicing the value `createImport` made, which a bundle imports
   // from that specifier.
   it("is what that specifier resolves to", async () => {
-    assert.equal(await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((greet)))()))())), "hello");
+    assert.equal(
+      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => (cs.splice((greet)))()))())),
+      "hello",
+    );
   });
 
   it("holds what the module exports, whatever kind of value that is", async () => {
     // Grouping is done by the value a name holds rather than by a dot in the
     // name: `$storage.get(…)` is a member read on a plain object.
     assert.equal(
-      await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((storage))).get("greeting")))())),
+      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => (cs.splice((storage))).get("greeting")))())),
       "hei",
     );
   });

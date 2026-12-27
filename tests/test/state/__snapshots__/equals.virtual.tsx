@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createMemo, createSignal }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // Each reader logs when it runs, so a test counts the runs by counting the
 // logs, and reads what was logged.
@@ -28,8 +29,8 @@ describe("equals", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
-          const __cs_size = (cs.splice((createMemo)))(
+          const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(1);
+          const __cs_size = (cs.splice((Solid))).createMemo(
             () => ({ isBig: __cs_n() > 2, n: __cs_n() }),
             undefined,
             { equals: (__cs_previous, __cs_next) => __cs_previous.isBig === __cs_next.isBig },
@@ -62,7 +63,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_point, __cs_setPoint] = (cs.splice((createSignal)))(
+          const [__cs_point, __cs_setPoint] = (cs.splice((Solid))).createSignal(
             { x: 1 },
             { equals: (__cs_previous, __cs_next) => __cs_previous.x === __cs_next.x },
           );
@@ -87,7 +88,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1, {
+          const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(1, {
             equals: (__cs_previous, __cs_next) => {
               window.console.log(__cs_previous, __cs_next);
               return __cs_previous === __cs_next;
@@ -106,7 +107,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
+          const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(1);
           const __cs_label = () => {
             window.console.log();
             return "n " + __cs_n();
@@ -128,7 +129,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_point, __cs_setPoint] = (cs.splice((createSignal)))({ x: 1 });
+          const [__cs_point, __cs_setPoint] = (cs.splice((Solid))).createSignal({ x: 1 });
           const __cs_label = () => {
             window.console.log();
             return "x " + __cs_point().x;

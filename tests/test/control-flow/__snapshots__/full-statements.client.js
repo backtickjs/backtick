@@ -1,8 +1,15 @@
-// 13:9
+// 6:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (() => require("solid-js"));
+}
+
+// 14:9
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0().createRoot(() => {
     {
         var late = 1;
     }
@@ -14,22 +21,22 @@ exports.default = (($splice0) => $splice0()(() => {
 }));
 }
 
-// 31:9
+// 32:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (($splice0) => $splice0().createRoot(() => {
     let x;
     const a = 1, b = 2;
     return [x, a + b];
 }));
 }
 
-// 45:9
+// 46:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (($splice0) => $splice0().createRoot(() => {
     const seen = [];
     outer: for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
@@ -44,11 +51,11 @@ exports.default = (($splice0) => $splice0()(() => {
 }));
 }
 
-// 64:9
+// 65:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (($splice0) => $splice0().createRoot(() => {
     const log = [];
     const run = (fail) => {
         try {
@@ -77,11 +84,11 @@ exports.default = (($splice0) => $splice0()(() => {
 }));
 }
 
-// 95:9
+// 96:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (($splice0) => $splice0().createRoot(() => {
     try {
         throw new Error("boom");
     }

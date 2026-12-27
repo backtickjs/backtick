@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal, For } from "solid-js" with { backtick: "client" };
 import type { Signal } from "solid-js";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { watchWrites } from "./writes.ts";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // js-framework-benchmark's "partial update": every other row's label grows,
 // and each label is a signal of its own. Writing one is a write to that row's
@@ -14,7 +15,7 @@ import { evaluate } from "../evaluate.ts";
 const Labels = cs`() => {
   const rows = [1, 2, 3, 4].map((id: number) => ({
     id: id,
-    label: $createSignal("row " + id),
+    label: $Solid.createSignal("row " + id),
   }));
   const update = () => {
     for (let index = 0; index < rows.length; index = index + 2) {
@@ -27,13 +28,13 @@ const Labels = cs`() => {
       <button onclick={update}>update</button>
       <table>
         <tbody>
-          <$For each={rows}>
+          <$Solid.For each={rows}>
             {(row: { id: number; label: Signal<string> }) => (
               <tr id={"row-" + row.id}>
                 <td>{row.label[0]()}</td>
               </tr>
             )}
-          </$For>
+          </$Solid.For>
         </tbody>
       </table>
     </div>

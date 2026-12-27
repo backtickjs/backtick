@@ -1,16 +1,25 @@
-// 14:18
-($splice0, $splice1) => $splice0()  → 14:21 $createRoot(()…
-(                                   → 14:32 (
-()                                  → 14:33 () 
-=>                                  → 14:36 =>
-new (                               → 14:39 new…
-$splice1()                          → 14:43 $geometry.Circle(2).diameter)`;…
-.                                   → 14:52 .
-Circle                              → 14:53 Circle
-)(                                  → 14:59 (2).diameter)`;…
-2                                   → 14:60 2
-)                                   → 14:61 )
-.                                   → 14:62 .
-diameter                            → 14:63 diameter
-)                                   → 14:71 )
-);                                  → 14:72 `;…
+// 7:15
+() => require  → 7:18 require("solid-js")`;…
+(              → 7:25 (
+"solid-js"     → 7:26 "solid-js"
+)              → 7:36 )
+);             → 7:37 `;…
+
+// 15:18
+($splice0, $splice1) => $splice0()  → 15:21 $Solid.createRoot(()…
+.                                   → 15:27 .
+createRoot                          → 15:28 createRoot
+(                                   → 15:38 (
+()                                  → 15:39 () 
+=>                                  → 15:42 =>
+new (                               → 15:45 new…
+$splice1()                          → 15:49 $geometry.Circle(2).diameter)`;…
+.                                   → 15:58 .
+Circle                              → 15:59 Circle
+)(                                  → 15:65 (2).diameter)`;…
+2                                   → 15:66 2
+)                                   → 15:67 )
+.                                   → 15:68 .
+diameter                            → 15:69 diameter
+)                                   → 15:77 )
+);                                  → 15:78 `;…

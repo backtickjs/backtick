@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // What a splice hands over keeps the width the host gave it.
 //
@@ -22,9 +23,9 @@ enum Color {
 const five = 5;
 
 const splicedLiteralWidens = cs`() => {
-  const [n, setN] = $createSignal($five);
+  const [n, setN] = $Solid.createSignal($five);
   setN(6);
-  const [c, setC] = $createSignal(${Color.Red});
+  const [c, setC] = $Solid.createSignal(${Color.Red});
   setC(${Color.Blue});
   return [n(), c()];
 }`;

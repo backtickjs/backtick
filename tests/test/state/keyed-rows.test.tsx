@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal, For } from "solid-js" with { backtick: "client" };
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn, text } from "./dom.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A keyed list driven by a signal. Every write hands back a new array of new
 // rows, so nothing about the list is the object it was — the keys are the only
 // thing saying which row is which.
 const SwappableRows = cs`() => {
-  const [ids, setIds] = $createSignal<number[]>([1, 2, 3]);
+  const [ids, setIds] = $Solid.createSignal<number[]>([1, 2, 3]);
   const swap = () => {
     const held = ids();
     setIds(held.with(0, held[2]).with(2, held[0]));
@@ -23,7 +24,9 @@ const SwappableRows = cs`() => {
       <span onclick={swap}>swap</span>
       <span onclick={drop}>drop</span>
       <div>
-        <$For each={ids()}>{(id: number) => <span>{"row " + id}</span>}</$For>
+        <$Solid.For each={ids()}>
+          {(id: number) => <span>{"row " + id}</span>}
+        </$Solid.For>
       </div>
     </div>
   );

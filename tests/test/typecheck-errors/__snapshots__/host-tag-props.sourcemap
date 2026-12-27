@@ -1,117 +1,128 @@
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(                     → (
-__cs_props            → props
-:                     → :
-                      →  
-{                     → {
-                      →  
-title                 → title
-:                     → :
-                      →  
-string                → string
-;                     → ;
-                      →  
-children              → children
-?                     → ?
-:                     → :
-                      →  
-unknown               → unknown
-                      →  
-}                     → }
-)                     → )
-                      →  
-=>                    → =>
-                      →  
-(                     → (
-\n                    → \n  
-<                     → <
-section               → section
->                     → >
-{                     → {
-__cs_props            → props
-.                     → .
-title                 → title
-}                     → }
-<                     → <
-/                     → /
-section               → section
->                     → >
-\n                    → \n
-)                     → )
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-$Card                 → $Card [-semantic -navigation]
-)(cs.splice(          →  [-semantic -navigation]
-(Card)                → $Card [-highlight]
-))                    →  [-semantic -navigation]
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-$Card                 → $Card [-semantic -navigation]
-title                 → title
-=                     → =
-{                     → {
-1                     → 1
-}                     → }
- />                   →  />
-)(cs.splice(          →  [-semantic -navigation]
-(Card)                → $Card [-highlight]
-))                    →  [-semantic -navigation]
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-$Card                 → $Card [-semantic -navigation]
-title                 → title
-=                     → =
-"x"                   → "x"
-                      →  
-nope                  → nope
-=                     → =
-{                     → {
-1                     → 1
-}                     → }
- />                   →  />
-)(cs.splice(          →  [-semantic -navigation]
-(Card)                → $Card [-highlight]
-))                    →  [-semantic -navigation]
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(For)                 → $For [-highlight]
-$For                  → $For [-semantic -navigation]
-each                  → each
-=                     → =
-{                     → {
-[                     → [
-1                     → 1
-]                     → ]
-}                     → }
->                     → >
-{                     → {
-(                     → (
-__cs_n                → n
-:                     → :
-                      →  
-string                → string
-)                     → )
-                      →  
-=>                    → =>
-                      →  
-__cs_n                → n
-}                     → }
-$For                  → $For [-semantic -navigation]
-)(cs.splice(          →  [-semantic -navigation]
-(For)                 → $For [-highlight]
-))                    →  [-semantic -navigation]
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-$Card                 → $Card [-semantic -navigation]
-key                   → key
-=                     → =
-"a"                   → "a"
-                      →  
-title                 → title
-=                     → =
-"x"                   → "x"
- />                   →  />
-)(cs.splice(          →  [-semantic -navigation]
-(Card)                → $Card [-highlight]
-))                    →  [-semantic -navigation]
-)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+require                                   → require [+semantic -navigation]
+"solid-js"                                → "solid-js"
+("solid-js")                              → ("solid-js")
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+(                                         → (
+__cs_props                                → props
+:                                         → :
+                                          →  
+{                                         → {
+                                          →  
+title                                     → title
+:                                         → :
+                                          →  
+string                                    → string
+;                                         → ;
+                                          →  
+children                                  → children
+?                                         → ?
+:                                         → :
+                                          →  
+unknown                                   → unknown
+                                          →  
+}                                         → }
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
+(                                         → (
+\n                                        → \n  
+<                                         → <
+section                                   → section
+>                                         → >
+{                                         → {
+__cs_props                                → props
+.                                         → .
+title                                     → title
+}                                         → }
+<                                         → <
+/                                         → /
+section                                   → section
+>                                         → >
+\n                                        → \n
+)                                         → )
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+$Card                                     → $Card [-semantic -navigation]
+)(cs.splice(                              →  [-semantic -navigation]
+(Card)                                    → $Card [-highlight]
+))                                        →  [-semantic -navigation]
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+$Card                                     → $Card [-semantic -navigation]
+title                                     → title
+=                                         → =
+{                                         → {
+1                                         → 1
+}                                         → }
+ />                                       →  />
+)(cs.splice(                              →  [-semantic -navigation]
+(Card)                                    → $Card [-highlight]
+))                                        →  [-semantic -navigation]
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+$Card                                     → $Card [-semantic -navigation]
+title                                     → title
+=                                         → =
+"x"                                       → "x"
+                                          →  
+nope                                      → nope
+=                                         → =
+{                                         → {
+1                                         → 1
+}                                         → }
+ />                                       →  />
+)(cs.splice(                              →  [-semantic -navigation]
+(Card)                                    → $Card [-highlight]
+))                                        →  [-semantic -navigation]
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+(                                         → (
+\n  // @ts-expect-error: the child reads each item as a string, not a number.\n  → \n  // @ts-expect-error: the child reads each item as a string, not a number.\n  
+(Solid)                                   → $Solid [-highlight]
+$Solid                                    → $Solid [-semantic -navigation]
+.For                                      → .For
+each                                      → each
+=                                         → =
+{                                         → {
+[                                         → [
+1                                         → 1
+]                                         → ]
+}                                         → }
+>                                         → >
+{                                         → {
+(                                         → (
+__cs_n                                    → n
+:                                         → :
+                                          →  
+string                                    → string
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
+__cs_n                                    → n
+}                                         → }
+$Solid                                    → $Solid [-semantic -navigation]
+.For                                      → .For
+)(cs.splice(                              →  [-semantic -navigation]
+(Solid)                                   → $Solid.For [-highlight]
+))                                        →  [-semantic -navigation]
+\n                                        → \n
+)                                         → )
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+$Card                                     → $Card [-semantic -navigation]
+key                                       → key
+=                                         → =
+"a"                                       → "a"
+                                          →  
+title                                     → title
+=                                         → =
+"x"                                       → "x"
+ />                                       →  />
+)(cs.splice(                              →  [-semantic -navigation]
+(Card)                                    → $Card [-highlight]
+))                                        →  [-semantic -navigation]
+)())                                      → ` [-semantic -navigation]

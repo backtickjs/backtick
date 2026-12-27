@@ -8,36 +8,38 @@ import { drawReactNative } from "./drawReactNative.ts";
 // `state/section-state.test.tsx` is the same in Solid.
 const source = `
 import { type Client, cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
-import { Pressable, Text, View } from "react-native" with { backtick: "client" };
+
+const React = cs\`require("react")\`;
+
+const RN = cs\`require("react-native")\`;
 
 const CounterButton = cs\`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
-    <$Pressable testID="child" onPress={() => setCount(count + 1)}>
-      <$Text>child {count}</$Text>
-    </$Pressable>
+    <$RN.Pressable testID="child" onPress={() => setCount(count + 1)}>
+      <$RN.Text>child {count}</$RN.Text>
+    </$RN.Pressable>
   );
 }\`;
 
 async function Section({ title }: { title: Client<string> }) {
   return cs\`(
-    <$View>
-      <$Text>{$title}</$Text>
+    <$RN.View>
+      <$RN.Text>{$title}</$RN.Text>
       <$CounterButton />
-    </$View>
+    </$RN.View>
   )\`;
 }
 
 const Parent = cs\`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
-    <$View>
-      <$Pressable testID="parent" onPress={() => setCount(count + 1)}>
-        <$Text>parent {count}</$Text>
-      </$Pressable>
+    <$RN.View>
+      <$RN.Pressable testID="parent" onPress={() => setCount(count + 1)}>
+        <$RN.Text>parent {count}</$RN.Text>
+      </$RN.Pressable>
       {\${<Section title={cs\`"Section " + count\`} />}}
-    </$View>
+    </$RN.View>
   );
 }\`;
 

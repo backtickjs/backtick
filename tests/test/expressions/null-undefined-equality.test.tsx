@@ -2,25 +2,29 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
-import { createRoot } from "solid-js" with { backtick: "client" };
+
+const Solid = cs`require("solid-js")`;
 
 // `null` and `undefined` are two values, each equal only to itself.
 describe("null and undefined", () => {
   it("are each equal to themselves", async () => {
-    assert.equal(await evaluate(cs`$createRoot(() => null === null)`), true);
     assert.equal(
-      await evaluate(cs`$createRoot(() => undefined === undefined)`),
+      await evaluate(cs`$Solid.createRoot(() => null === null)`),
+      true,
+    );
+    assert.equal(
+      await evaluate(cs`$Solid.createRoot(() => undefined === undefined)`),
       true,
     );
   });
 
   it("are not equal to each other", async () => {
     assert.equal(
-      await evaluate(cs`$createRoot(() => null !== undefined)`),
+      await evaluate(cs`$Solid.createRoot(() => null !== undefined)`),
       true,
     );
     assert.equal(
-      await evaluate(cs`$createRoot(() => null === undefined)`),
+      await evaluate(cs`$Solid.createRoot(() => null === undefined)`),
       false,
     );
   });
@@ -31,7 +35,7 @@ describe("null and undefined", () => {
     const nothing: number | undefined = undefined;
     const empty = null;
     assert.deepEqual(
-      await evaluate(cs`$createRoot(() => {
+      await evaluate(cs`$Solid.createRoot(() => {
         const names = ["a"];
         return [
           $nothing === undefined,

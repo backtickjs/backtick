@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { type Client, cs } from "@backtickjs/core";
-declare const { createSignal }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // A prop built from the parent's signal, read twice by the server component
 // it's handed to. In Solid, a prop is a getter, so each read runs its
@@ -15,7 +16,7 @@ async function Compare({ value }: { value: Client<{ count: number }> }) {
 }
 
 const Parent = cs.lift(0 || (() => () => {
-  const [__cs_count] = (cs.splice((createSignal)))(0);
+  const [__cs_count] = (cs.splice((Solid))).createSignal(0);
   return <div>{(cs.splice((<Compare value={cs.lift(0 || (() => ({ count: __cs_count() }))())} />)))}</div>;
 })());
 

@@ -1,17 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import {
-  ErrorBoundary,
-  Index,
-  Match,
-  Suspense,
-  Switch,
-} from "solid-js" with { backtick: "client" };
-import { Portal } from "solid-js/web" with { backtick: "client" };
 import { evaluate } from "../evaluate.ts";
 import { render, screen } from "@solidjs/testing-library";
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
+const SolidWeb = cs`require("solid-js/web")`;
 
 // Solid's control flow in a script, as Solid types and draws it.
 
@@ -19,21 +14,21 @@ const rows = ["first", "second"];
 
 const indexed = cs`(
   <ul>
-    <$Index each={$rows}>
+    <$Solid.Index each={$rows}>
       {(row: () => string, index: number) => <li>{index + ": " + row()}</li>}
-    </$Index>
+    </$Solid.Index>
   </ul>
 )`;
 
 const switched = cs`(
-  <$Switch fallback={<p>none</p>}>
-    <$Match when={1 > 2}>
+  <$Solid.Switch fallback={<p>none</p>}>
+    <$Solid.Match when={1 > 2}>
       <p>wrong</p>
-    </$Match>
-    <$Match when={2 > 1}>
+    </$Solid.Match>
+    <$Solid.Match when={2 > 1}>
       <p>right</p>
-    </$Match>
-  </$Switch>
+    </$Solid.Match>
+  </$Solid.Switch>
 )`;
 
 // A boundary, a portal and what they hold are components, drawn where they're
@@ -43,23 +38,23 @@ const Thrower = cs`() => {
   throw "drawn wrong";
 }`;
 const caught = cs`() => (
-  <$ErrorBoundary fallback={<p>caught</p>}>
+  <$Solid.ErrorBoundary fallback={<p>caught</p>}>
     <$Thrower />
-  </$ErrorBoundary>
+  </$Solid.ErrorBoundary>
 )`;
 
 const suspended = cs`() => (
-  <$Suspense fallback={<p>loading</p>}>
+  <$Solid.Suspense fallback={<p>loading</p>}>
     <p>loaded</p>
-  </$Suspense>
+  </$Solid.Suspense>
 )`;
 
 const portaled = cs`() => (
   <div>
     <p>here</p>
-    <$Portal>
+    <$SolidWeb.Portal>
       <p>elsewhere</p>
-    </$Portal>
+    </$SolidWeb.Portal>
   </div>
 )`;
 

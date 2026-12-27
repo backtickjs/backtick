@@ -1,34 +1,35 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
-import { Button } from "acme-ui" with { backtick: "client" };
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
+const Acme = cs`require("acme-ui")`;
 
 // In a script, the library's component as the library types it: a handler, a
 // slot taking script JSX, and children.
 const Counter = cs`() => {
-  const [count, setCount] = $createSignal(0);
+  const [count, setCount] = $Solid.createSignal(0);
   return (
-    <$Button
+    <$Acme.Button
       variant="primary"
       icon={<b>+</b>}
       onClick={() => setCount(count() + 1)}
     >
       <span>{"Pressed " + count() + " times"}</span>
-    </$Button>
+    </$Acme.Button>
   );
 }`;
 
 // A prop the library doesn't take a value for, caught as Solid would.
 export const wrongVariant = cs`(
   // @ts-expect-error: Type '"large"' is not assignable to type '"primary" | "ghost"'.
-  <$Button variant="large" onClick={() => {}}>
+  <$Acme.Button variant="large" onClick={() => {}}>
     Save
-  </$Button>
+  </$Acme.Button>
 )`;
 
 it("libraryComponent", async (t) => {

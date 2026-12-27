@@ -1,4 +1,9 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  
@@ -18,8 +23,10 @@ __cs_setN             → setN
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 1                     → 1
 )                     → )
@@ -32,8 +39,10 @@ __cs_doubled          → doubled
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createMemo)          → $createMemo
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createMemo            → createMemo
 (                     → (
 (                     → (
 )                     → )
@@ -184,8 +193,10 @@ __cs_setN             → setN
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 1                     → 1
 )                     → )
@@ -198,8 +209,10 @@ __cs_isBig            → isBig
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createMemo)          → $createMemo
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createMemo            → createMemo
 (                     → (
 (                     → (
 )                     → )

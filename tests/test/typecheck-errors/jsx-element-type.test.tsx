@@ -1,5 +1,6 @@
 import { cs } from "@backtickjs/core";
-import { For } from "solid-js" with { backtick: "client" };
+
+const Solid = cs`require("solid-js")`;
 
 // What the JSX namespace admits, and what it refuses, in a script.
 //
@@ -31,7 +32,9 @@ export const shorthand = cs`(
   </>
 )`;
 
-export const list = cs`<$For each={[] as number[]}>{(n) => <i>{n}</i>}</$For>`;
+export const list = cs`(
+  <$Solid.For each={[] as number[]}>{(n) => <i>{n}</i>}</$Solid.For>
+)`;
 
 // ─── what the app wrote: a server component, on the host ──────────────
 const Panel = async () => null;

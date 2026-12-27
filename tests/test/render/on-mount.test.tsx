@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal, onMount } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // What the page held each time a script logged, read through the console
 // `onMount` reaches from a script.
@@ -26,8 +27,8 @@ describe("onMount", () => {
   it("runs once, after the drawing is in the page", async () => {
     const drawing = await evaluate(
       cs`() => {
-        const [count, setCount] = $createSignal(0);
-        $onMount(() => {
+        const [count, setCount] = $Solid.createSignal(0);
+        $Solid.onMount(() => {
           window.console.log();
           setCount(count() + 1);
         });
@@ -43,9 +44,9 @@ describe("onMount", () => {
     render(
       await evaluate(
         cs`() => {
-          const [said, setSaid] = $createSignal("not yet");
+          const [said, setSaid] = $Solid.createSignal("not yet");
           return (
-            <button onclick={() => $onMount(() => setSaid("ran"))}>
+            <button onclick={() => $Solid.onMount(() => setSaid("ran"))}>
               {said()}
             </button>
           );

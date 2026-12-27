@@ -1,25 +1,32 @@
-// 7:14
+// 3:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 8:14
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (props) => (<section>{props.title}</section>));
 }
 
-// 12:24
+// 13:24
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Card => <$Card />)($splice0()));
 }
 
-// 15:22
+// 16:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Card => <$Card title={1}/>)($splice0()));
 }
 
-// 18:24
+// 19:24
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -30,10 +37,10 @@ exports.default = (($splice0) => ($Card => <$Card title="x" nope={1}/>)($splice0
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => ($For => <$For each={[1]}>{(n) => n}</$For>)($splice0()));
+exports.default = (($splice0) => (($Solid => <$Solid.For each={[1]}>{(n) => n}</$Solid.For>)($splice0())));
 }
 
-// 24:22
+// 27:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

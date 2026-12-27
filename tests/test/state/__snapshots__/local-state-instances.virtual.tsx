@@ -1,15 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSignal }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn, fontSize } from "./dom.ts";
 
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+
 // State belongs to the component that declares it: two `<$OwnCounter />` are
 // two calls of one component, and each declares a signal of its own.
 const OwnCounter = cs.lift(0 || (() => () => {
-  const [__cs_size, __cs_setSize] = (cs.splice((createSignal)))(16);
+  const [__cs_size, __cs_setSize] = (cs.splice((Solid))).createSignal(16);
   return (
     <span
       style={"font-size: " + __cs_size() + "px"}

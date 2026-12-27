@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { type Client, cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
 import type { JSXElement } from "solid-js";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A host component whose script declares its own `Badge`, and draws what it was
 // handed beside it.
@@ -29,7 +30,7 @@ async function Panel(props: { body: Client<JSXElement> }) {
 // — and still calls the one it was written under, since that is the binding it
 // carries. The tag holds children too, read through the same record.
 const ScriptBoundTagCarried = cs`() => {
-  const [count, setCount] = $createSignal(0);
+  const [count, setCount] = $Solid.createSignal(0);
   const Badge = (p: { n: number; children: JSX.Element }) => (
     <b>
       {"outer " + p.n}

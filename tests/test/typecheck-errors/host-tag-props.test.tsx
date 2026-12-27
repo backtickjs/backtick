@@ -1,5 +1,6 @@
 import { cs } from "@backtickjs/core";
-import { For } from "solid-js" with { backtick: "client" };
+
+const Solid = cs`require("solid-js")`;
 
 // A host tag is checked as a call, and each of its errors is reported where the
 // JSX that made it is written: a prop's under the prop, a missing one and an
@@ -17,8 +18,10 @@ export const wrong = cs`<$Card title={1} />`;
 // @ts-expect-error: Object literal may only specify known properties.
 export const unknown = cs`<$Card title="x" nope={1} />`;
 
-// @ts-expect-error: the child reads each item as a string, not a number.
-export const wrongChild = cs`<$For each={[1]}>{(n: string) => n}</$For>`;
+export const wrongChild = cs`(
+  // @ts-expect-error: the child reads each item as a string, not a number.
+  <$Solid.For each={[1]}>{(n: string) => n}</$Solid.For>
+)`;
 
 // @ts-expect-error: Solid's JSX takes no `key`, so neither does a host tag.
 export const keyed = cs`<$Card key="a" title="x" />`;

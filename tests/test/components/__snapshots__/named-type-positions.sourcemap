@@ -1,4 +1,9 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  
@@ -18,8 +23,10 @@ __cs_setRows          → setRows
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 <                     → <
 Row                   → Row
 [                     → [
@@ -134,8 +141,9 @@ span                  → span
 div                   → div
 >                     → >
 \n                    → \n        
-(For)                 → $For [-highlight]
-$For                  → $For [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 each                  → each
 =                     → =
 {                     → {
@@ -144,6 +152,7 @@ __cs_rows             → rows
 )                     → )
 }                     → }
 >                     → >
+\n                    → \n          
 {                     → {
 (                     → (
 __cs_row              → row
@@ -168,9 +177,11 @@ __cs_row              → row
 span                  → span
 >                     → >
 }                     → }
-$For                  → $For [-semantic -navigation]
+\n                    → \n        
+$Solid                → $Solid [-semantic -navigation]
+.For                  → .For
 )(cs.splice(          →  [-semantic -navigation]
-(For)                 → $For [-highlight]
+(Solid)               → $Solid.For [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n      
 <                     → <

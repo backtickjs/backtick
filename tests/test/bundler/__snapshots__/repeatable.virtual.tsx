@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { cs, type Client } from "@backtickjs/core";
-declare const { createSignal, For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { bundle } from "../evaluate.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // A bundle is a function of what was spliced alone: bundling it again, or after
 // other bundles, writes the same code. Scripts are where most of the bundler's
@@ -19,7 +20,7 @@ function Card(props: { readonly title: string | Client<string> }) {
 const shared = cs.lift(0 || (() => "shared")());
 
 const page = () => cs.lift(0 || (() => () => {
-  const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(1);
+  const [__cs_count, __cs_setCount] = (cs.splice((Solid))).createSignal(1);
   const __cs_rows = [1, 2, 3];
   const __cs_total = __cs_count() + (cs.splice(cs.lift(0 || (() => __cs_rows.length)())));
   return (
@@ -31,7 +32,9 @@ const page = () => cs.lift(0 || (() => () => {
       <p>{(cs.splice((shared)))}</p>
       <p>{__cs_total}</p>
       <ul>
-        {(void (For), (($For) => <$For each={__cs_rows}>{(__cs_row: number) => <li>{__cs_row + __cs_count()}</li>}</$For>)(cs.splice((For))))}
+        {(void (Solid), (($Solid) => <$Solid.For each={__cs_rows}>
+          {(__cs_row: number) => <li>{__cs_row + __cs_count()}</li>}
+        </$Solid.For>)(cs.splice((Solid))))}
       </ul>
     </section>
   );

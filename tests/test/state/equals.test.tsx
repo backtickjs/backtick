@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createMemo, createSignal } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // Each reader logs when it runs, so a test counts the runs by counting the
 // logs, and reads what was logged.
@@ -28,8 +29,8 @@ describe("equals", () => {
     render(
       await evaluate(
         cs`() => {
-          const [n, setN] = $createSignal(1);
-          const size = $createMemo(
+          const [n, setN] = $Solid.createSignal(1);
+          const size = $Solid.createMemo(
             () => ({ isBig: n() > 2, n: n() }),
             undefined,
             { equals: (previous, next) => previous.isBig === next.isBig },
@@ -62,7 +63,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs`() => {
-          const [point, setPoint] = $createSignal(
+          const [point, setPoint] = $Solid.createSignal(
             { x: 1 },
             { equals: (previous, next) => previous.x === next.x },
           );
@@ -87,7 +88,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs`() => {
-          const [n, setN] = $createSignal(1, {
+          const [n, setN] = $Solid.createSignal(1, {
             equals: (previous, next) => {
               window.console.log(previous, next);
               return previous === next;
@@ -106,7 +107,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs`() => {
-          const [n, setN] = $createSignal(1);
+          const [n, setN] = $Solid.createSignal(1);
           const label = () => {
             window.console.log();
             return "n " + n();
@@ -128,7 +129,7 @@ describe("equals", () => {
     render(
       await evaluate(
         cs`() => {
-          const [point, setPoint] = $createSignal({ x: 1 });
+          const [point, setPoint] = $Solid.createSignal({ x: 1 });
           const label = () => {
             window.console.log();
             return "x " + point().x;

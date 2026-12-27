@@ -1,9 +1,7 @@
 // @backtickjs
 "use strict";
-const { createSignal: $i0 } = require("solid-js");
-const { For: $i1 } = require("solid-js");
 const $scripts = {
-  "1q2gyzf4yhhxb:39:4": (module, exports, require) => {
+  "1ucdo9xptlavg:42:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -11,7 +9,7 @@ const $scripts = {
       (($ScriptBoundTagCapture) =>
         (0, web_1.createComponent)($ScriptBoundTagCapture, {}))($splice0());
   },
-  "1q2gyzf4yhhxb:13:30": (module, exports, require) => {
+  "1ucdo9xptlavg:14:30": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -21,7 +19,7 @@ const $scripts = {
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<div><button>more`);
     exports.default =
       ($splice0, $splice1, $splice2, $splice3, $splice4) => () => {
-        const [count, setCount] = $splice0()(0);
+        const [count, setCount] = $splice0().createSignal(0);
         const Badge = (props) =>
           (() => {
             var _el$ = _tmpl$();
@@ -41,7 +39,12 @@ const $scripts = {
       };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "1q2gyzf4yhhxb:19:9": (module, exports, require) => {
+  "1ucdo9xptlavg:9:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
+  },
+  "1ucdo9xptlavg:20:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -52,7 +55,7 @@ const $scripts = {
         },
       });
   },
-  "1q2gyzf4yhhxb:20:9": (module, exports, require) => {
+  "1ucdo9xptlavg:21:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $capture1, $capture2) => () => {
@@ -60,7 +63,7 @@ const $scripts = {
       return $splice0($capture1, $capture2);
     };
   },
-  "1q2gyzf4yhhxb:22:17": (module, exports, require) => {
+  "1ucdo9xptlavg:23:17": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -71,7 +74,7 @@ const $scripts = {
         },
       });
   },
-  "1q2gyzf4yhhxb:24:9": (module, exports, require) => {
+  "1ucdo9xptlavg:25:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -84,7 +87,7 @@ const $scripts = {
         return _el$;
       })();
   },
-  "1q2gyzf4yhhxb:24:24": (module, exports, require) => {
+  "1ucdo9xptlavg:25:24": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -95,13 +98,13 @@ const $scripts = {
         },
       });
   },
-  "1q2gyzf4yhhxb:26:10": (module, exports, require) => {
+  "1ucdo9xptlavg:27:10": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     exports.default = ($splice0, $capture1, $capture2) =>
-      (($For) =>
-        (0, web_1.createComponent)($For, {
+      (($Solid) =>
+        (0, web_1.createComponent)($Solid.For, {
           each: [1, 2],
           children: (m) =>
             (0, web_1.createComponent)($capture1, {
@@ -124,25 +127,27 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("1q2gyzf4yhhxb:39:4");
-const $cs1 = $script("1q2gyzf4yhhxb:13:30");
-const $cs2 = $script("1q2gyzf4yhhxb:19:9");
-const $cs3 = $script("1q2gyzf4yhhxb:20:9");
-const $cs4 = $script("1q2gyzf4yhhxb:22:17");
-const $cs5 = $script("1q2gyzf4yhhxb:24:9");
-const $cs6 = $script("1q2gyzf4yhhxb:24:24");
-const $cs7 = $script("1q2gyzf4yhhxb:26:10");
-const $thunk0 = () => $i0;
-const $thunk1 = (count, Badge) => $cs2(Badge, count);
-const $thunk2 = (Badge, count) => $cs4(Badge, count);
-const $thunk3 = (count, Badge) => $cs3($thunk2, Badge, count);
-const $thunk4 = (Badge, count) => $cs6(Badge, count);
-const $thunk5 = (count, Badge) => $cs5($thunk4, Badge, count);
-const $thunk6 = (Badge, count) => $i1;
-const $thunk7 = (count, Badge) => $cs7($thunk6, Badge, count);
-const $value8 = $cached("1q2gyzf4yhhxb:13:30", () =>
-  $cs1($thunk0, $thunk1, $thunk3, $thunk5, $thunk7),
+const $cs0 = $script("1ucdo9xptlavg:42:4");
+const $cs1 = $script("1ucdo9xptlavg:14:30");
+const $cs2 = $script("1ucdo9xptlavg:9:14");
+const $cs3 = $script("1ucdo9xptlavg:20:9");
+const $cs4 = $script("1ucdo9xptlavg:21:9");
+const $cs5 = $script("1ucdo9xptlavg:23:17");
+const $cs6 = $script("1ucdo9xptlavg:25:9");
+const $cs7 = $script("1ucdo9xptlavg:25:24");
+const $cs8 = $script("1ucdo9xptlavg:27:10");
+const $value0 = $cached("1ucdo9xptlavg:9:14", () => $cs2());
+const $thunk1 = () => $value0;
+const $thunk2 = (count, Badge) => $cs3(Badge, count);
+const $thunk3 = (Badge, count) => $cs5(Badge, count);
+const $thunk4 = (count, Badge) => $cs4($thunk3, Badge, count);
+const $thunk5 = (Badge, count) => $cs7(Badge, count);
+const $thunk6 = (count, Badge) => $cs6($thunk5, Badge, count);
+const $thunk7 = (Badge, count) => $value0;
+const $thunk8 = (count, Badge) => $cs8($thunk7, Badge, count);
+const $value9 = $cached("1ucdo9xptlavg:14:30", () =>
+  $cs1($thunk1, $thunk2, $thunk4, $thunk6, $thunk8),
 );
-const $thunk9 = () => $value8;
-const $value10 = $cs0($thunk9);
-module.exports = $value10;
+const $thunk10 = () => $value9;
+const $value11 = $cs0($thunk10);
+module.exports = $value11;

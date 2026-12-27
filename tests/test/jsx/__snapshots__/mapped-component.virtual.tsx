@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // One element template, expanded once per row on the client: the splice hole
 // sits inside a `.map` callback, so it is reached once per iteration and each
@@ -25,9 +26,9 @@ it("mappedComponent", async (t) => {
     "mappedComponent",
     cs.lift(0 || (() => (
       <div>
-        {(void (For), (($For) => <$For each={(cs.splice((rows)))}>
+        {(void (Solid), (($Solid) => <$Solid.For each={(cs.splice((rows)))}>
           {(__cs_row: number) => (cs.splice(cs.lift(0 || (() => <span>{"row " + __cs_row}</span>)())))}
-        </$For>)(cs.splice((For))))}
+        </$Solid.For>)(cs.splice((Solid))))}
       </div>
     ))()),
   );

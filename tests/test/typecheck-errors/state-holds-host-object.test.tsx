@@ -1,11 +1,12 @@
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
+
+const Solid = cs`require("solid-js")`;
 
 // A host object with behaviour reaching a cell, refused where it is written.
 //
 // A cell is the one place a splice lands with nothing waiting for it: every
 // other position has a bound — the binding, the receiver a member is read off,
-// the operator it stands beside — and `$createSignal` takes its initial
+// the operator it stands beside — and `$Solid.createSignal` takes its initial
 // unbound, so that the width the host gave the value survives. The binding it
 // lands in would take it, and the bundle would be the first to say no.
 //
@@ -15,7 +16,7 @@ const host = new Date();
 
 export default cs`() => {
   // @ts-expect-error: Argument of type 'Date' is not assignable to parameter of type 'Spliceable'.
-  const [held, setHeld] = $createSignal($host);
+  const [held, setHeld] = $Solid.createSignal($host);
   // @ts-expect-error: Argument of type 'Date' is not assignable to parameter of type 'Spliceable'.
   setHeld($host);
 }`;

@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { evaluate } from "../evaluate.ts";
 import { type Client, cs } from "@backtickjs/core";
-declare const { createRoot, createSignal, For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
-declare const { insert }: import("@backtickjs/core").ClientModule<typeof import("solid-js/web")>;
 import { screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const SolidWeb = cs.lift(0 || (() => cs.require<typeof import("solid-js/web")>("solid-js/web"))());
 
 // Where a render draws, and what it may move.
 //
@@ -29,14 +30,16 @@ import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
 // The anchor tests below draw this into a target that is already holding
 // something and empty it, which a claim to the whole target would take with it.
 const Rows = cs.lift(0 || (() => () => {
-  const [__cs_ids, __cs_setIds] = (cs.splice((createSignal)))<number[]>([1, 2, 3]);
+  const [__cs_ids, __cs_setIds] = (cs.splice((Solid))).createSignal<number[]>([1, 2, 3]);
   const __cs_clear = () => {
     __cs_setIds([]);
   };
   return (
     <>
       <span onclick={__cs_clear}>clear</span>
-      {(void (For), (($For) => <$For each={__cs_ids()}>{(__cs_id: number) => <span>{"row " + __cs_id}</span>}</$For>)(cs.splice((For))))}
+      {(void (Solid), (($Solid) => <$Solid.For each={__cs_ids()}>
+        {(__cs_id: number) => <span>{"row " + __cs_id}</span>}
+      </$Solid.For>)(cs.splice((Solid))))}
     </>
   );
 })());
@@ -86,9 +89,9 @@ async function drawAt(
   selector: string,
 ): Promise<void> {
   const id = parent.id;
-  const unmount = await evaluate(cs.lift(0 || (() => (cs.splice((createRoot)))((__cs_dispose: () => void) => {
+  const unmount = await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot((__cs_dispose: () => void) => {
     const __cs_parent = document.getElementById((cs.splice((id))))!;
-    (cs.splice((insert)))(__cs_parent, (cs.splice((value))), __cs_parent.querySelector((cs.splice((selector)))));
+    (cs.splice((SolidWeb))).insert(__cs_parent, (cs.splice((value))), __cs_parent.querySelector((cs.splice((selector)))));
     return __cs_dispose;
   }))()));
   undo.push(unmount);

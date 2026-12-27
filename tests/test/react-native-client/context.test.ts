@@ -8,22 +8,24 @@ import { drawReactNative } from "./drawReactNative.ts";
 // is that, one value for the bundle.
 const source = (made: string) => `
 import { cs } from "@backtickjs/core";
-import { createContext, useContext } from "react" with { backtick: "client" };
-import { Text, View } from "react-native" with { backtick: "client" };
+
+const React = cs\`require("react")\`;
+
+const RN = cs\`require("react-native")\`;
 
 const ThemeContext = ${made};
 
 const Label = cs\`() => {
-  const theme = $useContext($ThemeContext);
-  return <$Text>{theme}</$Text>;
+  const theme = $React.useContext($ThemeContext);
+  return <$RN.Text>{theme}</$RN.Text>;
 }\`;
 
 const Screen = cs\`() => (
-  <$View>
+  <$RN.View>
     <$ThemeContext.Provider value="dark">
       <$Label />
     </$ThemeContext.Provider>
-  </$View>
+  </$RN.View>
 )\`;
 
 export const screen = cs\`<$Screen />\`;
@@ -32,7 +34,7 @@ export const screen = cs\`<$Screen />\`;
 it("a context written as an expression reaches its consumers", async () => {
   const { container, unmount } = await drawReactNative(
     "context-expression",
-    source('cs`$createContext("light")`'),
+    source('cs`$React.createContext("light")`'),
   );
   assert.equal(container.textContent, "dark");
   await unmount();

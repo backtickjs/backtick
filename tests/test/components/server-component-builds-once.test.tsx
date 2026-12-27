@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { type Client, cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A server component's script, run where its splice stands, as Solid runs a
 // component: untracked. It reads a signal of its own while it sets up, which a
@@ -11,7 +12,7 @@ import { evaluate } from "../evaluate.ts";
 // build it again, with a signal never written and a timer never fired.
 async function Held({ again }: { again: Client<() => boolean> }) {
   return cs`(() => {
-    const [shown, setShown] = $createSignal(false);
+    const [shown, setShown] = $Solid.createSignal(false);
 
     const started = window.setTimeout(() => {
       if ($again()) {
@@ -25,7 +26,7 @@ async function Held({ again }: { again: Client<() => boolean> }) {
 }
 
 const held = cs`(() => {
-  const [builds, setBuilds] = $createSignal(0);
+  const [builds, setBuilds] = $Solid.createSignal(0);
   return (
     <div>
       <span>{"builds " + builds()}</span>

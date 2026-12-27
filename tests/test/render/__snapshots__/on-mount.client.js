@@ -1,10 +1,17 @@
-// 28:7
+// 8:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 29:7
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => {
-    const [count, setCount] = $splice0()(0);
-    $splice1()(() => {
+    const [count, setCount] = $splice0().createSignal(0);
+    $splice1().onMount(() => {
         window.console.log();
         setCount(count() + 1);
     });
@@ -12,13 +19,13 @@ exports.default = (($splice0, $splice1) => () => {
 });
 }
 
-// 45:9
+// 46:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => {
-    const [said, setSaid] = $splice0()("not yet");
-    return (<button onclick={() => $splice1()(() => setSaid("ran"))}>
+    const [said, setSaid] = $splice0().createSignal("not yet");
+    return (<button onclick={() => $splice1().onMount(() => setSaid("ran"))}>
               {said()}
             </button>);
 });

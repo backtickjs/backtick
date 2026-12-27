@@ -1,9 +1,16 @@
-// 13:23
+// 9:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 14:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => {
-    const [ids, setIds] = $splice0()([1, 2, 3, 4, 5]);
+    const [ids, setIds] = $splice0().createSignal([1, 2, 3, 4, 5]);
     const swap = () => {
         const held = ids();
         setIds(held.with(1, held[3]).with(3, held[1]));
@@ -12,18 +19,18 @@ exports.default = (($splice0, $splice1) => () => {
       <button onclick={swap}>swap</button>
       <table>
         <tbody>
-          {($For => <$For each={ids()}>
+          {($Solid => <$Solid.For each={ids()}>
             {(id) => (<tr id={"row-" + id}>
                 <td>{"row " + id}</td>
               </tr>)}
-          </$For>)($splice1())}
+          </$Solid.For>)($splice1())}
         </tbody>
       </table>
     </div>);
 });
 }
 
-// 38:53
+// 39:53
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

@@ -1,31 +1,28 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import {
-  createSelector,
-  createSignal,
-  For,
-} from "solid-js" with { backtick: "client" };
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn } from "./dom.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A list whose rows ask a selector whether they are the one selected. A write
 // re-runs the `href` of only the two rows whose answer changed — the row
 // selected, and the row that no longer is. The third is not asked again, and
 // the host hears nothing about it.
 const SelectableRows = cs`() => {
-  const [selected, setSelected] = $createSignal(0);
-  const isSelected = $createSelector(selected);
+  const [selected, setSelected] = $Solid.createSignal(0);
+  const isSelected = $Solid.createSelector(selected);
   return (
     <div>
       <span onclick={() => setSelected(1)}>select</span>
       <div>
-        <$For each={[0, 1, 2]}>
+        <$Solid.For each={[0, 1, 2]}>
           {(id: number) => (
             <a href={isSelected(id) ? "#open" : "#closed"}>{"row " + id}</a>
           )}
-        </$For>
+        </$Solid.For>
       </div>
     </div>
   );

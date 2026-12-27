@@ -1,9 +1,16 @@
-// 15:5
+// 5:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 16:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
-    const [held, setHeld] = $splice0()("waiting");
+    const [held, setHeld] = $splice0().createSignal("waiting");
     window
         .fetch("/cases/built-ins/Math/trunc/Math.trunc_Success", {
         signal: window.AbortSignal.timeout(3000),

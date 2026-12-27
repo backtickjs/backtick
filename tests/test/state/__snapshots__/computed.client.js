@@ -1,10 +1,17 @@
-// 28:9
+// 8:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 29:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => {
-    const [n, setN] = $splice0()(1);
-    const doubled = $splice1()(() => {
+    const [n, setN] = $splice0().createSignal(1);
+    const doubled = $splice1().createMemo(() => {
         window.console.log();
         return n() * 2;
     });
@@ -17,13 +24,13 @@ exports.default = (($splice0, $splice1) => () => {
 });
 }
 
-// 56:9
+// 57:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => {
-    const [n, setN] = $splice0()(1);
-    const isBig = $splice1()(() => n() > 2);
+    const [n, setN] = $splice0().createSignal(1);
+    const isBig = $splice1().createMemo(() => n() > 2);
     const label = () => {
         window.console.log();
         return isBig() ? "big" : "small";

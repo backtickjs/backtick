@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSignal }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // The platform's own `fetch`: a status is failed on by throwing, and so is a
 // body that is not JSON, and either reaches the `catch`.
@@ -13,7 +14,7 @@ it("fetchRequests", async (t) => {
     t,
     "fetchRequests",
     cs.lift(0 || (() => () => {
-      const [__cs_held, __cs_setHeld] = (cs.splice((createSignal)))("waiting");
+      const [__cs_held, __cs_setHeld] = (cs.splice((Solid))).createSignal("waiting");
 
       window
         .fetch("/cases/built-ins/Math/trunc/Math.trunc_Success", {

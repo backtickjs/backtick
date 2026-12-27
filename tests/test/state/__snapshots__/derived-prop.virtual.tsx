@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
 import { type Client, cs } from "@backtickjs/core";
-declare const { createSignal }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // A server component drawing what it's handed.
 async function Label({ text }: { text: Client<string> }) {
@@ -15,7 +16,7 @@ async function Label({ text }: { text: Client<string> }) {
 // script that holds the signal. As in Solid, `"Count: " + count()` is read
 // again each time the label is drawn, so it follows the count.
 const Counter = cs.lift(0 || (() => () => {
-  const [__cs_count, __cs_setCount] = (cs.splice((createSignal)))(0);
+  const [__cs_count, __cs_setCount] = (cs.splice((Solid))).createSignal(0);
   return (
     <div>
       <button onclick={() => __cs_setCount(__cs_count() + 1)}>add</button>

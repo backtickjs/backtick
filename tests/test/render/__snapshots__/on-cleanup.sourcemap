@@ -1,4 +1,9 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  
@@ -7,8 +12,10 @@ cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 {                     → {
 \n                    → \n          
 (cs.splice(           →  [-semantic -navigation]
-(onCleanup)           → $onCleanup
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+onCleanup             → onCleanup
 (                     → (
 (                     → (
 )                     → )
@@ -59,8 +66,10 @@ __cs_setN             → setN
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 1                     → 1
 )                     → )
@@ -73,8 +82,10 @@ __cs_doubled          → doubled
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createMemo)          → $createMemo
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createMemo            → createMemo
 (                     → (
 (                     → (
 )                     → )
@@ -84,8 +95,10 @@ __cs_doubled          → doubled
 {                     → {
 \n                    → \n            
 (cs.splice(           →  [-semantic -navigation]
-(onCleanup)           → $onCleanup
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+onCleanup             → onCleanup
 (                     → (
 (                     → (
 )                     → )
@@ -175,16 +188,20 @@ __cs_setTimer         → setTimer
 =                     → =
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(createSignal)        → $createSignal
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+createSignal          → createSignal
 (                     → (
 0                     → 0
 )                     → )
 ;                     → ;
 \n                    → \n          
 (cs.splice(           →  [-semantic -navigation]
-(onMount)             → $onMount
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+onMount               → onMount
 (                     → (
 (                     → (
 )                     → )
@@ -223,8 +240,10 @@ log                   → log
 ;                     → ;
 \n                    → \n          
 (cs.splice(           →  [-semantic -navigation]
-(onCleanup)           → $onCleanup
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+onCleanup             → onCleanup
 (                     → (
 (                     → (
 )                     → )
@@ -270,7 +289,7 @@ return                → return
 \n                    → \n            
 <                     → <
 button                → button
-                      →  
+\n                    → \n              
 onclick               → onclick
 =                     → =
 {                     → {
@@ -280,8 +299,10 @@ onclick               → onclick
 =>                    → =>
                       →  
 (cs.splice(           →  [-semantic -navigation]
-(onCleanup)           → $onCleanup
+(Solid)               → $Solid
 ))                    →  [-semantic -navigation]
+.                     → .
+onCleanup             → onCleanup
 (                     → (
 (                     → (
 )                     → )
@@ -297,6 +318,7 @@ log                   → log
 )                     → )
 )                     → )
 }                     → }
+\n                    → \n            
 >                     → >
 \n                    → \n              
 press\n               → press\n            

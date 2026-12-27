@@ -1,29 +1,43 @@
-// 20:17
+// 8:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 9:18
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js/web"));
+}
+
+// 15:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => (<ul>
-    {($Index => <$Index each={$splice1()}>
+    {($Solid => <$Solid.Index each={$splice1()}>
       {(row, index) => <li>{index + ": " + row()}</li>}
-    </$Index>)($splice0())}
+    </$Solid.Index>)($splice0())}
   </ul>));
 }
 
-// 28:18
+// 23:18
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => (($Switch => <$Switch fallback={<p>none</p>}>
-    {($Match => <$Match when={1 > 2}>
+exports.default = (($splice0, $splice1, $splice2) => (($Solid => <$Solid.Switch fallback={<p>none</p>}>
+    {($Solid => <$Solid.Match when={1 > 2}>
       <p>wrong</p>
-    </$Match>)($splice1())}
-    {($Match => <$Match when={2 > 1}>
+    </$Solid.Match>)($splice1())}
+    {($Solid => <$Solid.Match when={2 > 1}>
       <p>right</p>
-    </$Match>)($splice2())}
-  </$Switch>)($splice0())));
+    </$Solid.Match>)($splice2())}
+  </$Solid.Switch>)($splice0())));
 }
 
-// 42:17
+// 37:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -32,32 +46,32 @@ exports.default = (() => () => {
 });
 }
 
-// 45:16
+// 40:16
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => (($ErrorBoundary => <$ErrorBoundary fallback={<p>caught</p>}>
+exports.default = (($splice0, $splice1) => () => (($Solid => <$Solid.ErrorBoundary fallback={<p>caught</p>}>
     {($Thrower => <$Thrower />)($splice1())}
-  </$ErrorBoundary>)($splice0())));
+  </$Solid.ErrorBoundary>)($splice0())));
 }
 
-// 51:19
+// 46:19
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => () => (($Suspense => <$Suspense fallback={<p>loading</p>}>
+exports.default = (($splice0) => () => (($Solid => <$Solid.Suspense fallback={<p>loading</p>}>
     <p>loaded</p>
-  </$Suspense>)($splice0())));
+  </$Solid.Suspense>)($splice0())));
 }
 
-// 57:18
+// 52:18
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => (<div>
     <p>here</p>
-    {($Portal => <$Portal>
+    {($SolidWeb => <$SolidWeb.Portal>
       <p>elsewhere</p>
-    </$Portal>)($splice0())}
+    </$SolidWeb.Portal>)($splice0())}
   </div>));
 }

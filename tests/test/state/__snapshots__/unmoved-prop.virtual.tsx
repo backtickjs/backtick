@@ -1,27 +1,28 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSelector, createSignal, For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn } from "./dom.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // A list whose rows ask a selector whether they are the one selected. A write
 // re-runs the `href` of only the two rows whose answer changed — the row
 // selected, and the row that no longer is. The third is not asked again, and
 // the host hears nothing about it.
 const SelectableRows = cs.lift(0 || (() => () => {
-  const [__cs_selected, __cs_setSelected] = (cs.splice((createSignal)))(0);
-  const __cs_isSelected = (cs.splice((createSelector)))(__cs_selected);
+  const [__cs_selected, __cs_setSelected] = (cs.splice((Solid))).createSignal(0);
+  const __cs_isSelected = (cs.splice((Solid))).createSelector(__cs_selected);
   return (
     <div>
       <span onclick={() => __cs_setSelected(1)}>select</span>
       <div>
-        {(void (For), (($For) => <$For each={[0, 1, 2]}>
+        {(void (Solid), (($Solid) => <$Solid.For each={[0, 1, 2]}>
           {(__cs_id: number) => (
             <a href={__cs_isSelected(__cs_id) ? "#open" : "#closed"}>{"row " + __cs_id}</a>
           )}
-        </$For>)(cs.splice((For))))}
+        </$Solid.For>)(cs.splice((Solid))))}
       </div>
     </div>
   );

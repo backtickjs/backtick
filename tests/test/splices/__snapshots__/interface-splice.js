@@ -2,17 +2,19 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
-const createRoot = {
-  "@backtickjs": "ClientImport",
-  name: "createRoot",
-  from: "solid-js",
-  version: "1.9.14",
-};
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "1tr4m6zbk7qe8:28:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3) => $splice0()(() => $splice1().title + " " + $splice2().done + " " + $splice3().tags[0]);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,KAAAH,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAK,CAACG,KAAK,GAAG,GAAG,GAAGF,QAAA,EAAK,CAACG,IAAI,GAAG,GAAG,GAAGF,QAAA,EAAK,CAACG,IAAI,CAAC,CAAC,CAAC,CAAC","names":["$splice0","$splice1","$splice2","$splice3","title","done","tags"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
+  id: "3h56g59u9set3:12:14",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWiB,MAAAA,OAAO,CAAC,UAAU,CAAC","names":["require"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
+  params: [],
+  dependencies: ["solid-js"],
+  scope: "module",
+};
+const $module1 = {
+  id: "3h56g59u9set3:29:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3) => $splice0().createRoot(() => $splice1().title + " " + $splice2().done + " " + $splice3().tags[0]);\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4BO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,KAAAH,QAAA,EAAM,CAACI,UAAU,CAClB,MAAMH,QAAA,EAAK,CAACI,KAAK,GAAG,GAAG,GAAGH,QAAA,EAAK,CAACI,IAAI,GAAG,GAAG,GAAGH,QAAA,EAAK,CAACI,IAAI,CAAC,CAAC,CAAC,CAC3D","names":["$splice0","$splice1","$splice2","$splice3","createRoot","title","done","tags"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -22,18 +24,18 @@ const $module0 = {
   dependencies: [],
   scope: "function",
 };
-const $module1 = {
-  id: "1tr4m6zbk7qe8:37:36",
+const $module2 = {
+  id: "3h56g59u9set3:40:36",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "computed";\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoCuC,gBAAU","names":[],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuCuC,gBAAU","names":[],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
-const $module2 = {
-  id: "1tr4m6zbk7qe8:43:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()(() => $splice1().label.toUpperCase());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0CO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAW,CAAC,MAAMC,QAAA,EAAS,CAACC,KAAK,CAACC,WAAW,EAAE,CAAC","names":["$splice0","$splice1","label","toUpperCase"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
+const $module3 = {
+  id: "3h56g59u9set3:46:4",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().createRoot(() => $splice1().label.toUpperCase());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6CO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,UAAU,CAAC,MAAMD,QAAA,EAAS,CAACE,KAAK,CAACC,WAAW,EAAE,CAAC","names":["$splice0","$splice1","createRoot","label","toUpperCase"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -41,41 +43,42 @@ const $module2 = {
   dependencies: [],
   scope: "function",
 };
-const $module3 = {
-  id: "1tr4m6zbk7qe8:57:23",
+const $module4 = {
+  id: "3h56g59u9set3:60:23",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().title;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwD0BA,QAAA,IAAAA,QAAA,EAAW,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2D0BA,QAAA,IAAAA,QAAA,EAAW,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "module",
 };
-const $module4 = {
-  id: "1tr4m6zbk7qe8:72:40",
+const $module5 = {
+  id: "3h56g59u9set3:75:40",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuE2CA,QAAA,IAAAA,QAAA,EAAK","names":["$splice0"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0E2CA,QAAA,IAAAA,QAAA,EAAK","names":["$splice0"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
+const Solid = cs.create($module0, []);
 const todo = { title: "Ship 0.1.5", done: false, tags: ["release"] };
 it("interfaceSplice", async (t) => {
   await snapshotCase(
     t,
     "interfaceSplice",
-    cs.create($module0, [createRoot, todo, todo, todo]),
+    cs.create($module1, [Solid, todo, todo, todo]),
   );
 });
-const labelled = { label: cs.create($module1, []) };
+const labelled = { label: cs.create($module2, []) };
 it("interfaceScriptMember", async (t) => {
   await snapshotCase(
     t,
     "interfaceScriptMember",
-    cs.create($module2, [createRoot, labelled]),
+    cs.create($module3, [Solid, labelled]),
   );
 });
 const withMethod = { title: "t", shout: () => "T" };
 // @ts-expect-error: Argument of type 'WithMethod' is not assignable to parameter of type 'Spliceable'.
-export const refused = cs.create($module3, [withMethod]);
+export const refused = cs.create($module4, [withMethod]);
 // `SplicesAs<T>` checks a value as a splice does, so an interface satisfies
 // it, and one with a method doesn't.
 export const checked = todo;
@@ -88,7 +91,7 @@ export const unchecked = todo;
 // A script takes what a splice takes.
 it("bundles an interface spliced into a script", async () => {
   const { code } = await build({
-    input: cs.create($module4, [todo]),
+    input: cs.create($module5, [todo]),
     modules: {},
   });
   assert.match(code, /"Ship 0\.1\.5"/);

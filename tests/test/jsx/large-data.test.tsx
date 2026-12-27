@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { For } from "solid-js" with { backtick: "client" };
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
 
 type Item = { sku: string; qty: number };
 
@@ -36,7 +37,7 @@ it("largeData", async (t) => {
     "largeData",
     cs`(
       <div>
-        <$For each={$orders}>
+        <$Solid.For each={$orders}>
           {(order: Order) => (
             <div>
               <img
@@ -45,13 +46,13 @@ it("largeData", async (t) => {
               />
               <span>{order.customer.name}</span>
               <span>{order.customer.city}</span>
-              <$For each={order.items}>
+              <$Solid.For each={order.items}>
                 {(item: Item) => <span>{item.sku + " x" + item.qty}</span>}
-              </$For>
+              </$Solid.For>
               <span>{"$" + order.total}</span>
             </div>
           )}
-        </$For>
+        </$Solid.For>
       </div>
     )`,
   );

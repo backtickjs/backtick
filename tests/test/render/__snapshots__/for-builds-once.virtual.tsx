@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSignal, For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { render, screen } from "@solidjs/testing-library";
 import { snapshotCase } from "../snapshotCase.ts";
 import { settled } from "./dom.ts";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // The same claim as `evaluateBuildsOnce`, with no bundle in it.
 //
@@ -18,7 +19,7 @@ import { evaluate } from "../evaluate.ts";
 const answerItems = ["one", "two"];
 
 const WaitingList = cs.lift(0 || (() => (__cs_props: { more: () => boolean }) => {
-  const [__cs_items, __cs_setItems] = (cs.splice((createSignal)))<string[]>([]);
+  const [__cs_items, __cs_setItems] = (cs.splice((Solid))).createSignal<string[]>([]);
 
   const __cs_started = window.setTimeout(() => {
     if (__cs_props.more()) {
@@ -26,11 +27,13 @@ const WaitingList = cs.lift(0 || (() => (__cs_props: { more: () => boolean }) =>
     }
   }, 0);
 
-  return (void (For), (($For) => <$For each={__cs_items()}>{(__cs_item: string) => <em>{__cs_item}</em>}</$For>)(cs.splice((For))));
+  return (
+    (void (Solid), (($Solid) => <$Solid.For each={__cs_items()}>{(__cs_item: string) => <em>{__cs_item}</em>}</$Solid.For>)(cs.splice((Solid))))
+  );
 })());
 
 const ForBuildsOnce = cs.lift(0 || (() => () => {
-  const [__cs_asked, __cs_setAsked] = (cs.splice((createSignal)))(0);
+  const [__cs_asked, __cs_setAsked] = (cs.splice((Solid))).createSignal(0);
 
   return (
     <div>

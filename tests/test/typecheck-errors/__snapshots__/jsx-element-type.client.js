@@ -1,25 +1,32 @@
-// 14:20
+// 3:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 15:20
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div class="a"/>);
 }
 
-// 18:27
+// 19:27
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <blink />);
 }
 
-// 25:26
+// 26:26
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($NotATag => <$NotATag />)($splice0()));
 }
 
-// 28:26
+// 29:26
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -28,49 +35,49 @@ exports.default = (() => (<>
   </>));
 }
 
-// 34:21
+// 35:21
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => ($For => <$For each={[]}>{(n) => <i>{n}</i>}</$For>)($splice0()));
+exports.default = (($splice0) => (($Solid => <$Solid.For each={[]}>{(n) => <i>{n}</i>}</$Solid.For>)($splice0())));
 }
 
-// 43:26
+// 46:26
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div nosuch={1}/>);
 }
 
-// 47:26
+// 50:26
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div class={1}/>);
 }
 
-// 52:22
+// 55:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Fragment => <$Fragment />)($splice0()));
 }
 
-// 55:21
+// 58:21
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div>hello</div>);
 }
 
-// 56:23
+// 59:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div>{1}</div>);
 }
 
-// 57:23
+// 60:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

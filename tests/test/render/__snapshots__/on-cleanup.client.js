@@ -1,47 +1,54 @@
-// 35:9
+// 8:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 31:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
-    $splice0()(() => window.console.log());
+    $splice0().onCleanup(() => window.console.log());
     return <p>drawn</p>;
 });
 }
 
-// 49:9
+// 45:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1, $splice2) => () => {
-    const [n, setN] = $splice0()(1);
-    const doubled = $splice1()(() => {
-        $splice2()(() => window.console.log());
+    const [n, setN] = $splice0().createSignal(1);
+    const doubled = $splice1().createMemo(() => {
+        $splice2().onCleanup(() => window.console.log());
         return n() * 2;
     });
     return <button onclick={() => setN(n() + 1)}>{doubled()}</button>;
 });
 }
 
-// 83:9
+// 79:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1, $splice2) => () => {
-    const [timer, setTimer] = $splice0()(0);
-    $splice1()(() => {
+    const [timer, setTimer] = $splice0().createSignal(0);
+    $splice1().onMount(() => {
         setTimer(window.setInterval(() => window.console.log(), 5));
     });
-    $splice2()(() => window.clearInterval(timer()));
+    $splice2().onCleanup(() => window.clearInterval(timer()));
     return <p>ticking</p>;
 });
 }
 
-// 105:9
+// 101:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
-    return (<button onclick={() => $splice0()(() => window.console.log())}>
+    return (<button onclick={() => $splice0().onCleanup(() => window.console.log())}>
               press
             </button>);
 });

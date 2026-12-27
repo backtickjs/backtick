@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { snapshotCase } from "../snapshotCase.ts";
 import { namespaced } from "./dom.ts";
 import { evaluate } from "../evaluate.ts";
 import { render } from "@solidjs/testing-library";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // SVG written the way it is pasted: no tag says which language it is from.
 // Where an element is drawn does — inside an `svg` it is SVG's, and a
@@ -29,7 +30,7 @@ const SvgNamespace = cs.lift(0 || (() => () => {
       <a href="/shapes">{"shapes"}</a>
       <svg viewBox="0 0 30 10" width="120">
         {(cs.splice((<Ring />)))}
-        {(void (For), (($For) => <$For each={[10, 20]}>{(__cs_x: number) => <__cs_Dot x={__cs_x} />}</$For>)(cs.splice((For))))}
+        {(void (Solid), (($Solid) => <$Solid.For each={[10, 20]}>{(__cs_x: number) => <__cs_Dot x={__cs_x} />}</$Solid.For>)(cs.splice((Solid))))}
         <foreignObject x="0" y="0" width="10" height="10">
           <p>{"html again"}</p>
         </foreignObject>

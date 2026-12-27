@@ -7,18 +7,19 @@ import { drawReactNative } from "./drawReactNative.ts";
 // and React draws what it answered in each place. Two elements run twice.
 const source = (stamps: string) => `
 import { cs } from "@backtickjs/core";
-import { Text, View } from "react-native" with { backtick: "client" };
+
+const RN = cs\`require("react-native")\`;
 
 let runs = 0;
 
 async function Stamp() {
   runs = runs + 1;
-  return cs\`<$Text>{$runs}</$Text>\`;
+  return cs\`<$RN.Text>{$runs}</$RN.Text>\`;
 }
 
 const stamp = <Stamp />;
 
-export const screen = cs\`<$View>${stamps}</$View>\`;
+export const screen = cs\`<$RN.View>${stamps}</$RN.View>\`;
 `;
 
 it("one element drawn twice runs its component once", async () => {

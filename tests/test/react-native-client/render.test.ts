@@ -18,20 +18,22 @@ import ts from "typescript";
 // state React's, drawn by a server component.
 const source = `
 import { cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
-import { Pressable, Text, View } from "react-native" with { backtick: "client" };
+
+const React = cs\`require("react")\`;
+
+const RN = cs\`require("react-native")\`;
 
 const Counter = cs\`(props: { label: string }) => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
-    <$Pressable testID={props.label} onPress={() => setCount(count + 1)}>
-      <$Text>{props.label}: {count}</$Text>
-    </$Pressable>
+    <$RN.Pressable testID={props.label} onPress={() => setCount(count + 1)}>
+      <$RN.Text>{props.label}: {count}</$RN.Text>
+    </$RN.Pressable>
   );
 }\`;
 
 function Home({ labels }: { labels: string[] }) {
-  return cs\`<$View>{$labels.map((label) => <$Counter key={label} label={label} />)}</$View>\`;
+  return cs\`<$RN.View>{$labels.map((label) => <$Counter key={label} label={label} />)}</$RN.View>\`;
 }
 
 export const screen = <Home labels={["Apples", "Pears"]} />;

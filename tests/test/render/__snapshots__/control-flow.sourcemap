@@ -1,12 +1,23 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js"            → "solid-js"
+("solid-js")          → ("solid-js")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"solid-js/web"        → "solid-js/web"
+("solid-js/web")      → ("solid-js/web")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 \n                    → \n  
 <                     → <
 ul                    → ul
 >                     → >
 \n                    → \n    
-(Index)               → $Index [-highlight]
-$Index                → $Index [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.Index                → .Index
 each                  → each
 =                     → =
 {                     → {
@@ -59,9 +70,10 @@ li                    → li
 >                     → >
 }                     → }
 \n                    → \n    
-$Index                → $Index [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.Index                → .Index
 )(cs.splice(          →  [-semantic -navigation]
-(Index)               → $Index [-highlight]
+(Solid)               → $Solid.Index [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n  
 <                     → <
@@ -74,8 +86,9 @@ ul                    → ul
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 \n                    → \n  
-(Switch)              → $Switch [-highlight]
-$Switch               → $Switch [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.Switch               → .Switch
 fallback              → fallback
 =                     → =
 {                     → {
@@ -90,8 +103,9 @@ p                     → p
 }                     → }
 >                     → >
 \n                    → \n    
-(Match)               → $Match [-highlight]
-$Match                → $Match [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.Match                → .Match
 when                  → when
 =                     → =
 {                     → {
@@ -112,13 +126,15 @@ wrong                 → wrong
 p                     → p
 >                     → >
 \n                    → \n    
-$Match                → $Match [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.Match                → .Match
 )(cs.splice(          →  [-semantic -navigation]
-(Match)               → $Match [-highlight]
+(Solid)               → $Solid.Match [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n    
-(Match)               → $Match [-highlight]
-$Match                → $Match [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.Match                → .Match
 when                  → when
 =                     → =
 {                     → {
@@ -139,14 +155,16 @@ right                 → right
 p                     → p
 >                     → >
 \n                    → \n    
-$Match                → $Match [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.Match                → .Match
 )(cs.splice(          →  [-semantic -navigation]
-(Match)               → $Match [-highlight]
+(Solid)               → $Solid.Match [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n  
-$Switch               → $Switch [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.Switch               → .Switch
 )(cs.splice(          →  [-semantic -navigation]
-(Switch)              → $Switch [-highlight]
+(Solid)               → $Solid.Switch [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n
 )                     → )
@@ -174,8 +192,9 @@ cs.lift(0 || (() =>   → cs` [-semantic -navigation]
                       →  
 (                     → (
 \n                    → \n  
-(ErrorBoundary)       → $ErrorBoundary [-highlight]
-$ErrorBoundary        → $ErrorBoundary [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.ErrorBoundary        → .ErrorBoundary
 fallback              → fallback
 =                     → =
 {                     → {
@@ -195,9 +214,10 @@ $Thrower              → $Thrower [-semantic -navigation]
 (Thrower)             → $Thrower [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n  
-$ErrorBoundary        → $ErrorBoundary [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.ErrorBoundary        → .ErrorBoundary
 )(cs.splice(          →  [-semantic -navigation]
-(ErrorBoundary)       → $ErrorBoundary [-highlight]
+(Solid)               → $Solid.ErrorBoundary [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n
 )                     → )
@@ -210,8 +230,9 @@ cs.lift(0 || (() =>   → cs` [-semantic -navigation]
                       →  
 (                     → (
 \n                    → \n  
-(Suspense)            → $Suspense [-highlight]
-$Suspense             → $Suspense [-semantic -navigation]
+(Solid)               → $Solid [-highlight]
+$Solid                → $Solid [-semantic -navigation]
+.Suspense             → .Suspense
 fallback              → fallback
 =                     → =
 {                     → {
@@ -235,9 +256,10 @@ loaded                → loaded
 p                     → p
 >                     → >
 \n                    → \n  
-$Suspense             → $Suspense [-semantic -navigation]
+$Solid                → $Solid [-semantic -navigation]
+.Suspense             → .Suspense
 )(cs.splice(          →  [-semantic -navigation]
-(Suspense)            → $Suspense [-highlight]
+(Solid)               → $Solid.Suspense [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n
 )                     → )
@@ -263,8 +285,9 @@ here                  → here
 p                     → p
 >                     → >
 \n                    → \n    
-(Portal)              → $Portal [-highlight]
-$Portal               → $Portal [-semantic -navigation]
+(SolidWeb)            → $SolidWeb [-highlight]
+$SolidWeb             → $SolidWeb [-semantic -navigation]
+.Portal               → .Portal
 \n                    → \n      
 <                     → <
 p                     → p
@@ -275,9 +298,10 @@ elsewhere             → elsewhere
 p                     → p
 >                     → >
 \n                    → \n    
-$Portal               → $Portal [-semantic -navigation]
+$SolidWeb             → $SolidWeb [-semantic -navigation]
+.Portal               → .Portal
 )(cs.splice(          →  [-semantic -navigation]
-(Portal)              → $Portal [-highlight]
+(SolidWeb)            → $SolidWeb.Portal [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n  
 <                     → <

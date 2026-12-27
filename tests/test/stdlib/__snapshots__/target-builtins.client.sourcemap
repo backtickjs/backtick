@@ -1,23 +1,34 @@
-// 25:33
-($splice0, $splice1) => $splice0()  → 25:36 $createRoot(()…
-(                                   → 25:47 (
-()                                  → 25:48 () 
-=>                                  → 25:51 =>
-$splice1()                          → 25:54 $greet())`),…
-()                                  → 25:60 ()
-)                                   → 25:62 )
-);                                  → 25:63 `),…
+// 6:15
+() => require  → 6:18 require("solid-js")`;…
+(              → 6:25 (
+"solid-js"     → 6:26 "solid-js"
+)              → 6:36 )
+);             → 6:37 `;…
 
-// 32:22
-($splice0, $splice1) => $splice0()  → 32:25 $createRoot(()…
-(                                   → 32:36 (
-()                                  → 32:37 () 
-=>                                  → 32:40 =>
-$splice1()                          → 32:43 $storage.get("greeting"))`),…
-.                                   → 32:51 .
-get                                 → 32:52 get
-(                                   → 32:55 (
-"greeting"                          → 32:56 "greeting"
-)                                   → 32:66 )
-)                                   → 32:67 )
-);                                  → 32:68 `),…
+// 27:22
+($splice0, $splice1) => $splice0()  → 27:25 $Solid.createRoot(()…
+.                                   → 27:31 .
+createRoot                          → 27:32 createRoot
+(                                   → 27:42 (
+()                                  → 27:43 () 
+=>                                  → 27:46 =>
+$splice1()                          → 27:49 $greet())`),…
+()                                  → 27:55 ()
+)                                   → 27:57 )
+);                                  → 27:58 `),…
+
+// 36:22
+($splice0, $splice1) => $splice0()  → 36:25 $Solid.createRoot(()…
+.                                   → 36:31 .
+createRoot                          → 36:32 createRoot
+(                                   → 36:42 (
+()                                  → 36:43 () 
+=>                                  → 36:46 =>
+$splice1()                          → 36:49 $storage.get("greeting"))`),…
+.                                   → 36:57 .
+get                                 → 36:58 get
+(                                   → 36:61 (
+"greeting"                          → 36:62 "greeting"
+)                                   → 36:72 )
+)                                   → 36:73 )
+);                                  → 36:74 `),…

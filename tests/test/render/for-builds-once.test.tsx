@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal, For } from "solid-js" with { backtick: "client" };
 import { render, screen } from "@solidjs/testing-library";
 import { snapshotCase } from "../snapshotCase.ts";
 import { settled } from "./dom.ts";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // The same claim as `evaluateBuildsOnce`, with no bundle in it.
 //
@@ -18,7 +19,7 @@ import { evaluate } from "../evaluate.ts";
 const answerItems = ["one", "two"];
 
 const WaitingList = cs`(props: { more: () => boolean }) => {
-  const [items, setItems] = $createSignal<string[]>([]);
+  const [items, setItems] = $Solid.createSignal<string[]>([]);
 
   const started = window.setTimeout(() => {
     if (props.more()) {
@@ -26,11 +27,13 @@ const WaitingList = cs`(props: { more: () => boolean }) => {
     }
   }, 0);
 
-  return <$For each={items()}>{(item: string) => <em>{item}</em>}</$For>;
+  return (
+    <$Solid.For each={items()}>{(item: string) => <em>{item}</em>}</$Solid.For>
+  );
 }`;
 
 const ForBuildsOnce = cs`() => {
-  const [asked, setAsked] = $createSignal(0);
+  const [asked, setAsked] = $Solid.createSignal(0);
 
   return (
     <div>

@@ -1,10 +1,17 @@
-// 30:9
+// 8:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 31:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => {
-    const [n, setN] = $splice0()(1);
-    const size = $splice1()(() => ({ isBig: n() > 2, n: n() }), undefined, { equals: (previous, next) => previous.isBig === next.isBig });
+    const [n, setN] = $splice0().createSignal(1);
+    const size = $splice1().createMemo(() => ({ isBig: n() > 2, n: n() }), undefined, { equals: (previous, next) => previous.isBig === next.isBig });
     const label = () => {
         window.console.log();
         return size().isBig ? "big" : "small";
@@ -16,12 +23,12 @@ exports.default = (($splice0, $splice1) => () => {
 });
 }
 
-// 64:9
+// 65:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
-    const [point, setPoint] = $splice0()({ x: 1 }, { equals: (previous, next) => previous.x === next.x });
+    const [point, setPoint] = $splice0().createSignal({ x: 1 }, { equals: (previous, next) => previous.x === next.x });
     const label = () => {
         window.console.log();
         return "x " + point().x;
@@ -33,12 +40,12 @@ exports.default = (($splice0) => () => {
 });
 }
 
-// 89:9
+// 90:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
-    const [n, setN] = $splice0()(1, {
+    const [n, setN] = $splice0().createSignal(1, {
         equals: (previous, next) => {
             window.console.log(previous, next);
             return previous === next;
@@ -48,12 +55,12 @@ exports.default = (($splice0) => () => {
 });
 }
 
-// 108:9
+// 109:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
-    const [n, setN] = $splice0()(1);
+    const [n, setN] = $splice0().createSignal(1);
     const label = () => {
         window.console.log();
         return "n " + n();
@@ -65,12 +72,12 @@ exports.default = (($splice0) => () => {
 });
 }
 
-// 130:9
+// 131:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
-    const [point, setPoint] = $splice0()({ x: 1 });
+    const [point, setPoint] = $splice0().createSignal({ x: 1 });
     const label = () => {
         window.console.log();
         return "x " + point().x;

@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A handler is handed what the DOM hands it, and which event that is comes
 // from the DOM: `click` is a `PointerEvent`, `input` an `InputEvent`.
@@ -10,7 +11,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // opaque `EventTarget`, which is what makes reading a field's value sayable —
 // the DOM expects a cast there, and this language has none.
 const eventHandlers = cs`() => {
-  const [said, setSaid] = $createSignal("");
+  const [said, setSaid] = $Solid.createSignal("");
 
   return (
     <form

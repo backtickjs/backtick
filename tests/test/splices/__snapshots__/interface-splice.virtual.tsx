@@ -7,8 +7,9 @@ import {
   type Spliceable,
   type SplicesAs,
 } from "@backtickjs/core";
-declare const { createRoot }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // Data declared with an interface splices as data declared with a type alias
 // does: member by member. An interface has no index signature, so it's checked
@@ -25,7 +26,9 @@ it("interfaceSplice", async (t) => {
   await snapshotCase(
     t,
     "interfaceSplice",
-    cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((todo))).title + " " + (cs.splice((todo))).done + " " + (cs.splice((todo))).tags[0]))()),
+    cs.lift(0 || (() => (cs.splice((Solid))).createRoot(
+      () => (cs.splice((todo))).title + " " + (cs.splice((todo))).done + " " + (cs.splice((todo))).tags[0],
+    ))()),
   );
 });
 
@@ -40,7 +43,7 @@ it("interfaceScriptMember", async (t) => {
   await snapshotCase(
     t,
     "interfaceScriptMember",
-    cs.lift(0 || (() => (cs.splice((createRoot)))(() => (cs.splice((labelled))).label.toUpperCase()))()),
+    cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => (cs.splice((labelled))).label.toUpperCase()))()),
   );
 });
 

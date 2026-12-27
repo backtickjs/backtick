@@ -1,4 +1,14 @@
 cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+require                                   → require [+semantic -navigation]
+"solid-js"                                → "solid-js"
+("solid-js")                              → ("solid-js")
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+require                                   → require [+semantic -navigation]
+"acme-ui"                                 → "acme-ui"
+("acme-ui")                               → ("acme-ui")
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
 (                                         → (
 )                                         → )
                                           →  
@@ -18,8 +28,10 @@ __cs_setCount                             → setCount
 =                                         → =
                                           →  
 (cs.splice(                               →  [-semantic -navigation]
-(createSignal)                            → $createSignal
+(Solid)                                   → $Solid
 ))                                        →  [-semantic -navigation]
+.                                         → .
+createSignal                              → createSignal
 (                                         → (
 0                                         → 0
 )                                         → )
@@ -29,8 +41,9 @@ return                                    → return
                                           →  
 (                                         → (
 \n                                        → \n    
-(Button)                                  → $Button [-highlight]
-$Button                                   → $Button [-semantic -navigation]
+(Acme)                                    → $Acme [-highlight]
+$Acme                                     → $Acme [-semantic -navigation]
+.Button                                   → .Button
 variant                                   → variant
 =                                         → =
 "primary"                                 → "primary"
@@ -90,9 +103,10 @@ __cs_count                                → count
 span                                      → span
 >                                         → >
 \n                                        → \n    
-$Button                                   → $Button [-semantic -navigation]
+$Acme                                     → $Acme [-semantic -navigation]
+.Button                                   → .Button
 )(cs.splice(                              →  [-semantic -navigation]
-(Button)                                  → $Button [-highlight]
+(Acme)                                    → $Acme.Button [-highlight]
 ))                                        →  [-semantic -navigation]
 \n                                        → \n  
 )                                         → )
@@ -103,8 +117,9 @@ $Button                                   → $Button [-semantic -navigation]
 cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
 (                                         → (
 \n  // @ts-expect-error: Type '"large"' is not assignable to type '"primary" | "ghost"'.\n  → \n  // @ts-expect-error: Type '"large"' is not assignable to type '"primary" | "ghost"'.\n  
-(Button)                                  → $Button [-highlight]
-$Button                                   → $Button [-semantic -navigation]
+(Acme)                                    → $Acme [-highlight]
+$Acme                                     → $Acme [-semantic -navigation]
+.Button                                   → .Button
 variant                                   → variant
 =                                         → =
 "large"                                   → "large"
@@ -123,9 +138,10 @@ onClick                                   → onClick
 >                                         → >
 \n                                        → \n    
 Save\n                                    → Save\n  
-$Button                                   → $Button [-semantic -navigation]
+$Acme                                     → $Acme [-semantic -navigation]
+.Button                                   → .Button
 )(cs.splice(                              →  [-semantic -navigation]
-(Button)                                  → $Button [-highlight]
+(Acme)                                    → $Acme.Button [-highlight]
 ))                                        →  [-semantic -navigation]
 \n                                        → \n
 )                                         → )

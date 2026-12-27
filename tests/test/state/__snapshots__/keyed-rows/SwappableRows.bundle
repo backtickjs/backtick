@@ -1,9 +1,7 @@
 // @backtickjs
 "use strict";
-const { createSignal: $i0 } = require("solid-js");
-const { For: $i1 } = require("solid-js");
 const $scripts = {
-  "3hp6yigdcoylm:64:41": (module, exports, require) => {
+  "35rqzccaoejh7:67:41": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -12,7 +10,7 @@ const $scripts = {
         $splice0(),
       );
   },
-  "3hp6yigdcoylm:12:22": (module, exports, require) => {
+  "35rqzccaoejh7:13:22": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -24,7 +22,7 @@ const $scripts = {
       ),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
     exports.default = ($splice0, $splice1) => () => {
-      const [ids, setIds] = $splice0()([1, 2, 3]);
+      const [ids, setIds] = $splice0().createSignal([1, 2, 3]);
       const swap = () => {
         const held = ids();
         setIds(held.with(0, held[2]).with(2, held[0]));
@@ -40,8 +38,8 @@ const $scripts = {
         _el$2.$$click = swap;
         _el$3.$$click = drop;
         (0, web_4.insert)(_el$4, () =>
-          (($For) =>
-            (0, web_3.createComponent)($For, {
+          (($Solid) =>
+            (0, web_3.createComponent)($Solid.For, {
               get each() {
                 return ids();
               },
@@ -58,6 +56,11 @@ const $scripts = {
     };
     (0, web_2.delegateEvents)(["click"]);
   },
+  "35rqzccaoejh7:8:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
+  },
 };
 const $script = (id) => {
   const module = { exports: {} };
@@ -71,11 +74,12 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("3hp6yigdcoylm:64:41");
-const $cs1 = $script("3hp6yigdcoylm:12:22");
-const $thunk0 = () => $i0;
-const $thunk1 = () => $i1;
-const $value2 = $cached("3hp6yigdcoylm:12:22", () => $cs1($thunk0, $thunk1));
+const $cs0 = $script("35rqzccaoejh7:67:41");
+const $cs1 = $script("35rqzccaoejh7:13:22");
+const $cs2 = $script("35rqzccaoejh7:8:14");
+const $value0 = $cached("35rqzccaoejh7:8:14", () => $cs2());
+const $thunk1 = () => $value0;
+const $value2 = $cached("35rqzccaoejh7:13:22", () => $cs1($thunk1, $thunk1));
 const $thunk3 = () => $value2;
 const $value4 = $cs0($thunk3);
 module.exports = $value4;

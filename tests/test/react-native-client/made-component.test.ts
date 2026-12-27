@@ -9,16 +9,18 @@ import { drawReactNative } from "./drawReactNative.ts";
 // defined inside a render function is, and React remounts it.
 const source = `
 import { type Client, cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
-import { Pressable, Text, View } from "react-native" with { backtick: "client" };
+
+const React = cs\`require("react")\`;
+
+const RN = cs\`require("react-native")\`;
 
 function counter(id: string, label: Client<string>) {
   return cs\`() => {
-    const [count, setCount] = $useState(0);
+    const [count, setCount] = $React.useState(0);
     return (
-      <$Pressable testID={$id} onPress={() => setCount(count + 1)}>
-        <$Text>{$label} {count};</$Text>
-      </$Pressable>
+      <$RN.Pressable testID={$id} onPress={() => setCount(count + 1)}>
+        <$RN.Text>{$label} {count};</$RN.Text>
+      </$RN.Pressable>
     );
   }\`;
 }
@@ -29,15 +31,15 @@ async function Labelled({ id, label }: { id: string; label: Client<string> }) {
 }
 
 const Parent = cs\`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
-    <$View>
-      <$Pressable testID="parent" onPress={() => setCount(count + 1)}>
-        <$Text>parent {count};</$Text>
-      </$Pressable>
+    <$RN.View>
+      <$RN.Pressable testID="parent" onPress={() => setCount(count + 1)}>
+        <$RN.Text>parent {count};</$RN.Text>
+      </$RN.Pressable>
       {\${<Labelled id="fixed" label="fixed" />}}
       {\${<Labelled id="live" label={cs\`"live " + count\`} />}}
-    </$View>
+    </$RN.View>
   );
 }\`;
 

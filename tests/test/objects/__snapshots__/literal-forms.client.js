@@ -1,8 +1,15 @@
-// 13:9
+// 6:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (() => require("solid-js"));
+}
+
+// 14:9
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0().createRoot(() => {
     const a = 1;
     const key = "dyn";
     const counter = {
@@ -26,11 +33,11 @@ exports.default = (($splice0) => $splice0()(() => {
 }));
 }
 
-// 43:9
+// 44:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (($splice0) => $splice0().createRoot(() => {
     const names = ["a"];
     const none = null;
     const o = { inner: { z: 3 } };

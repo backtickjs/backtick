@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createSignal, onMount }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // `ref` hands a script the element it is written on.
 describe("ref", () => {
@@ -12,9 +13,8 @@ describe("ref", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_field, __cs_setField] = (cs.splice((createSignal)))<HTMLInputElement | null>(
-            null,
-          );
+          const [__cs_field, __cs_setField] =
+            (cs.splice((Solid))).createSignal<HTMLInputElement | null>(null);
           return (
             <div>
               <input aria-label="name" ref={(__cs_element) => __cs_setField(__cs_element)} />
@@ -35,7 +35,7 @@ describe("ref", () => {
           return (
             <input
               aria-label="name"
-              ref={(__cs_element) => (cs.splice((onMount)))(() => __cs_element.focus())}
+              ref={(__cs_element) => (cs.splice((Solid))).onMount(() => __cs_element.focus())}
             />
           );
         })()),
@@ -71,8 +71,8 @@ describe("ref", () => {
       render(
         await evaluate(
           cs.lift(0 || (() => () => {
-            const [__cs_shown, __cs_setShown] = (cs.splice((createSignal)))(true);
-            const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(0);
+            const [__cs_shown, __cs_setShown] = (cs.splice((Solid))).createSignal(true);
+            const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(0);
             return (
               <div>
                 <button onclick={() => __cs_setN(__cs_n() + 1)}>{"n " + __cs_n()}</button>

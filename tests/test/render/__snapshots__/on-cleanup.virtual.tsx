@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-declare const { createMemo, createSignal, onCleanup, onMount }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
 
 // Each script logs where it runs, so a test counts the runs by counting the
 // logs.
@@ -28,7 +29,7 @@ describe("onCleanup", () => {
     const { unmount } = render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          (cs.splice((onCleanup)))(() => window.console.log());
+          (cs.splice((Solid))).onCleanup(() => window.console.log());
           return <p>drawn</p>;
         })()),
       ),
@@ -42,9 +43,9 @@ describe("onCleanup", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_n, __cs_setN] = (cs.splice((createSignal)))(1);
-          const __cs_doubled = (cs.splice((createMemo)))(() => {
-            (cs.splice((onCleanup)))(() => window.console.log());
+          const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(1);
+          const __cs_doubled = (cs.splice((Solid))).createMemo(() => {
+            (cs.splice((Solid))).onCleanup(() => window.console.log());
             return __cs_n() * 2;
           });
           return <button onclick={() => __cs_setN(__cs_n() + 1)}>{__cs_doubled()}</button>;
@@ -76,11 +77,11 @@ describe("onCleanup", () => {
     const { unmount } = render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_timer, __cs_setTimer] = (cs.splice((createSignal)))(0);
-          (cs.splice((onMount)))(() => {
+          const [__cs_timer, __cs_setTimer] = (cs.splice((Solid))).createSignal(0);
+          (cs.splice((Solid))).onMount(() => {
             __cs_setTimer(window.setInterval(() => window.console.log(), 5));
           });
-          (cs.splice((onCleanup)))(() => window.clearInterval(__cs_timer()));
+          (cs.splice((Solid))).onCleanup(() => window.clearInterval(__cs_timer()));
           return <p>ticking</p>;
         })()),
       ),
@@ -99,7 +100,9 @@ describe("onCleanup", () => {
       await evaluate(
         cs.lift(0 || (() => () => {
           return (
-            <button onclick={() => (cs.splice((onCleanup)))(() => window.console.log())}>
+            <button
+              onclick={() => (cs.splice((Solid))).onCleanup(() => window.console.log())}
+            >
               press
             </button>
           );

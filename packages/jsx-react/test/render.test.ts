@@ -18,10 +18,11 @@ import react from "../dist/plugin.js";
 // by a server component, twice over in a host fragment.
 const source = `
 import { cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
+
+const React = cs\`require("react")\`;
 
 const Counter = cs\`(props: { name: string }) => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
     <button onClick={() => setCount(count + 1)}>
       Hello {props.name}! Clicked {count} times

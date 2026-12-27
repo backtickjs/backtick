@@ -1,9 +1,16 @@
-// 13:10
+// 7:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (() => require("solid-js"));
+}
+
+// 14:10
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => (() => {
-    const [shown, setShown] = $splice0()(false);
+    const [shown, setShown] = $splice0().createSignal(false);
     const started = window.setTimeout(() => {
         if ($splice1()()) {
             setShown(true);
@@ -14,12 +21,12 @@ exports.default = (($splice0, $splice1) => (() => {
 })());
 }
 
-// 27:14
+// 28:14
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => (() => {
-    const [builds, setBuilds] = $splice0()(0);
+    const [builds, setBuilds] = $splice0().createSignal(0);
     return (<div>
       <span>{"builds " + builds()}</span>
       <section>{$splice1(builds, setBuilds)}</section>
@@ -27,7 +34,7 @@ exports.default = (($splice0, $splice1) => (() => {
 })());
 }
 
-// 35:20
+// 36:20
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

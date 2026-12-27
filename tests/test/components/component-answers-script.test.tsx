@@ -1,7 +1,8 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A component whose whole body is client code answers with the script rather
 // than a drawing the host made: it declares its own storage and draws from it,
@@ -11,7 +12,7 @@ import { snapshotCase } from "../snapshotCase.ts";
 // answers with what it drew, where an action answers with nothing and would
 // draw nothing.
 const Counter = cs`() => {
-  const [n, setN] = $createSignal(2);
+  const [n, setN] = $Solid.createSignal(2);
   return <em>{n()}</em>;
 }`;
 

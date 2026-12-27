@@ -1,25 +1,32 @@
-// 13:15
+// 9:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(0));
+exports.default = (() => require("solid-js"));
 }
 
-// 15:15
+// 14:15
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0().createSignal(0));
+}
+
+// 16:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => <span>{"count " + $splice0()[0]()}</span>);
 }
 
-// 16:14
+// 17:14
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => (<button onclick={() => $splice0()[1]($splice1()[0]() + 1)}>bump</button>));
 }
 
-// 20:16
+// 21:16
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -30,11 +37,11 @@ exports.default = (($splice0, $splice1, $splice2) => (<div>
   </div>));
 }
 
-// 31:22
+// 32:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => $splice0()(() => {
+exports.default = (($splice0, $splice1, $splice2) => $splice0().createRoot(() => {
     const pair = [$splice1(), $splice2()];
     return pair[0] === pair[1];
 }));

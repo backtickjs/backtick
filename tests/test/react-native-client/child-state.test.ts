@@ -7,27 +7,29 @@ import { drawReactNative } from "./drawReactNative.ts";
 // child's count must survive the parent's.
 const source = `
 import { cs } from "@backtickjs/core";
-import { useState } from "react" with { backtick: "client" };
-import { Pressable, Text, View } from "react-native" with { backtick: "client" };
+
+const React = cs\`require("react")\`;
+
+const RN = cs\`require("react-native")\`;
 
 const Child = cs\`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
-    <$Pressable testID="child" onPress={() => setCount(count + 1)}>
-      <$Text>child {count}</$Text>
-    </$Pressable>
+    <$RN.Pressable testID="child" onPress={() => setCount(count + 1)}>
+      <$RN.Text>child {count}</$RN.Text>
+    </$RN.Pressable>
   );
 }\`;
 
 const Parent = cs\`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   return (
-    <$View>
-      <$Pressable testID="parent" onPress={() => setCount(count + 1)}>
-        <$Text>parent {count}</$Text>
-      </$Pressable>
+    <$RN.View>
+      <$RN.Pressable testID="parent" onPress={() => setCount(count + 1)}>
+        <$RN.Text>parent {count}</$RN.Text>
+      </$RN.Pressable>
       <$Child />
-    </$View>
+    </$RN.View>
   );
 }\`;
 

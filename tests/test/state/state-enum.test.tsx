@@ -1,8 +1,9 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createSignal } from "solid-js" with { backtick: "client" };
 import type { Client } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // A signal holding an enum, handed to a function whose parameter is that enum.
 //
@@ -21,7 +22,7 @@ const colorName: Client<(c: Color) => string> = cs`(c: Color) => {
 }`;
 
 const Swatch = cs`() => {
-  const [held, setHeld] = $createSignal(${Color.Red});
+  const [held, setHeld] = $Solid.createSignal(${Color.Red});
   return (
     <span onclick={() => setHeld(${Color.Blue})}>{$colorName(held())}</span>
   );

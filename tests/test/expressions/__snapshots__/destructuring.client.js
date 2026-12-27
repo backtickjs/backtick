@@ -1,19 +1,26 @@
-// 12:9
+// 6:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (() => require("solid-js"));
+}
+
+// 13:9
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => $splice0().createRoot(() => {
     const [a, , b = 5, ...others] = [1, 2, undefined, 4, 6];
     const { x, y: { z }, w = 7, ...more } = { x: 1, y: { z: 2 }, extra: 3 };
     return [a, b, others, x, z, w, more];
 }));
 }
 
-// 30:9
+// 31:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0()(() => {
+exports.default = (($splice0) => $splice0().createRoot(() => {
     const sum = (...values) => values.reduce((t, v) => t + v, 0);
     const scaled = (n, by = 2) => n * by;
     const named = ({ first, last }) => first + " " + last;

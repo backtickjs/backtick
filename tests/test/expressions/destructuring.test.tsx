@@ -1,15 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
-import { createRoot } from "solid-js" with { backtick: "client" };
 import { evaluate } from "../evaluate.ts";
+
+const Solid = cs`require("solid-js")`;
 
 // Destructuring, in a declaration and in parameters, as JavaScript reads it.
 describe("destructuring", () => {
   it("arrays and objects, nested, with defaults and rest", async () => {
     assert.deepEqual(
       await evaluate(
-        cs`$createRoot(() => {
+        cs`$Solid.createRoot(() => {
           const [a, , b = 5, ...others] = [1, 2, undefined, 4, 6];
           const {
             x,
@@ -27,7 +28,7 @@ describe("destructuring", () => {
   it("parameters: rest, defaults and patterns", async () => {
     assert.deepEqual(
       await evaluate(
-        cs`$createRoot(() => {
+        cs`$Solid.createRoot(() => {
           const sum = (...values: number[]) =>
             values.reduce((t, v) => t + v, 0);
           const scaled = (n: number, by: number = 2) => n * by;

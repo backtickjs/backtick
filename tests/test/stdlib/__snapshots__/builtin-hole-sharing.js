@@ -1,32 +1,34 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
-const createSignal = {
-  "@backtickjs": "ClientImport",
-  name: "createSignal",
-  from: "solid-js",
-  version: "1.9.14",
-};
 import { snapshotCase } from "../snapshotCase.ts";
 const $module0 = {
-  id: "35h2l8buvj6od:8:59",
+  id: "xrfip7ve7z46:7:14",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMiB,MAAAA,OAAO,CAAC,UAAU,CAAC","names":["require"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
+  params: [],
+  dependencies: ["solid-js"],
+  scope: "module",
+};
+const $module1 = {
+  id: "xrfip7ve7z46:9:59",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(1)[0]();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAO8DA,QAAA,IAAAA,QAAA,EAAE,CAAC,CAAC,CAAC,CAAC,CAAC,CAAC,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQ8DA,QAAA,IAAAA,QAAA,EAAE,CAAC,CAAC,CAAC,CAAC,CAAC,CAAC,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
-const $module1 = {
-  id: "35h2l8buvj6od:10:16",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => n => $splice0()(n + 10);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBASmBA,QAAA,IAACC,CAAS,IAAKD,QAAA,EAAa,CAACC,CAAC,GAAG,EAAE,CAAC","names":["$splice0","n"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
+const $module2 = {
+  id: "xrfip7ve7z46:11:16",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => n => $splice0().createSignal(n + 10);\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUmBA,QAAA,IAACC,CAAS,IAAKD,QAAA,EAAM,CAACE,YAAY,CAACD,CAAC,GAAG,EAAE,CAAC","names":["$splice0","n","createSignal"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "module",
 };
-const $module2 = {
-  id: "35h2l8buvj6od:12:27",
+const $module3 = {
+  id: "xrfip7ve7z46:13:27",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => () => {\n    return $splice0() + $splice1();\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAW8B,CAAAA,QAAA,EAAAC,QAAA;IAC5B,OAAOD,QAAA,EAAqB,GAAGC,QAAA,EAAgB;AACjD,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAY8B,CAAAA,QAAA,EAAAC,QAAA;IAC5B,OAAOD,QAAA,EAAgC,GAAGC,QAAA,EAAgB;AAC5D,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -34,24 +36,33 @@ const $module2 = {
   dependencies: [],
   scope: "module",
 };
-const $module3 = {
-  id: "35h2l8buvj6od:17:46",
+const $module4 = {
+  id: "xrfip7ve7z46:14:16",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().createSignal;\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAamBA,QAAA,IAAAA,QAAA,EAAM,CAACC,YAAY","names":["$splice0","createSignal"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
+  params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
+  scope: "module",
+};
+const $module5 = {
+  id: "xrfip7ve7z46:18:46",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBiDA,QAAA,IAAAA,QAAA,EAAmB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBiDA,QAAA,IAAAA,QAAA,EAAmB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/builtin-hole-sharing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
-const make = (f) => cs.create($module0, [f]);
-const wrapped = cs.create($module1, [createSignal]);
-const builtinHoleSharing = cs.create($module2, [
-  make(createSignal),
+const Solid = cs.create($module0, []);
+const make = (f) => cs.create($module1, [f]);
+const wrapped = cs.create($module2, [Solid]);
+const builtinHoleSharing = cs.create($module3, [
+  make(cs.create($module4, [Solid])),
   make(wrapped),
 ]);
 it("builtinHoleSharing", async (t) => {
   await snapshotCase(
     t,
     "builtinHoleSharing",
-    cs.create($module3, [builtinHoleSharing]),
+    cs.create($module5, [builtinHoleSharing]),
   );
 });

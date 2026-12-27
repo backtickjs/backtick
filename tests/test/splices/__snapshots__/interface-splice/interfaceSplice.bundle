@@ -1,15 +1,19 @@
 // @backtickjs
 "use strict";
-const { createRoot: $i0 } = require("solid-js");
 const $scripts = {
-  "1tr4m6zbk7qe8:28:4": (module, exports, require) => {
+  "3h56g59u9set3:29:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0, $splice1, $splice2, $splice3) =>
-      $splice0()(
+      $splice0().createRoot(
         () =>
           $splice1().title + " " + $splice2().done + " " + $splice3().tags[0],
       );
+  },
+  "3h56g59u9set3:12:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
   },
 };
 const $script = (id) => {
@@ -24,8 +28,10 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("1tr4m6zbk7qe8:28:4");
-const $thunk0 = () => $i0;
-const $thunk1 = () => ({ title: "Ship 0.1.5", done: false, tags: ["release"] });
-const $value2 = $cs0($thunk0, $thunk1, $thunk1, $thunk1);
-module.exports = $value2;
+const $cs0 = $script("3h56g59u9set3:29:4");
+const $cs1 = $script("3h56g59u9set3:12:14");
+const $value0 = $cached("3h56g59u9set3:12:14", () => $cs1());
+const $thunk1 = () => $value0;
+const $thunk2 = () => ({ title: "Ship 0.1.5", done: false, tags: ["release"] });
+const $value3 = $cs0($thunk1, $thunk2, $thunk2, $thunk2);
+module.exports = $value3;
