@@ -1,49 +1,71 @@
-// 16:7
-($splice0) => (  → 16:10 (…
-($Button2 => <   → 17:9 <$Button2…
-$Button2         → 17:10 $Button2
-tone             → 17:19 tone
-=                → 17:23 =
-"primary"        → 17:24 "primary"
-onClick          → 17:34 onClick
-=                → 17:41 =
-{                → 17:42 {
-()               → 17:43 () 
-=>               → 17:46 =>
- {               → 17:48  {}}>…
-}                → 17:50 }
-}                → 17:51 }
->                → 17:52 >
-</               → 19:9 </
-$Button2         → 19:11 $Button2
->                → 19:19 >
-)(               → 19:20 …
-$splice0()       → 17:10 $Button2…
-)                → 17:18  tone="primary"…
-)                → 19:20 …
-);               → 20:8 `…
+// 8:14
+() => require  → 8:17 require("acme-ui")`;…
+(              → 8:24 (
+"acme-ui"      → 8:25 "acme-ui"
+)              → 8:34 )
+);             → 8:35 `;…
 
-// 21:7
-($splice0) => (  → 21:10 (…
-($Button => <    → 22:9 <$Button…
-$Button          → 22:10 $Button
-variant          → 22:18 variant
-=                → 22:25 =
-"primary"        → 22:26 "primary"
-onClick          → 22:36 onClick
-=                → 22:43 =
-{                → 22:44 {
-()               → 22:45 () 
-=>               → 22:48 =>
- {               → 22:50  {}}>…
-}                → 22:52 }
-}                → 22:53 }
->                → 22:54 >
-</               → 24:9 </
-$Button          → 24:11 $Button
->                → 24:18 >
-)(               → 24:19 …
-$splice0()       → 22:10 $Button…
-)                → 22:17  variant="primary"…
-)                → 24:19 …
-);               → 25:8 `;…
+// 9:15
+() => require  → 9:18 require("acme-ui")…
+(              → 9:25 (
+"acme-ui"      → 9:26 "acme-ui"
+)              → 9:35 )
+);             → 9:77 `;…
+
+// 17:7
+($splice0) => (  → 17:10 (…
+($Acme2 => <     → 18:9 <$Acme2.Button…
+$Acme2           → 18:10 $Acme2
+.                → 18:16 .
+Button           → 18:17 Button
+tone             → 18:24 tone
+=                → 18:28 =
+"primary"        → 18:29 "primary"
+onClick          → 18:39 onClick
+=                → 18:46 =
+{                → 18:47 {
+()               → 18:48 () 
+=>               → 18:51 =>
+ {               → 18:53  {}}>…
+}                → 18:55 }
+}                → 18:56 }
+>                → 18:57 >
+</               → 20:9 </
+$Acme2           → 20:11 $Acme2
+.                → 20:17 .
+Button           → 20:18 Button
+>                → 20:24 >
+)(               → 20:25 …
+$splice0()       → 18:10 $Acme2.Button…
+)                → 18:16 .Button…
+)                → 20:25 …
+);               → 21:8 `…
+
+// 22:7
+($splice0) => (  → 22:10 (…
+($Acme => <      → 23:9 <$Acme.Button…
+$Acme            → 23:10 $Acme
+.                → 23:15 .
+Button           → 23:16 Button
+variant          → 23:23 variant
+=                → 23:30 =
+"primary"        → 23:31 "primary"
+onClick          → 23:41 onClick
+=                → 23:48 =
+{                → 23:49 {
+()               → 23:50 () 
+=>               → 23:53 =>
+ {               → 23:55  {}}>…
+}                → 23:57 }
+}                → 23:58 }
+>                → 23:59 >
+</               → 25:9 </
+$Acme            → 25:11 $Acme
+.                → 25:16 .
+Button           → 25:17 Button
+>                → 25:23 >
+)(               → 25:24 …
+$splice0()       → 23:10 $Acme.Button…
+)                → 23:15 .Button…
+)                → 25:24 …
+);               → 26:8 `;…

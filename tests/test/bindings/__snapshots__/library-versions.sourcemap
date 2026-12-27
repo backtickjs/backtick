@@ -1,8 +1,32 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"acme-ui"             → "acme-ui"
+("acme-ui")           → ("acme-ui")
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"acme-ui"             → "acme-ui"
+("acme-ui")           → ("acme-ui")
+                      →  
+as                    → as
+                      →  
+unknown               → unknown
+                      →  
+as                    → as
+                      →  
+typeof                → typeof
+                      →  
+import                → import
+(                     → (
+"acme-ui-2"           → "acme-ui-2"
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 \n                    → \n        
-(Button2)             → $Button2 [-highlight]
-$Button2              → $Button2 [-semantic -navigation]
+(Acme2)               → $Acme2 [-highlight]
+$Acme2                → $Acme2 [-semantic -navigation]
+.Button               → .Button
 tone                  → tone
 =                     → =
 "primary"             → "primary"
@@ -21,9 +45,10 @@ onClick               → onClick
 >                     → >
 \n                    → \n          
 Save\n                → Save\n        
-$Button2              → $Button2 [-semantic -navigation]
+$Acme2                → $Acme2 [-semantic -navigation]
+.Button               → .Button
 )(cs.splice(          →  [-semantic -navigation]
-(Button2)             → $Button2 [-highlight]
+(Acme2)               → $Acme2.Button [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n      
 )                     → )
@@ -31,8 +56,9 @@ $Button2              → $Button2 [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 \n                    → \n        
-(Button)              → $Button [-highlight]
-$Button               → $Button [-semantic -navigation]
+(Acme)                → $Acme [-highlight]
+$Acme                 → $Acme [-semantic -navigation]
+.Button               → .Button
 variant               → variant
 =                     → =
 "primary"             → "primary"
@@ -51,9 +77,10 @@ onClick               → onClick
 >                     → >
 \n                    → \n          
 Save\n                → Save\n        
-$Button               → $Button [-semantic -navigation]
+$Acme                 → $Acme [-semantic -navigation]
+.Button               → .Button
 )(cs.splice(          →  [-semantic -navigation]
-(Button)              → $Button [-highlight]
+(Acme)                → $Acme.Button [-highlight]
 ))                    →  [-semantic -navigation]
 \n                    → \n      
 )                     → )

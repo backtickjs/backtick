@@ -1,17 +1,31 @@
-// 16:7
+// 8:14
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (($Button2 => <$Button2 tone="primary" onClick={() => { }}>
-          Save
-        </$Button2>)($splice0())));
+exports.default = (() => require("acme-ui"));
 }
 
-// 21:7
+// 9:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (($Button => <$Button variant="primary" onClick={() => { }}>
+exports.default = (() => require("acme-ui"));
+}
+
+// 17:7
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => (($Acme2 => <$Acme2.Button tone="primary" onClick={() => { }}>
           Save
-        </$Button>)($splice0())));
+        </$Acme2.Button>)($splice0())));
+}
+
+// 22:7
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => (($Acme => <$Acme.Button variant="primary" onClick={() => { }}>
+          Save
+        </$Acme.Button>)($splice0())));
 }
