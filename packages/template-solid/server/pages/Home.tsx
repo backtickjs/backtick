@@ -1,12 +1,11 @@
-// Server and client code share this file. Server imports, as usual:
+// Server and client code share this file.
 import { cs } from "@backtickjs/core";
 
-// Client imports. Use them only inside client scripts, cs`…`, spliced in with $:
-import { createSignal } from "solid-js" with { backtick: "client" };
+const Solid = cs`require("solid-js")`;
 
 // A client component: it runs in the browser, like any Solid component.
 const Counter = cs`() => {
-  const [count, setCount] = $createSignal(0);
+  const [count, setCount] = $Solid.createSignal(0);
   return (
     <button type="button" class="button" onClick={() => setCount(count() + 1)}>
       Clicked {count()} {count() === 1 ? "time" : "times"}

@@ -13,13 +13,13 @@ const steps = [
   },
   {
     title: "$ puts a value into client code",
-    text: "In server/pages/Home.tsx, $createSignal is a client import and $Counter a client component, both used in the browser.",
-    code: "$createSignal(0)",
+    text: "In server/pages/Home.tsx, $Solid and $Counter are cs values, both used in the browser.",
+    code: "$Solid.createSignal(0)",
   },
   {
-    title: "Client imports come from the client",
-    text: 'An import marked backtick: "client" loads from client/index.ts in the browser. Adding a package there needs a new build.',
-    code: 'with { backtick: "client" }',
+    title: "Packages come from the client",
+    text: "In a script, require gives you a package from client/index.ts, already in the browser. Adding a package there needs a new build.",
+    code: 'cs`require("solid-js")`',
   },
   {
     title: "Deploying your server updates pages",
