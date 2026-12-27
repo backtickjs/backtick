@@ -73,6 +73,21 @@ const plugin: Plugin = (code, id) => {
 };
 
 describe("emitScripts with plugins", () => {
+  it("lists what a script loads: its plugins' imports and its own requires", () => {
+    const dependencies = (source: string) =>
+      emitScripts(ts, "host.tsx", source, [plugin])[0]!.dependencies;
+    assert.deepStrictEqual(dependencies(host), ["lib"]);
+    assert.deepStrictEqual(
+      dependencies(
+        'cs`(a: boolean) => a ? require("a").x : [require("b"), require("a")]`;',
+      ),
+      ["lib", "a", "b"],
+    );
+    assert.deepStrictEqual(dependencies('cs`(o: any) => o.require("a")`;'), [
+      "lib",
+    ]);
+  });
+
   it("compiles each script to a module table's entry, mapped into the host file", () => {
     const [script] = emitScripts(ts, "host.tsx", host, [plugin]);
     // A CommonJS body: its import a `require`, its declarations scoped to it.

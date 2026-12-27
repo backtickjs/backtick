@@ -15,6 +15,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Acme => (0, web_1.createComponent)($Acme.Button, {\n    variant: "ghost",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBASiBA,QAAA,IACf,CAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,CAACE,MAAM;IAACC,OAAO;IAASC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAEhC,EAFdN,QAAA,EAAK,CAGP","names":["$splice0","$Acme","_$createComponent","Button","variant","onClick","children"],"ignoreList":[],"sources":["bindings/library-namespace.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module1 = {
@@ -22,6 +23,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Acme => (0, web_1.createComponent)($Acme.Link, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAgB0BA,QAAA,IAExB,CAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,CAACE,IAAI,KAAG,EAAbH,QAAA,EAAK,CACP","names":["$splice0","$Acme","_$createComponent","Link"],"ignoreList":[],"sources":["bindings/library-namespace.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 // The library whole, its components read from it on the client.

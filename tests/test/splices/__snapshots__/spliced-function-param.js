@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const apply = f => f() + 1;\n    return apply($splice0());\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQgCA,QAAA;IAC9B,MAAMC,KAAK,GAAIC,CAAe,IAAKA,CAAC,EAAE,GAAG,CAAC;IAC1C,OAAOD,KAAK,CAACD,QAAA,EAAc,CAAC;AAC9B,CAAC","names":["$splice0","apply","f"],"ignoreList":[],"sources":["splices/spliced-function-param.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -13,6 +14,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUoB,YAAM,CAAC","names":[],"ignoreList":[],"sources":["splices/spliced-function-param.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -20,6 +22,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcmDA,QAAA,IAAAA,QAAA,EAAqB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/spliced-function-param.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // A function is never spliceable — it can't cross the host/client boundary

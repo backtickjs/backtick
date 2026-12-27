@@ -9,6 +9,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -16,6 +17,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const total = 1;\n    return $splice0(total)();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcqBA,QAAA;IACnB,MAAMC,KAAK,GAAG,CAAC;IACf,OAAOD,QAAA,CAAAC,KAAA,CAA8B,EAAE;AACzC,CAAC","names":["$splice0","total"],"ignoreList":[],"sources":["captures/shadowing.test.tsx"]}',
   params: [{ kind: "splice", bindings: ["total$2igdv25p60noh$1"] }],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -23,6 +25,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgB0BA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["captures/shadowing.test.tsx"]}',
   params: [{ kind: "capture", key: "total$2igdv25p60noh$1" }],
+  dependencies: [],
   scope: "module",
 };
 const $module3 = {
@@ -30,6 +33,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBwCA,QAAA,IAAAA,QAAA,EAAU,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/shadowing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 function addOwnTotal(lhs, rhs) {

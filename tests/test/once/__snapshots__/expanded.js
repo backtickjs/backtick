@@ -15,6 +15,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "default";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAaY,eAAS","names":[],"ignoreList":[],"sources":["once/expanded.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -22,6 +23,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => ({\n    fallback: $splice0()\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBiBA,QAAA,KAAC;IAAEC,QAAQ,EAAED,QAAA;CAAkB,CAAC","names":["$splice0","fallback"],"ignoreList":[],"sources":["once/expanded.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -32,6 +34,7 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "module",
 };
 const $module3 = {
@@ -42,6 +45,7 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 // A server component spliced into a script: the script is one value, so the

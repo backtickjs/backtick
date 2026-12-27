@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    try {\n        throw "boom";\n    }\n    catch {\n        return "caught";\n    }\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAM4B;IAC1B,IAAI;QACF,MAAM,MAAM;IACd,CAAC;IAAC,MAAM;QACN,OAAO,QAAQ;IACjB;AACF,CAAC","names":[],"ignoreList":[],"sources":["control-flow/bindingless-catch.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -13,6 +14,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAe+CA,QAAA,IAAAA,QAAA,EAAiB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["control-flow/bindingless-catch.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // A `catch` without a binding: the try node's `param` is null and the

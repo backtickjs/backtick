@@ -17,6 +17,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "module",
 };
 // A class reached through a member of a spliced value, as `Animated.Value`

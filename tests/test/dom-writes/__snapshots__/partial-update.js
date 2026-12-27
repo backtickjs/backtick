@@ -25,6 +25,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module1 = {
@@ -32,6 +33,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Labels => (0, web_1.createComponent)($Labels, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA2CuDA,QAAA,KAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO,KAAG,EAAVD,QAAA,EAAO,CAAG","names":["$splice0","$Labels","_$createComponent"],"ignoreList":[],"sources":["dom-writes/partial-update.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // js-framework-benchmark's "partial update": every other row's label grows,

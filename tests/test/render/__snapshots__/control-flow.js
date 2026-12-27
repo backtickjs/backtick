@@ -48,6 +48,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module1 = {
@@ -59,6 +60,7 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module2 = {
@@ -66,6 +68,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    throw "drawn wrong";\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyCmB;IACjB,MAAM,aAAa;AACrB,CAAC","names":[],"ignoreList":[],"sources":["render/control-flow.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module3 = {
@@ -76,6 +79,7 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module4 = {
@@ -83,6 +87,7 @@ const $module4 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>loaded`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<p>loading`);\nexports.default = $splice0 => () => ($Suspense => (0, web_2.createComponent)($Suspense, {\n    get fallback() {\n        return _tmpl$2();\n    },\n    get children() {\n        return _tmpl$();\n    }\n}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAkDqBA,QAAA,UACnB,CAAAC,SAAA,IAAAC,yBAAA,EAACD,SAAS;IAAA,IAACE,QAAQA;QAAA,OAAAC,OAAA;IAAA;IAAA,IAAAC;QAAA,OAAAC,MAAA;IAAA;CAAA,CAEP,EAFXN,QAAA,EAAS,CAGX","names":["$splice0","$Suspense","_$createComponent","fallback","_tmpl$2","children","_tmpl$"],"ignoreList":[],"sources":["render/control-flow.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module5 = {
@@ -90,6 +95,7 @@ const $module5 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><p>here`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<p>elsewhere`);\nexports.default = $splice0 => () => (() => {\n    var _el$ = _tmpl$(), _el$2 = _el$.firstChild;\n    (0, web_3.insert)(_el$, () => ($Portal => (0, web_2.createComponent)($Portal, {\n        get children() {\n            return _tmpl$2();\n        }\n    }))($splice0()), null);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAwDoBA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA;IAAAC,gBAAA,EAAAJ,IAAA,QAGhB,CAAAK,OAAA,IAAAC,yBAAA,EAACD,OAAO;QAAA,IAAAE;YAAA,OAAAC,OAAA;QAAA;KAAA,CAEE,EAFTT,QAAA,EAAO,CAGV;IAAA,OAAAC,IAAA;AAAA,IACD","names":["$splice0","_el$","_tmpl$","_el$2","firstChild","_$insert","$Portal","_$createComponent","children","_tmpl$2"],"ignoreList":[],"sources":["render/control-flow.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 // Solid's control flow in a script, as Solid types and draws it.

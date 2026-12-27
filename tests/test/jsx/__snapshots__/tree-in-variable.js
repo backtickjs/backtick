@@ -7,6 +7,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>x`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAY+B,MAAAA,MAAA,EAAc","names":["_tmpl$"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module1 = {
@@ -14,6 +15,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const tree = $splice0();\n    return tree;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcuBA,QAAA;IACrB,MAAMC,IAAI,GAAGD,QAAA,EAAc;IAC3B,OAAOC,IAAI;AACb,CAAC","names":["$splice0","tree"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -21,6 +23,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAeoB,MAAAA,MAAA,EAAO","names":["_tmpl$"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module3 = {
@@ -28,6 +31,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const tree = $splice0();\n    return tree;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmByBA,QAAA;IACvB,MAAMC,IAAI,GAAGD,QAAA,EAAgB;IAC7B,OAAOC,IAAI;AACb,CAAC","names":["$splice0","tree"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "module",
 };
 const $module4 = {
@@ -38,6 +42,7 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // A tree spliced into a body and bound to a name before it is used. Nothing

@@ -13,6 +13,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => CLIENT_FLAG);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBiCA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAMC,WAAW,CAAC","names":["$splice0","CLIENT_FLAG"],"ignoreList":[],"sources":["bindings/const-global.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 Object.assign(globalThis, { CLIENT_FLAG: true });

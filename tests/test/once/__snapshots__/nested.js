@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    n: 1\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMiB,OAAC;IAAEA,CAAC,EAAE;CAAG,CAAC","names":["n"],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -17,6 +18,7 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -28,6 +30,7 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module3 = {
@@ -35,6 +38,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "root";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBqC,YAAM","names":[],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module4 = {
@@ -42,6 +46,7 @@ const $module4 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => n => n * 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqBkB,MAACA,CAAS,IAAKA,CAAC,GAAG,CAAC","names":["n"],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module5 = {
@@ -49,6 +54,7 @@ const $module5 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(21);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwByCA,QAAA,IAAAA,QAAA,EAAO,CAAC,EAAE,CAAC","names":["$splice0"],"ignoreList":[],"sources":["once/nested.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // A script splicing another is made after it, as every constant is made after

@@ -5,62 +5,59 @@ import { cs, createRuntime } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
 const $module0 = {
-  id: "vu33qar97sdk:8:13",
+  id: "2h7ivik3w1vxf:8:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("acme-ui");\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOgB,MAAAA,OAAO,CAAC,SAAS,CAAC","names":["require"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
   params: [],
+  dependencies: ["acme-ui"],
   scope: "module",
 };
 const $module1 = {
-  id: "vu33qar97sdk:9:14",
+  id: "2h7ivik3w1vxf:9:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("react");\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQiB,MAAAA,OAAO,CAAC,OAAO,CAAC","names":["require"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
   params: [],
+  dependencies: ["react"],
   scope: "module",
 };
 const $module2 = {
-  id: "vu33qar97sdk:11:13",
+  id: "2h7ivik3w1vxf:11:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => dom => {\n    if (dom) {\n        return require("react-dom").version;\n    }\n    else {\n        return $splice0();\n    }\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUgBA,QAAA,IAACC,GAAY;IAC3B,IAAIA,GAAG,EAAE;QACP,OAAOC,OAAO,CAAC,WAAW,CAAC,CAACC,OAAO;IACrC,CAAC;SAAM;QACL,OAAOH,QAAA,EAA+B;IACxC;AACF,CAAC","names":["$splice0","dom","require","version"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["react-dom"],
   scope: "module",
 };
 const $module3 = {
-  id: "vu33qar97sdk:15:13",
+  id: "2h7ivik3w1vxf:15:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("react").version;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcgB,MAAAA,OAAO,CAAC,OAAO,CAAC,CAACC,OAAO","names":["require","version"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
   params: [],
+  dependencies: ["react"],
   scope: "module",
 };
 const $module4 = {
-  id: "vu33qar97sdk:24:10",
+  id: "2h7ivik3w1vxf:24:10",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Acme => (0, web_1.createComponent)($Acme.Button, {\n    variant: "ghost",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAuBaA,QAAA,IACD,CAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,CAACE,MAAM;IAACC,OAAO;IAASC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAEhC,EAFdN,QAAA,EAAK,CAGP","names":["$splice0","$Acme","_$createComponent","Button","variant","onClick","children"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module5 = {
-  id: "vu33qar97sdk:49:22",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => () => {\n    const require = name => ({\n        version: "the script\'s"\n    });\n    return [require("x").version, $splice0(require), $splice1(require)];\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgDyB,CAAAA,QAAA,EAAAC,QAAA;IACnB,MAAMC,OAAO,GAAIC,IAAY,KAAM;QAAEC,OAAO,EAAE;KAAgB,CAAC;IAC/D,OAAO,CACLF,OAAO,CAAC,GAAG,CAAC,CAACE,OAAO,EACpBJ,QAAA,CAAAE,OAAA,CAA2B,EAC3BD,QAAA,CAAAC,OAAA,CAAqB,CACtB;AACH,CAAC","names":["$splice0","$splice1","require","name","version"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
-  params: [
-    { kind: "splice", bindings: ["require$vu33qar97sdk$1"] },
-    { kind: "splice", bindings: ["require$vu33qar97sdk$1"] },
-  ],
+  id: "2h7ivik3w1vxf:57:21",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>Hello`);\nexports.default = () => _tmpl$();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAwDwB,MAAAA,MAAA,EAAY","names":["_tmpl$"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
+  params: [],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module6 = {
-  id: "vu33qar97sdk:53:10",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0("y").version;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoDaA,SAAA,IAAAA,SAAO,CAAC,GAAG,CAAC,CAACC,OAAO","names":["$capture0","version"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
-  params: [{ kind: "capture", key: "require$vu33qar97sdk$1" }],
-  scope: "function",
-};
-const $module7 = {
-  id: "vu33qar97sdk:54:10",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().version;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqDaA,QAAA,IAAAA,QAAA,EAAM,CAACC,OAAO","names":["$splice0","version"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
+  id: "2h7ivik3w1vxf:64:18",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => [$splice0(), () => require("react")];\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+DqBA,QAAA,KAACA,QAAA,EAAK,EAAE,MAAMC,OAAO,CAAC,OAAO,CAAC,CAAC","names":["$splice0","require"],"ignoreList":[],"sources":["bindings/required.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["react"],
   scope: "function",
 };
 const Acme = cs.create($module0, []);
@@ -73,34 +70,50 @@ describe("a module a script requires", () => {
   });
   it("is required where the script reaches it", async () => {
     const runtime = createRuntime({
-      moduleMap: { react: { version: "here" } },
-      installedPackages: { react: "1.0.0" },
+      moduleMap: {
+        react: { version: "react's" },
+        "react-dom": { version: "react-dom's" },
+      },
+      installedPackages: { react: "1.0.0", "react-dom": "1.0.0" },
     });
     const { code } = await build({ input: pick, modules: runtime.modules });
     const run = runtime.exec(code);
-    assert.equal(run(false), "here");
-    assert.throws(
-      () => run(true),
-      /requires "react-dom", which isn't in the moduleMap/,
+    assert.equal(run(false), "react's");
+    assert.equal(run(true), "react-dom's");
+  });
+  it("is refused where the app doesn't provide it, in a branch or not", async () => {
+    await assert.rejects(
+      build({ input: pick, modules: { react: "1.0.0" } }),
+      /^UnsupportedModuleError: The bundle requires "react-dom", which isn't in the app's moduleMap/,
     );
   });
-  it("is a script's own `require` where it declares one", async () => {
-    const shadowing = cs.create($module5, [
-      cs.create($module6, []),
-      cs.create($module7, [React]),
-    ]);
-    const runtime = createRuntime({
-      moduleMap: { react: { version: "the app's" } },
-      installedPackages: { react: "1.0.0" },
-    });
-    const { code } = await build({
-      input: shadowing,
-      modules: runtime.modules,
-    });
-    assert.deepEqual(runtime.exec(code)(), [
-      "the script's",
-      "the script's",
-      "the app's",
-    ]);
+  it("is refused where Solid's compiler added it", async () => {
+    await assert.rejects(
+      build({
+        input: cs.create($module5, []),
+        modules: { "solid-js": "1.9.14" },
+      }),
+      /^UnsupportedModuleError: The bundle requires "solid-js\/web", which isn't in the app's moduleMap/,
+    );
+  });
+  it("is refused by the server's rule, asked once per module", async () => {
+    const asked = [];
+    const twice = cs.create($module6, [pick]);
+    const refusing = (reason) =>
+      build({
+        input: twice,
+        modules: { react: "19.2.3", "react-dom": "19.2.3" },
+        refuseModule: (module) => {
+          asked.push(module);
+          return reason;
+        },
+      });
+    await refusing();
+    assert.equal(asked.length, 2);
+    assert.deepEqual(asked[0], { specifier: "react", version: "19.2.3" });
+    await assert.rejects(
+      refusing("a known flaw"),
+      /^UnsupportedModuleError: The bundle requires "react@19.2.3", refused: a known flaw$/,
+    );
   });
 });

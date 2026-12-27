@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    const x = 1;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOuC;IACrC,MAAMA,CAAC,GAAG,CAAC;AACb,CAAC","names":["x"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -13,6 +14,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    $splice0()();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWwCA,QAAA;IACtCA,QAAA,EAAQ,EAAE;AACZ,CAAC","names":["$splice0"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -20,6 +22,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    $splice0()();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBOA,QAAA;IACDA,QAAA,EAAS,EAAE;AACb,CAAC","names":["$splice0"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // Code that only does something is a function, called where it runs, and

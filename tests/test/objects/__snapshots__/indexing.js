@@ -13,6 +13,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => [5, 31, 7]["0"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUmCA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,CAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,GAAG,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -20,6 +21,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => "abc"["0"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWmCA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,KAAK,CAAC,GAAG,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module2 = {
@@ -27,6 +29,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => ({\n    x: 1\n})[0]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcwBA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,CAAC;IAAEC,CAAC,EAAE;CAAG,EAAE,CAAC,CAAC,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module3 = {
@@ -34,6 +37,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => 7[0]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBwBA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAO,CAAyB,CAAC,CAAC,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module4 = {
@@ -41,6 +45,7 @@ const $module4 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => [5, 31, 7][9];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BS,OAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,CAAC,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module5 = {
@@ -48,6 +53,7 @@ const $module5 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => [5, 31, 7][1.5];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BS,OAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,GAAG,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module6 = {
@@ -55,6 +61,7 @@ const $module6 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => [5, 31, 7][-1];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4BS,OAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC,CAAC,CAAC,CAAC,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module7 = {
@@ -62,6 +69,7 @@ const $module7 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    x: 1\n})["y"];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6BS,MAAC,CAAC;IAAEA,CAAC,EAAE;CAAG,EAAgC,GAAG,CAAC","names":["x"],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module8 = {
@@ -69,6 +77,7 @@ const $module8 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "abc"[9];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA8BS,WAAK,CAAC,CAAC,CAAC","names":[],"ignoreList":[],"sources":["objects/indexing.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module9 = {
@@ -79,6 +88,7 @@ const $module9 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 // What `a[k]` does with a key of another type: what JavaScript does.

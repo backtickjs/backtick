@@ -197,10 +197,28 @@ describe("refusals", () => {
     }
     for (const body of [
       'require("@acme/ui/button")',
-      "(require: (n: number) => number) => require(1)",
       "(o: any) => { const { require: r } = o; return o.require(r); }",
     ]) {
       assert.deepStrictEqual(refusals(body), [], body);
+    }
+  });
+
+  it("declaring `require` is refused", () => {
+    for (const body of [
+      "(require: number) => 1",
+      "() => { const require = 1; }",
+      "(o: any) => { const { a: require } = o; }",
+      "() => { function require() {} }",
+      "(function require() {})",
+    ]) {
+      assert.deepStrictEqual(
+        refusals(body),
+        [
+          "A `cs` client script can't declare `require`: it's what gives it " +
+            "the app's packages. Use another name.",
+        ],
+        body,
+      );
     }
   });
 });

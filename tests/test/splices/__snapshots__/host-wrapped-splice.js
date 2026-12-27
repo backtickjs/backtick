@@ -9,6 +9,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["outer$10b50l16ofw4d$0"] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -19,6 +20,7 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "capture", key: "outer$10b50l16ofw4d$0" },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module2 = {
@@ -26,6 +28,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgCA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [{ kind: "capture", key: "outer$10b50l16ofw4d$0" }],
+  dependencies: [],
   scope: "function",
 };
 const $module3 = {
@@ -33,6 +36,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BYA,QAAA,IAAAA,QAAA,EAAM,EAAE,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module4 = {
@@ -43,6 +47,7 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module5 = {
@@ -50,6 +55,7 @@ const $module5 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCiB,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module6 = {
@@ -57,6 +63,7 @@ const $module6 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCoC,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 // Splices that arrive through host code — the case a hole can never be resolved

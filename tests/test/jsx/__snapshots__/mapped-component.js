@@ -16,6 +16,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["row$l47qabunlqhs$0"] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module1 = {
@@ -23,6 +24,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = $capture0 => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, "row " + $capture0);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA4BiCA,SAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAO,MAAM,GAAGD,SAAG;IAAA,OAAAC,IAAA;AAAA,IAAQ","names":["$capture0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["jsx/mapped-component.test.tsx"]}',
   params: [{ kind: "capture", key: "row$l47qabunlqhs$0" }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // One element template, expanded once per row on the client: the splice hole

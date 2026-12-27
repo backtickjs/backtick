@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => count => {\n    const floor = -1;\n    const step = -count;\n    return floor + step + -2;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAaO,MAACA,KAAa;IACf,MAAMC,KAAK,GAAG,CAAC,CAAC;IAChB,MAAMC,IAAI,GAAG,CAACF,KAAK;IACnB,OAAOC,KAAK,GAAGC,IAAI,GAAG,CAAC,CAAC;AAC1B,CAAC","names":["count","floor","step"],"ignoreList":[],"sources":["expressions/negation.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -13,6 +14,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    return 1 / -0;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsBwB;IACtB,OAAO,CAAC,GAAG,CAAC,CAAC;AACf,CAAC","names":[],"ignoreList":[],"sources":["expressions/negation.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -20,6 +22,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2B2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/negation.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // A negative literal is written as one, and reaches the wire as one: `-1` is

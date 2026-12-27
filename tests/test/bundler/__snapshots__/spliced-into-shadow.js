@@ -10,6 +10,7 @@ const $module0 = {
     { kind: "splice", bindings: ["total$2f3qra7dkast2$0"] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -17,6 +18,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkCgCA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["bundler/spliced-into-shadow.test.tsx"]}',
   params: [{ kind: "capture", key: "total$2f3qra7dkast2$0" }],
+  dependencies: [],
   scope: "function",
 };
 // A fragment written under the outer `total`, carried by host code into a hole

@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    return [Array.isArray([]), Array.isArray([1, 2]), Array.isArray("ab"), Array.isArray({\n            length: 0\n        }), Array.isArray(null)];\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMwB;IACtB,OAAO,CACLA,KAAK,CAACC,OAAO,CAAC,EAAE,CAAC,EACjBD,KAAK,CAACC,OAAO,CAAC,CAAC,CAAC,EAAE,CAAC,CAAC,CAAC,EACrBD,KAAK,CAACC,OAAO,CAAC,IAAI,CAAC,EACnBD,KAAK,CAACC,OAAO,CAAC;YAAEC,MAAM,EAAE;SAAG,CAAC,EAC5BF,KAAK,CAACC,OAAO,CAAC,IAAI,CAAC,CACpB;AACH,CAAC","names":["Array","isArray","length"],"ignoreList":[],"sources":["stdlib/array-is-array.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -13,6 +14,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiB2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/array-is-array.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // Any value may be asked about, and only an array answers true: a string has

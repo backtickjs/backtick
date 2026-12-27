@@ -40,6 +40,7 @@ const $module0 = {
       bindings: ["count$1q2gyzf4yhhxb$0", "Badge$1q2gyzf4yhhxb$2"],
     },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module1 = {
@@ -50,6 +51,7 @@ const $module1 = {
     { kind: "capture", key: "Badge$1q2gyzf4yhhxb$2" },
     { kind: "capture", key: "count$1q2gyzf4yhhxb$0" },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module2 = {
@@ -61,6 +63,7 @@ const $module2 = {
     { kind: "capture", key: "Badge$1q2gyzf4yhhxb$2" },
     { kind: "capture", key: "count$1q2gyzf4yhhxb$0" },
   ],
+  dependencies: [],
   scope: "module",
 };
 const $module3 = {
@@ -71,6 +74,7 @@ const $module3 = {
     { kind: "capture", key: "Badge$1q2gyzf4yhhxb$2" },
     { kind: "capture", key: "count$1q2gyzf4yhhxb$0" },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module4 = {
@@ -82,6 +86,7 @@ const $module4 = {
     { kind: "capture", key: "Badge$1q2gyzf4yhhxb$2" },
     { kind: "capture", key: "count$1q2gyzf4yhhxb$0" },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module5 = {
@@ -92,6 +97,7 @@ const $module5 = {
     { kind: "capture", key: "Badge$1q2gyzf4yhhxb$2" },
     { kind: "capture", key: "count$1q2gyzf4yhhxb$0" },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module6 = {
@@ -103,6 +109,7 @@ const $module6 = {
     { kind: "capture", key: "Badge$1q2gyzf4yhhxb$2" },
     { kind: "capture", key: "count$1q2gyzf4yhhxb$0" },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module7 = {
@@ -110,6 +117,7 @@ const $module7 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ScriptBoundTagCapture => (0, web_1.createComponent)($ScriptBoundTagCapture, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsCOA,QAAA,KAAAC,sBAAA,IAAAC,yBAAA,EAACD,sBAAsB,KAAG,EAAzBD,QAAA,EAAsB,CAAG","names":["$splice0","$ScriptBoundTagCapture","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-capture.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module8 = {
@@ -117,6 +125,7 @@ const $module8 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ScriptBoundTagCapture => (0, web_1.createComponent)($ScriptBoundTagCapture, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA6C8BA,QAAA,KAAAC,sBAAA,IAAAC,yBAAA,EAACD,sBAAsB,KAAG,EAAzBD,QAAA,EAAsB,CAAG","names":["$splice0","$ScriptBoundTagCapture","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-capture.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // A tag naming a function an enclosing script holds. The nested script captures

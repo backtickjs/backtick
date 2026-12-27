@@ -9,6 +9,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 // Splices evaluate when the `cs` expression does, left to right in source

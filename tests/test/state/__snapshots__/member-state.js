@@ -22,6 +22,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module1 = {
@@ -29,6 +30,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($MemberRows => (0, web_1.createComponent)($MemberRows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAyCyCA,QAAA,KAAAC,WAAA,IAAAC,yBAAA,EAACD,WAAW,KAAG,EAAdD,QAAA,EAAW,CAAG","names":["$splice0","$MemberRows","_$createComponent"],"ignoreList":[],"sources":["state/member-state.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // A list whose members carry storage of their own: `build` declares a signal per

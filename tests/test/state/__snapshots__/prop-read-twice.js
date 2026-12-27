@@ -18,6 +18,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module1 = {
@@ -28,6 +29,7 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["count$1qluy99nl1455$0"] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module2 = {
@@ -35,6 +37,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => ({\n    count: $capture0()\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBqCA,SAAA,KAAC;IAAEC,KAAK,EAAED,SAAK;CAAI,CAAC","names":["$capture0","count"],"ignoreList":[],"sources":["state/prop-read-twice.test.tsx"]}',
   params: [{ kind: "capture", key: "count$1qluy99nl1455$0" }],
+  dependencies: [],
   scope: "module",
 };
 const $module3 = {
@@ -42,6 +45,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Parent => (0, web_1.createComponent)($Parent, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsBiCA,QAAA,KAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO,KAAG,EAAVD,QAAA,EAAO,CAAG","names":["$splice0","$Parent","_$createComponent"],"ignoreList":[],"sources":["state/prop-read-twice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // A prop built from the parent's signal, read twice by the server component

@@ -18,6 +18,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 // The types an import names beside its values are the library's own, for host

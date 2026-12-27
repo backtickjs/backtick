@@ -7,6 +7,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "counted";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUY,eAAY","names":[],"ignoreList":[],"sources":["components/component-answers-children.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -14,6 +15,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<em>one`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<em>two`);\nexports.default = () => [_tmpl$(), _tmpl$2()];\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAcY,OAAAA,MAAA,IAAAC,OAAA,GAKT","names":["_tmpl$","_tmpl$2"],"ignoreList":[],"sources":["components/component-answers-children.test.tsx"]}',
   params: [],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module2 = {
@@ -24,6 +26,7 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // A component stands exactly where its tag did, so what it may answer with is

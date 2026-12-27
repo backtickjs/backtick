@@ -22,6 +22,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(0);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYiBA,QAAA,IAAAA,QAAA,EAAa,CAAC,CAAC,CAAC","names":["$splice0"],"ignoreList":[],"sources":["once/shared.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -29,6 +30,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = $splice0 => () => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, () => "count " + $splice0()[0]());\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAciBA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAAa,QAAQ,GAAGD,QAAA,EAAM,CAAC,CAAC,CAAC,EAAE;IAAA,OAAAC,IAAA;AAAA,IAAQ","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["once/shared.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module2 = {
@@ -39,6 +41,7 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module3 = {
@@ -50,6 +53,7 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module4 = {
@@ -61,6 +65,7 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 // A script is one value for the bundle, made at its top: every read is that

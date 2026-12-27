@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => name => {\n    return name?.concat("!");\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOiB,MAACA,IAAa;IAC7B,OAAOA,IAAI,EAAEC,MAAM,CAAC,GAAG,CAAC;AAC1B,CAAC","names":["name","concat"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -13,6 +14,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAakB,YAAM,CAAC","names":[],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module2 = {
@@ -20,6 +22,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => cb => {\n    return cb?.() ?? 0;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeuB,MAACA,EAAiB;IACvC,OAAOA,EAAE,IAAI,IAAI,CAAC;AACpB,CAAC","names":["cb"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module3 = {
@@ -35,6 +38,7 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 // `?` marks an optional parameter: a caller may omit it or pass `undefined`,

@@ -9,6 +9,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => props => {\n    throw new Error("boom");\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASgB,MAACA,KAAS;IACxB,MAAM,IAAIC,KAAK,CAAC,MAAM,CAAC;AACzB,CAAC","names":["props","Error"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "module",
 };
 const $module1 = {
@@ -16,6 +17,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>counted`);\nexports.default = () => (() => {\n    const counter = globalThis;\n    counter.evaluations = (counter.evaluations ?? 0) + 1;\n    return props => _tmpl$();\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAamB,OAAC;IAClB,MAAMA,OAAO,GAAGC,UAAiD;IACjED,OAAO,CAACE,WAAW,GAAG,CAACF,OAAO,CAACE,WAAW,IAAI,CAAC,IAAI,CAAC;IACpD,OAAQC,KAAS,IAAAC,MAAA,EAAmB;AACtC,CAAC,GAAG","names":["counter","globalThis","evaluations","props","_tmpl$"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   params: [],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module2 = {
@@ -23,6 +25,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>ok`);\nexports.default = $splice0 => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAmBqBA,QAAA,IAAAC,MAAA,EAAiC","names":["$splice0","_tmpl$"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module3 = {
@@ -33,6 +36,7 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module4 = {
@@ -40,6 +44,7 @@ const $module4 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4BgDA,QAAA,IAAAA,QAAA,EAAuB","names":["$splice0"],"ignoreList":[],"sources":["jsx/host-tag-evaluation.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // A host tag is a splice: its script is one value, made once for the bundle,

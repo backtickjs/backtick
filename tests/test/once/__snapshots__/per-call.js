@@ -6,6 +6,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    label: "box"\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQY,OAAC;IAAEA,KAAK,EAAE;CAAO,CAAC","names":["label"],"ignoreList":[],"sources":["once/per-call.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -18,6 +19,7 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 // Each run of a `cs` line is one value, as each call of a host function that

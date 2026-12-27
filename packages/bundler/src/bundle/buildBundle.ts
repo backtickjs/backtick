@@ -17,6 +17,7 @@ import {
   call,
   createBundleImports,
   bindImport,
+  checkModule,
   literal,
   object,
 } from "../print/code.js";
@@ -91,6 +92,9 @@ export async function buildBundle(
     if (existing !== undefined) {
       return existing;
     }
+    script.module.dependencies.forEach((specifier) =>
+      checkModule(imports, specifier),
+    );
     scriptById.set(script.module.id, script);
     numbers.set(script, numbers.size);
     return script;

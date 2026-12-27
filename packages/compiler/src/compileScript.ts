@@ -12,6 +12,12 @@ export type Plugin = (
   id: string,
 ) => { code: string; map: string };
 
+/** A script as a build writes it, a module table's entry. */
+export interface CompiledScript extends EmittedScript {
+  /** The modules the code requires, by specifier, as Metro records them. */
+  readonly dependencies: readonly string[];
+}
+
 /**
  * A script as a build writes it: the module whose default export it is,
  * through each plugin in turn, then a module table's entry,
@@ -24,7 +30,7 @@ export function compileScript(
   script: EmittedScript,
   sourceName: string,
   plugins: readonly Plugin[],
-): EmittedScript {
+): CompiledScript {
   let code = `export default (\n${script.code}\n);`;
   const maps = [down(renamed(script.map, sourceName))];
   for (const plugin of plugins) {
@@ -34,6 +40,7 @@ export function compileScript(
   }
   // The module as CommonJS, by TypeScript: its imports `require` calls, its
   // default export `exports.default`, so it runs as a function's body.
+  const dependencies = new Set<string>();
   const output = ts.transpileModule(code, {
     fileName: "module.jsx",
     compilerOptions: {
@@ -42,6 +49,7 @@ export function compileScript(
       target: ts.ScriptTarget.ESNext,
       sourceMap: true,
     },
+    transformers: { before: [collectDependencies(ts, dependencies)] },
   });
   maps.unshift(output.sourceMapText!);
   const body = output.outputText.replace(/\n\/\/# sourceMappingURL=.*$/, "");
@@ -51,6 +59,32 @@ export function compileScript(
   return {
     code: `(module, exports, require) => {\n${body}\n}`,
     map: down(map),
+    dependencies: [...dependencies],
+  };
+}
+
+// Every module a script loads: what its plugins import, and what it requires
+// itself, in a branch too.
+function collectDependencies(
+  ts: typeof import("typescript"),
+  into: Set<string>,
+): ts.TransformerFactory<ts.SourceFile> {
+  const visit = (node: ts.Node): void => {
+    const specifier = ts.isImportDeclaration(node)
+      ? node.moduleSpecifier
+      : ts.isCallExpression(node) &&
+          ts.isIdentifier(node.expression) &&
+          node.expression.text === "require"
+        ? node.arguments[0]
+        : undefined;
+    if (specifier !== undefined && ts.isStringLiteral(specifier)) {
+      into.add(specifier.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  return () => (sourceFile) => {
+    visit(sourceFile);
+    return sourceFile;
   };
 }
 

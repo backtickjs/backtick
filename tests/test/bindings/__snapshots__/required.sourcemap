@@ -93,77 +93,29 @@ $Acme                 → $Acme [-semantic -navigation]
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(                     → (
-)                     → )
-                      →  
-=>                    → =>
-                      →  
-{                     → {
-\n                    → \n      
-const                 → const
-                      →  
-__cs_require          → require
-                      →  
-=                     → =
-                      →  
-(                     → (
-__cs_name             → name
-:                     → :
-                      →  
-string                → string
-)                     → )
-                      →  
-=>                    → =>
-                      →  
-(                     → (
-{                     → {
-                      →  
-version               → version
-:                     → :
-                      →  
-"the script's"        → "the script's"
-                      →  
-}                     → }
-)                     → )
-;                     → ;
-\n                    → \n      
-return                → return
-                      →  
+<                     → <
+p                     → p
+>                     → >
+Hello                 → Hello
+<                     → <
+/                     → /
+p                     → p
+>                     → >
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 [                     → [
-\n                    → \n        
-__cs_require          → require
+(cs.splice(           →  [-semantic -navigation]
+(pick)                → $pick
+))                    →  [-semantic -navigation]
+,                     → ,
+                      →  
 (                     → (
-"x"                   → "x"
 )                     → )
-.                     → .
-version               → version
-,                     → ,
-\n                    → \n        
-(cs.splice(           →  [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-__cs_require          → require
-(                     → (
-"y"                   → "y"
-)                     → )
-.                     → .
-version               → version
-)())                  → ` [-semantic -navigation]
-))                    →  [-semantic -navigation]
-,                     → ,
-\n                    → \n        
-(cs.splice(           →  [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(React)               → $React
-))                    →  [-semantic -navigation]
-.                     → .
-version               → version
-)())                  → ` [-semantic -navigation]
-))                    →  [-semantic -navigation]
-,                     → ,
-\n                    → \n      
+                      →  
+=>                    → =>
+                      →  
+require               → require [+semantic -navigation]
+"react"               → "react"
+("react")             → ("react")
 ]                     → ]
-;                     → ;
-\n                    → \n    
-}                     → }
 )())                  → ` [-semantic -navigation]

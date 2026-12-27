@@ -123,6 +123,21 @@ test("a version that isn't one is answered with a 400 that throws why", async ()
   );
 });
 
+test("a module a script requires and the app doesn't have is answered with a 406 that throws why", async () => {
+  const { response, error } = await refused(
+    request(phone),
+    cs`() => require("semver").valid("1.0.0")`,
+  );
+  assert.equal(response.status, 406);
+  assert.ok(error instanceof UnsupportedModuleError);
+  const thrown = await thrownBy(response);
+  assert.equal(thrown.name, "UnsupportedModuleError");
+  assert.match(
+    thrown.message,
+    /^The bundle requires "semver", which isn't in the app's moduleMap\./,
+  );
+});
+
 test("getModules gives the client's modules in place of the header", async () => {
   const seen: Request[] = [];
   const render = createRender({

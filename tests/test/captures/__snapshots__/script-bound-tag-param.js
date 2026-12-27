@@ -9,6 +9,7 @@ const $module0 = {
     { kind: "splice", bindings: ["Row$1eaiddutgok1i$1"] },
     { kind: "splice", bindings: ["Row$1eaiddutgok1i$1"] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module1 = {
@@ -16,6 +17,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $capture0 => (0, web_1.createComponent)($capture0, {\n    n: 1\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAWYA,SAAA,IAAAC,yBAAA,EAACD,SAAG;IAACE,CAAC,EAAE;CAAC,CAAI","names":["$capture0","_$createComponent","n"],"ignoreList":[],"sources":["captures/script-bound-tag-param.test.tsx"]}',
   params: [{ kind: "capture", key: "Row$1eaiddutgok1i$1" }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module2 = {
@@ -23,6 +25,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $capture0 => (0, web_1.createComponent)($capture0, {\n    n: 2\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAYYA,SAAA,IAAAC,yBAAA,EAACD,SAAG;IAACE,CAAC,EAAE;CAAC,CAAI","names":["$capture0","_$createComponent","n"],"ignoreList":[],"sources":["captures/script-bound-tag-param.test.tsx"]}',
   params: [{ kind: "capture", key: "Row$1eaiddutgok1i$1" }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module3 = {
@@ -30,6 +33,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBkDA,QAAA,IAAAA,QAAA,EAAoB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/script-bound-tag-param.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // A tag naming a parameter of an arrow in the enclosing script. The nested

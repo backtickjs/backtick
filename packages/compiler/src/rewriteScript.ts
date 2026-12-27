@@ -7,6 +7,7 @@ import {
   scriptEdits,
 } from "./emitScript.js";
 import { isClass } from "./isClass.js";
+import type { CompiledScript } from "./compileScript.js";
 import { isComponentTag } from "./isComponentTag.js";
 import { call } from "./nodeFactory.js";
 import type { ClientScript } from "./parseFile.js";
@@ -35,7 +36,7 @@ export function moduleDeclaration(
   ts: typeof import("typescript"),
   name: string,
   { id, scope, params }: RuntimeScript,
-  { code, map }: EmittedScript,
+  { code, map, dependencies }: CompiledScript,
 ): ts.VariableStatement {
   const f = ts.factory;
   const string = (text: string) => f.createStringLiteral(text);
@@ -53,6 +54,10 @@ export function moduleDeclaration(
               f.createPropertyAssignment("code", string(code)),
               f.createPropertyAssignment("map", string(map)),
               f.createPropertyAssignment("params", params),
+              f.createPropertyAssignment(
+                "dependencies",
+                f.createArrayLiteralExpression(dependencies.map(string), false),
+              ),
               f.createPropertyAssignment("scope", string(scope)),
             ],
             true,
@@ -90,7 +95,6 @@ export function rewriteScript(
   clientScript: ClientScript,
   fileHash: string,
   bindings: BindingResolution,
-  hostReferences: Set<ts.Identifier>,
   params: readonly ResolvedParam[] = [],
 ): RewrittenScript {
   const { sourceFile, sourceNode, fileWithPlaceholders } = clientScript;
@@ -181,7 +185,7 @@ export function rewriteScript(
   // Nor is a script that writes what it can't: emitting it may not be
   // possible, as a declared `$` name is a splice, not a name. A warning
   // alone is the script's to keep: it's compiled, and the warning goes with it.
-  const refused = refusals(ts, clientScript, bindings, hostReferences);
+  const refused = refusals(ts, clientScript, bindings);
   if (
     refused.some(
       (diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error,
@@ -329,10 +333,8 @@ function refusals(
   ts: typeof import("typescript"),
   script: ClientScript,
   bindings: BindingResolution,
-  hostReferences: Set<ts.Identifier>,
 ): Diagnostic[] {
   const diagnostics: Diagnostic[] = [];
-  const resolved = { bindings, hostReferences };
   const refuse = (node: ts.Node, message: string): void => {
     diagnostics.push({
       range: script.toSourceRange(node),
@@ -376,6 +378,19 @@ function refusals(
         }
       }
     }
+    // `require` is the client's wherever it's written, which is what lets a
+    // compiled script's dependencies be read off its code.
+    const declared =
+      ts.isFunctionExpression(node) || ts.isClassExpression(node)
+        ? node.name
+        : name;
+    if (declared?.text === "require") {
+      refuse(
+        declared,
+        "A `cs` client script can't declare `require`: it's what gives it " +
+          "the app's packages. Use another name.",
+      );
+    }
     // A component tag is the script's own or a host value spliced, `<$Card>`:
     // the virtual code is checked in the host file, where an unmarked `<Card>`
     // would quietly read the host's.
@@ -415,8 +430,8 @@ function refusals(
     }
     // Left to TypeScript, Node's types would make it `any`.
     if (
-      readsRequire(ts, node, resolved) &&
-      requiredPackage(ts, node.parent, resolved) === undefined
+      readsRequire(ts, node) &&
+      requiredPackage(ts, node.parent) === undefined
     ) {
       refuse(
         node,

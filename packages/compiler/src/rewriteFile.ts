@@ -43,7 +43,6 @@ export function rewriteFile(
       script,
       fileHash,
       bindings,
-      hostReferences,
       params.get(script),
     );
     scripts.set(script.sourceNode, rewritten);

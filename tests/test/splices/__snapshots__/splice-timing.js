@@ -7,6 +7,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAYqBA,QAAA,UAAMA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -14,6 +15,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const get = () => $splice0();\n    return get;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBoBA,QAAA;IACd,MAAMC,GAAG,GAAGA,GAAA,GAAMD,QAAA,EAAE;IACpB,OAAOC,GAAG;AACZ,CAAC","names":["$splice0","get"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module2 = {
@@ -21,6 +23,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() * 10;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+BuBA,QAAA,IAAAA,QAAA,EAAE,GAAG,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module3 = {
@@ -31,6 +34,7 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module4 = {
@@ -41,6 +45,7 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module5 = {
@@ -48,6 +53,7 @@ const $module5 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0DoBA,QAAA,UAAMA,QAAA,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module6 = {
@@ -55,6 +61,7 @@ const $module6 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkEkBA,QAAA,IAAAA,QAAA,EAAS","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-timing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 // A splice is read when the `cs` line runs, as a `${}` is in a template

@@ -33,39 +33,53 @@ describe("a module a script requires", () => {
 
   it("is required where the script reaches it", async () => {
     const runtime = createRuntime({
-      moduleMap: { react: { version: "here" } },
-      installedPackages: { react: "1.0.0" },
+      moduleMap: {
+        react: { version: "react's" },
+        "react-dom": { version: "react-dom's" },
+      },
+      installedPackages: { react: "1.0.0", "react-dom": "1.0.0" },
     });
     const { code } = await build({ input: pick, modules: runtime.modules });
     const run = runtime.exec(code);
-    assert.equal(run(false), "here");
-    assert.throws(
-      () => run(true),
-      /requires "react-dom", which isn't in the moduleMap/,
+    assert.equal(run(false), "react's");
+    assert.equal(run(true), "react-dom's");
+  });
+
+  it("is refused where the app doesn't provide it, in a branch or not", async () => {
+    await assert.rejects(
+      build({ input: pick, modules: { react: "1.0.0" } }),
+      /^UnsupportedModuleError: The bundle requires "react-dom", which isn't in the app's moduleMap/,
     );
   });
 
-  it("is a script's own `require` where it declares one", async () => {
-    const shadowing = cs`() => {
-      const require = (name: string) => ({ version: "the script's" });
-      return [
-        require("x").version,
-        ${cs`require("y").version`},
-        ${cs`$React.version`},
-      ];
-    }`;
-    const runtime = createRuntime({
-      moduleMap: { react: { version: "the app's" } },
-      installedPackages: { react: "1.0.0" },
+  it("is refused where Solid's compiler added it", async () => {
+    await assert.rejects(
+      build({ input: cs`<p>Hello</p>`, modules: { "solid-js": "1.9.14" } }),
+      /^UnsupportedModuleError: The bundle requires "solid-js\/web", which isn't in the app's moduleMap/,
+    );
+  });
+
+  it("is refused by the server's rule, asked once per module", async () => {
+    const asked: unknown[] = [];
+    const twice = cs`[$pick, () => require("react")]`;
+    const refusing = (reason?: string) =>
+      build({
+        input: twice,
+        modules: { react: "19.2.3", "react-dom": "19.2.3" },
+        refuseModule: (module) => {
+          asked.push(module);
+          return reason;
+        },
+      });
+    await refusing();
+    assert.equal(asked.length, 2);
+    assert.deepEqual(asked[0], {
+      specifier: "react",
+      version: "19.2.3",
     });
-    const { code } = await build({
-      input: shadowing,
-      modules: runtime.modules,
-    });
-    assert.deepEqual(runtime.exec(code)(), [
-      "the script's",
-      "the script's",
-      "the app's",
-    ]);
+    await assert.rejects(
+      refusing("a known flaw"),
+      /^UnsupportedModuleError: The bundle requires "react@19.2.3", refused: a known flaw$/,
+    );
   });
 });

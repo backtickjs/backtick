@@ -16,6 +16,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const orders = Array.from({ length: 5 }, (_, i) => ({

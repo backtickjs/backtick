@@ -42,30 +42,16 @@ exports.default = (($splice0) => (($Acme => <$Acme.Button variant="ghost" onClic
             </$Acme.Button>)($splice0())));
 }
 
-// 49:23
+// 57:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => {
-    const require = (name) => ({ version: "the script's" });
-    return [
-        require("x").version,
-        $splice0(require),
-        $splice1(require),
-    ];
-});
+exports.default = (() => <p>Hello</p>);
 }
 
-// 53:11
+// 64:19
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($capture0) => $capture0("y").version);
-}
-
-// 54:11
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().version);
+exports.default = (($splice0) => [$splice0(), () => require("react")]);
 }

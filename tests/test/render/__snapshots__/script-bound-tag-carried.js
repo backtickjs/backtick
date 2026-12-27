@@ -17,6 +17,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<i>`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<section>`);\nexports.default = $splice0 => () => {\n    const Badge = p => (() => {\n        var _el$ = _tmpl$();\n        (0, web_3.insert)(_el$, () => "panel " + p.n);\n        return _el$;\n    })();\n    return (() => {\n        var _el$2 = _tmpl$2();\n        (0, web_3.insert)(_el$2, (0, web_2.createComponent)(Badge, {\n            n: 0\n        }), null);\n        (0, web_3.insert)(_el$2, () => $splice0().body, null);\n        return _el$2;\n    })();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAcqBA,QAAA;IACjB,MAAMC,KAAK,GAAIC,CAAgB;QAAA,IAAAC,IAAA,GAAAC,MAAA;QAAAC,gBAAA,EAAAF,IAAA,QAAS,QAAQ,GAAGD,CAAC,CAACI,CAAC;QAAA,OAAAH,IAAA;IAAA,IAAK;IAC3D;QAAA,IAAAI,KAAA,GAAAC,OAAA;QAAAH,gBAAA,EAAAE,KAAA,EAAAE,yBAAA,EAEKR,KAAK;YAACK,CAAC,EAAE;SAAC;QAAAD,gBAAA,EAAAE,KAAA,QACVP,QAAA,EAAM,CAACU,IAAI;QAAA,OAAAH,KAAA;IAAA;AAGlB,CAAC","names":["$splice0","Badge","p","_el$","_tmpl$","_$insert","n","_el$2","_tmpl$2","_$createComponent","body"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module1 = {
@@ -24,6 +25,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Section => (0, web_1.createComponent)($Section, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAuBYA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Section","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module2 = {
@@ -37,6 +39,7 @@ const $module2 = {
       bindings: ["count$1y54n1s8dtwkl$2", "Badge$1y54n1s8dtwkl$4"],
     },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module3 = {
@@ -47,6 +50,7 @@ const $module3 = {
     { kind: "capture", key: "Badge$1y54n1s8dtwkl$4" },
     { kind: "capture", key: "count$1y54n1s8dtwkl$2" },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module4 = {
@@ -54,6 +58,7 @@ const $module4 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ScriptBoundTagCarried => (0, web_1.createComponent)($ScriptBoundTagCarried, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA6DOA,QAAA,KAAAC,sBAAA,IAAAC,yBAAA,EAACD,sBAAsB,KAAG,EAAzBD,QAAA,EAAsB,CAAG","names":["$splice0","$ScriptBoundTagCarried","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module5 = {
@@ -61,6 +66,7 @@ const $module5 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ScriptBoundTagCarried => (0, web_1.createComponent)($ScriptBoundTagCarried, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAmEmCA,QAAA,KAAAC,sBAAA,IAAAC,yBAAA,EAACD,sBAAsB,KAAG,EAAzBD,QAAA,EAAsB,CAAG","names":["$splice0","$ScriptBoundTagCarried","_$createComponent"],"ignoreList":[],"sources":["render/script-bound-tag-carried.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // A host component whose script declares its own `Badge`, and draws what it was

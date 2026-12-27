@@ -98,7 +98,7 @@ function member(key: string): string {
  * Refuses a module the client can't run: one it doesn't provide, or one the
  * server's own rule refuses.
  */
-function checkModule(
+export function checkModule(
   { clientModules, refuseModule, checked }: BundleImports,
   specifier: string,
 ): void {

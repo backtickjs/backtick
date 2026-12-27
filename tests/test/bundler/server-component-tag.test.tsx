@@ -18,7 +18,7 @@ it("refuses a server component as a tag in a script", async () => {
           <$Rule />
         </div>
       )`,
-      modules: {},
+      modules: { "solid-js/web": "1.9.14" },
     }),
     {
       message:

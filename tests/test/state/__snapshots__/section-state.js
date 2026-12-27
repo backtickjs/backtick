@@ -16,6 +16,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<button>`);\nexports.default = $splice0 => () => {\n    const [count, setCount] = $splice0()(0);\n    return (() => {\n        var _el$ = _tmpl$();\n        _el$.$$click = () => setCount(count() + 1);\n        (0, web_3.insert)(_el$, () => "child " + count());\n        return _el$;\n    })();\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAYyBA,QAAA;IACvB,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGF,QAAA,EAAa,CAAC,CAAC,CAAC;IAC1C;QAAA,IAAAG,IAAA,GAAAC,MAAA;QAAAD,IAAA,CAAAE,OAAA,GACmB,MAAMH,QAAQ,CAACD,KAAK,EAAE,GAAG,CAAC,CAAC;QAAAK,gBAAA,EAAAH,IAAA,QAAG,QAAQ,GAAGF,KAAK,EAAE;QAAA,OAAAE,IAAA;IAAA;AAErE,CAAC","names":["$splice0","count","setCount","_el$","_tmpl$","$$click","_$insert"],"ignoreList":[],"sources":["state/section-state.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module1 = {
@@ -26,6 +27,7 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module2 = {
@@ -36,6 +38,7 @@ const $module2 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["count$1voldaol6y2ru$2"] },
   ],
+  dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module3 = {
@@ -43,6 +46,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => "Section " + $capture0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmC6BA,SAAA,cAAU,GAAGA,SAAK,EAAE","names":["$capture0"],"ignoreList":[],"sources":["state/section-state.test.tsx"]}',
   params: [{ kind: "capture", key: "count$1voldaol6y2ru$2" }],
+  dependencies: [],
   scope: "module",
 };
 const $module4 = {
@@ -50,6 +54,7 @@ const $module4 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Parent => (0, web_1.createComponent)($Parent, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAyCiCA,QAAA,KAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO,KAAG,EAAVD,QAAA,EAAO,CAAG","names":["$splice0","$Parent","_$createComponent"],"ignoreList":[],"sources":["state/section-state.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: ["solid-js/web"],
   scope: "function",
 };
 // A server component handed its parent's state, drawing a client component

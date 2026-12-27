@@ -1,23 +1,14 @@
 import type ts from "typescript";
-import type { ResolvedScopes } from "./resolveBindings.js";
-
-type Resolved = Pick<ResolvedScopes, "bindings" | "hostReferences">;
 
 /**
- * Whether a script reads the client's `require` at `node`: not one the script
- * or its host file declares, nor another thing's name, as in `x.require`.
+ * Whether a script reads the client's `require` at `node`, which it can't
+ * declare its own of: not another thing's name, as in `x.require`.
  */
 export function readsRequire(
   ts: typeof import("typescript"),
   node: ts.Node,
-  { bindings, hostReferences }: Resolved,
 ): node is ts.Identifier {
-  if (
-    !ts.isIdentifier(node) ||
-    node.text !== "require" ||
-    bindings.has(node) ||
-    hostReferences.has(node)
-  ) {
+  if (!ts.isIdentifier(node) || node.text !== "require") {
     return false;
   }
   const parent = node.parent as ts.Node & {
@@ -37,11 +28,10 @@ export function readsRequire(
 export function requiredPackage(
   ts: typeof import("typescript"),
   node: ts.Node,
-  resolved: Resolved,
 ): ts.StringLiteral | undefined {
   if (
     !ts.isCallExpression(node) ||
-    !readsRequire(ts, node.expression, resolved) ||
+    !readsRequire(ts, node.expression) ||
     node.questionDotToken !== undefined ||
     node.typeArguments !== undefined
   ) {

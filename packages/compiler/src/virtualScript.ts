@@ -83,7 +83,7 @@ export function virtualScript(
     // `require("x")` as `cs.require<typeof import("x")>("x")`, the name in the
     // type mapped to the one written, so a missing package is reported
     // there, and its definition is the package's.
-    const required = requiredPackage(ts, node, { bindings, hostReferences });
+    const required = requiredPackage(ts, node);
     if (required !== undefined) {
       const { expression } = node as ts.CallExpression;
       added("cs.");

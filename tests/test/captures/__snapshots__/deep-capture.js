@@ -9,6 +9,7 @@ const $module0 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: ["outer$31o4hwvh0eddl$0"] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -19,6 +20,7 @@ const $module1 = {
     { kind: "splice", bindings: [] },
     { kind: "capture", key: "outer$31o4hwvh0eddl$0" },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module2 = {
@@ -26,6 +28,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqB2BA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   params: [{ kind: "capture", key: "outer$31o4hwvh0eddl$0" }],
+  dependencies: [],
   scope: "function",
 };
 const $module3 = {
@@ -36,6 +39,7 @@ const $module3 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 const $module4 = {
@@ -43,6 +47,7 @@ const $module4 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BoD,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 const $module5 = {
@@ -50,6 +55,7 @@ const $module5 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2BuE,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-capture.test.tsx"]}',
   params: [],
+  dependencies: [],
   scope: "function",
 };
 // Three scripts, and the binding skips the middle one.

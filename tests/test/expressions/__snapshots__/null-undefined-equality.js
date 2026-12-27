@@ -13,6 +13,7 @@ const $module0 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => null === null);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASmCA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,IAAI,KAAK,IAAI,CAAC","names":["$splice0"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module1 = {
@@ -20,6 +21,7 @@ const $module1 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => undefined === undefined);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWwBA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAMC,SAAS,KAAKA,SAAS,CAAC","names":["$splice0","undefined"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module2 = {
@@ -27,6 +29,7 @@ const $module2 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => null !== undefined);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBwBA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,IAAI,KAAKC,SAAS,CAAC","names":["$splice0","undefined"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module3 = {
@@ -34,6 +37,7 @@ const $module3 = {
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()(() => null === undefined);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsBwBA,QAAA,IAAAA,QAAA,EAAW,CAAC,MAAM,IAAI,KAAKC,SAAS,CAAC","names":["$splice0","undefined"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
+  dependencies: [],
   scope: "function",
 };
 const $module4 = {
@@ -47,6 +51,7 @@ const $module4 = {
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
   ],
+  dependencies: [],
   scope: "function",
 };
 // `null` and `undefined` are two values, each equal only to itself.
