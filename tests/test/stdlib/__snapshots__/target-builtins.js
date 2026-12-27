@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs, createImport } from "@backtickjs/core";
+import { cs } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 const $module0 = {
-  id: "1d8524hzs2o4p:6:14",
+  id: "2nplsypwwdx9:6:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js");\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAKiB,MAAAA,OAAO,CAAC,UAAU,CAAC","names":["require"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
   params: [],
@@ -11,9 +11,25 @@ const $module0 = {
   scope: "module",
 };
 const $module1 = {
-  id: "1d8524hzs2o4p:27:21",
+  id: "2nplsypwwdx9:11:14",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("app").greet;\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUiB,MAAAA,OAAO,CAAC,KAAK,CAAC,CAACC,KAAK","names":["require","greet"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
+  params: [],
+  dependencies: ["app"],
+  scope: "module",
+};
+const $module2 = {
+  id: "2nplsypwwdx9:12:16",
+  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("app").storage;\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWmB,MAAAA,OAAO,CAAC,KAAK,CAAC,CAACC,OAAO","names":["require","storage"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
+  params: [],
+  dependencies: ["app"],
+  scope: "module",
+};
+const $module3 = {
+  id: "2nplsypwwdx9:18:21",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().createRoot(() => $splice1()());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BwB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,UAAU,CAAC,MAAMD,QAAA,EAAM,EAAE,CAAC","names":["$splice0","$splice1","createRoot"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBwB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,UAAU,CAAC,MAAMD,QAAA,EAAM,EAAE,CAAC","names":["$splice0","$splice1","createRoot"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -21,10 +37,10 @@ const $module1 = {
   dependencies: [],
   scope: "function",
 };
-const $module2 = {
-  id: "1d8524hzs2o4p:36:21",
+const $module4 = {
+  id: "2nplsypwwdx9:27:21",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().createRoot(() => $splice1().get("greeting"));\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmCwB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,UAAU,CAAC,MAAMD,QAAA,EAAQ,CAACE,GAAG,CAAC,UAAU,CAAC,CAAC","names":["$splice0","$splice1","createRoot","get"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BwB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAM,CAACE,UAAU,CAAC,MAAMD,QAAA,EAAQ,CAACE,GAAG,CAAC,UAAU,CAAC,CAAC","names":["$splice0","$splice1","createRoot","get"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -34,23 +50,18 @@ const $module2 = {
 };
 const Solid = cs.create($module0, []);
 // What a client provides beside Solid: a module an app adds, and the names it
-// exports, imported the way Solid's own are. `app` is an entry of the import
+// exports, required the way Solid's own are. `app` is an entry of the import
 // map the tests resolve with (`tsxHooks.ts`), as it would be of a page's.
-const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
-const storage = createImport({
-  name: "storage",
-  from: "app",
-  version: "1.0.0",
-});
+const greet = cs.create($module1, []);
+const storage = cs.create($module2, []);
 describe("a module an app provides", () => {
-  // Reached by splicing the value `createImport` made, which a bundle imports
-  // from that specifier.
+  // Reached by a script requiring that specifier.
   it("is what that specifier resolves to", async () => {
-    assert.equal(await evaluate(cs.create($module1, [Solid, greet])), "hello");
+    assert.equal(await evaluate(cs.create($module3, [Solid, greet])), "hello");
   });
   it("holds what the module exports, whatever kind of value that is", async () => {
     // Grouping is done by the value a name holds rather than by a dot in the
     // name: `$storage.get(…)` is a member read on a plain object.
-    assert.equal(await evaluate(cs.create($module2, [Solid, storage])), "hei");
+    assert.equal(await evaluate(cs.create($module4, [Solid, storage])), "hei");
   });
 });

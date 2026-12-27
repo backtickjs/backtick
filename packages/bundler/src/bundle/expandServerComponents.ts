@@ -1,6 +1,5 @@
 import {
   type ClientScript,
-  isClientImport,
   isClientScript,
   isJsxElement,
   type JsxElement,
@@ -72,7 +71,7 @@ export async function expandServerComponents(
   if (isJsxElement(spliceable)) {
     const { type } = spliceable;
     // A tag the client draws is left for rendering to refuse.
-    if (typeof type !== "function" || isClientImport(type)) {
+    if (typeof type !== "function") {
       return spliceable;
     }
     return once(spliceable, async () =>

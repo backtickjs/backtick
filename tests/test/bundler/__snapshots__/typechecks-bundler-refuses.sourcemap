@@ -67,6 +67,13 @@ cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 ))                    →  [-semantic -navigation]
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+require               → require [+semantic -navigation]
+"analytics"           → "analytics"
+("analytics")         → ("analytics")
+.                     → .
+track                 → track
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  

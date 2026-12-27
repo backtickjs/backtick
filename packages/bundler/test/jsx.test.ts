@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createImport, createJsxElement, cs } from "@backtickjs/core";
+import { createJsxElement, cs } from "@backtickjs/core";
 import { bundled } from "./bundled.ts";
 
 // A host element: a server component's, run while bundling, and nothing the
@@ -22,14 +22,10 @@ test("an intrinsic element is not a tag on the host", async () => {
 
 test("a client module's component is not a tag on the host", async () => {
   // It's client code, a tag in a script.
-  const For = createImport({
-    name: "For",
-    from: "solid-js",
-    version: "1.9.0",
-  });
+  const For = cs`require("solid-js").For`;
   await assert.rejects(
     () => printed(For as never, { each: [1] }),
-    /`<For>` is a client component, so it can't be a tag on the host/,
+    /A script is a client component, so it can't be a tag on the host/,
   );
 });
 

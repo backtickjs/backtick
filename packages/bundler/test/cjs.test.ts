@@ -1,24 +1,17 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createImport, cs } from "@backtickjs/core";
+import { cs } from "@backtickjs/core";
 import { build } from "../dist/index.js";
 
-const greet = createImport<(name: string) => string>({
-  name: "greet",
-  from: "app",
-  version: "1.0.0",
-});
+const greet = cs`require("app").greet`;
 
-test("the value is `module.exports`, its imports `require` calls", async () => {
+test("the value is `module.exports`, its packages `require` calls", async () => {
   const { code } = await build({
     input: greet,
     modules: { app: "1.0.0" },
   });
-  assert.match(
-    code,
-    /^\/\/ @backtickjs\n"use strict";\nconst \{ greet: \$i0 \} = require\("app"\);\n/,
-  );
-  assert.match(code, /\nmodule\.exports = \(\$i0\);$/);
+  assert.match(code, /require\("app"\)\.greet/);
+  assert.match(code, /\nmodule\.exports = \(\$value0\);$/);
   assert.doesNotMatch(code, /^(import|export) /m);
 });
 

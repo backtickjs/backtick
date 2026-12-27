@@ -5,6 +5,36 @@
 )              → 6:36 )
 );             → 6:37 `;…
 
+// 11:15
+() => require  → 11:18 require("app").greet`;…
+(              → 11:25 (
+"app"          → 11:26 "app"
+)              → 11:31 )
+.              → 11:32 .
+greet          → 11:33 greet
+);             → 11:38 `;…
+
+// 12:17
+() => require  → 12:20 require("app").storage`;…
+(              → 12:27 (
+"app"          → 12:28 "app"
+)              → 12:33 )
+.              → 12:34 .
+storage        → 12:35 storage
+);             → 12:42 `;…
+
+// 18:22
+($splice0, $splice1) => $splice0()  → 18:25 $Solid.createRoot(()…
+.                                   → 18:31 .
+createRoot                          → 18:32 createRoot
+(                                   → 18:42 (
+()                                  → 18:43 () 
+=>                                  → 18:46 =>
+$splice1()                          → 18:49 $greet())`),…
+()                                  → 18:55 ()
+)                                   → 18:57 )
+);                                  → 18:58 `),…
+
 // 27:22
 ($splice0, $splice1) => $splice0()  → 27:25 $Solid.createRoot(()…
 .                                   → 27:31 .
@@ -12,23 +42,11 @@ createRoot                          → 27:32 createRoot
 (                                   → 27:42 (
 ()                                  → 27:43 () 
 =>                                  → 27:46 =>
-$splice1()                          → 27:49 $greet())`),…
-()                                  → 27:55 ()
-)                                   → 27:57 )
-);                                  → 27:58 `),…
-
-// 36:22
-($splice0, $splice1) => $splice0()  → 36:25 $Solid.createRoot(()…
-.                                   → 36:31 .
-createRoot                          → 36:32 createRoot
-(                                   → 36:42 (
-()                                  → 36:43 () 
-=>                                  → 36:46 =>
-$splice1()                          → 36:49 $storage.get("greeting"))`),…
-.                                   → 36:57 .
-get                                 → 36:58 get
-(                                   → 36:61 (
-"greeting"                          → 36:62 "greeting"
-)                                   → 36:72 )
-)                                   → 36:73 )
-);                                  → 36:74 `),…
+$splice1()                          → 27:49 $storage.get("greeting"))`),…
+.                                   → 27:57 .
+get                                 → 27:58 get
+(                                   → 27:61 (
+"greeting"                          → 27:62 "greeting"
+)                                   → 27:72 )
+)                                   → 27:73 )
+);                                  → 27:74 `),…

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createImport, createJsxElement, cs } from "@backtickjs/core";
+import { type Client, createJsxElement, cs } from "@backtickjs/core";
 import { build, supports } from "../dist/index.js";
 import { UnsupportedModuleError } from "../dist/UnsupportedModuleError.js";
 
@@ -12,8 +12,9 @@ test("the output is a module whose default export is the value", async () => {
 
 test("every bundle starts with its pragma, then strict", async () => {
   // What the client's `exec` checks for.
-  const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
-  for (const input of [cs`${42}`, greet, cs`$greet("world")`]) {
+  const greet = cs`require("app").greet`;
+  const inputs: Client<unknown>[] = [cs`${42}`, greet, cs`$greet("world")`];
+  for (const input of inputs) {
     for (const sourcemap of [false, "inline"] as const) {
       const { code } = await build({
         input,
@@ -53,8 +54,8 @@ test("a map is written only where one is asked for", async () => {
   });
 });
 
-test("a script's import from a module the client doesn't provide is refused", async () => {
-  const greet = createImport({ name: "greet", from: "app", version: "1.0.0" });
+test("a module the client doesn't provide is refused", async () => {
+  const greet = cs`require("app").greet`;
   await assert.rejects(
     () =>
       build({
@@ -69,13 +70,9 @@ test("a script's import from a module the client doesn't provide is refused", as
   );
 });
 
-test("a script's import is bundled whatever version of its module the client has", async () => {
+test("a module is required whatever version of it the client has", async () => {
   // The exports in it, only the client knows: its `require` checks them.
-  const Portal = createImport({
-    name: "Portal",
-    from: "solid-js/web",
-    version: "2.0.0",
-  });
+  const Portal = cs`require("solid-js/web").Portal`;
   const { code } = await build({
     input: Portal,
     modules: { "solid-js/web": "1.9.14" },
@@ -84,11 +81,7 @@ test("a script's import is bundled whatever version of its module the client has
 });
 
 test("refuseModule refuses a module with its reason, given the app's version", async () => {
-  const Portal = createImport({
-    name: "Portal",
-    from: "solid-js/web",
-    version: "2.0.0",
-  });
+  const Portal = cs`require("solid-js/web").Portal`;
   const asked: unknown[] = [];
   const refusing = (reason?: string) =>
     build({
@@ -113,16 +106,8 @@ test("refuseModule refuses a module with its reason, given the app's version", a
 });
 
 test("a module is provided by its own specifier, not its package", async () => {
-  const Portal = createImport({
-    name: "Portal",
-    from: "solid-js/web",
-    version: "1.9.0",
-  });
-  const button = createImport({
-    name: "button",
-    from: "@scope/ui/button",
-    version: "1.0.0",
-  });
+  const Portal = cs`require("solid-js/web").Portal`;
+  const button = cs`require("@scope/ui/button").button`;
   const { code } = await build({
     input: cs`${[Portal, button]}`,
     modules: { "solid-js/web": "1.9.14", "@scope/ui/button": "1.2.0" },

@@ -2,7 +2,6 @@ import {
   type ScriptModule,
   type ClientScript,
   isClientRuntime,
-  isClientImport,
   isClientScript,
   isJsxElement,
   type JsxElement,
@@ -11,24 +10,15 @@ import {
 import { expandServerComponents } from "./expandServerComponents.js";
 import { bindingsOf, capturesOf } from "./params.js";
 import { sourceName } from "./bindingKey.js";
-import {
-  array,
-  arrow,
-  call,
-  createBundleImports,
-  bindImport,
-  checkModule,
-  literal,
-  object,
-} from "../print/code.js";
-import type { BundleImports } from "../print/code.js";
+import { createModuleCheck } from "./moduleCheck.js";
+import { array, arrow, call, literal, object } from "../print/code.js";
 import type { RefuseModule } from "../build.js";
 import type { ModuleVersions } from "../moduleVersions.js";
 
 /**
  * A bundle as it is built, before it is printed: each script's module it
  * declares under its label, in the order rendering first reached it, and the
- * root, as code; and what they import.
+ * root, as code.
  */
 export interface BundleTree {
   readonly modules: readonly (readonly [string, ScriptModule])[];
@@ -38,7 +28,8 @@ export interface BundleTree {
   // its key: its script's module id.
   readonly constants: readonly (readonly [string, string, string?])[];
   readonly root: string;
-  readonly imports: BundleImports;
+  // whether a script reads the runtime that ran the bundle, `$runtime`
+  readonly readsRuntime: boolean;
 }
 
 // Names a binding may not take: what strict code cannot bind. Every name the
@@ -78,7 +69,8 @@ export async function buildBundle(
   clientModules: ModuleVersions,
   refuseModule?: RefuseModule,
 ): Promise<BundleTree> {
-  const imports = createBundleImports(clientModules, refuseModule);
+  const checkModule = createModuleCheck(clientModules, refuseModule);
+  let readsRuntime = false;
   // Each script's number, in the order rendering first reaches it. Two
   // scripts written at one source location are one declaration, so the first
   // script with an id stands for all of them, and a reference to a shared
@@ -92,9 +84,7 @@ export async function buildBundle(
     if (existing !== undefined) {
       return existing;
     }
-    script.module.dependencies.forEach((specifier) =>
-      checkModule(imports, specifier),
-    );
+    script.module.dependencies.forEach(checkModule);
     scriptById.set(script.module.id, script);
     numbers.set(script, numbers.size);
     return script;
@@ -231,11 +221,8 @@ export async function buildBundle(
     if (isJsxElement(spliceable)) {
       return renderJsx(spliceable);
     }
-    if (isClientImport(spliceable)) {
-      return bindImport(imports, spliceable);
-    }
     if (isClientRuntime(spliceable)) {
-      imports.runtime = true;
+      readsRuntime = true;
       return "$runtime";
     }
     if (
@@ -338,18 +325,16 @@ export async function buildBundle(
   // client draws.
   const renderJsx = (jsx: JsxElement): never => {
     const type = jsx.type;
-    // An element and a client component (an import, or a script answering
-    // one) are client code, so on the host they can't be tags: they are tags
-    // in a script.
+    // An element and a client component, a script, are client code, so on the
+    // host they can't be tags: they are tags in a script.
     if (typeof type === "string") {
       throw new Error(
         `\`<${type}>\` is drawn by the client, so it belongs in a script: ` +
           `cs\`<${type}>…</${type}>\`.`,
       );
     }
-    const tag = isClientImport(type) ? `\`<${type.name}>\`` : "A script";
     throw new Error(
-      `${tag} is a client component, so it can't be a tag on the host. ` +
+      "A script is a client component, so it can't be a tag on the host. " +
         "Use it as a tag in a script.",
     );
   };
@@ -361,5 +346,5 @@ export async function buildBundle(
   const modules = [...numbers.keys()].map(
     (script) => [labelOf(script), script.module] as const,
   );
-  return { modules, constants, root, imports };
+  return { modules, constants, root, readsRuntime };
 }

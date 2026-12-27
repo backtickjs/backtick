@@ -4,18 +4,13 @@ import { build } from "@backtickjs/bundler";
 import {
   type Bundle,
   type Client,
-  createImport,
   createRuntime,
   cs,
   runtime,
 } from "@backtickjs/core";
 
 // What an app provides, for a bundle to import.
-const answer = createImport<number>({
-  name: "answer",
-  from: "app",
-  version: "1.0.0",
-});
+const answer = cs`require("app").answer`;
 
 async function bundleOf<T>(value: Client<T>): Promise<Bundle<T>> {
   const { code } = await build({

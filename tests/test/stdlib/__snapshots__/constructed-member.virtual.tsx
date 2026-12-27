@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs, createImport } from "@backtickjs/core";
+import { cs } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 
@@ -8,9 +8,7 @@ const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-j
 
 // A class reached through a member of a spliced value, as `Animated.Value`
 // is. `new` takes the member, not the splice: the splice reads as one value.
-const geometry = createImport<{
-  Circle: new (radius: number) => { radius: number; diameter: number };
-}>({ name: "geometry", from: "app", version: "1.0.0" });
+const geometry = cs.lift(0 || (() => cs.require<typeof import("app")>("app").geometry)());
 
 const diameter = cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => new (cs.splice((geometry))).Circle(2).diameter))());
 

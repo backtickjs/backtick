@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { type Client, cs, createImport } from "@backtickjs/core";
+import { type Client, cs } from "@backtickjs/core";
 import { bundle } from "../evaluate.ts";
 
 // What the typechecker accepts and the bundler refuses: each splice below
@@ -89,11 +89,7 @@ it("a symbol typed as any", async () => {
 // By design: what the app provides is the server's `modules`, which
 // only the bundler reads.
 it("an import from a package the app doesn't provide", async () => {
-  const missing = createImport<() => void>({
-    name: "track",
-    from: "analytics",
-    version: "1.0.0",
-  });
+  const missing = cs`require("analytics").track`;
   await assert.rejects(bundle(cs`() => $missing()`), {
     message:
       'The bundle requires "analytics", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("analytics", "*")` for builds already out.',

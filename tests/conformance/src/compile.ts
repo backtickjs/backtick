@@ -9,8 +9,8 @@ import { dollarNames, type Test } from "./tests.ts";
 // module of its own; compiled by Backtick, bundled for the client.
 //
 // Each `$` name the test reads (`$DONE`, `$DONOTEVALUATE`) is, in a script, a
-// host binding spliced: the host module declares it a client import from
-// `test262`, a module the client provides with the harness's globals.
+// host binding spliced: the host module requires it from `test262`, a module
+// the client provides with the harness's globals.
 export type Compiled =
   | { bundle: string; imports: string[] }
   | { refused: string[] };
@@ -18,10 +18,10 @@ export type Compiled =
 export async function compile(test: Test): Promise<Compiled> {
   const imports = dollarNames(test.source);
   const host = [
-    `import { cs, createImport } from "@backtickjs/core";`,
+    `import { cs } from "@backtickjs/core";`,
     ...imports.map(
       (name) =>
-        `const ${name.slice(1)} = createImport({ name: ${JSON.stringify(name)}, from: "test262", version: "1.0.0" });`,
+        `const ${name.slice(1)} = cs\`require("test262")[${JSON.stringify(name)}]\`;`,
     ),
     `export default cs\`(() => {\n${test.source}\n})()\`;`,
   ].join("\n");

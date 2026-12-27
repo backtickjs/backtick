@@ -10,6 +10,6 @@
     "noEmit": true,
     "composite": false
   },
-  "include": ["./**/*.test.tsx", "./jsdom.d.ts"],
+  "include": ["./**/*.test.tsx", "./jsdom.d.ts", "./app.d.ts"],
   "exclude": ["./compile-errors/**/*"]
 }

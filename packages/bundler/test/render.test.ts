@@ -3,7 +3,7 @@ import { test } from "node:test";
 import {
   type Bundle,
   type Client,
-  createImport,
+  create,
   createJsxElement,
   createRuntime,
   cs,
@@ -12,11 +12,7 @@ import { Hono } from "hono";
 import { createRender } from "../dist/index.js";
 import { UnsupportedModuleError } from "../dist/UnsupportedModuleError.js";
 
-const greet = createImport<(name: string) => string>({
-  name: "greet",
-  from: "app",
-  version: "1.0.0",
-});
+const greet = cs`require("app").greet`;
 
 const request = (modules?: string) =>
   new Request("http://app.test/", {
@@ -309,11 +305,17 @@ test("an async onRefusal is awaited before the answer", async () => {
 
 test("a refusal's message and name cross as they are", async () => {
   // A module's specifier is in its refusal's message.
-  const tricky = createImport({
-    name: "greet",
-    from: 'a "quoted"\nline `ticked` ${x}',
-    version: "1.0.0",
-  });
+  const tricky = create(
+    {
+      id: "tricky:1:0",
+      scope: "module",
+      code: "(module, exports, require) => {}",
+      map: "{}",
+      params: [],
+      dependencies: ['a "quoted"\nline `ticked` ${x}'],
+    },
+    [],
+  ) as unknown as Client<unknown>;
   const { response, error } = await refused(request("{}"), tricky);
   const thrown = await thrownBy(response);
   assert.equal(thrown.name, "UnsupportedModuleError");

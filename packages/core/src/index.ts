@@ -8,15 +8,8 @@
 export { cs } from "./cs.js";
 export type { Client } from "./Client.js";
 
-// What a host may hand a client: data, a script, or an export of a module the
-// client provides.
+// What a host may hand a client: data or a script.
 export type { Spliceable, SplicesAs, Spliced } from "./Spliceable.js";
-export {
-  createImport,
-  isClientImport,
-  type ClientImport,
-} from "./ClientImport.js";
-export type { ClientModule } from "./ClientModule.js";
 // A bundle's code, typed by what it runs to, and, in a script, executing
 // another as this one was. The one an app starts from is run by a runtime.
 export type { Bundle, BundleResponse } from "./Bundle.js";

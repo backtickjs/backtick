@@ -1,11 +1,11 @@
 import type { BundleTree } from "../bundle/buildBundle.js";
 import type { ScriptModule } from "@backtickjs/core";
-import { requireDeclaration, string } from "./code.js";
+import { string } from "./code.js";
 
 const MODULE_ID = "bundle.js";
 
 // A client script by id: its module run, with the app's `require` for the
-// modules it imports, and its function, the module's default export. Each id
+// modules it needs, and its function, the module's default export. Each id
 // is asked for once.
 const SCRIPT = `const $script = (id) => {
   const module = { exports: {} };
@@ -36,10 +36,9 @@ const CACHE = `const $cache = module.cache ?? new Map();\n${CACHED}`;
  * `require`, whose `module.exports` is the tree's root: the value bundled, as
  * its scripts wrote it.
  *
- * The bundle is its requires, a module table of its scripts, each compiled for
- * its framework when its host was built, and the root. Whatever runs it hands
- * it `require`, as a React Native app does for the packages it was built
- * with.
+ * The bundle is a module table of its scripts, each compiled for its framework
+ * when its host was built, and the root. Whatever runs it hands it `require`,
+ * as a React Native app does for the packages it was built with.
  *
  * `withMap` also writes its map into the host files its scripts were written
  * in: an index map, each script's own map a section where the script stands.
@@ -50,14 +49,10 @@ export function printBundle(
   tree: BundleTree,
   withMap: boolean,
 ): { code: string; map?: string } {
-  const { imports } = tree;
   const module = new ModuleWriter(withMap);
   module.line("// @backtickjs");
   module.line('"use strict";');
-  for (const { from, name, local } of imports.locals.values()) {
-    module.line(requireDeclaration(from, name, local));
-  }
-  if (imports.runtime) {
+  if (tree.readsRuntime) {
     module.line(RUNTIME_DECLARATION);
   }
   // Each script a module table's entry, as webpack's and Metro's are: its body
