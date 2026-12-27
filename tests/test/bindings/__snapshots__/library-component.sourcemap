@@ -147,6 +147,17 @@ $Acme                                     → $Acme [-semantic -navigation]
 )                                         → )
 )())                                      → ` [-semantic -navigation]
 cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+(                                         → (
+\n  // @ts-expect-error: Property 'Link' does not exist on type 'typeof import("acme-ui")'.\n  → \n  // @ts-expect-error: Property 'Link' does not exist on type 'typeof import("acme-ui")'.\n  
+$Acme                                     → $Acme [-semantic -navigation]
+.Link                                     → .Link
+)(cs.splice(                              →  [-semantic -navigation]
+(Acme)                                    → $Acme.Link [-highlight]
+))                                        →  [-semantic -navigation]
+\n                                        → \n
+)                                         → )
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
 $Counter                                  → $Counter [-semantic -navigation]
 )(cs.splice(                              →  [-semantic -navigation]
 (Counter)                                 → $Counter [-highlight]

@@ -1,9 +1,10 @@
 import { cs } from "@backtickjs/core";
-declare const { For }: import("@backtickjs/core").ClientModule<typeof import("solid-js")>;
+
+const For = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js").For)());
 
 // A client component is client code, a tag in a script. On the host it isn't
-// callable, so TypeScript refuses it as a tag: a client import, and a script
-// answering a component alike.
+// callable, so TypeScript refuses it as a tag: a package's, and a script's
+// alike.
 const Badge = cs.lift(0 || (() => (__cs_props: { n: number }) => <b>{__cs_props.n}</b>)());
 
 // @ts-expect-error: JSX element type 'For' does not have any construct or call signatures.

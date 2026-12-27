@@ -33,14 +33,21 @@ exports.default = (($splice0) => (($Acme => <$Acme.Button variant="large" onClic
   </$Acme.Button>)($splice0())));
 }
 
-// 36:45
+// 36:24
+(module, exports, require) => {
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (($splice0) => (($Acme => <$Acme.Link />)($splice0())));
+}
+
+// 42:45
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Counter => <$Counter />)($splice0()));
 }
 
-// 41:33
+// 47:33
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

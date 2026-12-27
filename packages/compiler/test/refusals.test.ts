@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { describe, it } from "node:test";
-import { transpile } from "@backtickjs/compiler";
+import { transpile, virtualize } from "@backtickjs/compiler";
 import ts from "typescript";
 
 // What compiling a file holding the script `body` reports.
@@ -220,5 +220,23 @@ describe("refusals", () => {
         body,
       );
     }
+  });
+});
+
+describe('an import `with { backtick: "client" }`', () => {
+  it("is refused, naming the `require` that replaces it", () => {
+    const { diagnostics } = virtualize(
+      ts,
+      "test.tsx",
+      'import { View } from "react-native" with { backtick: "client" };\n' +
+        'import data from "./data.json" with { type: "json" };\n',
+    );
+    assert.deepStrictEqual(
+      diagnostics.map(({ message }) => message),
+      [
+        '`with { backtick: "client" }` was removed. Require the package in a ' +
+          'script: cs`require("react-native")`.',
+      ],
+    );
   });
 });

@@ -4,6 +4,7 @@ import { flattenScripts } from "./flattenScripts.js";
 import { hashText } from "./hashText.js";
 import { hostElementDiagnostics } from "./hostElements.js";
 import type { ParsedFile } from "./parseFile.js";
+import { removedImportDiagnostics } from "./removedImports.js";
 import { type BindingResolution, resolveBindings } from "./resolveBindings.js";
 import { type RewrittenScript, rewriteScript } from "./rewriteScript.js";
 import { splicesReadEarly } from "./splicesReadEarly.js";
@@ -49,6 +50,7 @@ export function rewriteFile(
     diagnostics.push(...rewritten.diagnostics);
   }
 
+  diagnostics.push(...removedImportDiagnostics(ts, sourceFile));
   diagnostics.push(...hostElementDiagnostics(ts, sourceFile));
   diagnostics.push(...splicesReadEarly(ts, parsedFile));
 

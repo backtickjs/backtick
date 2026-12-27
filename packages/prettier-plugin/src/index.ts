@@ -13,7 +13,6 @@ import {
 } from "prettier";
 import { printers as builtinPrinters } from "prettier/plugins/estree";
 import ts from "typescript";
-import { clientAttributeOnOneLine } from "./clientAttributeOnOneLine.js";
 
 const estree: Printer = builtinPrinters.estree;
 const { mapDoc } = prettierDoc.utils;
@@ -245,16 +244,9 @@ function startOf(node: Node): number {
   return withLoc.range?.[0] ?? withLoc.start ?? 0;
 }
 
-const print: Printer["print"] = (path, options, printChild, args) =>
-  clientAttributeOnOneLine(
-    path.node,
-    estree.print(path, options, printChild, args),
-  );
-
 export const printers: Record<string, Printer> = {
   estree: {
     ...estree,
-    print,
     embed,
   },
 };

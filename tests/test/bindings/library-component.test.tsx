@@ -32,6 +32,12 @@ export const wrongVariant = cs`(
   </$Acme.Button>
 )`;
 
+// A component the library doesn't export, caught at its name.
+export const missing = cs`(
+  // @ts-expect-error: Property 'Link' does not exist on type 'typeof import("acme-ui")'.
+  <$Acme.Link />
+)`;
+
 it("libraryComponent", async (t) => {
   await snapshotCase(t, "libraryComponent", cs`<$Counter />`);
 });

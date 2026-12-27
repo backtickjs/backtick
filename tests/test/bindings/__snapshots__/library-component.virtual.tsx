@@ -32,6 +32,12 @@ export const wrongVariant = cs.lift(0 || (() => (
   </$Acme.Button>)(cs.splice((Acme))))
 ))());
 
+// A component the library doesn't export, caught at its name.
+export const missing = cs.lift(0 || (() => (
+  // @ts-expect-error: Property 'Link' does not exist on type 'typeof import("acme-ui")'.
+  (($Acme) => <$Acme.Link />)(cs.splice((Acme)))
+))());
+
 it("libraryComponent", async (t) => {
   await snapshotCase(t, "libraryComponent", cs.lift(0 || (() => (($Counter) => <$Counter />)(cs.splice((Counter))))()));
 });
