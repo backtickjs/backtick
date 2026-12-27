@@ -1,6 +1,6 @@
 import { type BundleResponse, type Client, cs } from "@backtickjs/core";
-import { build, type RefuseImport } from "./build.js";
-import { ClientImportError } from "./ClientImportError.js";
+import { build, type RefuseModule } from "./build.js";
+import { UnsupportedModuleError } from "./UnsupportedModuleError.js";
 import { isModuleVersions, type ModuleVersions } from "./moduleVersions.js";
 
 export interface RenderOptions {
@@ -26,10 +26,10 @@ export interface RenderOptions {
    */
   readonly onRefusal?: (error: Error, request: Request) => unknown;
   /**
-   * Return a reason to refuse an import the app shouldn't run. The app gets a
-   * 406 bundle that throws a `ClientImportError` with it, for its error boundary.
+   * Return a reason to refuse a module the app shouldn't run. The app gets a
+   * 406 bundle that throws an `UnsupportedModuleError` with it, for its error boundary.
    */
-  readonly refuseImport?: RefuseImport;
+  readonly refuseModule?: RefuseModule;
 }
 
 /** Answers `request` with `input` bundled for the app that sent it, with `init`'s status and headers, `no-store` by default. */
@@ -47,13 +47,13 @@ export type Render = <T>(
  *
  * A request it can't serve a screen for is refused with a bundle that throws
  * when the app loads it: a 400 for what `getModules` throws, such as for a
- * bad `x-backtick-modules` header, a 406 for a `ClientImportError`. The
+ * bad `x-backtick-modules` header, a 406 for an `UnsupportedModuleError`. The
  * server's own errors are thrown.
  */
 export function createRender({
   getModules = modulesFromHeader,
   onRefusal = logRefusal,
-  refuseImport,
+  refuseModule,
 }: RenderOptions = {}): Render {
   return async function render<T>(
     request: Request,
@@ -70,7 +70,7 @@ export function createRender({
       );
     }
     try {
-      const { code } = await build({ input, modules, refuseImport });
+      const { code } = await build({ input, modules, refuseModule });
       // The route's headers win over these.
       const headers = new Headers(init?.headers);
       if (!headers.has("content-type")) {
@@ -81,7 +81,7 @@ export function createRender({
       }
       return new Response(code, { ...init, headers }) as BundleResponse<T>;
     } catch (error) {
-      if (error instanceof ClientImportError) {
+      if (error instanceof UnsupportedModuleError) {
         return refuse(error, 406);
       }
       throw error;

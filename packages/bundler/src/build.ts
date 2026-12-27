@@ -12,8 +12,8 @@ export interface BuildOptions<T = unknown> {
   // exact version: left out of the bundle, which requires them. A script's
   // import from any other throws.
   readonly modules: ModuleVersions;
-  // Your rule for imports to refuse: see `RefuseImport`. None by default.
-  readonly refuseImport?: RefuseImport;
+  // Your rule for modules to refuse: see `RefuseModule`. None by default.
+  readonly refuseModule?: RefuseModule;
   // `"inline"` appends a map into the host files to `code` as a `data:` URL,
   // and returns it as `map`. `false` by default. It carries host files' names
   // and lines, not their content, which stays the server's.
@@ -21,19 +21,18 @@ export interface BuildOptions<T = unknown> {
 }
 
 /**
- * Your rule for imports to refuse, given each import a bundle reaches and the
- * client's `version` of its module: return why to refuse it, which throws a
- * `ClientImportError` with that reason, or nothing to allow it.
+ * Your rule for modules to refuse, given each one a bundle requires, once, at
+ * the client's `version`: return why to refuse it, which throws an
+ * `UnsupportedModuleError` with that reason, or nothing to allow it.
  *
- *     ({ from, version }) => {
- *       if (from === "react-native-webview" && semver.satisfies(version, "13.2.x")) {
+ *     ({ specifier, version }) => {
+ *       if (specifier === "react-native-webview" && semver.satisfies(version, "13.2.x")) {
  *         return "react-native-webview 13.2.x has a known security flaw";
  *       }
  *     }
  */
-export type RefuseImport = (clientImport: {
-  readonly name: string;
-  readonly from: string;
+export type RefuseModule = (clientModule: {
+  readonly specifier: string;
   readonly version: string;
 }) => string | undefined;
 
@@ -55,7 +54,7 @@ export interface BuildResult<T = unknown> {
 export async function build<T>({
   input,
   modules,
-  refuseImport,
+  refuseModule,
   sourcemap = false,
 }: BuildOptions<T>): Promise<BuildResult<T>> {
   if (!isModuleVersions(modules)) {
@@ -66,7 +65,7 @@ export async function build<T>({
   // Scripts come compiled for their framework when their host was built, so
   // the bundle is only put together: nothing is compiled or parsed here.
   const tree = await buildingFor(modules, () =>
-    buildBundle(input, modules, refuseImport),
+    buildBundle(input, modules, refuseModule),
   );
   const { code, map } = printBundle(tree, sourcemap === "inline");
   if (map === undefined) {

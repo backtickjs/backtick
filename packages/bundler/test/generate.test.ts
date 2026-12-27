@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createImport, createJsxElement, cs } from "@backtickjs/core";
 import { build, supports } from "../dist/index.js";
-import { ClientImportError } from "../dist/ClientImportError.js";
+import { UnsupportedModuleError } from "../dist/UnsupportedModuleError.js";
 
 test("the output is a module whose default export is the value", async () => {
   const { code } = await build({ input: cs`${42}`, modules: {} });
@@ -62,10 +62,10 @@ test("a script's import from a module the client doesn't provide is refused", as
         modules: { "solid-js": "1.9.14" },
       }),
     (error) =>
-      error instanceof ClientImportError &&
-      error.name === "ClientImportError" &&
+      error instanceof UnsupportedModuleError &&
+      error.name === "UnsupportedModuleError" &&
       error.message ===
-        'The bundle imports `greet` from "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
+        'The bundle requires "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
   );
 });
 
@@ -83,7 +83,7 @@ test("a script's import is bundled whatever version of its module the client has
   assert.match(code, /require\("solid-js\/web"\)/);
 });
 
-test("refuseImport refuses an import with its reason, given the app's version", async () => {
+test("refuseModule refuses a module with its reason, given the app's version", async () => {
   const Portal = createImport({
     name: "Portal",
     from: "solid-js/web",
@@ -92,25 +92,23 @@ test("refuseImport refuses an import with its reason, given the app's version", 
   const asked: unknown[] = [];
   const refusing = (reason?: string) =>
     build({
-      // twice, to see it's asked once per import
+      // twice, to see it's asked once per module
       input: cs`${[Portal, Portal]}`,
       modules: { "solid-js/web": "1.9.14" },
-      refuseImport: (clientImport) => {
-        asked.push(clientImport);
+      refuseModule: (module) => {
+        asked.push(module);
         return reason;
       },
     });
   await refusing();
   // the app's version, not the one the server typechecked against
-  assert.deepEqual(asked, [
-    { name: "Portal", from: "solid-js/web", version: "1.9.14" },
-  ]);
+  assert.deepEqual(asked, [{ specifier: "solid-js/web", version: "1.9.14" }]);
   await assert.rejects(
     () => refusing("Portal changed in 1.9.15"),
     (error) =>
-      error instanceof ClientImportError &&
+      error instanceof UnsupportedModuleError &&
       error.message ===
-        'The bundle imports `Portal` from "solid-js/web@1.9.14", refused: Portal changed in 1.9.15',
+        'The bundle requires "solid-js/web@1.9.14", refused: Portal changed in 1.9.15',
   );
 });
 
@@ -134,7 +132,7 @@ test("a module is provided by its own specifier, not its package", async () => {
   // its package alone isn't the module
   await assert.rejects(
     () => build({ input: Portal, modules: { "solid-js": "1.9.14" } }),
-    /The bundle imports `Portal` from "solid-js\/web", which isn't in the app's moduleMap/,
+    /The bundle requires "solid-js\/web", which isn't in the app's moduleMap/,
   );
 });
 

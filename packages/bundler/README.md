@@ -48,34 +48,26 @@ The modules the client provides, by specifier, each at the exact version of the 
 
 `supports(specifier, range)` asks about the client's versions, for a server component choosing what to draw for the client the bundler is drawing for: `supports("expo-haptics", "^15")`. It asks about the modules of the build in progress, so it's called in a server component, while `build` runs it; outside one, it throws. A prerelease, such as `0.82.0-rc.1`, is compared as the version it is.
 
-An import the app can't run throws an `Error` named `ClientImportError`. The app can't change, so `render` answers it with a 406 whose bundle throws an `Error` named `ClientImportError` when the app loads it. The app's error boundary decides what the user sees; to ask them to update, match it by name, as on the server: `error.name === "ClientImportError"`.
+A module the app can't run throws an `Error` named `UnsupportedModuleError`. The app can't change, so `render` answers it with a 406 whose bundle throws an `Error` named `UnsupportedModuleError` when the app loads it. The app's error boundary decides what the user sees; to ask them to update, match it by name, as on the server: `error.name === "UnsupportedModuleError"`.
 
-### `refuseImport`
+### `refuseModule`
 
-Your rule for imports to refuse, for what you know about the app's versions: `({ name, from, version }) => string | undefined`, called once per import a bundle reaches, with the app's `version` of `from`. Return why to refuse it, and `build` throws a `ClientImportError` with that reason, as it does for a missing module; return nothing to allow it. None by default. The reason reaches the app in the error's message, so keep it free of anything sensitive.
+Your rule for modules to refuse, for what you know about the app's versions: `({ specifier, version }) => string | undefined`, called once per module a bundle requires, with the app's `version` of it. Return why to refuse it, and `build` throws an `UnsupportedModuleError` with that reason, as it does for a missing module; return nothing to allow it. None by default. The reason reaches the app in the error's message, so keep it free of anything sensitive.
 
 ```ts
 import semver from "semver";
 
 createRender({
-  refuseImport: ({ name, from, version }) => {
+  refuseModule: ({ specifier, version }) => {
     // a known security flaw
     if (
-      from === "react-native-webview" &&
+      specifier === "react-native-webview" &&
       semver.satisfies(version, "13.2.x")
     ) {
       return "react-native-webview 13.2.x has a known security flaw";
     }
-    // an export whose props changed
-    if (
-      name === "Marker" &&
-      from === "react-native-maps" &&
-      semver.satisfies(version, "<1.20.0")
-    ) {
-      return "Marker's props changed in 1.20.0";
-    }
     // builds you no longer support: every screen imports react-native
-    if (from === "react-native" && semver.satisfies(version, "<0.81")) {
+    if (specifier === "react-native" && semver.satisfies(version, "<0.81")) {
       return "builds before React Native 0.81 are no longer supported";
     }
   },
@@ -102,13 +94,13 @@ createRender({
 
 ### `onRefusal`
 
-A refusal never reaches your framework's error handler or Sentry: `render` answers with a bundle that throws when the app loads it, so the app's error boundary decides what the user sees, and `onRefusal(error, request)` is where the server hears of it. It's called, and awaited, before each 400 or 406 in `render`'s table, and only observes: the answer doesn't change. By default it logs one line, such as `/settings: The bundle imports …`, with `console.error`; passing one replaces that. A 406 is expected once old builds are out; a 400 from the default `getModules` is a bug in an app's fetch.
+A refusal never reaches your framework's error handler or Sentry: `render` answers with a bundle that throws when the app loads it, so the app's error boundary decides what the user sees, and `onRefusal(error, request)` is where the server hears of it. It's called, and awaited, before each 400 or 406 in `render`'s table, and only observes: the answer doesn't change. By default it logs one line, such as `/settings: The bundle requires …`, with `console.error`; passing one replaces that. A 406 is expected once old builds are out; a 400 from the default `getModules` is a bug in an app's fetch.
 
 ```ts
 createRender({
   onRefusal: (error, request) => {
     // old builds asking for screens they can't run: expected
-    if (error.name === "ClientImportError") {
+    if (error.name === "UnsupportedModuleError") {
       return;
     }
     // a 400: something fetched without runtime.fetch
@@ -131,11 +123,11 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
 
 ## API
 
-- `build({ input, modules, refuseImport?, sourcemap? })`: runs the server components in `input` and returns `{ code, map }`. Async. `input` is a `Client<T>`: an element, as `<Home />`, or a script. Plain data is sent as a script, `` cs`${value}` ``. `code` is a `Bundle<T>` (from `@backtickjs/core`), which the client runs to a `T`; `map` is the source map, `undefined` unless `sourcemap` is `"inline"`.
+- `build({ input, modules, refuseModule?, sourcemap? })`: runs the server components in `input` and returns `{ code, map }`. Async. `input` is a `Client<T>`: an element, as `<Home />`, or a script. Plain data is sent as a script, `` cs`${value}` ``. `code` is a `Bundle<T>` (from `@backtickjs/core`), which the client runs to a `T`; `map` is the source map, `undefined` unless `sourcemap` is `"inline"`.
 - `supports(specifier, range)`: in a server component, whether the client being drawn for provides `specifier` at a version in `range`.
-- What `build` throws: an `Error` named `ClientImportError` for a client import the client can't run: its module isn't one the client provides, or `refuseImport` refuses it. What it throws for a mistake in the server's code, such as a value it can't splice, is an `Error` to fix, as is anything a server component throws.
-- `RefuseImport`: the type of `refuseImport`.
-- `createRender({ getModules?, onRefusal?, refuseImport? }?)`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onRefusal(error, request)`: see above; one `console.error` line by default.
+- What `build` throws: an `Error` named `UnsupportedModuleError` for a module the client can't run: one it doesn't provide, or one `refuseModule` refuses. What it throws for a mistake in the server's code, such as a value it can't splice, is an `Error` to fix, as is anything a server component throws.
+- `RefuseModule`: the type of `refuseModule`.
+- `createRender({ getModules?, onRefusal?, refuseModule? }?)`: makes `render`, for a server that speaks the Fetch API's `Request` and `Response`, as Hono, Next.js route handlers and Workers do. `onRefusal(error, request)`: see above; one `console.error` line by default.
 - `render(request, input, init?)`: `input`, a `Client<T>`, bundled for the modules `getModules` gives, by default those the request's `x-backtick-modules` header lists, as a `BundleResponse<T>` (from `@backtickjs/core`): `text/javascript`, `no-store`, with `init`'s status and headers, which win over its own.
 
   ```tsx
@@ -144,12 +136,12 @@ The body of a function of `module`, `exports` and `require`, whose `module.expor
   app.get("*", (c) => render(c.req.raw, <NotFound />, { status: 404 }));
   ```
 
-  A request it can't serve a screen for is refused: after `onRefusal`, it's answered with a bundle, never stored, that throws when the app loads it, so `runtime.load` throws an `Error` with the same `name` and `message`. Those messages reach the app, `refuseImport`'s reasons and what `getModules` throws included.
+  A request it can't serve a screen for is refused: after `onRefusal`, it's answered with a bundle, never stored, that throws when the app loads it, so `runtime.load` throws an `Error` with the same `name` and `message`. Those messages reach the app, `refuseModule`'s reasons and what `getModules` throws included.
 
-  | Status | `name`              | What the request got wrong                                                                                            |
-  | ------ | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
-  | 400    | its own             | What `getModules` threw. By default: no readable `x-backtick-modules` header, so fetch with `runtime.fetch`.          |
-  | 406    | `ClientImportError` | An import the app can't run: a module it doesn't have, or one `refuseImport` refuses. The user has to update the app. |
+  | Status | `name`                   | What the request got wrong                                                                                      |
+  | ------ | ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+  | 400    | its own                  | What `getModules` threw. By default: no readable `x-backtick-modules` header, so fetch with `runtime.fetch`.    |
+  | 406    | `UnsupportedModuleError` | A module the app can't run: one it doesn't have, or one `refuseModule` refuses. The user has to update the app. |
 
   What the server got wrong, what the bundler rejects and what server components throw alike, is thrown to your framework, as Hono's `onError`.
 

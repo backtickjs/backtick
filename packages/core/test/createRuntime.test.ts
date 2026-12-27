@@ -256,13 +256,13 @@ test("load runs a refusal's bundle, whatever its status", async () => {
     fetch: () =>
       new Response(
         bundle(
-          'const error = new Error("old build"); error.name = "ClientImportError"; throw error;',
+          'const error = new Error("old build"); error.name = "UnsupportedModuleError"; throw error;',
         ),
         { status: 406 },
       ),
   });
   await assert.rejects(runtime.load("https://api.test/"), {
-    name: "ClientImportError",
+    name: "UnsupportedModuleError",
     message: "old build",
   });
 });

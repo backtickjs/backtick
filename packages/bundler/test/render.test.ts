@@ -10,7 +10,7 @@ import {
 } from "@backtickjs/core";
 import { Hono } from "hono";
 import { createRender } from "../dist/index.js";
-import { ClientImportError } from "../dist/ClientImportError.js";
+import { UnsupportedModuleError } from "../dist/UnsupportedModuleError.js";
 
 const greet = createImport<(name: string) => string>({
   name: "greet",
@@ -157,30 +157,32 @@ test("what getModules throws is answered with a 400 that throws it", async () =>
 
 test("a client without a module the bundle needs is answered with a 406 that throws its name", async () => {
   const { response, error } = await refused(request("{}"));
-  assert.ok(error instanceof ClientImportError);
+  assert.ok(error instanceof UnsupportedModuleError);
   assert.equal(response.status, 406);
   // The app's runtime runs the refusal: what it throws carries the name.
   const thrown = await thrownBy(response);
-  assert.equal(thrown.name, "ClientImportError");
+  assert.equal(thrown.name, "UnsupportedModuleError");
   assert.equal(thrown.message, error.message);
 });
 
-test("an import refuseImport refuses is answered with a 406 that throws its name", async () => {
+test("a module refuseModule refuses is answered with a 406 that throws its name", async () => {
   const calls: Error[] = [];
   const render = createRender({
     onRefusal: (error) => calls.push(error),
-    refuseImport: ({ from, version }) =>
-      from === "app" && version === "1.0.0" ? "app 1.0.0 is unsafe" : undefined,
+    refuseModule: ({ specifier, version }) =>
+      specifier === "app" && version === "1.0.0"
+        ? "app 1.0.0 is unsafe"
+        : undefined,
   });
   const response = await render(request(phone), greet);
   assert.equal(response.status, 406);
   const thrown = await thrownBy(response);
-  assert.equal(thrown.name, "ClientImportError");
+  assert.equal(thrown.name, "UnsupportedModuleError");
   assert.equal(
     thrown.message,
-    'The bundle imports `greet` from "app@1.0.0", refused: app 1.0.0 is unsafe',
+    'The bundle requires "app@1.0.0", refused: app 1.0.0 is unsafe',
   );
-  assert.ok(calls[0] instanceof ClientImportError);
+  assert.ok(calls[0] instanceof UnsupportedModuleError);
   // another version is allowed
   const allowed = await render(
     request(JSON.stringify({ app: "1.1.0" })),
@@ -245,7 +247,7 @@ test("a refusal is answered on any Fetch server, Hono's default handler included
   });
   assert.equal(response.status, 406);
   const { name } = await thrownBy(response);
-  assert.equal(name, "ClientImportError");
+  assert.equal(name, "UnsupportedModuleError");
 });
 
 test("without onRefusal, each is logged as one line", async (t) => {
@@ -259,7 +261,7 @@ test("without onRefusal, each is logged as one line", async (t) => {
         "/: The request has no x-backtick-modules header. Fetch with runtime.fetch, which sends it.",
       ],
       [
-        '/: The bundle imports `greet` from "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
+        '/: The bundle requires "app", which isn\'t in the app\'s moduleMap. Add it there, or check `supports("app", "*")` for builds already out.',
       ],
     ],
   );
@@ -291,15 +293,15 @@ test("an async onRefusal is awaited before the answer", async () => {
 });
 
 test("a refusal's message and name cross as they are", async () => {
-  // An import's name is in its refusal's message.
+  // A module's specifier is in its refusal's message.
   const tricky = createImport({
-    name: 'a "quoted"\nline `ticked` ${x}',
-    from: "app",
+    name: "greet",
+    from: 'a "quoted"\nline `ticked` ${x}',
     version: "1.0.0",
   });
   const { response, error } = await refused(request("{}"), tricky);
   const thrown = await thrownBy(response);
-  assert.equal(thrown.name, "ClientImportError");
+  assert.equal(thrown.name, "UnsupportedModuleError");
   assert.equal(thrown.message, error.message);
   assert.match(thrown.message, /a "quoted"\nline `ticked` \$\{x\}/);
 });
@@ -319,8 +321,8 @@ test("an error a server component throws passes through as it is", async () => {
 
 test("an error keeps its name when a minifier renames its class", async () => {
   // as a minifier leaves it: the class's own name shortened
-  Object.defineProperty(ClientImportError, "name", { value: "t" });
+  Object.defineProperty(UnsupportedModuleError, "name", { value: "t" });
   const { response } = await refused(request("{}"));
   const { name } = await thrownBy(response);
-  assert.equal(name, "ClientImportError");
+  assert.equal(name, "UnsupportedModuleError");
 });

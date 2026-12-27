@@ -21,7 +21,7 @@ import {
   object,
 } from "../print/code.js";
 import type { BundleImports } from "../print/code.js";
-import type { RefuseImport } from "../build.js";
+import type { RefuseModule } from "../build.js";
 import type { ModuleVersions } from "../moduleVersions.js";
 
 /**
@@ -75,9 +75,9 @@ const rootScope = (): Scope => ({ bindings: new Set(), read: new Set() });
 export async function buildBundle(
   spliceable: unknown,
   clientModules: ModuleVersions,
-  refuseImport?: RefuseImport,
+  refuseModule?: RefuseModule,
 ): Promise<BundleTree> {
-  const imports = createBundleImports(clientModules, refuseImport);
+  const imports = createBundleImports(clientModules, refuseModule);
   // Each script's number, in the order rendering first reaches it. Two
   // scripts written at one source location are one declaration, so the first
   // script with an id stands for all of them, and a reference to a shared

@@ -1,6 +1,6 @@
 import type { ClientImport } from "@backtickjs/core";
-import { ClientImportError } from "../ClientImportError.js";
-import type { RefuseImport } from "../build.js";
+import { UnsupportedModuleError } from "../UnsupportedModuleError.js";
+import type { RefuseModule } from "../build.js";
 import type { ModuleVersions } from "../moduleVersions.js";
 
 // What a bundle is written as, and the one place its conventions live: how a
@@ -16,16 +16,24 @@ const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 export interface BundleImports {
   readonly locals: Map<string, { from: string; name: string; local: string }>;
   readonly clientModules: ModuleVersions;
-  readonly refuseImport: RefuseImport | undefined;
+  readonly refuseModule: RefuseModule | undefined;
+  // the modules the client can run, by specifier, each asked about once
+  readonly checked: Set<string>;
   // whether a script reads the runtime that ran the bundle, `$runtime`
   runtime: boolean;
 }
 
 export function createBundleImports(
   clientModules: ModuleVersions,
-  refuseImport?: RefuseImport,
+  refuseModule?: RefuseModule,
 ): BundleImports {
-  return { locals: new Map(), clientModules, refuseImport, runtime: false };
+  return {
+    locals: new Map(),
+    clientModules,
+    refuseModule,
+    checked: new Set(),
+    runtime: false,
+  };
 }
 
 // A string, as a literal: `<` escaped, so no `</script>` or `<!--` appears
@@ -86,28 +94,42 @@ function member(key: string): string {
   return IDENTIFIER.test(key) ? key : string(key);
 }
 
+/**
+ * Refuses a module the client can't run: one it doesn't provide, or one the
+ * server's own rule refuses.
+ */
+function checkModule(
+  { clientModules, refuseModule, checked }: BundleImports,
+  specifier: string,
+): void {
+  if (checked.has(specifier)) {
+    return;
+  }
+  if (!Object.hasOwn(clientModules, specifier)) {
+    throw new UnsupportedModuleError(
+      `The bundle requires "${specifier}", which isn't in the app's moduleMap. Add it there, or check \`supports("${specifier}", "*")\` for builds already out.`,
+    );
+  }
+  const version = clientModules[specifier]!;
+  const reason = refuseModule?.({ specifier, version });
+  if (reason !== undefined) {
+    throw new UnsupportedModuleError(
+      `The bundle requires "${specifier}@${version}", refused: ${reason}`,
+    );
+  }
+  checked.add(specifier);
+}
+
 /** An export of a module the client provides, imported by the bundle. */
 export function bindImport(
   imports: BundleImports,
   clientImport: ClientImport<unknown>,
 ): string {
   const { from, name } = clientImport;
-  // The server knows the modules the client provides, by the header it sent.
-  if (!Object.hasOwn(imports.clientModules, from)) {
-    throw new ClientImportError(
-      `The bundle imports \`${name}\` from "${from}", which isn't in the app's moduleMap. Add it there, or check \`supports("${from}", "*")\` for builds already out.`,
-    );
-  }
   const key = `${from}\0${name}`;
   let entry = imports.locals.get(key);
   if (entry === undefined) {
-    const version = imports.clientModules[from]!;
-    const reason = imports.refuseImport?.({ name, from, version });
-    if (reason !== undefined) {
-      throw new ClientImportError(
-        `The bundle imports \`${name}\` from "${from}@${version}", refused: ${reason}`,
-      );
-    }
+    checkModule(imports, from);
     entry = { from, name, local: `$i${imports.locals.size}` };
     imports.locals.set(key, entry);
   }
