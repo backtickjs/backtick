@@ -1,9 +1,10 @@
 import { cs } from "@backtickjs/core";
 import type { ReactNode } from "react";
 import { useColors } from "../colors.js";
-import { StyleSheet, Text } from "react-native" with { backtick: "client" };
 
-const styles = cs`$StyleSheet.create({
+const RN = cs`require("react-native")`;
+
+const styles = cs`$RN.StyleSheet.create({
   default: { fontSize: 16, lineHeight: 24, fontWeight: 500 },
   title: { fontSize: 44, lineHeight: 50, fontWeight: 700 },
   heading: { fontSize: 17, lineHeight: 24, fontWeight: 700 },
@@ -20,7 +21,7 @@ export const ThemedText = cs`(props: {
 }) => {
   const colors = $useColors();
   return (
-    <$Text
+    <$RN.Text
       style={[
         { color: colors[props.color ?? "text"] },
         $styles[props.type ?? "default"],
@@ -28,6 +29,6 @@ export const ThemedText = cs`(props: {
       ]}
     >
       {props.children}
-    </$Text>
+    </$RN.Text>
   );
 }`;

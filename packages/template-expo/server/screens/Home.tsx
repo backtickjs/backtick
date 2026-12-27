@@ -1,25 +1,16 @@
-// Server and client code share this file. Server imports, as usual:
+// Server and client code share this file.
 import { cs } from "@backtickjs/core";
 import { useColors } from "../colors.js";
 import { ThemedText } from "../components/ThemedText.js";
 import { ThemedView } from "../components/ThemedView.js";
 
-// Client imports. Use them only inside client scripts, cs`…`, spliced in with $:
-import {
-  Link,
-  StackActions,
-} from "@react-navigation/native" with { backtick: "client" };
-import { useState } from "react" with { backtick: "client" };
-import {
-  Image,
-  Pressable,
-  StyleSheet,
-  View,
-} from "react-native" with { backtick: "client" };
-import { SafeAreaView } from "react-native-safe-area-context" with { backtick: "client" };
+const Navigation = cs`require("@react-navigation/native")`;
+const React = cs`require("react")`;
+const RN = cs`require("react-native")`;
+const SafeArea = cs`require("react-native-safe-area-context")`;
 
 // A client value: made once, on the client.
-const styles = cs`$StyleSheet.create({
+const styles = cs`$RN.StyleSheet.create({
   screen: { flex: 1, padding: 24, gap: 16, justifyContent: "center" },
   logo: {
     width: 72,
@@ -40,17 +31,17 @@ const styles = cs`$StyleSheet.create({
 
 // A client component: it runs on the client, like any React Native component.
 const Counter = cs`() => {
-  const [count, setCount] = $useState(0);
+  const [count, setCount] = $React.useState(0);
   const colors = $useColors();
   return (
-    <$Pressable
+    <$RN.Pressable
       style={[$styles.button, { backgroundColor: colors.tint }]}
       onPress={() => setCount(count + 1)}
     >
       <$ThemedText type="small" style={{ color: "white" }}>
         Tapped {count} {count === 1 ? "time" : "times"}
       </$ThemedText>
-    </$Pressable>
+    </$RN.Pressable>
   );
 }`;
 
@@ -58,8 +49,8 @@ const Counter = cs`() => {
 export function Home({ origin }: { origin: string }) {
   return cs`(
     <$ThemedView style={{ flex: 1 }}>
-      <$SafeAreaView style={$styles.screen}>
-        <$Image
+      <$SafeArea.SafeAreaView style={$styles.screen}>
+        <$RN.Image
           source={{ uri: $origin + "/assets/logo.png" }}
           style={$styles.logo}
         />
@@ -76,24 +67,26 @@ export function Home({ origin }: { origin: string }) {
           Get started
         </$ThemedText>
         <$ThemedView type="backgroundElement" style={$styles.card}>
-          <$View style={$styles.row}>
+          <$RN.View style={$styles.row}>
             <$ThemedText type="small">Try editing</$ThemedText>
             <$ThemedText type="code">server/screens/Home.tsx</$ThemedText>
-          </$View>
-          <$View style={$styles.row}>
+          </$RN.View>
+          <$RN.View style={$styles.row}>
             <$ThemedText type="small">Client state</$ThemedText>
             <$Counter />
-          </$View>
-          <$View style={$styles.row}>
+          </$RN.View>
+          <$RN.View style={$styles.row}>
             <$ThemedText type="small">Learn more</$ThemedText>
-            <$Link action={$StackActions.push("HowItWorks")}>
+            <$Navigation.Link
+              action={$Navigation.StackActions.push("HowItWorks")}
+            >
               <$ThemedText type="small" color="tint">
                 How it works →
               </$ThemedText>
-            </$Link>
-          </$View>
+            </$Navigation.Link>
+          </$RN.View>
         </$ThemedView>
-      </$SafeAreaView>
+      </$SafeArea.SafeAreaView>
     </$ThemedView>
   )`;
 }

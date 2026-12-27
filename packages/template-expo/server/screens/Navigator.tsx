@@ -1,38 +1,36 @@
 import { cs } from "@backtickjs/core";
 import { FetchedScreen } from "../components/FetchedScreen.js";
-import {
-  DarkTheme,
-  DefaultTheme,
-  NavigationContainer,
-  NavigationIndependentTree,
-} from "@react-navigation/native" with { backtick: "client" };
-import { createNativeStackNavigator } from "@react-navigation/native-stack" with { backtick: "client" };
-import * as SplashScreen from "expo-splash-screen" with { backtick: "client" };
-import { StatusBar } from "expo-status-bar" with { backtick: "client" };
-import { Suspense, type ReactNode } from "react" with { backtick: "client" };
-import {
-  ActivityIndicator,
-  useColorScheme,
-  View,
-} from "react-native" with { backtick: "client" };
+import type { ReactNode } from "react";
 
-const Stack = cs`$createNativeStackNavigator()`;
+const Navigation = cs`require("@react-navigation/native")`;
+const NativeStack = cs`require("@react-navigation/native-stack")`;
+const SplashScreen = cs`require("expo-splash-screen")`;
+const StatusBar = cs`require("expo-status-bar")`;
+const React = cs`require("react")`;
+const RN = cs`require("react-native")`;
+
+const Stack = cs`$NativeStack.createNativeStackNavigator()`;
 
 export const Navigator = cs`(props: { home: ReactNode }) => {
-  const theme = $useColorScheme() === "dark" ? $DarkTheme : $DefaultTheme;
+  const theme =
+    $RN.useColorScheme() === "dark"
+      ? $Navigation.DarkTheme
+      : $Navigation.DefaultTheme;
   return (
-    <$View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-      <$NavigationIndependentTree>
-        <$NavigationContainer
+    <$RN.View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+      <$Navigation.NavigationIndependentTree>
+        <$Navigation.NavigationContainer
           theme={theme}
           onReady={() => $SplashScreen.hide()}
         >
-          <$StatusBar style="auto" />
+          <$StatusBar.StatusBar style="auto" />
           <$Stack.Navigator
             screenLayout={({ children }) => (
-              <$Suspense fallback={<$ActivityIndicator style={{ flex: 1 }} />}>
+              <$React.Suspense
+                fallback={<$RN.ActivityIndicator style={{ flex: 1 }} />}
+              >
                 {children}
-              </$Suspense>
+              </$React.Suspense>
             )}
           >
             <$Stack.Screen name="Home" options={{ headerShown: false }}>
@@ -45,8 +43,8 @@ export const Navigator = cs`(props: { home: ReactNode }) => {
               {() => <$FetchedScreen src="/how-it-works" />}
             </$Stack.Screen>
           </$Stack.Navigator>
-        </$NavigationContainer>
-      </$NavigationIndependentTree>
-    </$View>
+        </$Navigation.NavigationContainer>
+      </$Navigation.NavigationIndependentTree>
+    </$RN.View>
   );
 }`;
