@@ -6,32 +6,29 @@ import {
   type ServerComponent,
   type Spliceable,
 } from "@backtickjs/core";
-import type { JSX as React, ReactElement, ReactNode } from "react";
-import {
-  createElement,
-  Fragment as ReactFragment,
-} from "react" with { backtick: "client" };
+import type { JSX as ReactJSX, ReactElement, ReactNode } from "react";
+
+const React = cs`require("react")`;
 
 // JSX as React types it, for a host's JSX and a script's alike: an element is
 // also a client value, so a host hands one over, and a tag may also name a
 // server component, which answers a script.
 export declare namespace JSX {
-  export type Element = JsxElementOf<React.Element>;
+  export type Element = JsxElementOf<ReactJSX.Element>;
   export type ElementType =
     | string
     | ((props: never) => ReactNode)
     | ServerComponent<ReactNode>
-    | React.ElementType;
-  export type ElementClass = React.ElementClass;
-  export type ElementAttributesProperty = React.ElementAttributesProperty;
-  export type ElementChildrenAttribute = React.ElementChildrenAttribute;
-  export type LibraryManagedAttributes<C, P> = React.LibraryManagedAttributes<
-    C,
-    P
-  >;
-  export type IntrinsicAttributes = React.IntrinsicAttributes;
-  export type IntrinsicClassAttributes<T> = React.IntrinsicClassAttributes<T>;
-  export type IntrinsicElements = React.IntrinsicElements;
+    | ReactJSX.ElementType;
+  export type ElementClass = ReactJSX.ElementClass;
+  export type ElementAttributesProperty = ReactJSX.ElementAttributesProperty;
+  export type ElementChildrenAttribute = ReactJSX.ElementChildrenAttribute;
+  export type LibraryManagedAttributes<C, P> =
+    ReactJSX.LibraryManagedAttributes<C, P>;
+  export type IntrinsicAttributes = ReactJSX.IntrinsicAttributes;
+  export type IntrinsicClassAttributes<T> =
+    ReactJSX.IntrinsicClassAttributes<T>;
+  export type IntrinsicElements = ReactJSX.IntrinsicElements;
 }
 
 /**
@@ -47,8 +44,8 @@ export function Fragment(props: {
       : Array.isArray(props.children)
         ? props.children
         : [props.children];
-  return cs`$createElement(
-    $ReactFragment,
+  return cs`$React.createElement(
+    $React.Fragment,
     null,
     ...($children as ReactNode[]),
   )`;
@@ -72,8 +69,8 @@ export function jsx(
   if (key === undefined) {
     return element;
   }
-  return cs`$createElement(
-    $ReactFragment,
+  return cs`$React.createElement(
+    $React.Fragment,
     { key: $key },
     $element,
   )` as JSX.Element;

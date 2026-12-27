@@ -1,6 +1,5 @@
 // @backtickjs
 "use strict";
-const { untrack: $i0 } = require("solid-js");
 const $scripts = {
   "2xjp8x9bcyeyr:29:4": (module, exports, require) => {
     "use strict";
@@ -39,10 +38,16 @@ const $scripts = {
       return tree;
     };
   },
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "wvf7cn8gm4ja:376:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    exports.default = ($splice0, $splice1) =>
+      $splice0().untrack(() => $splice1());
+  },
+  "wvf7cn8gm4ja:10:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
   },
   "2xjp8x9bcyeyr:13:28": (module, exports, require) => {
     "use strict";
@@ -68,18 +73,20 @@ const $cs0 = $script("2xjp8x9bcyeyr:29:4");
 const $cs1 = $script("2xjp8x9bcyeyr:15:20");
 const $cs2 = $script("2xjp8x9bcyeyr:16:17");
 const $cs3 = $script("2xjp8x9bcyeyr:20:22");
-const $cs4 = $script("o9e7zz7zzcul:356:9");
-const $cs5 = $script("2xjp8x9bcyeyr:13:28");
+const $cs4 = $script("wvf7cn8gm4ja:376:9");
+const $cs5 = $script("wvf7cn8gm4ja:10:14");
+const $cs6 = $script("2xjp8x9bcyeyr:13:28");
 const $value0 = $cached("2xjp8x9bcyeyr:16:17", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2xjp8x9bcyeyr:15:20", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
-const $thunk4 = () => $i0;
-const $value5 = $cs5();
-const $thunk6 = () => $value5;
-const $value7 = $cs4($thunk4, $thunk6);
-const $thunk8 = () => $value7;
-const $value9 = $cached("2xjp8x9bcyeyr:20:22", () => $cs3($thunk8));
-const $thunk10 = () => $value9;
-const $value11 = $cs0($thunk3, $thunk10);
-module.exports = $value11;
+const $value4 = $cached("wvf7cn8gm4ja:10:14", () => $cs5());
+const $thunk5 = () => $value4;
+const $value6 = $cs6();
+const $thunk7 = () => $value6;
+const $value8 = $cs4($thunk5, $thunk7);
+const $thunk9 = () => $value8;
+const $value10 = $cached("2xjp8x9bcyeyr:20:22", () => $cs3($thunk9));
+const $thunk11 = () => $value10;
+const $value12 = $cs0($thunk3, $thunk11);
+module.exports = $value12;

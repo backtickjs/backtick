@@ -1,6 +1,5 @@
 // @backtickjs
 "use strict";
-const { untrack: $i0 } = require("solid-js");
 const $scripts = {
   "29br3dsi9vwc9:29:4": (module, exports, require) => {
     "use strict";
@@ -15,10 +14,16 @@ const $scripts = {
         return _el$;
       })();
   },
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "wvf7cn8gm4ja:376:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    exports.default = ($splice0, $splice1) =>
+      $splice0().untrack(() => $splice1());
+  },
+  "wvf7cn8gm4ja:10:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
   },
   "29br3dsi9vwc9:22:9": (module, exports, require) => {
     "use strict";
@@ -50,14 +55,16 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script("29br3dsi9vwc9:29:4");
-const $cs1 = $script("o9e7zz7zzcul:356:9");
-const $cs2 = $script("29br3dsi9vwc9:22:9");
-const $thunk0 = () => $i0;
-const $thunk1 = () => "danger";
-const $thunk2 = () => "one";
-const $value3 = $cs2($thunk1, $thunk2);
-const $thunk4 = () => $value3;
-const $value5 = $cs1($thunk0, $thunk4);
-const $thunk6 = () => $value5;
-const $value7 = $cs0($thunk6);
-module.exports = $value7;
+const $cs1 = $script("wvf7cn8gm4ja:376:9");
+const $cs2 = $script("wvf7cn8gm4ja:10:14");
+const $cs3 = $script("29br3dsi9vwc9:22:9");
+const $value0 = $cached("wvf7cn8gm4ja:10:14", () => $cs2());
+const $thunk1 = () => $value0;
+const $thunk2 = () => "danger";
+const $thunk3 = () => "one";
+const $value4 = $cs3($thunk2, $thunk3);
+const $thunk5 = () => $value4;
+const $value6 = $cs1($thunk1, $thunk5);
+const $thunk7 = () => $value6;
+const $value8 = $cs0($thunk7);
+module.exports = $value8;

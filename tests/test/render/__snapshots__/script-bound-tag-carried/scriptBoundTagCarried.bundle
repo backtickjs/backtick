@@ -1,7 +1,6 @@
 // @backtickjs
 "use strict";
 const { createSignal: $i0 } = require("solid-js");
-const { untrack: $i1 } = require("solid-js");
 const $scripts = {
   "1y54n1s8dtwkl:62:4": (module, exports, require) => {
     "use strict";
@@ -38,10 +37,16 @@ const $scripts = {
     };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "wvf7cn8gm4ja:376:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    exports.default = ($splice0, $splice1) =>
+      $splice0().untrack(() => $splice1());
+  },
+  "wvf7cn8gm4ja:10:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
   },
   "1y54n1s8dtwkl:24:9": (module, exports, require) => {
     "use strict";
@@ -113,15 +118,17 @@ const $cached = (key, make) => {
 };
 const $cs0 = $script("1y54n1s8dtwkl:62:4");
 const $cs1 = $script("1y54n1s8dtwkl:31:30");
-const $cs2 = $script("o9e7zz7zzcul:356:9");
-const $cs3 = $script("1y54n1s8dtwkl:24:9");
-const $cs4 = $script("1y54n1s8dtwkl:15:18");
-const $cs5 = $script("1y54n1s8dtwkl:45:18");
+const $cs2 = $script("wvf7cn8gm4ja:376:9");
+const $cs3 = $script("wvf7cn8gm4ja:10:14");
+const $cs4 = $script("1y54n1s8dtwkl:24:9");
+const $cs5 = $script("1y54n1s8dtwkl:15:18");
+const $cs6 = $script("1y54n1s8dtwkl:45:18");
 const $thunk0 = () => $i0;
-const $thunk1 = () => $i1;
-const $thunk2 = (count, Badge) =>
-  $cs2($thunk1, () => $cs3(() => $cs4(() => ({ body: $cs5(Badge, count) }))));
-const $value3 = $cached("1y54n1s8dtwkl:31:30", () => $cs1($thunk0, $thunk2));
-const $thunk4 = () => $value3;
-const $value5 = $cs0($thunk4);
-module.exports = $value5;
+const $value1 = $cached("wvf7cn8gm4ja:10:14", () => $cs3());
+const $thunk2 = () => $value1;
+const $thunk3 = (count, Badge) =>
+  $cs2($thunk2, () => $cs4(() => $cs5(() => ({ body: $cs6(Badge, count) }))));
+const $value4 = $cached("1y54n1s8dtwkl:31:30", () => $cs1($thunk0, $thunk3));
+const $thunk5 = () => $value4;
+const $value6 = $cs0($thunk5);
+module.exports = $value6;

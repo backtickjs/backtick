@@ -1,6 +1,5 @@
 // @backtickjs
 "use strict";
-const { untrack: $i0 } = require("solid-js");
 const $scripts = {
   "3muqirg3sfmdb:19:4": (module, exports, require) => {
     "use strict";
@@ -15,10 +14,16 @@ const $scripts = {
         return _el$;
       })();
   },
-  "o9e7zz7zzcul:356:9": (module, exports, require) => {
+  "wvf7cn8gm4ja:376:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0()(() => $splice1());
+    exports.default = ($splice0, $splice1) =>
+      $splice0().untrack(() => $splice1());
+  },
+  "wvf7cn8gm4ja:10:14": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = () => require("solid-js");
   },
   "3muqirg3sfmdb:8:9": (module, exports, require) => {
     "use strict";
@@ -47,21 +52,23 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script("3muqirg3sfmdb:19:4");
-const $cs1 = $script("o9e7zz7zzcul:356:9");
-const $cs2 = $script("3muqirg3sfmdb:8:9");
-const $thunk0 = () => $i0;
-const $thunk1 = () => "alpha";
-const $value2 = $cs2($thunk1);
-const $thunk3 = () => $value2;
-const $value4 = $cs1($thunk0, $thunk3);
-const $thunk5 = () => "beta";
-const $value6 = $cs2($thunk5);
-const $thunk7 = () => $value6;
-const $value8 = $cs1($thunk0, $thunk7);
-const $thunk9 = () => "gamma";
-const $value10 = $cs2($thunk9);
-const $thunk11 = () => $value10;
-const $value12 = $cs1($thunk0, $thunk11);
-const $thunk13 = () => [$value4, $value8, $value12];
-const $value14 = $cs0($thunk13);
-module.exports = $value14;
+const $cs1 = $script("wvf7cn8gm4ja:376:9");
+const $cs2 = $script("wvf7cn8gm4ja:10:14");
+const $cs3 = $script("3muqirg3sfmdb:8:9");
+const $value0 = $cached("wvf7cn8gm4ja:10:14", () => $cs2());
+const $thunk1 = () => $value0;
+const $thunk2 = () => "alpha";
+const $value3 = $cs3($thunk2);
+const $thunk4 = () => $value3;
+const $value5 = $cs1($thunk1, $thunk4);
+const $thunk6 = () => "beta";
+const $value7 = $cs3($thunk6);
+const $thunk8 = () => $value7;
+const $value9 = $cs1($thunk1, $thunk8);
+const $thunk10 = () => "gamma";
+const $value11 = $cs3($thunk10);
+const $thunk12 = () => $value11;
+const $value13 = $cs1($thunk1, $thunk12);
+const $thunk14 = () => [$value5, $value9, $value13];
+const $value15 = $cs0($thunk14);
+module.exports = $value15;

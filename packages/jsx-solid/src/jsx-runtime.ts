@@ -5,332 +5,350 @@ import {
   type JsxElementOf,
   type ServerComponent,
 } from "@backtickjs/core";
-import type { JSX as Solid } from "solid-js";
-import { untrack } from "solid-js" with { backtick: "client" };
+import type { JSX as SolidJSX } from "solid-js";
+
+const Solid = cs`require("solid-js")`;
 
 export declare namespace JSX {
-  export type FunctionMaybe<T = unknown> = Solid.FunctionMaybe<T>;
-  export type FunctionElement = Solid.FunctionElement;
-  export type Element = JsxElementOf<Solid.Element>;
+  export type FunctionMaybe<T = unknown> = SolidJSX.FunctionMaybe<T>;
+  export type FunctionElement = SolidJSX.FunctionElement;
+  export type Element = JsxElementOf<SolidJSX.Element>;
   export type ElementType =
     | string
-    | ((props: never) => Solid.Element)
-    | ServerComponent<Solid.Element | (() => Solid.Element)>;
-  export type ArrayElement = Solid.ArrayElement;
-  export type ElementClass = Solid.ElementClass;
-  export type ElementAttributesProperty = Solid.ElementAttributesProperty;
-  export type ElementChildrenAttribute = Solid.ElementChildrenAttribute;
-  export type EventHandler<T, E extends Event> = Solid.EventHandler<T, E>;
+    | ((props: never) => SolidJSX.Element)
+    | ServerComponent<SolidJSX.Element | (() => SolidJSX.Element)>;
+  export type ArrayElement = SolidJSX.ArrayElement;
+  export type ElementClass = SolidJSX.ElementClass;
+  export type ElementAttributesProperty = SolidJSX.ElementAttributesProperty;
+  export type ElementChildrenAttribute = SolidJSX.ElementChildrenAttribute;
+  export type EventHandler<T, E extends Event> = SolidJSX.EventHandler<T, E>;
   export type BoundEventHandler<
     T,
     E extends Event,
     EHandler extends EventHandler<T, any> = EventHandler<T, E>,
-  > = Solid.BoundEventHandler<T, E, EHandler>;
+  > = SolidJSX.BoundEventHandler<T, E, EHandler>;
   export type EventHandlerUnion<
     T,
     E extends Event,
     EHandler extends EventHandler<T, any> = EventHandler<T, E>,
-  > = Solid.EventHandlerUnion<T, E, EHandler>;
+  > = SolidJSX.EventHandlerUnion<T, E, EHandler>;
   export type EventHandlerWithOptions<
     T,
     E extends Event,
     EHandler = EventHandler<T, E>,
-  > = Solid.EventHandlerWithOptions<T, E, EHandler>;
+  > = SolidJSX.EventHandlerWithOptions<T, E, EHandler>;
   export type EventHandlerWithOptionsUnion<
     T,
     E extends Event,
     EHandler extends EventHandler<T, any> = EventHandler<T, E>,
-  > = Solid.EventHandlerWithOptionsUnion<T, E, EHandler>;
+  > = SolidJSX.EventHandlerWithOptionsUnion<T, E, EHandler>;
   export type InputEventHandler<
     T,
     E extends InputEvent,
-  > = Solid.InputEventHandler<T, E>;
+  > = SolidJSX.InputEventHandler<T, E>;
   export type InputEventHandlerUnion<
     T,
     E extends InputEvent,
-  > = Solid.InputEventHandlerUnion<T, E>;
-  export type ChangeEventHandler<T, E extends Event> = Solid.ChangeEventHandler<
+  > = SolidJSX.InputEventHandlerUnion<T, E>;
+  export type ChangeEventHandler<
     T,
-    E
-  >;
+    E extends Event,
+  > = SolidJSX.ChangeEventHandler<T, E>;
   export type ChangeEventHandlerUnion<
     T,
     E extends Event,
-  > = Solid.ChangeEventHandlerUnion<T, E>;
+  > = SolidJSX.ChangeEventHandlerUnion<T, E>;
   export type FocusEventHandler<
     T,
     E extends FocusEvent,
-  > = Solid.FocusEventHandler<T, E>;
+  > = SolidJSX.FocusEventHandler<T, E>;
   export type FocusEventHandlerUnion<
     T,
     E extends FocusEvent,
-  > = Solid.FocusEventHandlerUnion<T, E>;
-  export type SerializableAttributeValue = Solid.SerializableAttributeValue;
-  export type IntrinsicAttributes = Solid.IntrinsicAttributes;
-  export type ClassList = Solid.ClassList;
-  export type CustomAttributes<T> = Solid.CustomAttributes<T>;
-  export type Accessor<T> = Solid.Accessor<T>;
-  export type Directives = Solid.Directives;
-  export type DirectiveFunctions = Solid.DirectiveFunctions;
-  export type ExplicitProperties = Solid.ExplicitProperties;
-  export type ExplicitAttributes = Solid.ExplicitAttributes;
-  export type ExplicitBoolAttributes = Solid.ExplicitBoolAttributes;
-  export type CustomEvents = Solid.CustomEvents;
-  export type CustomCaptureEvents = Solid.CustomCaptureEvents;
-  export type DirectiveAttributes = Solid.DirectiveAttributes;
+  > = SolidJSX.FocusEventHandlerUnion<T, E>;
+  export type SerializableAttributeValue = SolidJSX.SerializableAttributeValue;
+  export type IntrinsicAttributes = SolidJSX.IntrinsicAttributes;
+  export type ClassList = SolidJSX.ClassList;
+  export type CustomAttributes<T> = SolidJSX.CustomAttributes<T>;
+  export type Accessor<T> = SolidJSX.Accessor<T>;
+  export type Directives = SolidJSX.Directives;
+  export type DirectiveFunctions = SolidJSX.DirectiveFunctions;
+  export type ExplicitProperties = SolidJSX.ExplicitProperties;
+  export type ExplicitAttributes = SolidJSX.ExplicitAttributes;
+  export type ExplicitBoolAttributes = SolidJSX.ExplicitBoolAttributes;
+  export type CustomEvents = SolidJSX.CustomEvents;
+  export type CustomCaptureEvents = SolidJSX.CustomCaptureEvents;
+  export type DirectiveAttributes = SolidJSX.DirectiveAttributes;
   export type DirectiveFunctionAttributes<T> =
-    Solid.DirectiveFunctionAttributes<T>;
-  export type PropAttributes = Solid.PropAttributes;
-  export type AttrAttributes = Solid.AttrAttributes;
-  export type BoolAttributes = Solid.BoolAttributes;
-  export type OnAttributes<T> = Solid.OnAttributes<T>;
-  export type OnCaptureAttributes<T> = Solid.OnCaptureAttributes<T>;
-  export type WindowEventMap<T> = Solid.WindowEventMap<T>;
+    SolidJSX.DirectiveFunctionAttributes<T>;
+  export type PropAttributes = SolidJSX.PropAttributes;
+  export type AttrAttributes = SolidJSX.AttrAttributes;
+  export type BoolAttributes = SolidJSX.BoolAttributes;
+  export type OnAttributes<T> = SolidJSX.OnAttributes<T>;
+  export type OnCaptureAttributes<T> = SolidJSX.OnCaptureAttributes<T>;
+  export type WindowEventMap<T> = SolidJSX.WindowEventMap<T>;
   export type CustomEventHandlersCamelCase<T> =
-    Solid.CustomEventHandlersCamelCase<T>;
+    SolidJSX.CustomEventHandlersCamelCase<T>;
   export type CustomEventHandlersLowerCase<T> =
-    Solid.CustomEventHandlersLowerCase<T>;
+    SolidJSX.CustomEventHandlersLowerCase<T>;
   export type CustomEventHandlersNamespaced<T> =
-    Solid.CustomEventHandlersNamespaced<T>;
-  export type DOMAttributes<T> = Solid.DOMAttributes<T>;
-  export type CSSProperties = Solid.CSSProperties;
-  export type HTMLAutocapitalize = Solid.HTMLAutocapitalize;
-  export type HTMLAutocomplete = Solid.HTMLAutocomplete;
-  export type HTMLDir = Solid.HTMLDir;
-  export type HTMLFormEncType = Solid.HTMLFormEncType;
-  export type HTMLFormMethod = Solid.HTMLFormMethod;
-  export type HTMLCrossorigin = Solid.HTMLCrossorigin;
-  export type HTMLReferrerPolicy = Solid.HTMLReferrerPolicy;
-  export type HTMLIframeSandbox = Solid.HTMLIframeSandbox;
-  export type HTMLLinkAs = Solid.HTMLLinkAs;
-  export type AriaAttributes = Solid.AriaAttributes;
-  export type HTMLAttributes<T> = Solid.HTMLAttributes<T>;
-  export type AnchorHTMLAttributes<T> = Solid.AnchorHTMLAttributes<T>;
-  export type AudioHTMLAttributes<T> = Solid.AudioHTMLAttributes<T>;
-  export type AreaHTMLAttributes<T> = Solid.AreaHTMLAttributes<T>;
-  export type BaseHTMLAttributes<T> = Solid.BaseHTMLAttributes<T>;
-  export type BdoHTMLAttributes<T> = Solid.BdoHTMLAttributes<T>;
-  export type BlockquoteHTMLAttributes<T> = Solid.BlockquoteHTMLAttributes<T>;
-  export type BodyHTMLAttributes<T> = Solid.BodyHTMLAttributes<T>;
-  export type ButtonHTMLAttributes<T> = Solid.ButtonHTMLAttributes<T>;
-  export type CanvasHTMLAttributes<T> = Solid.CanvasHTMLAttributes<T>;
-  export type CaptionHTMLAttributes<T> = Solid.CaptionHTMLAttributes<T>;
-  export type ColHTMLAttributes<T> = Solid.ColHTMLAttributes<T>;
-  export type ColgroupHTMLAttributes<T> = Solid.ColgroupHTMLAttributes<T>;
-  export type DataHTMLAttributes<T> = Solid.DataHTMLAttributes<T>;
-  export type DetailsHtmlAttributes<T> = Solid.DetailsHtmlAttributes<T>;
-  export type DialogHtmlAttributes<T> = Solid.DialogHtmlAttributes<T>;
-  export type EmbedHTMLAttributes<T> = Solid.EmbedHTMLAttributes<T>;
-  export type FieldsetHTMLAttributes<T> = Solid.FieldsetHTMLAttributes<T>;
-  export type FormHTMLAttributes<T> = Solid.FormHTMLAttributes<T>;
-  export type IframeHTMLAttributes<T> = Solid.IframeHTMLAttributes<T>;
-  export type ImgHTMLAttributes<T> = Solid.ImgHTMLAttributes<T>;
-  export type InputHTMLAttributes<T> = Solid.InputHTMLAttributes<T>;
-  export type ModHTMLAttributes<T> = Solid.ModHTMLAttributes<T>;
-  export type KeygenHTMLAttributes<T> = Solid.KeygenHTMLAttributes<T>;
-  export type LabelHTMLAttributes<T> = Solid.LabelHTMLAttributes<T>;
-  export type LiHTMLAttributes<T> = Solid.LiHTMLAttributes<T>;
-  export type LinkHTMLAttributes<T> = Solid.LinkHTMLAttributes<T>;
-  export type MapHTMLAttributes<T> = Solid.MapHTMLAttributes<T>;
-  export type MediaHTMLAttributes<T> = Solid.MediaHTMLAttributes<T>;
-  export type MenuHTMLAttributes<T> = Solid.MenuHTMLAttributes<T>;
-  export type MetaHTMLAttributes<T> = Solid.MetaHTMLAttributes<T>;
-  export type MeterHTMLAttributes<T> = Solid.MeterHTMLAttributes<T>;
-  export type QuoteHTMLAttributes<T> = Solid.QuoteHTMLAttributes<T>;
-  export type ObjectHTMLAttributes<T> = Solid.ObjectHTMLAttributes<T>;
-  export type OlHTMLAttributes<T> = Solid.OlHTMLAttributes<T>;
-  export type OptgroupHTMLAttributes<T> = Solid.OptgroupHTMLAttributes<T>;
-  export type OptionHTMLAttributes<T> = Solid.OptionHTMLAttributes<T>;
-  export type OutputHTMLAttributes<T> = Solid.OutputHTMLAttributes<T>;
-  export type ParamHTMLAttributes<T> = Solid.ParamHTMLAttributes<T>;
-  export type ProgressHTMLAttributes<T> = Solid.ProgressHTMLAttributes<T>;
-  export type ScriptHTMLAttributes<T> = Solid.ScriptHTMLAttributes<T>;
-  export type SelectHTMLAttributes<T> = Solid.SelectHTMLAttributes<T>;
-  export type HTMLSlotElementAttributes<T> = Solid.HTMLSlotElementAttributes<T>;
-  export type SourceHTMLAttributes<T> = Solid.SourceHTMLAttributes<T>;
-  export type StyleHTMLAttributes<T> = Solid.StyleHTMLAttributes<T>;
-  export type TdHTMLAttributes<T> = Solid.TdHTMLAttributes<T>;
-  export type TemplateHTMLAttributes<T> = Solid.TemplateHTMLAttributes<T>;
-  export type TextareaHTMLAttributes<T> = Solid.TextareaHTMLAttributes<T>;
-  export type ThHTMLAttributes<T> = Solid.ThHTMLAttributes<T>;
-  export type TimeHTMLAttributes<T> = Solid.TimeHTMLAttributes<T>;
-  export type TrackHTMLAttributes<T> = Solid.TrackHTMLAttributes<T>;
-  export type VideoHTMLAttributes<T> = Solid.VideoHTMLAttributes<T>;
-  export type WebViewHTMLAttributes<T> = Solid.WebViewHTMLAttributes<T>;
-  export type SVGPreserveAspectRatio = Solid.SVGPreserveAspectRatio;
-  export type ImagePreserveAspectRatio = Solid.ImagePreserveAspectRatio;
-  export type SVGUnits = Solid.SVGUnits;
-  export type CoreSVGAttributes<T> = Solid.CoreSVGAttributes<T>;
-  export type StylableSVGAttributes = Solid.StylableSVGAttributes;
-  export type TransformableSVGAttributes = Solid.TransformableSVGAttributes;
+    SolidJSX.CustomEventHandlersNamespaced<T>;
+  export type DOMAttributes<T> = SolidJSX.DOMAttributes<T>;
+  export type CSSProperties = SolidJSX.CSSProperties;
+  export type HTMLAutocapitalize = SolidJSX.HTMLAutocapitalize;
+  export type HTMLAutocomplete = SolidJSX.HTMLAutocomplete;
+  export type HTMLDir = SolidJSX.HTMLDir;
+  export type HTMLFormEncType = SolidJSX.HTMLFormEncType;
+  export type HTMLFormMethod = SolidJSX.HTMLFormMethod;
+  export type HTMLCrossorigin = SolidJSX.HTMLCrossorigin;
+  export type HTMLReferrerPolicy = SolidJSX.HTMLReferrerPolicy;
+  export type HTMLIframeSandbox = SolidJSX.HTMLIframeSandbox;
+  export type HTMLLinkAs = SolidJSX.HTMLLinkAs;
+  export type AriaAttributes = SolidJSX.AriaAttributes;
+  export type HTMLAttributes<T> = SolidJSX.HTMLAttributes<T>;
+  export type AnchorHTMLAttributes<T> = SolidJSX.AnchorHTMLAttributes<T>;
+  export type AudioHTMLAttributes<T> = SolidJSX.AudioHTMLAttributes<T>;
+  export type AreaHTMLAttributes<T> = SolidJSX.AreaHTMLAttributes<T>;
+  export type BaseHTMLAttributes<T> = SolidJSX.BaseHTMLAttributes<T>;
+  export type BdoHTMLAttributes<T> = SolidJSX.BdoHTMLAttributes<T>;
+  export type BlockquoteHTMLAttributes<T> =
+    SolidJSX.BlockquoteHTMLAttributes<T>;
+  export type BodyHTMLAttributes<T> = SolidJSX.BodyHTMLAttributes<T>;
+  export type ButtonHTMLAttributes<T> = SolidJSX.ButtonHTMLAttributes<T>;
+  export type CanvasHTMLAttributes<T> = SolidJSX.CanvasHTMLAttributes<T>;
+  export type CaptionHTMLAttributes<T> = SolidJSX.CaptionHTMLAttributes<T>;
+  export type ColHTMLAttributes<T> = SolidJSX.ColHTMLAttributes<T>;
+  export type ColgroupHTMLAttributes<T> = SolidJSX.ColgroupHTMLAttributes<T>;
+  export type DataHTMLAttributes<T> = SolidJSX.DataHTMLAttributes<T>;
+  export type DetailsHtmlAttributes<T> = SolidJSX.DetailsHtmlAttributes<T>;
+  export type DialogHtmlAttributes<T> = SolidJSX.DialogHtmlAttributes<T>;
+  export type EmbedHTMLAttributes<T> = SolidJSX.EmbedHTMLAttributes<T>;
+  export type FieldsetHTMLAttributes<T> = SolidJSX.FieldsetHTMLAttributes<T>;
+  export type FormHTMLAttributes<T> = SolidJSX.FormHTMLAttributes<T>;
+  export type IframeHTMLAttributes<T> = SolidJSX.IframeHTMLAttributes<T>;
+  export type ImgHTMLAttributes<T> = SolidJSX.ImgHTMLAttributes<T>;
+  export type InputHTMLAttributes<T> = SolidJSX.InputHTMLAttributes<T>;
+  export type ModHTMLAttributes<T> = SolidJSX.ModHTMLAttributes<T>;
+  export type KeygenHTMLAttributes<T> = SolidJSX.KeygenHTMLAttributes<T>;
+  export type LabelHTMLAttributes<T> = SolidJSX.LabelHTMLAttributes<T>;
+  export type LiHTMLAttributes<T> = SolidJSX.LiHTMLAttributes<T>;
+  export type LinkHTMLAttributes<T> = SolidJSX.LinkHTMLAttributes<T>;
+  export type MapHTMLAttributes<T> = SolidJSX.MapHTMLAttributes<T>;
+  export type MediaHTMLAttributes<T> = SolidJSX.MediaHTMLAttributes<T>;
+  export type MenuHTMLAttributes<T> = SolidJSX.MenuHTMLAttributes<T>;
+  export type MetaHTMLAttributes<T> = SolidJSX.MetaHTMLAttributes<T>;
+  export type MeterHTMLAttributes<T> = SolidJSX.MeterHTMLAttributes<T>;
+  export type QuoteHTMLAttributes<T> = SolidJSX.QuoteHTMLAttributes<T>;
+  export type ObjectHTMLAttributes<T> = SolidJSX.ObjectHTMLAttributes<T>;
+  export type OlHTMLAttributes<T> = SolidJSX.OlHTMLAttributes<T>;
+  export type OptgroupHTMLAttributes<T> = SolidJSX.OptgroupHTMLAttributes<T>;
+  export type OptionHTMLAttributes<T> = SolidJSX.OptionHTMLAttributes<T>;
+  export type OutputHTMLAttributes<T> = SolidJSX.OutputHTMLAttributes<T>;
+  export type ParamHTMLAttributes<T> = SolidJSX.ParamHTMLAttributes<T>;
+  export type ProgressHTMLAttributes<T> = SolidJSX.ProgressHTMLAttributes<T>;
+  export type ScriptHTMLAttributes<T> = SolidJSX.ScriptHTMLAttributes<T>;
+  export type SelectHTMLAttributes<T> = SolidJSX.SelectHTMLAttributes<T>;
+  export type HTMLSlotElementAttributes<T> =
+    SolidJSX.HTMLSlotElementAttributes<T>;
+  export type SourceHTMLAttributes<T> = SolidJSX.SourceHTMLAttributes<T>;
+  export type StyleHTMLAttributes<T> = SolidJSX.StyleHTMLAttributes<T>;
+  export type TdHTMLAttributes<T> = SolidJSX.TdHTMLAttributes<T>;
+  export type TemplateHTMLAttributes<T> = SolidJSX.TemplateHTMLAttributes<T>;
+  export type TextareaHTMLAttributes<T> = SolidJSX.TextareaHTMLAttributes<T>;
+  export type ThHTMLAttributes<T> = SolidJSX.ThHTMLAttributes<T>;
+  export type TimeHTMLAttributes<T> = SolidJSX.TimeHTMLAttributes<T>;
+  export type TrackHTMLAttributes<T> = SolidJSX.TrackHTMLAttributes<T>;
+  export type VideoHTMLAttributes<T> = SolidJSX.VideoHTMLAttributes<T>;
+  export type WebViewHTMLAttributes<T> = SolidJSX.WebViewHTMLAttributes<T>;
+  export type SVGPreserveAspectRatio = SolidJSX.SVGPreserveAspectRatio;
+  export type ImagePreserveAspectRatio = SolidJSX.ImagePreserveAspectRatio;
+  export type SVGUnits = SolidJSX.SVGUnits;
+  export type CoreSVGAttributes<T> = SolidJSX.CoreSVGAttributes<T>;
+  export type StylableSVGAttributes = SolidJSX.StylableSVGAttributes;
+  export type TransformableSVGAttributes = SolidJSX.TransformableSVGAttributes;
   export type ConditionalProcessingSVGAttributes =
-    Solid.ConditionalProcessingSVGAttributes;
+    SolidJSX.ConditionalProcessingSVGAttributes;
   export type ExternalResourceSVGAttributes =
-    Solid.ExternalResourceSVGAttributes;
-  export type AnimationTimingSVGAttributes = Solid.AnimationTimingSVGAttributes;
-  export type AnimationValueSVGAttributes = Solid.AnimationValueSVGAttributes;
+    SolidJSX.ExternalResourceSVGAttributes;
+  export type AnimationTimingSVGAttributes =
+    SolidJSX.AnimationTimingSVGAttributes;
+  export type AnimationValueSVGAttributes =
+    SolidJSX.AnimationValueSVGAttributes;
   export type AnimationAdditionSVGAttributes =
-    Solid.AnimationAdditionSVGAttributes;
+    SolidJSX.AnimationAdditionSVGAttributes;
   export type AnimationAttributeTargetSVGAttributes =
-    Solid.AnimationAttributeTargetSVGAttributes;
-  export type PresentationSVGAttributes = Solid.PresentationSVGAttributes;
+    SolidJSX.AnimationAttributeTargetSVGAttributes;
+  export type PresentationSVGAttributes = SolidJSX.PresentationSVGAttributes;
   export type AnimationElementSVGAttributes<T> =
-    Solid.AnimationElementSVGAttributes<T>;
+    SolidJSX.AnimationElementSVGAttributes<T>;
   export type ContainerElementSVGAttributes<T> =
-    Solid.ContainerElementSVGAttributes<T>;
+    SolidJSX.ContainerElementSVGAttributes<T>;
   export type FilterPrimitiveElementSVGAttributes<T> =
-    Solid.FilterPrimitiveElementSVGAttributes<T>;
+    SolidJSX.FilterPrimitiveElementSVGAttributes<T>;
   export type SingleInputFilterSVGAttributes =
-    Solid.SingleInputFilterSVGAttributes;
+    SolidJSX.SingleInputFilterSVGAttributes;
   export type DoubleInputFilterSVGAttributes =
-    Solid.DoubleInputFilterSVGAttributes;
-  export type FitToViewBoxSVGAttributes = Solid.FitToViewBoxSVGAttributes;
+    SolidJSX.DoubleInputFilterSVGAttributes;
+  export type FitToViewBoxSVGAttributes = SolidJSX.FitToViewBoxSVGAttributes;
   export type GradientElementSVGAttributes<T> =
-    Solid.GradientElementSVGAttributes<T>;
+    SolidJSX.GradientElementSVGAttributes<T>;
   export type GraphicsElementSVGAttributes<T> =
-    Solid.GraphicsElementSVGAttributes<T>;
+    SolidJSX.GraphicsElementSVGAttributes<T>;
   export type LightSourceElementSVGAttributes<T> =
-    Solid.LightSourceElementSVGAttributes<T>;
-  export type NewViewportSVGAttributes<T> = Solid.NewViewportSVGAttributes<T>;
-  export type ShapeElementSVGAttributes<T> = Solid.ShapeElementSVGAttributes<T>;
+    SolidJSX.LightSourceElementSVGAttributes<T>;
+  export type NewViewportSVGAttributes<T> =
+    SolidJSX.NewViewportSVGAttributes<T>;
+  export type ShapeElementSVGAttributes<T> =
+    SolidJSX.ShapeElementSVGAttributes<T>;
   export type TextContentElementSVGAttributes<T> =
-    Solid.TextContentElementSVGAttributes<T>;
-  export type ZoomAndPanSVGAttributes = Solid.ZoomAndPanSVGAttributes;
-  export type AnimateSVGAttributes<T> = Solid.AnimateSVGAttributes<T>;
+    SolidJSX.TextContentElementSVGAttributes<T>;
+  export type ZoomAndPanSVGAttributes = SolidJSX.ZoomAndPanSVGAttributes;
+  export type AnimateSVGAttributes<T> = SolidJSX.AnimateSVGAttributes<T>;
   export type AnimateMotionSVGAttributes<T> =
-    Solid.AnimateMotionSVGAttributes<T>;
+    SolidJSX.AnimateMotionSVGAttributes<T>;
   export type AnimateTransformSVGAttributes<T> =
-    Solid.AnimateTransformSVGAttributes<T>;
-  export type CircleSVGAttributes<T> = Solid.CircleSVGAttributes<T>;
-  export type ClipPathSVGAttributes<T> = Solid.ClipPathSVGAttributes<T>;
-  export type DefsSVGAttributes<T> = Solid.DefsSVGAttributes<T>;
-  export type DescSVGAttributes<T> = Solid.DescSVGAttributes<T>;
-  export type EllipseSVGAttributes<T> = Solid.EllipseSVGAttributes<T>;
-  export type FeBlendSVGAttributes<T> = Solid.FeBlendSVGAttributes<T>;
+    SolidJSX.AnimateTransformSVGAttributes<T>;
+  export type CircleSVGAttributes<T> = SolidJSX.CircleSVGAttributes<T>;
+  export type ClipPathSVGAttributes<T> = SolidJSX.ClipPathSVGAttributes<T>;
+  export type DefsSVGAttributes<T> = SolidJSX.DefsSVGAttributes<T>;
+  export type DescSVGAttributes<T> = SolidJSX.DescSVGAttributes<T>;
+  export type EllipseSVGAttributes<T> = SolidJSX.EllipseSVGAttributes<T>;
+  export type FeBlendSVGAttributes<T> = SolidJSX.FeBlendSVGAttributes<T>;
   export type FeColorMatrixSVGAttributes<T> =
-    Solid.FeColorMatrixSVGAttributes<T>;
+    SolidJSX.FeColorMatrixSVGAttributes<T>;
   export type FeComponentTransferSVGAttributes<T> =
-    Solid.FeComponentTransferSVGAttributes<T>;
-  export type FeCompositeSVGAttributes<T> = Solid.FeCompositeSVGAttributes<T>;
+    SolidJSX.FeComponentTransferSVGAttributes<T>;
+  export type FeCompositeSVGAttributes<T> =
+    SolidJSX.FeCompositeSVGAttributes<T>;
   export type FeConvolveMatrixSVGAttributes<T> =
-    Solid.FeConvolveMatrixSVGAttributes<T>;
+    SolidJSX.FeConvolveMatrixSVGAttributes<T>;
   export type FeDiffuseLightingSVGAttributes<T> =
-    Solid.FeDiffuseLightingSVGAttributes<T>;
+    SolidJSX.FeDiffuseLightingSVGAttributes<T>;
   export type FeDisplacementMapSVGAttributes<T> =
-    Solid.FeDisplacementMapSVGAttributes<T>;
+    SolidJSX.FeDisplacementMapSVGAttributes<T>;
   export type FeDistantLightSVGAttributes<T> =
-    Solid.FeDistantLightSVGAttributes<T>;
-  export type FeDropShadowSVGAttributes<T> = Solid.FeDropShadowSVGAttributes<T>;
-  export type FeFloodSVGAttributes<T> = Solid.FeFloodSVGAttributes<T>;
-  export type FeFuncSVGAttributes<T> = Solid.FeFuncSVGAttributes<T>;
+    SolidJSX.FeDistantLightSVGAttributes<T>;
+  export type FeDropShadowSVGAttributes<T> =
+    SolidJSX.FeDropShadowSVGAttributes<T>;
+  export type FeFloodSVGAttributes<T> = SolidJSX.FeFloodSVGAttributes<T>;
+  export type FeFuncSVGAttributes<T> = SolidJSX.FeFuncSVGAttributes<T>;
   export type FeGaussianBlurSVGAttributes<T> =
-    Solid.FeGaussianBlurSVGAttributes<T>;
-  export type FeImageSVGAttributes<T> = Solid.FeImageSVGAttributes<T>;
-  export type FeMergeSVGAttributes<T> = Solid.FeMergeSVGAttributes<T>;
-  export type FeMergeNodeSVGAttributes<T> = Solid.FeMergeNodeSVGAttributes<T>;
-  export type FeMorphologySVGAttributes<T> = Solid.FeMorphologySVGAttributes<T>;
-  export type FeOffsetSVGAttributes<T> = Solid.FeOffsetSVGAttributes<T>;
-  export type FePointLightSVGAttributes<T> = Solid.FePointLightSVGAttributes<T>;
+    SolidJSX.FeGaussianBlurSVGAttributes<T>;
+  export type FeImageSVGAttributes<T> = SolidJSX.FeImageSVGAttributes<T>;
+  export type FeMergeSVGAttributes<T> = SolidJSX.FeMergeSVGAttributes<T>;
+  export type FeMergeNodeSVGAttributes<T> =
+    SolidJSX.FeMergeNodeSVGAttributes<T>;
+  export type FeMorphologySVGAttributes<T> =
+    SolidJSX.FeMorphologySVGAttributes<T>;
+  export type FeOffsetSVGAttributes<T> = SolidJSX.FeOffsetSVGAttributes<T>;
+  export type FePointLightSVGAttributes<T> =
+    SolidJSX.FePointLightSVGAttributes<T>;
   export type FeSpecularLightingSVGAttributes<T> =
-    Solid.FeSpecularLightingSVGAttributes<T>;
-  export type FeSpotLightSVGAttributes<T> = Solid.FeSpotLightSVGAttributes<T>;
-  export type FeTileSVGAttributes<T> = Solid.FeTileSVGAttributes<T>;
-  export type FeTurbulanceSVGAttributes<T> = Solid.FeTurbulanceSVGAttributes<T>;
-  export type FilterSVGAttributes<T> = Solid.FilterSVGAttributes<T>;
+    SolidJSX.FeSpecularLightingSVGAttributes<T>;
+  export type FeSpotLightSVGAttributes<T> =
+    SolidJSX.FeSpotLightSVGAttributes<T>;
+  export type FeTileSVGAttributes<T> = SolidJSX.FeTileSVGAttributes<T>;
+  export type FeTurbulanceSVGAttributes<T> =
+    SolidJSX.FeTurbulanceSVGAttributes<T>;
+  export type FilterSVGAttributes<T> = SolidJSX.FilterSVGAttributes<T>;
   export type ForeignObjectSVGAttributes<T> =
-    Solid.ForeignObjectSVGAttributes<T>;
-  export type GSVGAttributes<T> = Solid.GSVGAttributes<T>;
-  export type ImageSVGAttributes<T> = Solid.ImageSVGAttributes<T>;
-  export type LineSVGAttributes<T> = Solid.LineSVGAttributes<T>;
+    SolidJSX.ForeignObjectSVGAttributes<T>;
+  export type GSVGAttributes<T> = SolidJSX.GSVGAttributes<T>;
+  export type ImageSVGAttributes<T> = SolidJSX.ImageSVGAttributes<T>;
+  export type LineSVGAttributes<T> = SolidJSX.LineSVGAttributes<T>;
   export type LinearGradientSVGAttributes<T> =
-    Solid.LinearGradientSVGAttributes<T>;
-  export type MarkerSVGAttributes<T> = Solid.MarkerSVGAttributes<T>;
-  export type MaskSVGAttributes<T> = Solid.MaskSVGAttributes<T>;
-  export type MetadataSVGAttributes<T> = Solid.MetadataSVGAttributes<T>;
-  export type MPathSVGAttributes<T> = Solid.MPathSVGAttributes<T>;
-  export type PathSVGAttributes<T> = Solid.PathSVGAttributes<T>;
-  export type PatternSVGAttributes<T> = Solid.PatternSVGAttributes<T>;
-  export type PolygonSVGAttributes<T> = Solid.PolygonSVGAttributes<T>;
-  export type PolylineSVGAttributes<T> = Solid.PolylineSVGAttributes<T>;
+    SolidJSX.LinearGradientSVGAttributes<T>;
+  export type MarkerSVGAttributes<T> = SolidJSX.MarkerSVGAttributes<T>;
+  export type MaskSVGAttributes<T> = SolidJSX.MaskSVGAttributes<T>;
+  export type MetadataSVGAttributes<T> = SolidJSX.MetadataSVGAttributes<T>;
+  export type MPathSVGAttributes<T> = SolidJSX.MPathSVGAttributes<T>;
+  export type PathSVGAttributes<T> = SolidJSX.PathSVGAttributes<T>;
+  export type PatternSVGAttributes<T> = SolidJSX.PatternSVGAttributes<T>;
+  export type PolygonSVGAttributes<T> = SolidJSX.PolygonSVGAttributes<T>;
+  export type PolylineSVGAttributes<T> = SolidJSX.PolylineSVGAttributes<T>;
   export type RadialGradientSVGAttributes<T> =
-    Solid.RadialGradientSVGAttributes<T>;
-  export type RectSVGAttributes<T> = Solid.RectSVGAttributes<T>;
-  export type SetSVGAttributes<T> = Solid.SetSVGAttributes<T>;
-  export type StopSVGAttributes<T> = Solid.StopSVGAttributes<T>;
-  export type SvgSVGAttributes<T> = Solid.SvgSVGAttributes<T>;
-  export type SwitchSVGAttributes<T> = Solid.SwitchSVGAttributes<T>;
-  export type SymbolSVGAttributes<T> = Solid.SymbolSVGAttributes<T>;
-  export type TextSVGAttributes<T> = Solid.TextSVGAttributes<T>;
-  export type TextPathSVGAttributes<T> = Solid.TextPathSVGAttributes<T>;
-  export type TSpanSVGAttributes<T> = Solid.TSpanSVGAttributes<T>;
-  export type UseSVGAttributes<T> = Solid.UseSVGAttributes<T>;
-  export type ViewSVGAttributes<T> = Solid.ViewSVGAttributes<T>;
-  export type MathMLAttributes<T> = Solid.MathMLAttributes<T>;
+    SolidJSX.RadialGradientSVGAttributes<T>;
+  export type RectSVGAttributes<T> = SolidJSX.RectSVGAttributes<T>;
+  export type SetSVGAttributes<T> = SolidJSX.SetSVGAttributes<T>;
+  export type StopSVGAttributes<T> = SolidJSX.StopSVGAttributes<T>;
+  export type SvgSVGAttributes<T> = SolidJSX.SvgSVGAttributes<T>;
+  export type SwitchSVGAttributes<T> = SolidJSX.SwitchSVGAttributes<T>;
+  export type SymbolSVGAttributes<T> = SolidJSX.SymbolSVGAttributes<T>;
+  export type TextSVGAttributes<T> = SolidJSX.TextSVGAttributes<T>;
+  export type TextPathSVGAttributes<T> = SolidJSX.TextPathSVGAttributes<T>;
+  export type TSpanSVGAttributes<T> = SolidJSX.TSpanSVGAttributes<T>;
+  export type UseSVGAttributes<T> = SolidJSX.UseSVGAttributes<T>;
+  export type ViewSVGAttributes<T> = SolidJSX.ViewSVGAttributes<T>;
+  export type MathMLAttributes<T> = SolidJSX.MathMLAttributes<T>;
   export type MathMLAnnotationElementAttributes<T> =
-    Solid.MathMLAnnotationElementAttributes<T>;
+    SolidJSX.MathMLAnnotationElementAttributes<T>;
   export type MathMLAnnotationXmlElementAttributes<T> =
-    Solid.MathMLAnnotationXmlElementAttributes<T>;
+    SolidJSX.MathMLAnnotationXmlElementAttributes<T>;
   export type MathMLMactionElementAttributes<T> =
-    Solid.MathMLMactionElementAttributes<T>;
+    SolidJSX.MathMLMactionElementAttributes<T>;
   export type MathMLMathElementAttributes<T> =
-    Solid.MathMLMathElementAttributes<T>;
+    SolidJSX.MathMLMathElementAttributes<T>;
   export type MathMLMerrorElementAttributes<T> =
-    Solid.MathMLMerrorElementAttributes<T>;
+    SolidJSX.MathMLMerrorElementAttributes<T>;
   export type MathMLMfracElementAttributes<T> =
-    Solid.MathMLMfracElementAttributes<T>;
-  export type MathMLMiElementAttributes<T> = Solid.MathMLMiElementAttributes<T>;
+    SolidJSX.MathMLMfracElementAttributes<T>;
+  export type MathMLMiElementAttributes<T> =
+    SolidJSX.MathMLMiElementAttributes<T>;
   export type MathMLMmultiscriptsElementAttributes<T> =
-    Solid.MathMLMmultiscriptsElementAttributes<T>;
-  export type MathMLMnElementAttributes<T> = Solid.MathMLMnElementAttributes<T>;
-  export type MathMLMoElementAttributes<T> = Solid.MathMLMoElementAttributes<T>;
+    SolidJSX.MathMLMmultiscriptsElementAttributes<T>;
+  export type MathMLMnElementAttributes<T> =
+    SolidJSX.MathMLMnElementAttributes<T>;
+  export type MathMLMoElementAttributes<T> =
+    SolidJSX.MathMLMoElementAttributes<T>;
   export type MathMLMoverElementAttributes<T> =
-    Solid.MathMLMoverElementAttributes<T>;
+    SolidJSX.MathMLMoverElementAttributes<T>;
   export type MathMLMpaddedElementAttributes<T> =
-    Solid.MathMLMpaddedElementAttributes<T>;
+    SolidJSX.MathMLMpaddedElementAttributes<T>;
   export type MathMLMphantomElementAttributes<T> =
-    Solid.MathMLMphantomElementAttributes<T>;
+    SolidJSX.MathMLMphantomElementAttributes<T>;
   export type MathMLMprescriptsElementAttributes<T> =
-    Solid.MathMLMprescriptsElementAttributes<T>;
+    SolidJSX.MathMLMprescriptsElementAttributes<T>;
   export type MathMLMrootElementAttributes<T> =
-    Solid.MathMLMrootElementAttributes<T>;
+    SolidJSX.MathMLMrootElementAttributes<T>;
   export type MathMLMrowElementAttributes<T> =
-    Solid.MathMLMrowElementAttributes<T>;
-  export type MathMLMsElementAttributes<T> = Solid.MathMLMsElementAttributes<T>;
+    SolidJSX.MathMLMrowElementAttributes<T>;
+  export type MathMLMsElementAttributes<T> =
+    SolidJSX.MathMLMsElementAttributes<T>;
   export type MathMLMspaceElementAttributes<T> =
-    Solid.MathMLMspaceElementAttributes<T>;
+    SolidJSX.MathMLMspaceElementAttributes<T>;
   export type MathMLMsqrtElementAttributes<T> =
-    Solid.MathMLMsqrtElementAttributes<T>;
+    SolidJSX.MathMLMsqrtElementAttributes<T>;
   export type MathMLMstyleElementAttributes<T> =
-    Solid.MathMLMstyleElementAttributes<T>;
+    SolidJSX.MathMLMstyleElementAttributes<T>;
   export type MathMLMsubElementAttributes<T> =
-    Solid.MathMLMsubElementAttributes<T>;
+    SolidJSX.MathMLMsubElementAttributes<T>;
   export type MathMLMsubsupElementAttributes<T> =
-    Solid.MathMLMsubsupElementAttributes<T>;
+    SolidJSX.MathMLMsubsupElementAttributes<T>;
   export type MathMLMsupElementAttributes<T> =
-    Solid.MathMLMsupElementAttributes<T>;
+    SolidJSX.MathMLMsupElementAttributes<T>;
   export type MathMLMtableElementAttributes<T> =
-    Solid.MathMLMtableElementAttributes<T>;
+    SolidJSX.MathMLMtableElementAttributes<T>;
   export type MathMLMtdElementAttributes<T> =
-    Solid.MathMLMtdElementAttributes<T>;
+    SolidJSX.MathMLMtdElementAttributes<T>;
   export type MathMLMtextElementAttributes<T> =
-    Solid.MathMLMtextElementAttributes<T>;
+    SolidJSX.MathMLMtextElementAttributes<T>;
   export type MathMLMtrElementAttributes<T> =
-    Solid.MathMLMtrElementAttributes<T>;
+    SolidJSX.MathMLMtrElementAttributes<T>;
   export type MathMLMunderElementAttributes<T> =
-    Solid.MathMLMunderElementAttributes<T>;
+    SolidJSX.MathMLMunderElementAttributes<T>;
   export type MathMLMunderoverElementAttributes<T> =
-    Solid.MathMLMunderoverElementAttributes<T>;
+    SolidJSX.MathMLMunderoverElementAttributes<T>;
   export type MathMLSemanticsElementAttributes<T> =
-    Solid.MathMLSemanticsElementAttributes<T>;
+    SolidJSX.MathMLSemanticsElementAttributes<T>;
   export type MathMLMencloseElementAttributes<T> =
-    Solid.MathMLMencloseElementAttributes<T>;
+    SolidJSX.MathMLMencloseElementAttributes<T>;
   export type MathMLMfencedElementAttributes<T> =
-    Solid.MathMLMfencedElementAttributes<T>;
-  export type HTMLElementTags = Solid.HTMLElementTags;
-  export type HTMLElementDeprecatedTags = Solid.HTMLElementDeprecatedTags;
-  export type SVGElementTags = Solid.SVGElementTags;
-  export type MathMLElementTags = Solid.MathMLElementTags;
-  export type IntrinsicElements = Solid.IntrinsicElements;
+    SolidJSX.MathMLMfencedElementAttributes<T>;
+  export type HTMLElementTags = SolidJSX.HTMLElementTags;
+  export type HTMLElementDeprecatedTags = SolidJSX.HTMLElementDeprecatedTags;
+  export type SVGElementTags = SolidJSX.SVGElementTags;
+  export type MathMLElementTags = SolidJSX.MathMLElementTags;
+  export type IntrinsicElements = SolidJSX.IntrinsicElements;
 }
 
 /**
@@ -338,9 +356,11 @@ export declare namespace JSX {
  * array, so a single child that is a script stays a child, read where it
  * stands, rather than a script the fragment drew.
  */
-export function Fragment(props: { children?: unknown }): Client<Solid.Element> {
+export function Fragment(props: {
+  children?: unknown;
+}): Client<SolidJSX.Element> {
   // The bundler writes the array as it is: a Solid array element.
-  return [props.children] as unknown as Client<Solid.Element>;
+  return [props.children] as unknown as Client<SolidJSX.Element>;
 }
 
 // A server component's element: what it answers, read untracked, as Solid runs
@@ -350,10 +370,10 @@ export function Fragment(props: { children?: unknown }): Client<Solid.Element> {
 export function jsx(
   type: JSX.ElementType,
   props: unknown,
-): Client<Solid.Element> {
+): Client<SolidJSX.Element> {
   // Core's element, as this package types it: a stand-in for a Solid element.
-  const element = createJsxElement(type, props) as Client<Solid.Element>;
-  return cs`$untrack(() => $element)`;
+  const element = createJsxElement(type, props) as Client<SolidJSX.Element>;
+  return cs`$Solid.untrack(() => $element)`;
 }
 
 export const jsxs = jsx;
