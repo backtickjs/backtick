@@ -1,8 +1,10 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A component whose whole body is client code answers with the script rather
 // than a drawing the host made: it declares its own storage and draws from it,
@@ -12,7 +14,7 @@ const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-j
 // answers with what it drew, where an action answers with nothing and would
 // draw nothing.
 const Counter = cs.lift(0 || (() => () => {
-  const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(2);
+  const [__cs_n, __cs_setN] = __cs_createSignal(2);
   return <em>{__cs_n()}</em>;
 })());
 
@@ -27,3 +29,6 @@ it("componentAnswersScript", async (t) => {
     cs.lift(0 || (() => <div>{(cs.splice((<Panel />)))}</div>)()),
   );
 });
+
+
+  import { createSignal as __cs_createSignal } from "solid-js";

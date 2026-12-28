@@ -1,9 +1,4 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 __cs_props            → props
 :                     → :
@@ -38,11 +33,7 @@ __cs_setShown         → setShown
                       →  
 =                     → =
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createSignal          → createSignal
+__cs_createSignal     → createSignal
 (                     → (
 false                 → false
 )                     → )
@@ -149,11 +140,7 @@ __cs_setBuilds        → setBuilds
                       →  
 =                     → =
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createSignal          → createSignal
+__cs_createSignal     → createSignal
 (                     → (
 0                     → 0
 )                     → )

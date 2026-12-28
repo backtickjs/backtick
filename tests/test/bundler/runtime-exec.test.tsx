@@ -5,12 +5,14 @@ import {
   type Bundle,
   type Client,
   createRuntime,
-  cs,
+  prelude,
   runtime,
 } from "@backtickjs/core";
 
 // What an app provides beside Solid, for a bundle to import.
-const answer = cs`require("app").answer`;
+const cs = prelude`
+  import { answer } from "app";
+`;
 
 async function bundleCjs<T>(value: Client<T>): Promise<Bundle<T>> {
   const { code } = await build({
@@ -34,12 +36,12 @@ const withNothing = () =>
 
 describe("a runtime's exec", () => {
   it("runs CommonJS with require answered from the module map", async () => {
-    const root = await bundleCjs(cs`$answer + 1`);
+    const root = await bundleCjs(cs`answer + 1`);
     assert.equal(withApp().exec(root), 42);
   });
 
   it("refuses a module the map doesn't provide", async () => {
-    const root = await bundleCjs(cs`$answer + 1`);
+    const root = await bundleCjs(cs`answer + 1`);
     assert.throws(
       () => withNothing().exec(root),
       /requires "app", which isn't in the moduleMap/,
@@ -47,14 +49,14 @@ describe("a runtime's exec", () => {
   });
 
   it("hands the bundles a script runs with $runtime.exec the same modules", async () => {
-    const inner = await bundleCjs(cs`$answer + 1`);
+    const inner = await bundleCjs(cs`answer + 1`);
     const root = await bundleCjs(cs`$runtime.exec($inner)`);
     const value = withApp().exec(root);
     assert.equal(value, 42);
   });
 
   it("refuses a module the map doesn't provide to the bundles $runtime.exec runs", async () => {
-    const inner = await bundleCjs(cs`$answer + 1`);
+    const inner = await bundleCjs(cs`answer + 1`);
     const root = await bundleCjs(cs`$runtime.exec($inner)`);
     assert.throws(
       () => withNothing().exec(root),

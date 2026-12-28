@@ -1,8 +1,10 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { For } from "solid-js";
+`;
 
 type Item = { sku: string; qty: number };
 
@@ -37,7 +39,7 @@ it("largeData", async (t) => {
     "largeData",
     cs.lift(0 || (() => (
       <div>
-        {(void (Solid), (($Solid) => <$Solid.For each={(cs.splice((orders)))}>
+        <__cs_For each={(cs.splice((orders)))}>
           {(__cs_order: Order) => (
             <div>
               <img
@@ -46,14 +48,17 @@ it("largeData", async (t) => {
               />
               <span>{__cs_order.customer.name}</span>
               <span>{__cs_order.customer.city}</span>
-              {(void (Solid), (($Solid) => <$Solid.For each={__cs_order.items}>
+              <__cs_For each={__cs_order.items}>
                 {(__cs_item: Item) => <span>{__cs_item.sku + " x" + __cs_item.qty}</span>}
-              </$Solid.For>)(cs.splice((Solid))))}
+              </__cs_For>
               <span>{"$" + __cs_order.total}</span>
             </div>
           )}
-        </$Solid.For>)(cs.splice((Solid))))}
+        </__cs_For>
       </div>
     ))()),
   );
 });
+
+
+  import { For as __cs_For } from "solid-js";

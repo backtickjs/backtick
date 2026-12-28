@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { evaluate } from "../evaluate.ts";
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 import { screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
 
-const Solid = cs`require("solid-js")`;
-const SolidWeb = cs`require("solid-js/web")`;
+const cs = prelude`
+  import { For, createRoot, createSignal } from "solid-js";
+  import { insert } from "solid-js/web";
+`;
 
 // Where a render draws, and what it may move.
 //
@@ -30,16 +32,14 @@ const SolidWeb = cs`require("solid-js/web")`;
 // The anchor tests below draw this into a target that is already holding
 // something and empty it, which a claim to the whole target would take with it.
 const Rows = cs`() => {
-  const [ids, setIds] = $Solid.createSignal<number[]>([1, 2, 3]);
+  const [ids, setIds] = createSignal<number[]>([1, 2, 3]);
   const clear = () => {
     setIds([]);
   };
   return (
     <>
       <span onclick={clear}>clear</span>
-      <$Solid.For each={ids()}>
-        {(id: number) => <span>{"row " + id}</span>}
-      </$Solid.For>
+      <For each={ids()}>{(id: number) => <span>{"row " + id}</span>}</For>
     </>
   );
 }`;
@@ -89,9 +89,9 @@ async function drawAt(
   selector: string,
 ): Promise<void> {
   const id = parent.id;
-  const unmount = await evaluate(cs`$Solid.createRoot((dispose: () => void) => {
+  const unmount = await evaluate(cs`createRoot((dispose: () => void) => {
     const parent = document.getElementById($id)!;
-    $SolidWeb.insert(parent, $value, parent.querySelector($selector));
+    insert(parent, $value, parent.querySelector($selector));
     return dispose;
   })`);
   undo.push(unmount);

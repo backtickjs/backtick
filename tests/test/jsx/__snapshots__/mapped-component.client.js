@@ -1,22 +1,25 @@
-// 5:15
+// 5:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ For: require("solid-js").For, }));
 }
 
-// 27:5
+// 29:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => (<div>
-        {($Solid => <$Solid.For each={$splice1()}>
+exports.default = (($prelude0, $splice1, $splice2) => {
+    const { For } = $prelude0();
+    return (<div>
+        <For each={$splice1()}>
           {(row) => $splice2(row)}
-        </$Solid.For>)($splice0())}
-      </div>));
+        </For>
+      </div>);
+});
 }
 
-// 30:31
+// 32:31
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

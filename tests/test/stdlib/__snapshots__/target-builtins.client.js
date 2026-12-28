@@ -1,34 +1,26 @@
-// 6:15
+// 6:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createRoot: require("solid-js").createRoot, greet: require("app").greet, storage: require("app").storage, }));
 }
 
-// 11:15
+// 18:33
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("app").greet);
+exports.default = (($prelude0) => {
+    const { createRoot, greet } = $prelude0();
+    return createRoot(() => greet());
+});
 }
 
-// 12:17
+// 25:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("app").storage);
-}
-
-// 18:22
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => $splice0().createRoot(() => $splice1()()));
-}
-
-// 27:22
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => $splice0().createRoot(() => $splice1().get("greeting")));
+exports.default = (($prelude0) => {
+    const { createRoot, storage } = $prelude0();
+    return createRoot(() => storage.get("greeting"));
+});
 }

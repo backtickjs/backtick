@@ -1,37 +1,42 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "6ihwnx8vhmng:32:34": (module, exports, require) => {
+  "34bbnuqdrreve:34:34": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     exports.default = ($splice0) =>
       (($Swatch) => (0, web_1.createComponent)($Swatch, {}))($splice0());
   },
-  "6ihwnx8vhmng:24:15": (module, exports, require) => {
+  "34bbnuqdrreve:26:15": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($splice0, $splice1, $splice2, $splice3) => () => {
-      const [held, setHeld] = $splice0().createSignal($splice1());
-      return (() => {
-        var _el$ = _tmpl$();
-        _el$.$$click = () => setHeld($splice2());
-        (0, web_3.insert)(_el$, () => $splice3()(held()));
-        return _el$;
-      })();
+    exports.default = ($prelude0, $splice1, $splice2, $splice3) => {
+      const { createSignal } = $prelude0();
+      return () => {
+        const [held, setHeld] = createSignal($splice1());
+        return (() => {
+          var _el$ = _tmpl$();
+          _el$.$$click = () => setHeld($splice2());
+          (0, web_3.insert)(_el$, () => $splice3()(held()));
+          return _el$;
+        })();
+      };
     };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "6ihwnx8vhmng:6:14": (module, exports, require) => {
+  "34bbnuqdrreve:6:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      createSignal: require("solid-js").createSignal,
+    });
   },
-  "6ihwnx8vhmng:20:48": (module, exports, require) => {
+  "34bbnuqdrreve:22:48": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => (c) => {
@@ -51,17 +56,17 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("6ihwnx8vhmng:32:34");
-const $cs1 = $script("6ihwnx8vhmng:24:15");
-const $cs2 = $script("6ihwnx8vhmng:6:14");
-const $cs3 = $script("6ihwnx8vhmng:20:48");
-const $value0 = $cached("6ihwnx8vhmng:6:14", () => $cs2());
+const $cs0 = $script("34bbnuqdrreve:34:34");
+const $cs1 = $script("34bbnuqdrreve:26:15");
+const $cs2 = $script("34bbnuqdrreve:6:11");
+const $cs3 = $script("34bbnuqdrreve:22:48");
+const $value0 = $cached("34bbnuqdrreve:6:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $thunk2 = () => 0;
 const $thunk3 = () => 1;
-const $value4 = $cached("6ihwnx8vhmng:20:48", () => $cs3($thunk3));
+const $value4 = $cached("34bbnuqdrreve:22:48", () => $cs3($thunk3));
 const $thunk5 = () => $value4;
-const $value6 = $cached("6ihwnx8vhmng:24:15", () =>
+const $value6 = $cached("34bbnuqdrreve:26:15", () =>
   $cs1($thunk1, $thunk2, $thunk3, $thunk5),
 );
 const $thunk7 = () => $value6;

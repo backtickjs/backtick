@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 import type { JSXElement } from "solid-js";
 import { render, fireEvent, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // How a prop lands on the element it was drawn on: as the attribute a page's
 // own markup would have written.
@@ -111,8 +113,8 @@ describe("a field's value", () => {
   // Once a field is edited, its `value` and `checked` attributes are only its
   // defaults, so a write that reaches the attribute changes nothing shown.
   const Field = cs`() => {
-    const [text, setText] = $Solid.createSignal("first");
-    const [isOn, setIsOn] = $Solid.createSignal(false);
+    const [text, setText] = createSignal("first");
+    const [isOn, setIsOn] = createSignal(false);
     return (
       <div>
         <input aria-label="text" value={text()} />

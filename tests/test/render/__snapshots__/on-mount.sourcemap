@@ -1,9 +1,4 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 )                     → )
                       →  
@@ -22,21 +17,13 @@ __cs_setCount         → setCount
                       →  
 =                     → =
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createSignal          → createSignal
+__cs_createSignal     → createSignal
 (                     → (
 0                     → 0
 )                     → )
 ;                     → ;
 \n                    → \n        
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-onMount               → onMount
+__cs_onMount          → onMount
 (                     → (
 (                     → (
 )                     → )
@@ -111,11 +98,7 @@ __cs_setSaid          → setSaid
                       →  
 =                     → =
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createSignal          → createSignal
+__cs_createSignal     → createSignal
 (                     → (
 "not yet"             → "not yet"
 )                     → )
@@ -136,11 +119,7 @@ onclick               → onclick
                       →  
 =>                    → =>
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-onMount               → onMount
+__cs_onMount          → onMount
 (                     → (
 (                     → (
 )                     → )

@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { snapshotCase } from "../snapshotCase.ts";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A block whose drawing is a conditional, and a write that answers it.
 //
@@ -29,7 +31,7 @@ const Solid = cs`require("solid-js")`;
 // ends one: once it stops saying yes, nothing is written and nothing runs
 // again. Without that, this case does not stop.
 const Held = cs`(props: { again: () => boolean }) => {
-  const [shown, setShown] = $Solid.createSignal(false);
+  const [shown, setShown] = createSignal(false);
 
   const started = window.setTimeout(() => {
     if (props.again()) {
@@ -41,7 +43,7 @@ const Held = cs`(props: { again: () => boolean }) => {
 }`;
 
 const ConditionalDrawing = cs`() => {
-  const [builds, setBuilds] = $Solid.createSignal(0);
+  const [builds, setBuilds] = createSignal(0);
 
   return (
     <div>

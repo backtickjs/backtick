@@ -1,56 +1,25 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"app"                 → "app"
-("app")               → ("app")
-.                     → .
-greet                 → greet
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"app"                 → "app"
-("app")               → ("app")
-.                     → .
-storage               → storage
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
                       →  
 =>                    → =>
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(greet)               → $greet
-))                    →  [-semantic -navigation]
+__cs_greet            → greet
 (                     → (
 )                     → )
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
                       →  
 =>                    → =>
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(storage)             → $storage
-))                    →  [-semantic -navigation]
+__cs_storage          → storage
 .                     → .
 get                   → get
 (                     → (

@@ -1,9 +1,4 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js/web"        → "solid-js/web"
-("solid-js/web")      → ("solid-js/web")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 <                     → <
 p                     → p
 >                     → >
@@ -18,13 +13,8 @@ p                     → p
 >                     → >
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(SolidWeb)            → $SolidWeb
-))                    →  [-semantic -navigation]
-.                     → .
-render                → render
+__cs_render           → render
 (                     → (
-\n                    → \n      
 (                     → (
 )                     → )
                       →  
@@ -34,7 +24,7 @@ render                → render
 (element)             → $element
 ))                    →  [-semantic -navigation]
 ,                     → ,
-\n                    → \n      
+                      →  
 document              → document
 .                     → .
 getElementById        → getElementById
@@ -47,8 +37,6 @@ getElementById        → getElementById
 as                    → as
                       →  
 HTMLElement           → HTMLElement
-,                     → ,
-\n                    → \n    
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]

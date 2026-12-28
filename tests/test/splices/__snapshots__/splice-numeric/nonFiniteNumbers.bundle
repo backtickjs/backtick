@@ -1,7 +1,7 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "2lbmzmz1pp9si:33:44": (module, exports, require) => {
+  "excc4xorqhwt:30:44": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => $splice0();
@@ -19,7 +19,7 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2lbmzmz1pp9si:33:44");
+const $cs0 = $script("excc4xorqhwt:30:44");
 const $thunk0 = () => [
   NaN,
   Infinity,

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { onMount } from "solid-js";
+`;
 
 // A component forwarding an optional prop it wasn't given: `undefined` reaches
 // the script, where the element takes it as JSX and TypeScript read an absent
@@ -29,10 +31,7 @@ describe("an undefined prop", () => {
   it("still reaches the element when it is given", async () => {
     render(
       await evaluate(() => (
-        <Pill
-          label="focused"
-          ref={cs`(el) => $Solid.onMount(() => el.focus())`}
-        />
+        <Pill label="focused" ref={cs`(el) => onMount(() => el.focus())`} />
       )),
     );
     assert.equal(document.activeElement, screen.getByRole("button"));

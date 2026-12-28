@@ -1,6 +1,6 @@
 import {
   createJsxElement,
-  cs,
+  prelude,
   type Client,
   type JsxElementOf,
   type ServerComponent,
@@ -8,7 +8,9 @@ import {
 } from "@backtickjs/core";
 import type { JSX as ReactJSX, ReactElement, ReactNode } from "react";
 
-const React = cs`require("react")`;
+const cs = prelude`
+  import { createElement, Fragment } from "react";
+`;
 
 // JSX as React types it, for a host's JSX and a script's alike: an element is
 // also a client value, so a host hands one over, and a tag may also name a
@@ -44,11 +46,7 @@ export function Fragment(props: {
       : Array.isArray(props.children)
         ? props.children
         : [props.children];
-  return cs`$React.createElement(
-    $React.Fragment,
-    null,
-    ...($children as ReactNode[]),
-  )`;
+  return cs`createElement(Fragment, null, ...($children as ReactNode[]))`;
 }
 
 // A server component's element: expanded on the host when a bundle is built,
@@ -69,11 +67,7 @@ export function jsx(
   if (key === undefined) {
     return element;
   }
-  return cs`$React.createElement(
-    $React.Fragment,
-    { key: $key },
-    $element,
-  )` as JSX.Element;
+  return cs`createElement(Fragment, { key: $key }, $element)` as JSX.Element;
 }
 
 export const jsxs = jsx;

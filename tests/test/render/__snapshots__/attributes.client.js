@@ -1,11 +1,11 @@
-// 9:15
+// 9:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createSignal: require("solid-js").createSignal, }));
 }
 
-// 34:30
+// 36:30
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -14,7 +14,7 @@ exports.default = (() => (<a href="/counter" id="press">
       </a>));
 }
 
-// 48:30
+// 50:30
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -25,14 +25,14 @@ exports.default = (() => (<div>
       </div>));
 }
 
-// 67:29
+// 69:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <svg viewBox="0 0 279 38"/>);
 }
 
-// 75:29
+// 77:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -42,7 +42,7 @@ exports.default = (() => (<svg>
       </svg>));
 }
 
-// 92:29
+// 94:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -52,34 +52,37 @@ exports.default = (() => (<svg>
       </svg>));
 }
 
-// 105:29
+// 107:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div tabIndex={2}/>);
 }
 
-// 113:17
+// 115:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => {
-    const [text, setText] = $splice0().createSignal("first");
-    const [isOn, setIsOn] = $splice1().createSignal(false);
-    return (<div>
+exports.default = (($prelude0) => {
+    const { createSignal } = $prelude0();
+    return () => {
+        const [text, setText] = createSignal("first");
+        const [isOn, setIsOn] = createSignal(false);
+        return (<div>
         <input aria-label="text" value={text()}/>
         <input type="checkbox" aria-label="on" checked={isOn()}/>
         <button onclick={() => {
-            setText("second");
-            setIsOn(true);
-        }}>
+                setText("second");
+                setIsOn(true);
+            }}>
           write
         </button>
       </div>);
+    };
 });
 }
 
-// 133:33
+// 135:33
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

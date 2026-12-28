@@ -1,158 +1,155 @@
-// 8:15
-() => require  → 8:18 require("solid-js")`;…
-(              → 8:25 (
-"solid-js"     → 8:26 "solid-js"
-)              → 8:36 )
-);             → 8:37 `;…
+// 8:12
+() => ({                                              → 8:20 …
+createSignal: require("solid-js").createSignal, }));  → 9:12 createSignal…
 
-// 14:23
-($splice0) => ()   → 14:26 ()…
-=>                 → 14:29 =>
- {                 → 14:31  {
-const              → 15:3 const 
-[                  → 15:9 [
-count              → 15:10 count
-,                  → 15:15 , 
-setCount           → 15:17 setCount
-]                  → 15:25 ]
- =                 → 15:26  = 
-$splice0()         → 15:29 $Solid.createSignal(0);…
-.                  → 15:35 .
-createSignal       → 15:36 createSignal
-(                  → 15:48 (
-0                  → 15:49 0
-)                  → 15:50 )
-;                  → 15:51 ;
-return             → 16:3 return 
-(                  → 16:10 (
-<                  → 17:5 <
-button             → 17:6 button
-onclick            → 17:13 onclick
-=                  → 17:20 =
-{                  → 17:21 {
-()                 → 17:22 () 
-=>                 → 17:25 =>
-setCount           → 17:28 setCount
-(                  → 17:36 (
-count              → 17:37 count
-()                 → 17:42 ()
- +                 → 17:44  + 
-1                  → 17:47 1
-)                  → 17:48 )
-}                  → 17:49 }
->                  → 17:50 >
-{                  → 17:51 {
-"child "           → 17:52 "child "
- +                 → 17:60  + 
-count              → 17:63 count
-()                 → 17:68 ()
-}                  → 17:70 }
-</                 → 17:71 </
-button             → 17:73 button
->                  → 17:79 >
-)                  → 17:80 …
-;                  → 18:4 ;
-}                  → 19:1 }
-);                 → 19:2 `;…
+// 16:23
+($prelude0) => {  → 16:26 ()…
+()                → 16:26 () 
+=>                → 16:29 =>
+ {                → 16:31  {
+const             → 17:3 const 
+[                 → 17:9 [
+count             → 17:10 count
+,                 → 17:15 , 
+setCount          → 17:17 setCount
+]                 → 17:25 ]
+ =                → 17:26  = 
+createSignal      → 17:29 createSignal
+(                 → 17:41 (
+0                 → 17:42 0
+)                 → 17:43 )
+;                 → 17:44 ;
+return            → 18:3 return 
+(                 → 18:10 (
+<                 → 19:5 <
+button            → 19:6 button
+onclick           → 19:13 onclick
+=                 → 19:20 =
+{                 → 19:21 {
+()                → 19:22 () 
+=>                → 19:25 =>
+setCount          → 19:28 setCount
+(                 → 19:36 (
+count             → 19:37 count
+()                → 19:42 ()
+ +                → 19:44  + 
+1                 → 19:47 1
+)                 → 19:48 )
+}                 → 19:49 }
+>                 → 19:50 >
+{                 → 19:51 {
+"child "          → 19:52 "child "
+ +                → 19:60  + 
+count             → 19:63 count
+()                → 19:68 ()
+}                 → 19:70 }
+</                → 19:71 </
+button            → 19:73 button
+>                 → 19:79 >
+)                 → 19:80 …
+;                 → 20:4 ;
+}                 → 21:1 }
+;                 → 21:2 `;…
+);                → 21:2 `;…
 
-// 22:10
-($splice0, $splice1) => (  → 22:13 (…
-<                          → 23:5 <
-section                    → 23:6 section
->                          → 23:13 >
-<                          → 24:7 <
-h2                         → 24:8 h2
->                          → 24:10 >
-{                          → 24:11 {
-$splice0()                 → 24:12 $title}</h2>…
-}                          → 24:18 }
-</                         → 24:19 </
-h2                         → 24:21 h2
->                          → 24:23 >
-{($CounterButton => <      → 25:7 <$CounterButton…
-$CounterButton             → 25:8 $CounterButton
-/>                         → 25:22  />…
-)(                         → 25:25 …
-$splice1()                 → 25:8 $CounterButton…
-)                          → 25:22  />…
-}                          → 26:5 </section>…
-</                         → 26:5 </
-section                    → 26:7 section
->                          → 26:14 >
-)                          → 26:15 …
-);                         → 27:4 `;…
+// 24:10
+($splice0, $splice1) => (  → 24:13 (…
+<                          → 25:5 <
+section                    → 25:6 section
+>                          → 25:13 >
+<                          → 26:7 <
+h2                         → 26:8 h2
+>                          → 26:10 >
+{                          → 26:11 {
+$splice0()                 → 26:12 $title}</h2>…
+}                          → 26:18 }
+</                         → 26:19 </
+h2                         → 26:21 h2
+>                          → 26:23 >
+{($CounterButton => <      → 27:7 <$CounterButton…
+$CounterButton             → 27:8 $CounterButton
+/>                         → 27:22  />…
+)(                         → 27:25 …
+$splice1()                 → 27:8 $CounterButton…
+)                          → 27:22  />…
+}                          → 28:5 </section>…
+</                         → 28:5 </
+section                    → 28:7 section
+>                          → 28:14 >
+)                          → 28:15 …
+);                         → 29:4 `;…
 
-// 30:16
-($splice0, $splice1) => ()   → 30:19 ()…
-=>                           → 30:22 =>
- {                           → 30:24  {
-const                        → 31:3 const 
-[                            → 31:9 [
-count                        → 31:10 count
-,                            → 31:15 , 
-setCount                     → 31:17 setCount
-]                            → 31:25 ]
- =                           → 31:26  = 
-$splice0()                   → 31:29 $Solid.createSignal(0);…
-.                            → 31:35 .
-createSignal                 → 31:36 createSignal
-(                            → 31:48 (
-0                            → 31:49 0
-)                            → 31:50 )
-;                            → 31:51 ;
-return                       → 32:3 return 
-(                            → 32:10 (
-<                            → 33:5 <
-div                          → 33:6 div
->                            → 33:9 >
-<                            → 34:7 <
-button                       → 34:8 button
-onclick                      → 34:15 onclick
-=                            → 34:22 =
-{                            → 34:23 {
-()                           → 34:24 () 
-=>                           → 34:27 =>
-setCount                     → 34:30 setCount
-(                            → 34:38 (
-count                        → 34:39 count
-()                           → 34:44 ()
- +                           → 34:46  + 
-1                            → 34:49 1
-)                            → 34:50 )
-}                            → 34:51 }
->                            → 34:52 >
-{                            → 35:9 {
-"parent "                    → 35:10 "parent "
- +                           → 35:19  + 
-count                        → 35:22 count
-()                           → 35:27 ()
-}                            → 35:29 }
-</                           → 36:7 </
-button                       → 36:9 button
->                            → 36:15 >
-{                            → 37:7 {
-$splice1(count)              → 37:8 ${(<Section…
-}                            → 37:57 }
-</                           → 38:5 </
-div                          → 38:7 div
->                            → 38:10 >
-)                            → 38:11 …
-;                            → 39:4 ;
-}                            → 40:1 }
-);                           → 40:2 `;…
+// 32:16
+($prelude0, $splice1) => {  → 32:19 ()…
+()                          → 32:19 () 
+=>                          → 32:22 =>
+ {                          → 32:24  {
+const                       → 33:3 const 
+[                           → 33:9 [
+count                       → 33:10 count
+,                           → 33:15 , 
+setCount                    → 33:17 setCount
+]                           → 33:25 ]
+ =                          → 33:26  = 
+createSignal                → 33:29 createSignal
+(                           → 33:41 (
+0                           → 33:42 0
+)                           → 33:43 )
+;                           → 33:44 ;
+return                      → 34:3 return 
+(                           → 34:10 (
+<                           → 35:5 <
+div                         → 35:6 div
+>                           → 35:9 >
+<                           → 36:7 <
+button                      → 36:8 button
+onclick                     → 36:15 onclick
+=                           → 36:22 =
+{                           → 36:23 {
+()                          → 36:24 () 
+=>                          → 36:27 =>
+setCount                    → 36:30 setCount
+(                           → 36:38 (
+count                       → 36:39 count
+()                          → 36:44 ()
+ +                          → 36:46  + 
+1                           → 36:49 1
+)                           → 36:50 )
+}                           → 36:51 }
+>                           → 36:52 >
+{                           → 37:9 {
+"parent "                   → 37:10 "parent "
+ +                          → 37:19  + 
+count                       → 37:22 count
+()                          → 37:27 ()
+}                           → 37:29 }
+</                          → 38:7 </
+button                      → 38:9 button
+>                           → 38:15 >
+{                           → 39:7 {
+$splice1(count)             → 39:8 ${(<Section…
+}                           → 39:57 }
+</                          → 40:5 </
+div                         → 40:7 div
+>                           → 40:10 >
+)                           → 40:11 …
+;                           → 41:4 ;
+}                           → 42:1 }
+;                           → 42:2 `;…
+);                          → 42:2 `;…
 
-// 37:27
-($capture0) => "Section "  → 37:30 "Section…
- +                         → 37:40  + 
-$capture0                  → 37:43 count()`}…
-()                         → 37:48 ()
-);                         → 37:50 `}…
+// 39:27
+($capture0) => "Section "  → 39:30 "Section…
+ +                         → 39:40  + 
+$capture0                  → 39:43 count()`}…
+()                         → 39:48 ()
+);                         → 39:50 `}…
 
-// 43:31
-($splice0) => ($Parent => <  → 43:34 <$Parent…
-$Parent                      → 43:35 $Parent
-/>                           → 43:42  />`));…
-)(                           → 43:45 `));…
-$splice0()                   → 43:35 $Parent…
-)                            → 43:42  />`));…
-);                           → 43:45 `));…
+// 45:31
+($splice0) => ($Parent => <  → 45:34 <$Parent…
+$Parent                      → 45:35 $Parent
+/>                           → 45:42  />`));…
+)(                           → 45:45 `));…
+$splice0()                   → 45:35 $Parent…
+)                            → 45:42  />`));…
+);                           → 45:45 `));…

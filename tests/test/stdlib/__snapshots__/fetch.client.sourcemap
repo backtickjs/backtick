@@ -1,197 +1,194 @@
-// 5:15
-() => require  → 5:18 require("solid-js")`;…
-(              → 5:25 (
-"solid-js"     → 5:26 "solid-js"
-)              → 5:36 )
-);             → 5:37 `;…
+// 5:12
+() => ({                                              → 5:20 …
+createSignal: require("solid-js").createSignal, }));  → 6:12 createSignal…
 
-// 16:5
-($splice0) => ()                                  → 16:8 ()…
-=>                                                → 16:11 =>
- {                                                → 16:13  {
-const                                             → 17:7 const 
-[                                                 → 17:13 [
-held                                              → 17:14 held
-,                                                 → 17:18 , 
-setHeld                                           → 17:20 setHeld
-]                                                 → 17:27 ]
- =                                                → 17:28  = 
-$splice0()                                        → 17:31 $Solid.createSignal("waiting");…
-.                                                 → 17:37 .
-createSignal                                      → 17:38 createSignal
-(                                                 → 17:50 (
-"waiting"                                         → 17:51 "waiting"
-)                                                 → 17:60 )
-;                                                 → 17:61 ;
-window                                            → 19:7 window
-fetch                                             → 20:10 fetch
-(                                                 → 20:15 (
-"/cases/built-ins/Math/trunc/Math.trunc_Success"  → 20:16 "/cases/built-ins/Math/trunc/Math.trunc_Success"
-,                                                 → 20:64 , 
-{                                                 → 20:66 {
-signal                                            → 21:11 signal
-:                                                 → 21:17 : 
-window                                            → 21:19 window
-.                                                 → 21:25 .
-AbortSignal                                       → 21:26 AbortSignal
-.                                                 → 21:37 .
-timeout                                           → 21:38 timeout
-(                                                 → 21:45 (
-3000                                              → 21:46 3000
-)                                                 → 21:50 )
-,                                                 → 21:51 ,
-)                                                 → 22:10 )
-then                                              → 23:10 then
-(                                                 → 23:14 (
-(                                                 → 23:15 (
-response                                          → 23:16 response
-)                                                 → 23:34 ) 
-=>                                                → 23:36 =>
- {                                                → 23:38  {
-if (                                              → 24:11 if (
-response                                          → 24:15 response
-.                                                 → 24:23 .
-status                                            → 24:24 status
- !==                                              → 24:30  !== 
-200                                               → 24:35 200
-)                                                 → 24:38 ) 
-{                                                 → 24:40 {
-throw                                             → 25:13 throw 
-"answered "                                       → 25:19 "answered "
- +                                                → 25:30  + 
-response                                          → 25:33 response
-.                                                 → 25:41 .
-status                                            → 25:42 status
-;                                                 → 25:48 ;
-}                                                 → 26:11 }
-return                                            → 27:11 return 
-response                                          → 27:18 response
-.                                                 → 27:26 .
-json                                              → 27:27 json
-()                                                → 27:31 ()
-;                                                 → 27:33 ;
-}                                                 → 28:9 }
-)                                                 → 28:10 )
-then                                              → 29:10 then
-(                                                 → 29:14 (
-(                                                 → 29:15 (
-value                                             → 29:16 value
-)                                                 → 29:30 ) 
-=>                                                → 29:32 =>
- {                                                → 29:34  {
-setHeld                                           → 30:11 setHeld
-(                                                 → 30:18 (
-value                                             → 30:19 value
- ===                                              → 30:24  === 
-null                                              → 30:29 null
-?                                                 → 30:34 ?
-"null"                                            → 30:36 "null"
-:                                                 → 30:43 :
-"a value"                                         → 30:45 "a value"
-)                                                 → 30:54 )
-;                                                 → 30:55 ;
-}                                                 → 31:9 }
-)                                                 → 31:10 )
-catch                                             → 32:10 catch
-(                                                 → 32:15 (
-(                                                 → 32:16 (
-error                                             → 32:17 error
-)                                                 → 32:31 ) 
-=>                                                → 32:33 =>
- {                                                → 32:35  {
-setHeld                                           → 33:11 setHeld
-(                                                 → 33:18 (
-"failed — "                                       → 33:19 "failed — "
- +                                                → 33:30  + 
-String                                            → 33:33 String
-(                                                 → 33:39 (
-error                                             → 33:40 error
-)                                                 → 33:45 )
-)                                                 → 33:46 )
-;                                                 → 33:47 ;
-}                                                 → 34:9 }
-)                                                 → 34:10 )
-;                                                 → 34:11 ;
-window                                            → 36:7 window
-fetch                                             → 37:10 fetch
-(                                                 → 37:15 (
-"/cases"                                          → 37:16 "/cases"
-,                                                 → 37:24 , 
-{                                                 → 37:26 {
-method                                            → 38:11 method
-:                                                 → 38:17 : 
-"POST"                                            → 38:19 "POST"
-,                                                 → 38:25 ,
-headers                                           → 39:11 headers
-:                                                 → 39:18 : 
-{                                                 → 39:20 { 
-"content-type"                                    → 39:22 "content-type"
-:                                                 → 39:36 : 
-"application/json"                                → 39:38 "application/json"
- }                                                → 39:56  }
-,                                                 → 39:58 ,
-body                                              → 40:11 body
-:                                                 → 40:15 : 
-JSON                                              → 40:17 JSON
-.                                                 → 40:21 .
-stringify                                         → 40:22 stringify
-(                                                 → 40:31 (
-{                                                 → 40:32 { 
-name                                              → 40:34 name
-:                                                 → 40:38 : 
-"Math.trunc"                                      → 40:40 "Math.trunc"
-,                                                 → 40:52 , 
-passed                                            → 40:54 passed
-:                                                 → 40:60 : 
-true                                              → 40:62 true
- }                                                → 40:66  }
-)                                                 → 40:68 )
-,                                                 → 40:69 ,
-)                                                 → 41:10 )
-then                                              → 42:10 then
-(                                                 → 42:14 (
-(                                                 → 42:15 (
-response                                          → 42:16 response
-)                                                 → 42:34 ) 
-=>                                                → 42:36 =>
-response                                          → 42:39 response
-.                                                 → 42:47 .
-text                                              → 42:48 text
-()                                                → 42:52 ()
-)                                                 → 42:54 )
-then                                              → 43:10 then
-(                                                 → 43:14 (
-(                                                 → 44:11 (
-text                                              → 44:12 text
-)                                                 → 44:24 ) 
-=>                                                → 44:26 =>
- {                                                → 44:28  {
-setHeld                                           → 45:13 setHeld
-(                                                 → 45:20 (
-text                                              → 45:21 text
-)                                                 → 45:25 )
-;                                                 → 45:26 ;
-}                                                 → 46:11 }
-,                                                 → 46:12 ,…
-(                                                 → 47:11 (
-error                                             → 47:12 error
-)                                                 → 47:26 ) 
-=>                                                → 47:28 =>
- {                                                → 47:30  {
-setHeld                                           → 48:13 setHeld
-(                                                 → 48:20 (
-String                                            → 48:21 String
-(                                                 → 48:27 (
-error                                             → 48:28 error
-)                                                 → 48:33 )
-)                                                 → 48:34 )
-;                                                 → 48:35 ;
-}                                                 → 49:11 }
-)                                                 → 49:12 ,…
-;                                                 → 50:10 ;
-return                                            → 52:7 return 
-held                                              → 52:14 held
-()                                                → 52:18 ()
-;                                                 → 52:20 ;
-}                                                 → 53:5 }
-);                                                → 53:6 `,…
+// 18:5
+($prelude0) => {                                  → 18:8 ()…
+()                                                → 18:8 () 
+=>                                                → 18:11 =>
+ {                                                → 18:13  {
+const                                             → 19:7 const 
+[                                                 → 19:13 [
+held                                              → 19:14 held
+,                                                 → 19:18 , 
+setHeld                                           → 19:20 setHeld
+]                                                 → 19:27 ]
+ =                                                → 19:28  = 
+createSignal                                      → 19:31 createSignal
+(                                                 → 19:43 (
+"waiting"                                         → 19:44 "waiting"
+)                                                 → 19:53 )
+;                                                 → 19:54 ;
+window                                            → 21:7 window
+fetch                                             → 22:10 fetch
+(                                                 → 22:15 (
+"/cases/built-ins/Math/trunc/Math.trunc_Success"  → 22:16 "/cases/built-ins/Math/trunc/Math.trunc_Success"
+,                                                 → 22:64 , 
+{                                                 → 22:66 {
+signal                                            → 23:11 signal
+:                                                 → 23:17 : 
+window                                            → 23:19 window
+.                                                 → 23:25 .
+AbortSignal                                       → 23:26 AbortSignal
+.                                                 → 23:37 .
+timeout                                           → 23:38 timeout
+(                                                 → 23:45 (
+3000                                              → 23:46 3000
+)                                                 → 23:50 )
+,                                                 → 23:51 ,
+)                                                 → 24:10 )
+then                                              → 25:10 then
+(                                                 → 25:14 (
+(                                                 → 25:15 (
+response                                          → 25:16 response
+)                                                 → 25:34 ) 
+=>                                                → 25:36 =>
+ {                                                → 25:38  {
+if (                                              → 26:11 if (
+response                                          → 26:15 response
+.                                                 → 26:23 .
+status                                            → 26:24 status
+ !==                                              → 26:30  !== 
+200                                               → 26:35 200
+)                                                 → 26:38 ) 
+{                                                 → 26:40 {
+throw                                             → 27:13 throw 
+"answered "                                       → 27:19 "answered "
+ +                                                → 27:30  + 
+response                                          → 27:33 response
+.                                                 → 27:41 .
+status                                            → 27:42 status
+;                                                 → 27:48 ;
+}                                                 → 28:11 }
+return                                            → 29:11 return 
+response                                          → 29:18 response
+.                                                 → 29:26 .
+json                                              → 29:27 json
+()                                                → 29:31 ()
+;                                                 → 29:33 ;
+}                                                 → 30:9 }
+)                                                 → 30:10 )
+then                                              → 31:10 then
+(                                                 → 31:14 (
+(                                                 → 31:15 (
+value                                             → 31:16 value
+)                                                 → 31:30 ) 
+=>                                                → 31:32 =>
+ {                                                → 31:34  {
+setHeld                                           → 32:11 setHeld
+(                                                 → 32:18 (
+value                                             → 32:19 value
+ ===                                              → 32:24  === 
+null                                              → 32:29 null
+?                                                 → 32:34 ?
+"null"                                            → 32:36 "null"
+:                                                 → 32:43 :
+"a value"                                         → 32:45 "a value"
+)                                                 → 32:54 )
+;                                                 → 32:55 ;
+}                                                 → 33:9 }
+)                                                 → 33:10 )
+catch                                             → 34:10 catch
+(                                                 → 34:15 (
+(                                                 → 34:16 (
+error                                             → 34:17 error
+)                                                 → 34:31 ) 
+=>                                                → 34:33 =>
+ {                                                → 34:35  {
+setHeld                                           → 35:11 setHeld
+(                                                 → 35:18 (
+"failed — "                                       → 35:19 "failed — "
+ +                                                → 35:30  + 
+String                                            → 35:33 String
+(                                                 → 35:39 (
+error                                             → 35:40 error
+)                                                 → 35:45 )
+)                                                 → 35:46 )
+;                                                 → 35:47 ;
+}                                                 → 36:9 }
+)                                                 → 36:10 )
+;                                                 → 36:11 ;
+window                                            → 38:7 window
+fetch                                             → 39:10 fetch
+(                                                 → 39:15 (
+"/cases"                                          → 39:16 "/cases"
+,                                                 → 39:24 , 
+{                                                 → 39:26 {
+method                                            → 40:11 method
+:                                                 → 40:17 : 
+"POST"                                            → 40:19 "POST"
+,                                                 → 40:25 ,
+headers                                           → 41:11 headers
+:                                                 → 41:18 : 
+{                                                 → 41:20 { 
+"content-type"                                    → 41:22 "content-type"
+:                                                 → 41:36 : 
+"application/json"                                → 41:38 "application/json"
+ }                                                → 41:56  }
+,                                                 → 41:58 ,
+body                                              → 42:11 body
+:                                                 → 42:15 : 
+JSON                                              → 42:17 JSON
+.                                                 → 42:21 .
+stringify                                         → 42:22 stringify
+(                                                 → 42:31 (
+{                                                 → 42:32 { 
+name                                              → 42:34 name
+:                                                 → 42:38 : 
+"Math.trunc"                                      → 42:40 "Math.trunc"
+,                                                 → 42:52 , 
+passed                                            → 42:54 passed
+:                                                 → 42:60 : 
+true                                              → 42:62 true
+ }                                                → 42:66  }
+)                                                 → 42:68 )
+,                                                 → 42:69 ,
+)                                                 → 43:10 )
+then                                              → 44:10 then
+(                                                 → 44:14 (
+(                                                 → 44:15 (
+response                                          → 44:16 response
+)                                                 → 44:34 ) 
+=>                                                → 44:36 =>
+response                                          → 44:39 response
+.                                                 → 44:47 .
+text                                              → 44:48 text
+()                                                → 44:52 ()
+)                                                 → 44:54 )
+then                                              → 45:10 then
+(                                                 → 45:14 (
+(                                                 → 46:11 (
+text                                              → 46:12 text
+)                                                 → 46:24 ) 
+=>                                                → 46:26 =>
+ {                                                → 46:28  {
+setHeld                                           → 47:13 setHeld
+(                                                 → 47:20 (
+text                                              → 47:21 text
+)                                                 → 47:25 )
+;                                                 → 47:26 ;
+}                                                 → 48:11 }
+,                                                 → 48:12 ,…
+(                                                 → 49:11 (
+error                                             → 49:12 error
+)                                                 → 49:26 ) 
+=>                                                → 49:28 =>
+ {                                                → 49:30  {
+setHeld                                           → 50:13 setHeld
+(                                                 → 50:20 (
+String                                            → 50:21 String
+(                                                 → 50:27 (
+error                                             → 50:28 error
+)                                                 → 50:33 )
+)                                                 → 50:34 )
+;                                                 → 50:35 ;
+}                                                 → 51:11 }
+)                                                 → 51:12 ,…
+;                                                 → 52:10 ;
+return                                            → 54:7 return 
+held                                              → 54:14 held
+()                                                → 54:18 ()
+;                                                 → 54:20 ;
+}                                                 → 55:5 }
+;                                                 → 55:6 `,…
+);                                                → 55:6 `,…

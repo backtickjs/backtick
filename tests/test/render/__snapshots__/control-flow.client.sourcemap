@@ -1,277 +1,229 @@
-// 8:15
-() => require  → 8:18 require("solid-js")`;…
-(              → 8:25 (
-"solid-js"     → 8:26 "solid-js"
-)              → 8:36 )
-);             → 8:37 `;…
+// 8:12
+() => ({                                            → 8:20 …
+ErrorBoundary: require("solid-js").ErrorBoundary,   → 9:12 ErrorBoundary,…
+Index: require("solid-js").Index,                   → 9:27 Index,…
+Match: require("solid-js").Match,                   → 9:34 Match,…
+Suspense: require("solid-js").Suspense,             → 9:41 Suspense,…
+Switch: require("solid-js").Switch,                 → 9:51 Switch…
+Portal: require("solid-js/web").Portal, }));        → 10:12 Portal…
 
-// 9:18
-() => require   → 9:21 require("solid-js/web")`;…
-(               → 9:28 (
-"solid-js/web"  → 9:29 "solid-js/web"
-)               → 9:43 )
-);              → 9:44 `;…
+// 17:17
+($prelude0, $splice1) => {  → 17:20 (…
+(                           → 17:20 (
+<                           → 18:3 <
+ul                          → 18:4 ul
+>                           → 18:6 >
+<                           → 19:5 <
+Index                       → 19:6 Index
+each                        → 19:12 each
+=                           → 19:16 =
+{                           → 19:17 {
+$splice1()                  → 19:18 $rows}>…
+}                           → 19:23 }
+>                           → 19:24 >
+{                           → 20:7 {
+(                           → 20:8 (
+row                         → 20:9 row
+,                           → 20:26 , 
+index                       → 20:28 index
+)                           → 20:41 ) 
+=>                          → 20:43 =>
+<                           → 20:46 <
+li                          → 20:47 li
+>                           → 20:49 >
+{                           → 20:50 {
+index                       → 20:51 index
+ +                          → 20:56  + 
+": "                        → 20:59 ": "
+ +                          → 20:63  + 
+row                         → 20:66 row
+()                          → 20:69 ()
+}                           → 20:71 }
+</                          → 20:72 </
+li                          → 20:74 li
+>                           → 20:76 >
+}                           → 20:77 }
+</                          → 21:5 </
+Index                       → 21:7 Index
+>                           → 21:12 >
+</                          → 22:3 </
+ul                          → 22:5 ul
+>                           → 22:7 >
+)                           → 22:8 …
+;                           → 23:2 `;…
+);                          → 23:2 `;…
 
-// 15:17
-($splice0, $splice1) => (  → 15:20 (…
-<                          → 16:3 <
-ul                         → 16:4 ul
->                          → 16:6 >
-{($Solid => <              → 17:5 <$Solid.Index…
-$Solid                     → 17:6 $Solid
-.                          → 17:12 .
-Index                      → 17:13 Index
-each                       → 17:19 each
-=                          → 17:23 =
-{                          → 17:24 {
-$splice1()                 → 17:25 $rows}>…
-}                          → 17:30 }
->                          → 17:31 >
-{                          → 18:7 {
-(                          → 18:8 (
-row                        → 18:9 row
-,                          → 18:26 , 
-index                      → 18:28 index
-)                          → 18:41 ) 
-=>                         → 18:43 =>
-<                          → 18:46 <
-li                         → 18:47 li
->                          → 18:49 >
-{                          → 18:50 {
-index                      → 18:51 index
- +                         → 18:56  + 
-": "                       → 18:59 ": "
- +                         → 18:63  + 
-row                        → 18:66 row
-()                         → 18:69 ()
-}                          → 18:71 }
-</                         → 18:72 </
-li                         → 18:74 li
->                          → 18:76 >
-}                          → 18:77 }
-</                         → 19:5 </
-$Solid                     → 19:7 $Solid
-.                          → 19:13 .
-Index                      → 19:14 Index
->                          → 19:19 >
-)(                         → 19:20 …
-$splice0()                 → 17:6 $Solid.Index…
-)                          → 17:12 .Index…
-}                          → 20:3 </ul>…
-</                         → 20:3 </
-ul                         → 20:5 ul
->                          → 20:7 >
-)                          → 20:8 …
-);                         → 21:2 `;…
+// 25:18
+($prelude0) => {  → 25:21 (…
+(                 → 25:21 (
+<                 → 26:3 <
+Switch            → 26:4 Switch
+fallback          → 26:11 fallback
+=                 → 26:19 =
+{                 → 26:20 {
+<                 → 26:21 <
+p                 → 26:22 p
+>                 → 26:23 >
+none              → 26:24 none
+</                → 26:28 </
+p                 → 26:30 p
+>                 → 26:31 >
+}                 → 26:32 }
+>                 → 26:33 >
+<                 → 27:5 <
+Match             → 27:6 Match
+when              → 27:12 when
+=                 → 27:16 =
+{                 → 27:17 {
+1                 → 27:18 1
+ >                → 27:19  > 
+2                 → 27:22 2
+}                 → 27:23 }
+>                 → 27:24 >
+<                 → 28:7 <
+p                 → 28:8 p
+>                 → 28:9 >
+wrong             → 28:10 wrong
+</                → 28:15 </
+p                 → 28:17 p
+>                 → 28:18 >
+</                → 29:5 </
+Match             → 29:7 Match
+>                 → 29:12 >
+<                 → 30:5 <
+Match             → 30:6 Match
+when              → 30:12 when
+=                 → 30:16 =
+{                 → 30:17 {
+2                 → 30:18 2
+ >                → 30:19  > 
+1                 → 30:22 1
+}                 → 30:23 }
+>                 → 30:24 >
+<                 → 31:7 <
+p                 → 31:8 p
+>                 → 31:9 >
+right             → 31:10 right
+</                → 31:15 </
+p                 → 31:17 p
+>                 → 31:18 >
+</                → 32:5 </
+Match             → 32:7 Match
+>                 → 32:12 >
+</                → 33:3 </
+Switch            → 33:5 Switch
+>                 → 33:11 >
+)                 → 33:12 …
+;                 → 34:2 `;…
+);                → 34:2 `;…
 
-// 23:18
-($splice0, $splice1, $splice2) => (  → 23:21 (…
-($Solid => <                         → 24:3 <$Solid.Switch…
-$Solid                               → 24:4 $Solid
-.                                    → 24:10 .
-Switch                               → 24:11 Switch
-fallback                             → 24:18 fallback
-=                                    → 24:26 =
-{                                    → 24:27 {
-<                                    → 24:28 <
-p                                    → 24:29 p
->                                    → 24:30 >
-none                                 → 24:31 none
-</                                   → 24:35 </
-p                                    → 24:37 p
->                                    → 24:38 >
-}                                    → 24:39 }
->                                    → 24:40 >
-{($Solid => <                        → 25:5 <$Solid.Match…
-$Solid                               → 25:6 $Solid
-.                                    → 25:12 .
-Match                                → 25:13 Match
-when                                 → 25:19 when
-=                                    → 25:23 =
-{                                    → 25:24 {
-1                                    → 25:25 1
- >                                   → 25:26  > 
-2                                    → 25:29 2
-}                                    → 25:30 }
->                                    → 25:31 >
-<                                    → 26:7 <
-p                                    → 26:8 p
->                                    → 26:9 >
-wrong                                → 26:10 wrong
-</                                   → 26:15 </
-p                                    → 26:17 p
->                                    → 26:18 >
-</                                   → 27:5 </
-$Solid                               → 27:7 $Solid
-.                                    → 27:13 .
-Match                                → 27:14 Match
->                                    → 27:19 >
-)(                                   → 27:20 …
-$splice1()                           → 25:6 $Solid.Match…
-)                                    → 25:12 .Match…
-}                                    → 28:5 <$Solid.Match…
-{($Solid => <                        → 28:5 <$Solid.Match…
-$Solid                               → 28:6 $Solid
-.                                    → 28:12 .
-Match                                → 28:13 Match
-when                                 → 28:19 when
-=                                    → 28:23 =
-{                                    → 28:24 {
-2                                    → 28:25 2
- >                                   → 28:26  > 
-1                                    → 28:29 1
-}                                    → 28:30 }
->                                    → 28:31 >
-<                                    → 29:7 <
-p                                    → 29:8 p
->                                    → 29:9 >
-right                                → 29:10 right
-</                                   → 29:15 </
-p                                    → 29:17 p
->                                    → 29:18 >
-</                                   → 30:5 </
-$Solid                               → 30:7 $Solid
-.                                    → 30:13 .
-Match                                → 30:14 Match
->                                    → 30:19 >
-)(                                   → 30:20 …
-$splice2()                           → 28:6 $Solid.Match…
-)                                    → 28:12 .Match…
-}                                    → 31:3 </$Solid.Switch>…
-</                                   → 31:3 </
-$Solid                               → 31:5 $Solid
-.                                    → 31:11 .
-Switch                               → 31:12 Switch
->                                    → 31:18 >
-)(                                   → 31:19 …
-$splice0()                           → 24:4 $Solid.Switch…
-)                                    → 24:10 .Switch…
-)                                    → 31:19 …
-);                                   → 32:2 `;…
+// 39:17
+() => ()       → 39:20 ()…
+=>             → 39:23 =>
+ {             → 39:25  {
+throw          → 40:3 throw 
+"drawn wrong"  → 40:9 "drawn wrong"
+;              → 40:22 ;
+}              → 41:1 }
+);             → 41:2 `;…
 
-// 37:17
-() => ()       → 37:20 ()…
-=>             → 37:23 =>
- {             → 37:25  {
-throw          → 38:3 throw 
-"drawn wrong"  → 38:9 "drawn wrong"
-;              → 38:22 ;
-}              → 39:1 }
-);             → 39:2 `;…
+// 42:16
+($prelude0, $splice1) => {  → 42:19 ()…
+()                          → 42:19 () 
+=>                          → 42:22 =>
+(                           → 42:25 (
+<                           → 43:3 <
+ErrorBoundary               → 43:4 ErrorBoundary
+fallback                    → 43:18 fallback
+=                           → 43:26 =
+{                           → 43:27 {
+<                           → 43:28 <
+p                           → 43:29 p
+>                           → 43:30 >
+caught                      → 43:31 caught
+</                          → 43:37 </
+p                           → 43:39 p
+>                           → 43:40 >
+}                           → 43:41 }
+>                           → 43:42 >
+{($Thrower => <             → 44:5 <$Thrower…
+$Thrower                    → 44:6 $Thrower
+/>                          → 44:14  />…
+)(                          → 44:17 …
+$splice1()                  → 44:6 $Thrower…
+)                           → 44:14  />…
+}                           → 45:3 </ErrorBoundary>…
+</                          → 45:3 </
+ErrorBoundary               → 45:5 ErrorBoundary
+>                           → 45:18 >
+)                           → 45:19 …
+;                           → 46:2 `;…
+);                          → 46:2 `;…
 
-// 40:16
-($splice0, $splice1) => ()   → 40:19 ()…
-=>                           → 40:22 =>
-(                            → 40:25 (
-($Solid => <                 → 41:3 <$Solid.ErrorBoundary…
-$Solid                       → 41:4 $Solid
-.                            → 41:10 .
-ErrorBoundary                → 41:11 ErrorBoundary
-fallback                     → 41:25 fallback
-=                            → 41:33 =
-{                            → 41:34 {
-<                            → 41:35 <
-p                            → 41:36 p
->                            → 41:37 >
-caught                       → 41:38 caught
-</                           → 41:44 </
-p                            → 41:46 p
->                            → 41:47 >
-}                            → 41:48 }
->                            → 41:49 >
-{($Thrower => <              → 42:5 <$Thrower…
-$Thrower                     → 42:6 $Thrower
-/>                           → 42:14  />…
-)(                           → 42:17 …
-$splice1()                   → 42:6 $Thrower…
-)                            → 42:14  />…
-}                            → 43:3 </$Solid.ErrorBoundary>…
-</                           → 43:3 </
-$Solid                       → 43:5 $Solid
-.                            → 43:11 .
-ErrorBoundary                → 43:12 ErrorBoundary
->                            → 43:25 >
-)(                           → 43:26 …
-$splice0()                   → 41:4 $Solid.ErrorBoundary…
-)                            → 41:10 .ErrorBoundary…
-)                            → 43:26 …
-);                           → 44:2 `;…
+// 48:19
+($prelude0) => {  → 48:22 ()…
+()                → 48:22 () 
+=>                → 48:25 =>
+(                 → 48:28 (
+<                 → 49:3 <
+Suspense          → 49:4 Suspense
+fallback          → 49:13 fallback
+=                 → 49:21 =
+{                 → 49:22 {
+<                 → 49:23 <
+p                 → 49:24 p
+>                 → 49:25 >
+loading           → 49:26 loading
+</                → 49:33 </
+p                 → 49:35 p
+>                 → 49:36 >
+}                 → 49:37 }
+>                 → 49:38 >
+<                 → 50:5 <
+p                 → 50:6 p
+>                 → 50:7 >
+loaded            → 50:8 loaded
+</                → 50:14 </
+p                 → 50:16 p
+>                 → 50:17 >
+</                → 51:3 </
+Suspense          → 51:5 Suspense
+>                 → 51:13 >
+)                 → 51:14 …
+;                 → 52:2 `;…
+);                → 52:2 `;…
 
-// 46:19
-($splice0) => ()   → 46:22 ()…
-=>                 → 46:25 =>
-(                  → 46:28 (
-($Solid => <       → 47:3 <$Solid.Suspense…
-$Solid             → 47:4 $Solid
-.                  → 47:10 .
-Suspense           → 47:11 Suspense
-fallback           → 47:20 fallback
-=                  → 47:28 =
-{                  → 47:29 {
-<                  → 47:30 <
-p                  → 47:31 p
->                  → 47:32 >
-loading            → 47:33 loading
-</                 → 47:40 </
-p                  → 47:42 p
->                  → 47:43 >
-}                  → 47:44 }
->                  → 47:45 >
-<                  → 48:5 <
-p                  → 48:6 p
->                  → 48:7 >
-loaded             → 48:8 loaded
-</                 → 48:14 </
-p                  → 48:16 p
->                  → 48:17 >
-</                 → 49:3 </
-$Solid             → 49:5 $Solid
-.                  → 49:11 .
-Suspense           → 49:12 Suspense
->                  → 49:20 >
-)(                 → 49:21 …
-$splice0()         → 47:4 $Solid.Suspense…
-)                  → 47:10 .Suspense…
-)                  → 49:21 …
-);                 → 50:2 `;…
-
-// 52:18
-($splice0) => ()   → 52:21 ()…
-=>                 → 52:24 =>
-(                  → 52:27 (
-<                  → 53:3 <
-div                → 53:4 div
->                  → 53:7 >
-<                  → 54:5 <
-p                  → 54:6 p
->                  → 54:7 >
-here               → 54:8 here
-</                 → 54:12 </
-p                  → 54:14 p
->                  → 54:15 >
-{($SolidWeb => <   → 55:5 <$SolidWeb.Portal>…
-$SolidWeb          → 55:6 $SolidWeb
-.                  → 55:15 .
-Portal             → 55:16 Portal
->                  → 55:22 >
-<                  → 56:7 <
-p                  → 56:8 p
->                  → 56:9 >
-elsewhere          → 56:10 elsewhere
-</                 → 56:19 </
-p                  → 56:21 p
->                  → 56:22 >
-</                 → 57:5 </
-$SolidWeb          → 57:7 $SolidWeb
-.                  → 57:16 .
-Portal             → 57:17 Portal
->                  → 57:23 >
-)(                 → 57:24 …
-$splice0()         → 55:6 $SolidWeb.Portal>…
-)                  → 55:15 .Portal>…
-}                  → 58:3 </div>…
-</                 → 58:3 </
-div                → 58:5 div
->                  → 58:8 >
-)                  → 58:9 …
-);                 → 59:2 `;…
+// 54:18
+($prelude0) => {  → 54:21 ()…
+()                → 54:21 () 
+=>                → 54:24 =>
+(                 → 54:27 (
+<                 → 55:3 <
+div               → 55:4 div
+>                 → 55:7 >
+<                 → 56:5 <
+p                 → 56:6 p
+>                 → 56:7 >
+here              → 56:8 here
+</                → 56:12 </
+p                 → 56:14 p
+>                 → 56:15 >
+<                 → 57:5 <
+Portal            → 57:6 Portal
+>                 → 57:12 >
+<                 → 58:7 <
+p                 → 58:8 p
+>                 → 58:9 >
+elsewhere         → 58:10 elsewhere
+</                → 58:19 </
+p                 → 58:21 p
+>                 → 58:22 >
+</                → 59:5 </
+Portal            → 59:7 Portal
+>                 → 59:13 >
+</                → 60:3 </
+div               → 60:5 div
+>                 → 60:8 >
+)                 → 60:9 …
+;                 → 61:2 `;…
+);                → 61:2 `;…

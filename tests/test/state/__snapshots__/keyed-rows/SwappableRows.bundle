@@ -1,7 +1,7 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "35rqzccaoejh7:67:41": (module, exports, require) => {
+  "1500cz2qq161w:67:41": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -10,7 +10,7 @@ const $scripts = {
         $splice0(),
       );
   },
-  "35rqzccaoejh7:13:22": (module, exports, require) => {
+  "1500cz2qq161w:15:22": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -21,45 +21,51 @@ const $scripts = {
         `<div><span>swap</span><span>drop</span><div>`,
       ),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($splice0, $splice1) => () => {
-      const [ids, setIds] = $splice0().createSignal([1, 2, 3]);
-      const swap = () => {
-        const held = ids();
-        setIds(held.with(0, held[2]).with(2, held[0]));
-      };
-      const drop = () => {
-        setIds(ids().filter((id) => id !== 2));
-      };
-      return (() => {
-        var _el$ = _tmpl$(),
-          _el$2 = _el$.firstChild,
-          _el$3 = _el$2.nextSibling,
-          _el$4 = _el$3.nextSibling;
-        _el$2.$$click = swap;
-        _el$3.$$click = drop;
-        (0, web_4.insert)(_el$4, () =>
-          (($Solid) =>
-            (0, web_3.createComponent)($Solid.For, {
+    exports.default = ($prelude0) => {
+      const { createSignal, For } = $prelude0();
+      return () => {
+        const [ids, setIds] = createSignal([1, 2, 3]);
+        const swap = () => {
+          const held = ids();
+          setIds(held.with(0, held[2]).with(2, held[0]));
+        };
+        const drop = () => {
+          setIds(ids().filter((id) => id !== 2));
+        };
+        return (() => {
+          var _el$ = _tmpl$(),
+            _el$2 = _el$.firstChild,
+            _el$3 = _el$2.nextSibling,
+            _el$4 = _el$3.nextSibling;
+          _el$2.$$click = swap;
+          _el$3.$$click = drop;
+          (0, web_3.insert)(
+            _el$4,
+            (0, web_4.createComponent)(For, {
               get each() {
                 return ids();
               },
               children: (id) =>
                 (() => {
                   var _el$5 = _tmpl$2();
-                  (0, web_4.insert)(_el$5, "row " + id);
+                  (0, web_3.insert)(_el$5, "row " + id);
                   return _el$5;
                 })(),
-            }))($splice1()),
-        );
-        return _el$;
-      })();
+            }),
+          );
+          return _el$;
+        })();
+      };
     };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "35rqzccaoejh7:8:14": (module, exports, require) => {
+  "1500cz2qq161w:8:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      For: require("solid-js").For,
+      createSignal: require("solid-js").createSignal,
+    });
   },
 };
 const $script = (id) => {
@@ -74,12 +80,12 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("35rqzccaoejh7:67:41");
-const $cs1 = $script("35rqzccaoejh7:13:22");
-const $cs2 = $script("35rqzccaoejh7:8:14");
-const $value0 = $cached("35rqzccaoejh7:8:14", () => $cs2());
+const $cs0 = $script("1500cz2qq161w:67:41");
+const $cs1 = $script("1500cz2qq161w:15:22");
+const $cs2 = $script("1500cz2qq161w:8:11");
+const $value0 = $cached("1500cz2qq161w:8:11", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("35rqzccaoejh7:13:22", () => $cs1($thunk1, $thunk1));
+const $value2 = $cached("1500cz2qq161w:15:22", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
 const $value4 = $cs0($thunk3);
 module.exports = $value4;

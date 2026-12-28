@@ -1,21 +1,24 @@
-// 8:15
+// 8:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createSignal: require("solid-js").createSignal, }));
 }
 
-// 14:23
+// 16:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => () => {
-    const [count, setCount] = $splice0().createSignal(0);
-    return (<button onclick={() => setCount(count() + 1)}>{"child " + count()}</button>);
+exports.default = (($prelude0) => {
+    const { createSignal } = $prelude0();
+    return () => {
+        const [count, setCount] = createSignal(0);
+        return (<button onclick={() => setCount(count() + 1)}>{"child " + count()}</button>);
+    };
 });
 }
 
-// 22:10
+// 24:10
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -25,29 +28,32 @@ exports.default = (($splice0, $splice1) => (<section>
     </section>));
 }
 
-// 30:16
+// 32:16
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => {
-    const [count, setCount] = $splice0().createSignal(0);
-    return (<div>
+exports.default = (($prelude0, $splice1) => {
+    const { createSignal } = $prelude0();
+    return () => {
+        const [count, setCount] = createSignal(0);
+        return (<div>
       <button onclick={() => setCount(count() + 1)}>
         {"parent " + count()}
       </button>
       {$splice1(count)}
     </div>);
+    };
 });
 }
 
-// 37:27
+// 39:27
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($capture0) => "Section " + $capture0());
 }
 
-// 43:31
+// 45:31
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

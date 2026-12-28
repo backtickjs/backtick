@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { evaluate } from "../evaluate.ts";
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 import { screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import type { JSX } from "@backtickjs/jsx-solid/jsx-runtime";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
-const SolidWeb = cs.lift(0 || (() => cs.require<typeof import("solid-js/web")>("solid-js/web"))());
+const cs = prelude`
+  import { For, createRoot, createSignal } from "solid-js";
+  import { insert } from "solid-js/web";
+`;
 
 // Where a render draws, and what it may move.
 //
@@ -30,16 +32,14 @@ const SolidWeb = cs.lift(0 || (() => cs.require<typeof import("solid-js/web")>("
 // The anchor tests below draw this into a target that is already holding
 // something and empty it, which a claim to the whole target would take with it.
 const Rows = cs.lift(0 || (() => () => {
-  const [__cs_ids, __cs_setIds] = (cs.splice((Solid))).createSignal<number[]>([1, 2, 3]);
+  const [__cs_ids, __cs_setIds] = __cs_createSignal<number[]>([1, 2, 3]);
   const __cs_clear = () => {
     __cs_setIds([]);
   };
   return (
     <>
       <span onclick={__cs_clear}>clear</span>
-      {(void (Solid), (($Solid) => <$Solid.For each={__cs_ids()}>
-        {(__cs_id: number) => <span>{"row " + __cs_id}</span>}
-      </$Solid.For>)(cs.splice((Solid))))}
+      <__cs_For each={__cs_ids()}>{(__cs_id: number) => <span>{"row " + __cs_id}</span>}</__cs_For>
     </>
   );
 })());
@@ -89,9 +89,9 @@ async function drawAt(
   selector: string,
 ): Promise<void> {
   const id = parent.id;
-  const unmount = await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot((__cs_dispose: () => void) => {
+  const unmount = await evaluate(cs.lift(0 || (() => __cs_createRoot((__cs_dispose: () => void) => {
     const __cs_parent = document.getElementById((cs.splice((id))))!;
-    (cs.splice((SolidWeb))).insert(__cs_parent, (cs.splice((value))), __cs_parent.querySelector((cs.splice((selector)))));
+    __cs_insert(__cs_parent, (cs.splice((value))), __cs_parent.querySelector((cs.splice((selector)))));
     return __cs_dispose;
   }))()));
   undo.push(unmount);
@@ -185,3 +185,7 @@ describe("where a render draws", () => {
     );
   });
 });
+
+
+  import { For as __cs_For, createRoot as __cs_createRoot, createSignal as __cs_createSignal } from "solid-js";
+  import { insert as __cs_insert } from "solid-js/web";

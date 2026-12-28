@@ -1,8 +1,10 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { For } from "solid-js";
+`;
 
 // One element template, expanded once per row on the client: the splice hole
 // sits inside a `.map` callback, so it is reached once per iteration and each
@@ -26,9 +28,9 @@ it("mappedComponent", async (t) => {
     "mappedComponent",
     cs`(
       <div>
-        <$Solid.For each={$rows}>
+        <For each={$rows}>
           {(row: number) => ${cs`<span>{"row " + row}</span>`}}
-        </$Solid.For>
+        </For>
       </div>
     )`,
   );

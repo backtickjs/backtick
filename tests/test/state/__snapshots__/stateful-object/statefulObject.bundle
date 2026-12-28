@@ -1,12 +1,12 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "3lv8hiiiks11m:35:42": (module, exports, require) => {
+  "2ymq6fi3cdxes:37:42": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => $splice0()();
   },
-  "3lv8hiiiks11m:21:23": (module, exports, require) => {
+  "2ymq6fi3cdxes:23:23": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -26,23 +26,28 @@ const $scripts = {
     };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "3lv8hiiiks11m:11:16": (module, exports, require) => {
+  "2ymq6fi3cdxes:13:16": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => (initial) => {
-      const [count, setCount] = $splice0().createSignal(initial);
-      return {
-        get: () => count(),
-        add: (n) => {
-          setCount(count() + n);
-        },
+    exports.default = ($prelude0) => {
+      const { createSignal } = $prelude0();
+      return (initial) => {
+        const [count, setCount] = createSignal(initial);
+        return {
+          get: () => count(),
+          add: (n) => {
+            setCount(count() + n);
+          },
+        };
       };
     };
   },
-  "3lv8hiiiks11m:5:14": (module, exports, require) => {
+  "2ymq6fi3cdxes:5:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      createSignal: require("solid-js").createSignal,
+    });
   },
 };
 const $script = (id) => {
@@ -57,15 +62,15 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("3lv8hiiiks11m:35:42");
-const $cs1 = $script("3lv8hiiiks11m:21:23");
-const $cs2 = $script("3lv8hiiiks11m:11:16");
-const $cs3 = $script("3lv8hiiiks11m:5:14");
-const $value0 = $cached("3lv8hiiiks11m:5:14", () => $cs3());
+const $cs0 = $script("2ymq6fi3cdxes:37:42");
+const $cs1 = $script("2ymq6fi3cdxes:23:23");
+const $cs2 = $script("2ymq6fi3cdxes:13:16");
+const $cs3 = $script("2ymq6fi3cdxes:5:11");
+const $value0 = $cached("2ymq6fi3cdxes:5:11", () => $cs3());
 const $thunk1 = () => $value0;
-const $value2 = $cached("3lv8hiiiks11m:11:16", () => $cs2($thunk1));
+const $value2 = $cached("2ymq6fi3cdxes:13:16", () => $cs2($thunk1));
 const $thunk3 = () => $value2;
-const $value4 = $cached("3lv8hiiiks11m:21:23", () => $cs1($thunk3));
+const $value4 = $cached("2ymq6fi3cdxes:23:23", () => $cs1($thunk3));
 const $thunk5 = () => $value4;
 const $value6 = $cs0($thunk5);
 module.exports = $value6;

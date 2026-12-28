@@ -1,20 +1,23 @@
-// 7:15
+// 7:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ onMount: require("solid-js").onMount, }));
 }
 
-// 20:10
+// 22:10
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => () => <button ref={$splice0()}>{$splice1()}</button>);
 }
 
-// 34:16
+// 34:36
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (el) => $splice0().onMount(() => el.focus()));
+exports.default = (($prelude0) => {
+    const { onMount } = $prelude0();
+    return (el) => onMount(() => el.focus());
+});
 }

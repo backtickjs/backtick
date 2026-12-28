@@ -1,36 +1,39 @@
-// 8:15
+// 8:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ For: require("solid-js").For, createSelector: require("solid-js").createSelector, createSignal: require("solid-js").createSignal, }));
 }
 
-// 14:24
+// 16:24
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => () => {
-    const [selected, setSelected] = $splice0().createSignal(0);
-    const isSelected = $splice1().createSelector(selected);
-    return (<div>
+exports.default = (($prelude0) => {
+    const { createSignal, createSelector, For } = $prelude0();
+    return () => {
+        const [selected, setSelected] = createSignal(0);
+        const isSelected = createSelector(selected);
+        return (<div>
       <span onclick={() => setSelected(1)}>select</span>
       <div>
-        {($Solid => <$Solid.For each={[0, 1, 2]}>
+        <For each={[0, 1, 2]}>
           {(id) => (<a href={isSelected(id) ? "#open" : "#closed"}>{"row " + id}</a>)}
-        </$Solid.For>)($splice2())}
+        </For>
       </div>
     </div>);
+    };
 });
 }
 
-// 38:30
+// 40:30
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($SelectableRows => <$SelectableRows />)($splice0()));
 }
 
-// 74:43
+// 76:43
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

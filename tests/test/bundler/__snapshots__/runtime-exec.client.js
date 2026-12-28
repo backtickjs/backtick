@@ -1,46 +1,58 @@
-// 13:16
+// 13:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("app").answer);
+exports.default = (() => ({ answer: require("app").answer, }));
 }
 
-// 37:34
+// 39:34
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0() + 1);
+exports.default = (($prelude0) => {
+    const { answer } = $prelude0();
+    return answer + 1;
+});
 }
 
-// 42:34
+// 44:34
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0() + 1);
+exports.default = (($prelude0) => {
+    const { answer } = $prelude0();
+    return answer + 1;
+});
 }
 
-// 50:35
+// 52:35
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0() + 1);
+exports.default = (($prelude0) => {
+    const { answer } = $prelude0();
+    return answer + 1;
+});
 }
 
-// 51:34
+// 53:34
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => $splice0().exec($splice1()));
 }
 
-// 57:35
+// 59:35
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0() + 1);
+exports.default = (($prelude0) => {
+    const { answer } = $prelude0();
+    return answer + 1;
+});
 }
 
-// 58:34
+// 60:34
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

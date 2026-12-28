@@ -1,9 +1,4 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 __cs_c                → c
 :                     → :
@@ -57,11 +52,7 @@ __cs_setHeld          → setHeld
                       →  
 =                     → =
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createSignal          → createSignal
+__cs_createSignal     → createSignal
 (                     → (
 (cs.splice(           →  [-semantic -navigation]
 Color                 → Color

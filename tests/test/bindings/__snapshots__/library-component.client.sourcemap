@@ -1,152 +1,131 @@
-// 9:15
-() => require  → 9:18 require("solid-js")`;…
-(              → 9:25 (
-"solid-js"     → 9:26 "solid-js"
-)              → 9:36 )
-);             → 9:37 `;…
+// 9:12
+() => ({                                          → 9:20 …
+createSignal: require("solid-js").createSignal,   → 10:12 createSignal…
+Acme: require("acme-ui"),                         → 11:15 Acme…
+Button: require("acme-ui").Button, }));           → 12:12 Button…
 
-// 10:14
-() => require  → 10:17 require("acme-ui")`;…
-(              → 10:24 (
-"acme-ui"      → 10:25 "acme-ui"
-)              → 10:34 )
-);             → 10:35 `;…
+// 17:17
+($prelude0) => {  → 17:20 ()…
+()                → 17:20 () 
+=>                → 17:23 =>
+ {                → 17:25  {
+const             → 18:3 const 
+[                 → 18:9 [
+count             → 18:10 count
+,                 → 18:15 , 
+setCount          → 18:17 setCount
+]                 → 18:25 ]
+ =                → 18:26  = 
+createSignal      → 18:29 createSignal
+(                 → 18:41 (
+0                 → 18:42 0
+)                 → 18:43 )
+;                 → 18:44 ;
+return            → 19:3 return 
+(                 → 19:10 (
+<                 → 20:5 <
+Button            → 20:6 Button
+variant           → 21:7 variant
+=                 → 21:14 =
+"primary"         → 21:15 "primary"
+icon              → 22:7 icon
+=                 → 22:11 =
+{                 → 22:12 {
+<                 → 22:13 <
+b                 → 22:14 b
+>                 → 22:15 >
++                 → 22:16 +
+</                → 22:17 </
+b                 → 22:19 b
+>                 → 22:20 >
+}                 → 22:21 }
+onClick           → 23:7 onClick
+=                 → 23:14 =
+{                 → 23:15 {
+()                → 23:16 () 
+=>                → 23:19 =>
+setCount          → 23:22 setCount
+(                 → 23:30 (
+count             → 23:31 count
+()                → 23:36 ()
+ +                → 23:38  + 
+1                 → 23:41 1
+)                 → 23:42 )
+}                 → 23:43 }
+>                 → 23:44 …
+<                 → 25:7 <
+span              → 25:8 span
+>                 → 25:12 >
+{                 → 25:13 {
+"Pressed "        → 25:14 "Pressed "
+ +                → 25:24  + 
+count             → 25:27 count
+()                → 25:32 ()
+ +                → 25:34  + 
+" times"          → 25:37 " times"
+}                 → 25:45 }
+</                → 25:46 </
+span              → 25:48 span
+>                 → 25:52 >
+</                → 26:5 </
+Button            → 26:7 Button
+>                 → 26:13 >
+)                 → 26:14 …
+;                 → 27:4 ;
+}                 → 28:1 }
+;                 → 28:2 `;…
+);                → 28:2 `;…
 
-// 14:17
-($splice0, $splice1) => ()   → 14:20 ()…
-=>                           → 14:23 =>
- {                           → 14:25  {
-const                        → 15:3 const 
-[                            → 15:9 [
-count                        → 15:10 count
-,                            → 15:15 , 
-setCount                     → 15:17 setCount
-]                            → 15:25 ]
- =                           → 15:26  = 
-$splice0()                   → 15:29 $Solid.createSignal(0);…
-.                            → 15:35 .
-createSignal                 → 15:36 createSignal
-(                            → 15:48 (
-0                            → 15:49 0
-)                            → 15:50 )
-;                            → 15:51 ;
-return                       → 16:3 return 
-(                            → 16:10 (
-($Acme => <                  → 17:5 <$Acme.Button…
-$Acme                        → 17:6 $Acme
-.                            → 17:11 .
-Button                       → 17:12 Button
-variant                      → 18:7 variant
-=                            → 18:14 =
-"primary"                    → 18:15 "primary"
-icon                         → 19:7 icon
-=                            → 19:11 =
-{                            → 19:12 {
-<                            → 19:13 <
-b                            → 19:14 b
->                            → 19:15 >
-+                            → 19:16 +
-</                           → 19:17 </
-b                            → 19:19 b
->                            → 19:20 >
-}                            → 19:21 }
-onClick                      → 20:7 onClick
-=                            → 20:14 =
-{                            → 20:15 {
-()                           → 20:16 () 
-=>                           → 20:19 =>
-setCount                     → 20:22 setCount
-(                            → 20:30 (
-count                        → 20:31 count
-()                           → 20:36 ()
- +                           → 20:38  + 
-1                            → 20:41 1
-)                            → 20:42 )
-}                            → 20:43 }
->                            → 20:44 …
-<                            → 22:7 <
-span                         → 22:8 span
->                            → 22:12 >
-{                            → 22:13 {
-"Pressed "                   → 22:14 "Pressed "
- +                           → 22:24  + 
-count                        → 22:27 count
-()                           → 22:32 ()
- +                           → 22:34  + 
-" times"                     → 22:37 " times"
-}                            → 22:45 }
-</                           → 22:46 </
-span                         → 22:48 span
->                            → 22:52 >
-</                           → 23:5 </
-$Acme                        → 23:7 $Acme
-.                            → 23:12 .
-Button                       → 23:13 Button
->                            → 23:19 >
-)(                           → 23:20 …
-$splice1()                   → 17:6 $Acme.Button…
-)                            → 17:11 .Button…
-)                            → 23:20 …
-;                            → 24:4 ;
-}                            → 25:1 }
-);                           → 25:2 `;…
+// 31:29
+($prelude0) => {  → 31:32 (…
+(                 → 31:32 (
+<                 → 33:3 <
+Button            → 33:4 Button
+variant           → 33:11 variant
+=                 → 33:18 =
+"large"           → 33:19 "large"
+onClick           → 33:27 onClick
+=                 → 33:34 =
+{                 → 33:35 {
+()                → 33:36 () 
+=>                → 33:39 =>
+ {                → 33:41  {}}>…
+}                 → 33:43 }
+}                 → 33:44 }
+>                 → 33:45 >
+</                → 35:3 </
+Button            → 35:5 Button
+>                 → 35:11 >
+)                 → 35:12 …
+;                 → 36:2 `;…
+);                → 36:2 `;…
 
-// 28:29
-($splice0) => (  → 28:32 (…
-($Acme => <      → 30:3 <$Acme.Button…
-$Acme            → 30:4 $Acme
-.                → 30:9 .
-Button           → 30:10 Button
-variant          → 30:17 variant
-=                → 30:24 =
-"large"          → 30:25 "large"
-onClick          → 30:33 onClick
-=                → 30:40 =
-{                → 30:41 {
-()               → 30:42 () 
-=>               → 30:45 =>
- {               → 30:47  {}}>…
-}                → 30:49 }
-}                → 30:50 }
->                → 30:51 >
-</               → 32:3 </
-$Acme            → 32:5 $Acme
-.                → 32:10 .
-Button           → 32:11 Button
->                → 32:17 >
-)(               → 32:18 …
-$splice0()       → 30:4 $Acme.Button…
-)                → 30:9 .Button…
-)                → 32:18 …
-);               → 33:2 `;…
+// 39:24
+($prelude0) => {  → 39:27 (…
+(                 → 39:27 (
+<                 → 41:3 <
+Acme              → 41:4 Acme
+.                 → 41:8 .
+Link              → 41:9 Link
+/>                → 41:13  />…
+)                 → 41:16 …
+;                 → 42:2 `;…
+);                → 42:2 `;…
 
-// 36:24
-($splice0) => (  → 36:27 (…
-($Acme => <      → 38:3 <$Acme.Link…
-$Acme            → 38:4 $Acme
-.                → 38:9 .
-Link             → 38:10 Link
-/>               → 38:14  />…
-)(               → 38:17 …
-$splice0()       → 38:4 $Acme.Link…
-)                → 38:9 .Link…
-)                → 38:17 …
-);               → 39:2 `;…
+// 45:45
+($splice0) => ($Counter => <  → 45:48 <$Counter…
+$Counter                      → 45:49 $Counter
+/>                            → 45:57  />`);…
+)(                            → 45:60 `);…
+$splice0()                    → 45:49 $Counter…
+)                             → 45:57  />`);…
+);                            → 45:60 `);…
 
-// 42:45
-($splice0) => ($Counter => <  → 42:48 <$Counter…
-$Counter                      → 42:49 $Counter
-/>                            → 42:57  />`);…
-)(                            → 42:60 `);…
-$splice0()                    → 42:49 $Counter…
-)                             → 42:57  />`);…
-);                            → 42:60 `);…
-
-// 47:33
-($splice0) => ($Counter => <  → 47:36 <$Counter…
-$Counter                      → 47:37 $Counter
-/>                            → 47:45  />`));…
-)(                            → 47:48 `));…
-$splice0()                    → 47:37 $Counter…
-)                             → 47:45  />`));…
-);                            → 47:48 `));…
+// 50:33
+($splice0) => ($Counter => <  → 50:36 <$Counter…
+$Counter                      → 50:37 $Counter
+/>                            → 50:45  />`));…
+)(                            → 50:48 `));…
+$splice0()                    → 50:37 $Counter…
+)                             → 50:45  />`));…
+);                            → 50:48 `));…

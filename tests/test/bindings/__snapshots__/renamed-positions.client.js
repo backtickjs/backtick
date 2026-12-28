@@ -1,46 +1,55 @@
-// 6:15
+// 6:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createRoot: require("solid-js").createRoot, }));
 }
 
-// 15:9
+// 17:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createRoot(() => {
-    const x = 1;
-    const both = { x, Math };
-    return [both.x, both.Math.max(2, 3)];
-}));
+exports.default = (($prelude0) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => {
+        const x = 1;
+        const both = { x, Math };
+        return [both.x, both.Math.max(2, 3)];
+    });
+});
 }
 
-// 28:9
+// 30:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createRoot(() => {
-    const start = { n: 1 };
-    const copy = { n: start.n + 1 };
-    class Base {
-        twice() {
-            return copy.n * 2;
+exports.default = (($prelude0) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => {
+        const start = { n: 1 };
+        const copy = { n: start.n + 1 };
+        class Base {
+            twice() {
+                return copy.n * 2;
+            }
         }
-    }
-    class Child extends Base {
-    }
-    return [copy.n, new Child().twice()];
-}));
+        class Child extends Base {
+        }
+        return [copy.n, new Child().twice()];
+    });
+});
 }
 
-// 47:9
+// 49:9
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createRoot(() => {
-    const game = { imps: [{ x: 1 }] };
-    const first = game.imps[0];
-    return first.x;
-}));
+exports.default = (($prelude0) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => {
+        const game = { imps: [{ x: 1 }] };
+        const first = game.imps[0];
+        return first.x;
+    });
+});
 }

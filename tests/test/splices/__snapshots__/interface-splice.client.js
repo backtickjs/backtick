@@ -1,15 +1,18 @@
-// 12:15
+// 12:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createRoot: require("solid-js").createRoot, }));
 }
 
-// 29:5
+// 31:5
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2, $splice3) => $splice0().createRoot(() => $splice1().title + " " + $splice2().done + " " + $splice3().tags[0]));
+exports.default = (($prelude0, $splice1, $splice2, $splice3) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => $splice1().title + " " + $splice2().done + " " + $splice3().tags[0]);
+});
 }
 
 // 40:37
@@ -23,7 +26,10 @@ exports.default = (() => "computed");
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => $splice0().createRoot(() => $splice1().label.toUpperCase()));
+exports.default = (($prelude0, $splice1) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => $splice1().label.toUpperCase());
+});
 }
 
 // 60:24

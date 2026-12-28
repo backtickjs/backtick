@@ -1,6 +1,8 @@
-import { cs, type Client, type Spliceable } from "@backtickjs/core";
+import { prelude, type Client, type Spliceable } from "@backtickjs/core";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createRoot } from "solid-js";
+`;
 
 /**
  * A value as a value test runs it: in a Solid root, made in client code by
@@ -8,5 +10,5 @@ const Solid = cs`require("solid-js")`;
  * by Backtick.
  */
 export function inRoot(value: Spliceable): Client<unknown> {
-  return cs`$Solid.createRoot(() => $value)`;
+  return cs`createRoot(() => $value)`;
 }

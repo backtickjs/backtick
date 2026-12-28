@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { Client } from "@backtickjs/core";
 import type { Signal } from "solid-js";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn, fontSize } from "./dom.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A signal crossing a component boundary: declared once by the script that
 // draws the pair, handed to each child as a prop, so both read one storage. The
@@ -26,7 +28,7 @@ const SharedCounter = async ({ size }: { size: Client<Signal<number>> }) =>
   )`;
 
 const SharingPanel = cs`() => {
-  const size = $Solid.createSignal(16);
+  const size = createSignal(16);
   return (
     <div>
       {${(<SharedCounter size={cs`size`} />)}}

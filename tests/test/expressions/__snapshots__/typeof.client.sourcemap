@@ -1,120 +1,117 @@
-// 5:15
-() => require  → 5:18 require("solid-js")`;…
-(              → 5:25 (
-"solid-js"     → 5:26 "solid-js"
-)              → 5:36 )
-);             → 5:37 `;…
+// 5:12
+() => ({                                              → 5:20 …
+createSignal: require("solid-js").createSignal, }));  → 6:12 createSignal…
 
-// 9:21
-($splice0) => ()   → 9:24 ()…
-=>                 → 9:27 =>
- {                 → 9:29  {
-const              → 10:3 const 
-count              → 10:9 count
- =                 → 10:14  = 
-$splice0()         → 10:17 $Solid.createSignal(0);…
-.                  → 10:23 .
-createSignal       → 10:24 createSignal
-(                  → 10:36 (
-0                  → 10:37 0
-)                  → 10:38 )
-;                  → 10:39 ;
-return             → 11:3 return 
-[                  → 11:10 [
-typeof             → 12:5 typeof 
-undefined          → 12:12 undefined
-,                  → 12:21 ,
-typeof             → 13:5 typeof 
-null               → 13:12 null
-,                  → 13:16 ,
-typeof             → 14:5 typeof 
-true               → 14:12 true
-,                  → 14:16 ,
-typeof             → 15:5 typeof 
-1                  → 15:12 1
-,                  → 15:13 ,
-typeof             → 16:5 typeof 
-"a"                → 16:12 "a"
-,                  → 16:15 ,
-typeof             → 17:5 typeof 
-[                  → 17:12 [
-1                  → 17:13 1
-]                  → 17:14 ]
-,                  → 17:15 ,
-typeof             → 18:5 typeof 
-{                  → 18:12 { 
-a                  → 18:14 a
-:                  → 18:15 : 
-1                  → 18:17 1
- }                 → 18:18  }
-,                  → 18:20 ,
-typeof             → 19:5 typeof 
-(                  → 19:12 (
-(                  → 19:13 (
-n                  → 19:14 n
-)                  → 19:23 ) 
-=>                 → 19:25 =>
-n                  → 19:28 n
-)                  → 19:29 )
-,                  → 19:30 ,
-typeof             → 20:5 typeof 
-Math               → 20:12 Math
-.                  → 20:16 .
-floor              → 20:17 floor
-,                  → 20:22 ,
-typeof             → 21:5 typeof 
-count              → 21:12 count
-,                  → 21:17 ,
-;                  → 22:4 ;
-}                  → 23:1 }
-);                 → 23:2 `;…
+// 11:21
+($prelude0) => {  → 11:24 ()…
+()                → 11:24 () 
+=>                → 11:27 =>
+ {                → 11:29  {
+const             → 12:3 const 
+count             → 12:9 count
+ =                → 12:14  = 
+createSignal      → 12:17 createSignal
+(                 → 12:29 (
+0                 → 12:30 0
+)                 → 12:31 )
+;                 → 12:32 ;
+return            → 13:3 return 
+[                 → 13:10 [
+typeof            → 14:5 typeof 
+undefined         → 14:12 undefined
+,                 → 14:21 ,
+typeof            → 15:5 typeof 
+null              → 15:12 null
+,                 → 15:16 ,
+typeof            → 16:5 typeof 
+true              → 16:12 true
+,                 → 16:16 ,
+typeof            → 17:5 typeof 
+1                 → 17:12 1
+,                 → 17:13 ,
+typeof            → 18:5 typeof 
+"a"               → 18:12 "a"
+,                 → 18:15 ,
+typeof            → 19:5 typeof 
+[                 → 19:12 [
+1                 → 19:13 1
+]                 → 19:14 ]
+,                 → 19:15 ,
+typeof            → 20:5 typeof 
+{                 → 20:12 { 
+a                 → 20:14 a
+:                 → 20:15 : 
+1                 → 20:17 1
+ }                → 20:18  }
+,                 → 20:20 ,
+typeof            → 21:5 typeof 
+(                 → 21:12 (
+(                 → 21:13 (
+n                 → 21:14 n
+)                 → 21:23 ) 
+=>                → 21:25 =>
+n                 → 21:28 n
+)                 → 21:29 )
+,                 → 21:30 ,
+typeof            → 22:5 typeof 
+Math              → 22:12 Math
+.                 → 22:16 .
+floor             → 22:17 floor
+,                 → 22:22 ,
+typeof            → 23:5 typeof 
+count             → 23:12 count
+,                 → 23:17 ,
+;                 → 24:4 ;
+}                 → 25:1 }
+;                 → 25:2 `;…
+);                → 25:2 `;…
 
-// 26:40
-($splice0) => $splice0()  → 26:43 $typeofTable()`);…
-()                        → 26:55 ()
-);                        → 26:57 `);…
+// 28:40
+($splice0) => $splice0()  → 28:43 $typeofTable()`);…
+()                        → 28:55 ()
+);                        → 28:57 `);…
 
-// 30:23
-() => ()   → 30:26 ()…
-=>         → 30:29 =>
- {         → 30:31  {
-const      → 31:3 const 
-measure    → 31:9 measure
- =         → 31:16  = 
-(          → 31:19 (
-v          → 31:20 v
-)          → 31:38 ) 
-=>         → 31:40 =>
-typeof     → 32:5 typeof 
-v          → 32:12 v
- ===       → 32:13  === 
-"string"   → 32:18 "string"
-?          → 32:27 ?
-v          → 32:29 v
-.          → 32:30 .
-length     → 32:31 length
-:          → 32:38 :
-v          → 32:40 v
- *         → 32:41  * 
-2          → 32:44 2
-;          → 32:45 ;
-return     → 33:3 return 
-[          → 33:10 [
-measure    → 33:11 measure
-(          → 33:18 (
-"abc"      → 33:19 "abc"
-)          → 33:24 )
-,          → 33:25 , 
-measure    → 33:27 measure
-(          → 33:34 (
-4          → 33:35 4
-)          → 33:36 )
-]          → 33:37 ]
-;          → 33:38 ;
-}          → 34:1 }
-);         → 34:2 `;…
+// 32:23
+() => ()   → 32:26 ()…
+=>         → 32:29 =>
+ {         → 32:31  {
+const      → 33:3 const 
+measure    → 33:9 measure
+ =         → 33:16  = 
+(          → 33:19 (
+v          → 33:20 v
+)          → 33:38 ) 
+=>         → 33:40 =>
+typeof     → 34:5 typeof 
+v          → 34:12 v
+ ===       → 34:13  === 
+"string"   → 34:18 "string"
+?          → 34:27 ?
+v          → 34:29 v
+.          → 34:30 .
+length     → 34:31 length
+:          → 34:38 :
+v          → 34:40 v
+ *         → 34:41  * 
+2          → 34:44 2
+;          → 34:45 ;
+return     → 35:3 return 
+[          → 35:10 [
+measure    → 35:11 measure
+(          → 35:18 (
+"abc"      → 35:19 "abc"
+)          → 35:24 )
+,          → 35:25 , 
+measure    → 35:27 measure
+(          → 35:34 (
+4          → 35:35 4
+)          → 35:36 )
+]          → 35:37 ]
+;          → 35:38 ;
+}          → 36:1 }
+);         → 36:2 `;…
 
-// 37:42
-($splice0) => $splice0()  → 37:45 $typeofNarrows()`);…
-()                        → 37:59 ()
-);                        → 37:61 `);…
+// 39:42
+($splice0) => $splice0()  → 39:45 $typeofNarrows()`);…
+()                        → 39:59 ()
+);                        → 39:61 `);…

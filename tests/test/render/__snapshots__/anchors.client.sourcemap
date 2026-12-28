@@ -1,111 +1,96 @@
-// 10:15
-() => require  → 10:18 require("solid-js")`;…
-(              → 10:25 (
-"solid-js"     → 10:26 "solid-js"
-)              → 10:36 )
-);             → 10:37 `;…
+// 10:12
+() => ({                                          → 10:20 …
+For: require("solid-js").For,                     → 11:12 For,…
+createRoot: require("solid-js").createRoot,       → 11:17 createRoot,…
+createSignal: require("solid-js").createSignal,   → 11:29 createSignal…
+insert: require("solid-js/web").insert, }));      → 12:12 insert…
 
-// 11:18
-() => require   → 11:21 require("solid-js/web")`;…
-(               → 11:28 (
-"solid-js/web"  → 11:29 "solid-js/web"
-)               → 11:43 )
-);              → 11:44 `;…
-
-// 32:14
-($splice0, $splice1) => ()   → 32:17 ()…
-=>                           → 32:20 =>
- {                           → 32:22  {
-const                        → 33:3 const 
-[                            → 33:9 [
-ids                          → 33:10 ids
-,                            → 33:13 , 
-setIds                       → 33:15 setIds
-]                            → 33:21 ]
- =                           → 33:22  = 
-$splice0()                   → 33:25 $Solid.createSignal<number[]>([1,…
-.                            → 33:31 .
-createSignal                 → 33:32 createSignal
-(                            → 33:44 <number[]>([1,…
-[                            → 33:55 [
-1                            → 33:56 1
-,                            → 33:57 , 
-2                            → 33:59 2
-,                            → 33:60 , 
-3                            → 33:62 3
-]                            → 33:63 ]
-)                            → 33:64 )
-;                            → 33:65 ;
-const                        → 34:3 const 
-clear                        → 34:9 clear
- =                           → 34:14  = 
-()                           → 34:17 () 
-=>                           → 34:20 =>
- {                           → 34:22  {
-setIds                       → 35:5 setIds
-(                            → 35:11 (
-[]                           → 35:12 []
-)                            → 35:14 )
-;                            → 35:15 ;
-}                            → 36:3 }
-;                            → 36:4 ;
-return                       → 37:3 return 
-(                            → 37:10 (
-<>                           → 38:5 <>
-<                            → 39:7 <
-span                         → 39:8 span
-onclick                      → 39:13 onclick
-=                            → 39:20 =
-{                            → 39:21 {
-clear                        → 39:22 clear
-}                            → 39:27 }
->                            → 39:28 >
-clear                        → 39:29 clear
-</                           → 39:34 </
-span                         → 39:36 span
->                            → 39:40 >
-{($Solid => <                → 40:7 <$Solid.For…
-$Solid                       → 40:8 $Solid
-.                            → 40:14 .
-For                          → 40:15 For
-each                         → 40:19 each
-=                            → 40:23 =
-{                            → 40:24 {
-ids                          → 40:25 ids
-()                           → 40:28 ()
-}                            → 40:30 }
->                            → 40:31 >
-{                            → 41:9 {
-(                            → 41:10 (
-id                           → 41:11 id
-)                            → 41:21 ) 
-=>                           → 41:23 =>
-<                            → 41:26 <
-span                         → 41:27 span
->                            → 41:31 >
-{                            → 41:32 {
-"row "                       → 41:33 "row "
- +                           → 41:39  + 
-id                           → 41:42 id
-}                            → 41:44 }
-</                           → 41:45 </
-span                         → 41:47 span
->                            → 41:51 >
-}                            → 41:52 }
-</                           → 42:7 </
-$Solid                       → 42:9 $Solid
-.                            → 42:15 .
-For                          → 42:16 For
->                            → 42:19 >
-)(                           → 42:20 …
-$splice1()                   → 40:8 $Solid.For…
-)                            → 40:14 .For…
-}                            → 43:5 </>…
-</>                          → 43:5 </>
-)                            → 43:8 …
-;                            → 44:4 ;
-}                            → 45:1 }
-);                           → 45:2 `;…
+// 34:14
+($prelude0) => {  → 34:17 ()…
+()                → 34:17 () 
+=>                → 34:20 =>
+ {                → 34:22  {
+const             → 35:3 const 
+[                 → 35:9 [
+ids               → 35:10 ids
+,                 → 35:13 , 
+setIds            → 35:15 setIds
+]                 → 35:21 ]
+ =                → 35:22  = 
+createSignal      → 35:25 createSignal
+(                 → 35:37 <number[]>([1,…
+[                 → 35:48 [
+1                 → 35:49 1
+,                 → 35:50 , 
+2                 → 35:52 2
+,                 → 35:53 , 
+3                 → 35:55 3
+]                 → 35:56 ]
+)                 → 35:57 )
+;                 → 35:58 ;
+const             → 36:3 const 
+clear             → 36:9 clear
+ =                → 36:14  = 
+()                → 36:17 () 
+=>                → 36:20 =>
+ {                → 36:22  {
+setIds            → 37:5 setIds
+(                 → 37:11 (
+[]                → 37:12 []
+)                 → 37:14 )
+;                 → 37:15 ;
+}                 → 38:3 }
+;                 → 38:4 ;
+return            → 39:3 return 
+(                 → 39:10 (
+<>                → 40:5 <>
+<                 → 41:7 <
+span              → 41:8 span
+onclick           → 41:13 onclick
+=                 → 41:20 =
+{                 → 41:21 {
+clear             → 41:22 clear
+}                 → 41:27 }
+>                 → 41:28 >
+clear             → 41:29 clear
+</                → 41:34 </
+span              → 41:36 span
+>                 → 41:40 >
+<                 → 42:7 <
+For               → 42:8 For
+each              → 42:12 each
+=                 → 42:16 =
+{                 → 42:17 {
+ids               → 42:18 ids
+()                → 42:21 ()
+}                 → 42:23 }
+>                 → 42:24 >
+{                 → 42:25 {
+(                 → 42:26 (
+id                → 42:27 id
+)                 → 42:37 ) 
+=>                → 42:39 =>
+<                 → 42:42 <
+span              → 42:43 span
+>                 → 42:47 >
+{                 → 42:48 {
+"row "            → 42:49 "row "
+ +                → 42:55  + 
+id                → 42:58 id
+}                 → 42:60 }
+</                → 42:61 </
+span              → 42:63 span
+>                 → 42:67 >
+}                 → 42:68 }
+</                → 42:69 </
+For               → 42:71 For
+>                 → 42:74 >
+</>               → 43:5 </>
+)                 → 43:8 …
+;                 → 44:4 ;
+}                 → 45:1 }
+;                 → 45:2 `;…
+);                → 45:2 `;…
 
 // 48:33
 ($splice0) => ($Rows => <  → 48:36 <$Rows…
@@ -117,47 +102,45 @@ $splice0()                 → 48:37 $Rows…
 );                         → 48:45 `);…
 
 // 92:34
-($splice0, $splice1, $splice2, $splice3, $splice4) => $splice0()  → 92:37 $Solid.createRoot((dispose:…
-.                                                                 → 92:43 .
-createRoot                                                        → 92:44 createRoot
-(                                                                 → 92:54 (
-(                                                                 → 92:55 (
-dispose                                                           → 92:56 dispose
-)                                                                 → 92:75 ) 
-=>                                                                → 92:77 =>
- {                                                                → 92:79  {
-const                                                             → 93:5 const 
-parent                                                            → 93:11 parent
- =                                                                → 93:17  = 
-document                                                          → 93:20 document
-.                                                                 → 93:28 .
-getElementById                                                    → 93:29 getElementById
-(                                                                 → 93:43 (
-$splice1()                                                        → 93:44 $id)!;…
-)                                                                 → 93:47 )
-;                                                                 → 93:49 ;
-$splice2()                                                        → 94:5 $SolidWeb.insert(parent,…
-.                                                                 → 94:14 .
-insert                                                            → 94:15 insert
-(                                                                 → 94:21 (
-parent                                                            → 94:22 parent
-,                                                                 → 94:28 , 
-$splice3()                                                        → 94:30 $value,…
-,                                                                 → 94:36 , 
-parent                                                            → 94:38 parent
-.                                                                 → 94:44 .
-querySelector                                                     → 94:45 querySelector
-(                                                                 → 94:58 (
-$splice4()                                                        → 94:59 $selector));…
-)                                                                 → 94:68 )
-)                                                                 → 94:69 )
-;                                                                 → 94:70 ;
-return                                                            → 95:5 return 
-dispose                                                           → 95:12 dispose
-;                                                                 → 95:19 ;
-}                                                                 → 96:3 }
-)                                                                 → 96:4 )
-);                                                                → 96:5 `);…
+($prelude0, $splice1, $splice2, $splice3) => {  → 92:37 createRoot((dispose:…
+createRoot                                      → 92:37 createRoot
+(                                               → 92:47 (
+(                                               → 92:48 (
+dispose                                         → 92:49 dispose
+)                                               → 92:68 ) 
+=>                                              → 92:70 =>
+ {                                              → 92:72  {
+const                                           → 93:5 const 
+parent                                          → 93:11 parent
+ =                                              → 93:17  = 
+document                                        → 93:20 document
+.                                               → 93:28 .
+getElementById                                  → 93:29 getElementById
+(                                               → 93:43 (
+$splice1()                                      → 93:44 $id)!;…
+)                                               → 93:47 )
+;                                               → 93:49 ;
+insert                                          → 94:5 insert
+(                                               → 94:11 (
+parent                                          → 94:12 parent
+,                                               → 94:18 , 
+$splice2()                                      → 94:20 $value,…
+,                                               → 94:26 , 
+parent                                          → 94:28 parent
+.                                               → 94:34 .
+querySelector                                   → 94:35 querySelector
+(                                               → 94:48 (
+$splice3()                                      → 94:49 $selector));…
+)                                               → 94:58 )
+)                                               → 94:59 )
+;                                               → 94:60 ;
+return                                          → 95:5 return 
+dispose                                         → 95:12 dispose
+;                                               → 95:19 ;
+}                                               → 96:3 }
+)                                               → 96:4 )
+;                                               → 96:5 `);…
+);                                              → 96:5 `);…
 
 // 105:18
 ($splice0) => ($Rows => <  → 105:21 <$Rows…

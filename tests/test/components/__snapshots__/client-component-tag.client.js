@@ -1,38 +1,41 @@
-// 9:15
+// 9:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ For: require("solid-js").For, createSignal: require("solid-js").createSignal, }));
 }
 
-// 13:15
+// 15:15
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (props) => <b>{"badge " + props.n}</b>);
 }
 
-// 15:16
+// 17:16
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => () => {
-    const [scale, setScale] = $splice0().createSignal(1);
-    return (<div>
-      {($Solid => <$Solid.For each={[1, 2]}>{(n) => ($Badge => <$Badge n={n * scale()}/>)($splice2())}</$Solid.For>)($splice1())}
+exports.default = (($prelude0, $splice1) => {
+    const { createSignal, For } = $prelude0();
+    return () => {
+        const [scale, setScale] = createSignal(1);
+        return (<div>
+      <For each={[1, 2]}>{(n) => ($Badge => <$Badge n={n * scale()}/>)($splice1())}</For>
       <button onclick={() => setScale(scale() * 2)}>double</button>
     </div>);
+    };
 });
 }
 
-// 26:47
+// 28:47
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Badges => <$Badges />)($splice0()));
 }
 
-// 31:33
+// 33:33
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

@@ -1,16 +1,18 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // Storage a script declares for itself, rather than one a component owns and
-// splices in. `$Solid.createSignal(...)` is an ordinary call of an imported value, and
+// splices in. `createSignal(...)` is an ordinary call of an imported value, and
 // the signal is what the call answers with: each time it is evaluated there is
 // another signal, which is what lets a script build a row that carries its own.
 async function ScriptRows() {
   const build = cs`(label: string) => {
-    return { label: $Solid.createSignal(label) };
+    return { label: createSignal(label) };
   }`;
 
   return cs`(

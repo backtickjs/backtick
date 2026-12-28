@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createRoot } from "solid-js";
+`;
 
 // An object literal's every form, and optional access, as JavaScript reads
 // them.
@@ -11,7 +13,7 @@ describe("object literals", () => {
   it("shorthand, methods, accessors, computed keys and `this`", async () => {
     assert.deepEqual(
       await evaluate(
-        cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+        cs.lift(0 || (() => __cs_createRoot(() => {
           const __cs_a = 1;
           const __cs_key = "dyn";
           const __cs_counter = {
@@ -41,7 +43,7 @@ describe("object literals", () => {
   it("`?.[` and a chain mixing `?.` and `.`", async () => {
     assert.deepEqual(
       await evaluate(
-        cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+        cs.lift(0 || (() => __cs_createRoot(() => {
           const __cs_names = ["a"] as readonly string[] | null;
           const __cs_none = null as readonly string[] | null;
           const __cs_o = { inner: { z: 3 } } as { inner: { z: number } } | null;
@@ -53,3 +55,6 @@ describe("object literals", () => {
     );
   });
 });
+
+
+  import { createRoot as __cs_createRoot } from "solid-js";

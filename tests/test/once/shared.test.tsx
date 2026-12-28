@@ -1,17 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createRoot, createSignal } from "solid-js";
+`;
 
 // A script is one value for the bundle, made at its top: every read is that
 // value, as a module-level `const` is in plain TypeScript. A signal made once
 // is one signal, which every component reading it shares.
-const count = cs`$Solid.createSignal(0)`;
+const count = cs`createSignal(0)`;
 
 const Shown = cs`() => <span>{"count " + $count[0]()}</span>`;
 const Bump = cs`() => (
@@ -29,7 +31,7 @@ const shared = cs`(
 describe("a script", () => {
   it("is one value at every read", async () => {
     assert.equal(
-      await evaluate(cs`$Solid.createRoot(() => {
+      await evaluate(cs`createRoot(() => {
         const pair = [$count, $count];
         return pair[0] === pair[1];
       })`),

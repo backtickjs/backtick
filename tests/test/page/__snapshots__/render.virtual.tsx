@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 import type { JSXElement } from "solid-js";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const SolidWeb = cs.lift(0 || (() => cs.require<typeof import("solid-js/web")>("solid-js/web"))());
+const cs = prelude`
+  import { render } from "solid-js/web";
+`;
 
 // Text a page's markup would end early on, were the bundle written into it.
 const text = `& < > " ' </script> <!-- -->`;
@@ -23,10 +25,7 @@ async function draw(element: Client<JSXElement>): Promise<Element> {
   document.body.append(container);
   drawn.push(container);
   await evaluate(
-    cs.lift(0 || (() => (cs.splice((SolidWeb))).render(
-      () => (cs.splice((element))),
-      document.getElementById((cs.splice((id)))) as HTMLElement,
-    ))()),
+    cs.lift(0 || (() => __cs_render(() => (cs.splice((element))), document.getElementById((cs.splice((id)))) as HTMLElement))()),
   );
   return container;
 }
@@ -50,3 +49,6 @@ describe("what each case compiles and bundles to", () => {
     await snapshotCase(t, "scriptCloseText", scriptCloseText);
   });
 });
+
+
+  import { render as __cs_render } from "solid-js/web";

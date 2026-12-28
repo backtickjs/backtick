@@ -1,32 +1,32 @@
-// 3:15
+// 3:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ For: require("solid-js").For, }));
 }
 
-// 15:20
+// 17:20
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <div class="a"/>);
 }
 
-// 19:27
+// 21:27
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <blink />);
 }
 
-// 26:26
+// 28:26
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($NotATag => <$NotATag />)($splice0()));
 }
 
-// 29:26
+// 31:26
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -35,11 +35,14 @@ exports.default = (() => (<>
   </>));
 }
 
-// 35:21
+// 37:21
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (($Solid => <$Solid.For each={[]}>{(n) => <i>{n}</i>}</$Solid.For>)($splice0())));
+exports.default = (($prelude0) => {
+    const { For } = $prelude0();
+    return <For each={[]}>{(n) => <i>{n}</i>}</For>;
+});
 }
 
 // 46:26

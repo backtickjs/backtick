@@ -1,32 +1,29 @@
-// 3:15
-() => require  → 3:18 require("solid-js")`;…
-(              → 3:25 (
-"solid-js"     → 3:26 "solid-js"
-)              → 3:36 )
-);             → 3:37 `;…
+// 3:12
+() => ({                                              → 3:20 …
+createSignal: require("solid-js").createSignal, }));  → 4:12 createSignal…
 
-// 17:16
-($splice0, $splice1, $splice2) => ()   → 17:19 ()…
-=>                                     → 17:22 =>
- {                                     → 17:24  {
-const                                  → 19:3 const 
-[                                      → 19:9 [
-held                                   → 19:10 held
-,                                      → 19:14 , 
-setHeld                                → 19:16 setHeld
-]                                      → 19:23 ]
- =                                     → 19:24  = 
-$splice0()                             → 19:27 $Solid.createSignal($host);…
-.                                      → 19:33 .
-createSignal                           → 19:34 createSignal
-(                                      → 19:46 (
-$splice1()                             → 19:47 $host);…
-)                                      → 19:52 )
-;                                      → 19:53 ;
-setHeld                                → 21:3 setHeld
-(                                      → 21:10 (
-$splice2()                             → 21:11 $host);…
-)                                      → 21:16 )
-;                                      → 21:17 ;
-}                                      → 22:1 }
-);                                     → 22:2 `;…
+// 19:16
+($prelude0, $splice1, $splice2) => {  → 19:19 ()…
+()                                    → 19:19 () 
+=>                                    → 19:22 =>
+ {                                    → 19:24  {
+const                                 → 21:3 const 
+[                                     → 21:9 [
+held                                  → 21:10 held
+,                                     → 21:14 , 
+setHeld                               → 21:16 setHeld
+]                                     → 21:23 ]
+ =                                    → 21:24  = 
+createSignal                          → 21:27 createSignal
+(                                     → 21:39 (
+$splice1()                            → 21:40 $host);…
+)                                     → 21:45 )
+;                                     → 21:46 ;
+setHeld                               → 23:3 setHeld
+(                                     → 23:10 (
+$splice2()                            → 23:11 $host);…
+)                                     → 23:16 )
+;                                     → 23:17 ;
+}                                     → 24:1 }
+;                                     → 24:2 `;…
+);                                    → 24:2 `;…

@@ -1,25 +1,28 @@
-// 7:15
+// 7:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createSignal: require("solid-js").createSignal, }));
 }
 
-// 9:60
+// 11:60
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()(1)[0]());
 }
 
-// 11:17
+// 13:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (n) => $splice0().createSignal(n + 10));
+exports.default = (($prelude0) => {
+    const { createSignal } = $prelude0();
+    return (n) => createSignal(n + 10);
+});
 }
 
-// 13:28
+// 15:28
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -28,14 +31,17 @@ exports.default = (($splice0, $splice1) => () => {
 });
 }
 
-// 14:17
+// 16:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createSignal);
+exports.default = (($prelude0) => {
+    const { createSignal } = $prelude0();
+    return createSignal;
+});
 }
 
-// 18:47
+// 20:47
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

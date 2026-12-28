@@ -1,13 +1,15 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // `typeof` answers JavaScript's names, since TypeScript narrows by them: every
 // kind of value a script can hold, a host's own value among them.
 const typeofTable = cs.lift(0 || (() => () => {
-  const __cs_count = (cs.splice((Solid))).createSignal(0);
+  const __cs_count = __cs_createSignal(0);
   return [
     typeof undefined,
     typeof null,
@@ -36,3 +38,6 @@ const typeofNarrows = cs.lift(0 || (() => () => {
 it("typeofNarrows", async (t) => {
   await snapshotCase(t, "typeofNarrows", cs.lift(0 || (() => (cs.splice((typeofNarrows)))())()));
 });
+
+
+  import { createSignal as __cs_createSignal } from "solid-js";

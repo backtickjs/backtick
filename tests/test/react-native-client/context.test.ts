@@ -7,25 +7,26 @@ import { drawReactNative } from "./drawReactNative.ts";
 // level, and the provider and the consumer share that one context. A script
 // is that, one value for the bundle.
 const source = (made: string) => `
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
-
-const RN = cs\`require("react-native")\`;
+const cs = prelude\`
+  import { createContext, useContext } from "react";
+  import { Text, View } from "react-native";
+\`;
 
 const ThemeContext = ${made};
 
 const Label = cs\`() => {
-  const theme = $React.useContext($ThemeContext);
-  return <$RN.Text>{theme}</$RN.Text>;
+  const theme = useContext($ThemeContext);
+  return <Text>{theme}</Text>;
 }\`;
 
 const Screen = cs\`() => (
-  <$RN.View>
+  <View>
     <$ThemeContext.Provider value="dark">
       <$Label />
     </$ThemeContext.Provider>
-  </$RN.View>
+  </View>
 )\`;
 
 export const screen = cs\`<$Screen />\`;
@@ -34,7 +35,7 @@ export const screen = cs\`<$Screen />\`;
 it("a context written as an expression reaches its consumers", async () => {
   const { container, unmount } = await drawReactNative(
     "context-expression",
-    source('cs`$React.createContext("light")`'),
+    source('cs`createContext("light")`'),
   );
   assert.equal(container.textContent, "dark");
   await unmount();

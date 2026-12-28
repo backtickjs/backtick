@@ -7,25 +7,26 @@ import { drawReactNative } from "./drawReactNative.ts";
 // React, `"Count: " + count` is read again each time the label is drawn, so it
 // follows the count.
 const source = `
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
-
-const RN = cs\`require("react-native")\`;
+const cs = prelude\`
+  import { useState } from "react";
+  import { Pressable, Text, View } from "react-native";
+\`;
 
 async function Label({ text }: { text: Client<string> }) {
-  return cs\`<$RN.Text>{$text}</$RN.Text>\`;
+  return cs\`<Text>{$text}</Text>\`;
 }
 
 const Counter = cs\`() => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
-    <$RN.View>
-      <$RN.Pressable testID="add" onPress={() => setCount(count + 1)}>
-        <$RN.Text>add</$RN.Text>
-      </$RN.Pressable>
+    <View>
+      <Pressable testID="add" onPress={() => setCount(count + 1)}>
+        <Text>add</Text>
+      </Pressable>
       {\${<Label text={cs\`"Count: " + count\`} />}}
-    </$RN.View>
+    </View>
   );
 }\`;
 

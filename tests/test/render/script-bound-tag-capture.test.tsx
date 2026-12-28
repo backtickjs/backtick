@@ -1,18 +1,20 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 // A tag naming a function an enclosing script holds. The nested script captures
 // it the way it captures any binding, and calls it as a component: once, with
 // its props read on access.
 const ScriptBoundTagCapture = cs`() => {
-  const [count, setCount] = $Solid.createSignal(0);
+  const [count, setCount] = createSignal(0);
   const Badge = (props: { n: number }) => <b>{"n " + props.n}</b>;
 
   return (
@@ -25,9 +27,7 @@ const ScriptBoundTagCapture = cs`() => {
       {${cs`<section>{${cs`<Badge n={count() + 1000} />`}}</section>`}}
       {
         ${cs`(
-          <$Solid.For each={[1, 2]}>
-            {(m: number) => <Badge n={m * count()} />}
-          </$Solid.For>
+          <For each={[1, 2]}>{(m: number) => <Badge n={m * count()} />}</For>
         )`}
       }
       <button onclick={() => setCount(count() + 1)}>more</button>

@@ -1,9 +1,4 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 (                     → (
 __cs_n                → n
 :                     → :
@@ -82,11 +77,7 @@ __cs_setCount         → setCount
                       →  
 =                     → =
                       →  
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createSignal          → createSignal
+__cs_createSignal     → createSignal
 (                     → (
 1                     → 1
 )                     → )
@@ -233,16 +224,15 @@ p                     → p
 ul                    → ul
 >                     → >
 \n                    → \n        
-(Solid)               → $Solid [-highlight]
-$Solid                → $Solid [-semantic -navigation]
-.For                  → .For
+<                     → <
+__cs_For              → For
+                      →  
 each                  → each
 =                     → =
 {                     → {
 __cs_rows             → rows
 }                     → }
 >                     → >
-\n                    → \n          
 {                     → {
 (                     → (
 __cs_row              → row
@@ -270,12 +260,10 @@ __cs_count            → count
 li                    → li
 >                     → >
 }                     → }
-\n                    → \n        
-$Solid                → $Solid [-semantic -navigation]
-.For                  → .For
-)(cs.splice(          →  [-semantic -navigation]
-(Solid)               → $Solid.For [-highlight]
-))                    →  [-semantic -navigation]
+<                     → <
+/                     → /
+__cs_For              → For
+>                     → >
 \n                    → \n      
 <                     → <
 /                     → /

@@ -17,12 +17,14 @@ import react from "../dist/plugin.js";
 // A page's own code: a client component, whose state is React's, used as a tag
 // by a server component, twice over in a host fragment.
 const source = `
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
+const cs = prelude\`
+  import { useState } from "react";
+\`;
 
 const Counter = cs\`(props: { name: string }) => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
     <button onClick={() => setCount(count + 1)}>
       Hello {props.name}! Clicked {count} times

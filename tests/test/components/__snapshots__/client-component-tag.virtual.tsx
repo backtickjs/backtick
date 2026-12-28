@@ -1,22 +1,24 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 // A client component defined on the host as a script, and used as a tag in
 // another: typed by its own signature, and drawn by the client.
 const Badge = cs.lift(0 || (() => (__cs_props: { n: number }) => <b>{"badge " + __cs_props.n}</b>)());
 
 const Badges = cs.lift(0 || (() => () => {
-  const [__cs_scale, __cs_setScale] = (cs.splice((Solid))).createSignal(1);
+  const [__cs_scale, __cs_setScale] = __cs_createSignal(1);
   return (
     <div>
-      {(void (Solid), (($Solid) => <$Solid.For each={[1, 2]}>{(__cs_n) => (($Badge) => <$Badge n={__cs_n * __cs_scale()} />)(cs.splice((Badge)))}</$Solid.For>)(cs.splice((Solid))))}
+      <__cs_For each={[1, 2]}>{(__cs_n) => (($Badge) => <$Badge n={__cs_n * __cs_scale()} />)(cs.splice((Badge)))}</__cs_For>
       <button onclick={() => __cs_setScale(__cs_scale() * 2)}>double</button>
     </div>
   );
@@ -36,3 +38,6 @@ describe("a client component defined as a script", () => {
     assert.ok(screen.getByText("badge 4"));
   });
 });
+
+
+  import { For as __cs_For, createSignal as __cs_createSignal } from "solid-js";

@@ -1,51 +1,57 @@
-// 8:15
+// 8:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createSignal: require("solid-js").createSignal, }));
 }
 
-// 31:14
+// 33:14
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => (props) => {
-    const [shown, setShown] = $splice0().createSignal(false);
-    const started = window.setTimeout(() => {
-        if (props.again()) {
-            setShown(true);
-        }
-    }, 0);
-    return <>{shown() ? <em>shown</em> : <i>waiting</i>}</>;
+exports.default = (($prelude0) => {
+    const { createSignal } = $prelude0();
+    return (props) => {
+        const [shown, setShown] = createSignal(false);
+        const started = window.setTimeout(() => {
+            if (props.again()) {
+                setShown(true);
+            }
+        }, 0);
+        return <>{shown() ? <em>shown</em> : <i>waiting</i>}</>;
+    };
 });
 }
 
-// 43:28
+// 45:28
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => {
-    const [builds, setBuilds] = $splice0().createSignal(0);
-    return (<div>
+exports.default = (($prelude0, $splice1) => {
+    const { createSignal } = $prelude0();
+    return () => {
+        const [builds, setBuilds] = createSignal(0);
+        return (<div>
       <span>{"builds " + builds()}</span>
       <section>
         {($Held => <$Held again={() => {
-                setBuilds(builds() + 1);
-                return builds() < 5;
-            }}/>)($splice1())}
+                    setBuilds(builds() + 1);
+                    return builds() < 5;
+                }}/>)($splice1())}
       </section>
     </div>);
+    };
 });
 }
 
-// 63:33
+// 65:33
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($ConditionalDrawing => <$ConditionalDrawing />)($splice0()));
 }
 
-// 88:49
+// 90:49
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

@@ -1,16 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createRoot } from "solid-js";
+  import { geometry } from "app";
+`;
 
 // A class reached through a member of a spliced value, as `Animated.Value`
 // is. `new` takes the member, not the splice: the splice reads as one value.
-const geometry = cs`require("app").geometry`;
 
-const diameter = cs`$Solid.createRoot(() => new $geometry.Circle(2).diameter)`;
+const diameter = cs`createRoot(() => new geometry.Circle(2).diameter)`;
 
 it("constructedMember", async (t) => {
   await snapshotCase(t, "constructedMember", diameter);

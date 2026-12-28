@@ -1,52 +1,33 @@
-// 6:15
-() => require  → 6:18 require("solid-js")`;…
-(              → 6:25 (
-"solid-js"     → 6:26 "solid-js"
-)              → 6:36 )
-);             → 6:37 `;…
+// 6:12
+() => ({                                      → 6:20 …
+createRoot: require("solid-js").createRoot,   → 7:12 createRoot…
+greet: require("app").greet,                  → 8:12 greet,…
+storage: require("app").storage, }));         → 8:19 storage…
 
-// 11:15
-() => require  → 11:18 require("app").greet`;…
-(              → 11:25 (
-"app"          → 11:26 "app"
-)              → 11:31 )
-.              → 11:32 .
-greet          → 11:33 greet
-);             → 11:38 `;…
+// 18:33
+($prelude0) => {  → 18:36 createRoot(()…
+createRoot        → 18:36 createRoot
+(                 → 18:46 (
+()                → 18:47 () 
+=>                → 18:50 =>
+greet             → 18:53 greet
+()                → 18:58 ()
+)                 → 18:60 )
+;                 → 18:61 `),…
+);                → 18:61 `),…
 
-// 12:17
-() => require  → 12:20 require("app").storage`;…
-(              → 12:27 (
-"app"          → 12:28 "app"
-)              → 12:33 )
-.              → 12:34 .
-storage        → 12:35 storage
-);             → 12:42 `;…
-
-// 18:22
-($splice0, $splice1) => $splice0()  → 18:25 $Solid.createRoot(()…
-.                                   → 18:31 .
-createRoot                          → 18:32 createRoot
-(                                   → 18:42 (
-()                                  → 18:43 () 
-=>                                  → 18:46 =>
-$splice1()                          → 18:49 $greet())`),…
-()                                  → 18:55 ()
-)                                   → 18:57 )
-);                                  → 18:58 `),…
-
-// 27:22
-($splice0, $splice1) => $splice0()  → 27:25 $Solid.createRoot(()…
-.                                   → 27:31 .
-createRoot                          → 27:32 createRoot
-(                                   → 27:42 (
-()                                  → 27:43 () 
-=>                                  → 27:46 =>
-$splice1()                          → 27:49 $storage.get("greeting"))`),…
-.                                   → 27:57 .
-get                                 → 27:58 get
-(                                   → 27:61 (
-"greeting"                          → 27:62 "greeting"
-)                                   → 27:72 )
-)                                   → 27:73 )
-);                                  → 27:74 `),…
+// 25:22
+($prelude0) => {  → 25:25 createRoot(()…
+createRoot        → 25:25 createRoot
+(                 → 25:35 (
+()                → 25:36 () 
+=>                → 25:39 =>
+storage           → 25:42 storage
+.                 → 25:49 .
+get               → 25:50 get
+(                 → 25:53 (
+"greeting"        → 25:54 "greeting"
+)                 → 25:64 )
+)                 → 25:65 )
+;                 → 25:66 `),…
+);                → 25:66 `),…

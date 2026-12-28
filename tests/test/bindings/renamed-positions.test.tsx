@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createRoot } from "solid-js";
+`;
 
 // A script's own names and the client's globals, read where the checker sees
 // them written another way: a shorthand, a type's `typeof`, a class's
@@ -12,7 +14,7 @@ describe("a script's names, wherever they stand", () => {
   it("as a shorthand, its own and a global's", async () => {
     assert.deepEqual(
       await evaluate(
-        cs`$Solid.createRoot(() => {
+        cs`createRoot(() => {
           const x = 1;
           const both = { x, Math };
           return [both.x, both.Math.max(2, 3)];
@@ -25,7 +27,7 @@ describe("a script's names, wherever they stand", () => {
   it("in a type's `typeof`, and a class's `extends`", async () => {
     assert.deepEqual(
       await evaluate(
-        cs`$Solid.createRoot(() => {
+        cs`createRoot(() => {
           const start = { n: 1 };
           const copy: typeof start = { n: start.n + 1 };
           class Base {
@@ -44,7 +46,7 @@ describe("a script's names, wherever they stand", () => {
   it("in a `typeof` nested in a type", async () => {
     assert.equal(
       await evaluate(
-        cs`$Solid.createRoot(() => {
+        cs`createRoot(() => {
           const game = { imps: [{ x: 1 }] };
           const first: (typeof game.imps)[number] = game.imps[0];
           return first.x;

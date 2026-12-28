@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn, text } from "./dom.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 // A list whose drawing reads where a member sits as well as what it is.
 //
@@ -14,7 +16,7 @@ const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-j
 // `index` runs again. Reading it eagerly — the number at the moment the row was
 // drawn — leaves all three stale.
 const RotatingRows = cs.lift(0 || (() => () => {
-  const [__cs_names, __cs_setNames] = (cs.splice((Solid))).createSignal<string[]>(["a", "b", "c"]);
+  const [__cs_names, __cs_setNames] = __cs_createSignal<string[]>(["a", "b", "c"]);
   const __cs_rotate = () => {
     const __cs_held = __cs_names();
     __cs_setNames([__cs_held[2], __cs_held[0], __cs_held[1]]);
@@ -23,11 +25,11 @@ const RotatingRows = cs.lift(0 || (() => () => {
     <div>
       <span onclick={__cs_rotate}>rotate</span>
       <div>
-        {(void (Solid), (($Solid) => <$Solid.For each={__cs_names()}>
+        <__cs_For each={__cs_names()}>
           {(__cs_name: string, __cs_index: () => number) => (
             <span>{__cs_name + " at " + __cs_index()}</span>
           )}
-        </$Solid.For>)(cs.splice((Solid))))}
+        </__cs_For>
       </div>
     </div>
   );
@@ -59,3 +61,6 @@ describe("local state", () => {
 it("RotatingRows", async (t) => {
   await snapshotCase(t, "RotatingRows", cs.lift(0 || (() => (($RotatingRows) => <$RotatingRows />)(cs.splice((RotatingRows))))()));
 });
+
+
+  import { For as __cs_For, createSignal as __cs_createSignal } from "solid-js";

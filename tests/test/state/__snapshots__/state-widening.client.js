@@ -1,29 +1,32 @@
-// 5:15
+// 5:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createSignal: require("solid-js").createSignal, }));
 }
 
-// 24:17
+// 26:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4) => () => {
-    const [flag, setFlag] = $splice0().createSignal(true);
-    const [tone, setTone] = $splice1().createSignal($splice2());
-    const [step, setStep] = $splice3().createSignal(() => 0);
-    return (<span onclick={() => {
-            setFlag(false);
-            setTone($splice4());
-            setStep(() => () => 1);
-        }}>
+exports.default = (($prelude0, $splice1, $splice2) => {
+    const { createSignal } = $prelude0();
+    return () => {
+        const [flag, setFlag] = createSignal(true);
+        const [tone, setTone] = createSignal($splice1());
+        const [step, setStep] = createSignal(() => 0);
+        return (<span onclick={() => {
+                setFlag(false);
+                setTone($splice2());
+                setStep(() => () => 1);
+            }}>
       {flag() + " " + tone() + " " + step()()}
     </span>);
+    };
 });
 }
 
-// 42:36
+// 44:36
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

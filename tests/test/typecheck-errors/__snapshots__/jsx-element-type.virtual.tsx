@@ -1,6 +1,8 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { For } from "solid-js";
+`;
 
 // What the JSX namespace admits, and what it refuses, in a script.
 //
@@ -32,9 +34,7 @@ export const shorthand = cs.lift(0 || (() => (
   </>
 ))());
 
-export const list = cs.lift(0 || (() => (
-  (void (Solid), (($Solid) => <$Solid.For each={[] as number[]}>{(__cs_n) => <i>{__cs_n}</i>}</$Solid.For>)(cs.splice((Solid))))
-))());
+export const list = cs.lift(0 || (() => <__cs_For each={[] as number[]}>{(__cs_n) => <i>{__cs_n}</i>}</__cs_For>)());
 
 // ─── what the app wrote: a server component, on the host ──────────────
 const Panel = async () => null;
@@ -62,3 +62,6 @@ export const nested = cs.lift(0 || (() => (
     <span>a</span>
   </div>
 ))());
+
+
+  import { For as __cs_For } from "solid-js";

@@ -1,110 +1,107 @@
-// 6:15
-() => require  → 6:18 require("solid-js")`;…
-(              → 6:25 (
-"solid-js"     → 6:26 "solid-js"
-)              → 6:36 )
-);             → 6:37 `;…
+// 6:12
+() => ({                                          → 6:20 …
+createRoot: require("solid-js").createRoot, }));  → 7:12 createRoot…
 
-// 12:22
-($splice0) => $splice0()  → 12:25 $Solid.createRoot(()…
-.                         → 12:31 .
-createRoot                → 12:32 createRoot
-(                         → 12:42 (
-()                        → 12:43 () 
-=>                        → 12:46 =>
-null                      → 12:49 null
- ===                      → 12:53  === 
-null                      → 12:58 null
-)                         → 12:62 )
-);                        → 12:63 `),…
+// 13:33
+($prelude0) => {  → 13:36 createRoot(()…
+createRoot        → 13:36 createRoot
+(                 → 13:46 (
+()                → 13:47 () 
+=>                → 13:50 =>
+null              → 13:53 null
+ ===              → 13:57  === 
+null              → 13:62 null
+)                 → 13:66 )
+;                 → 13:67 `),…
+);                → 13:67 `),…
 
-// 16:22
-($splice0) => $splice0()  → 16:25 $Solid.createRoot(()…
-.                         → 16:31 .
-createRoot                → 16:32 createRoot
-(                         → 16:42 (
-()                        → 16:43 () 
-=>                        → 16:46 =>
-undefined                 → 16:49 undefined
- ===                      → 16:58  === 
-undefined                 → 16:63 undefined
-)                         → 16:72 )
-);                        → 16:73 `),…
+// 15:22
+($prelude0) => {  → 15:25 createRoot(()…
+createRoot        → 15:25 createRoot
+(                 → 15:35 (
+()                → 15:36 () 
+=>                → 15:39 =>
+undefined         → 15:42 undefined
+ ===              → 15:51  === 
+undefined         → 15:56 undefined
+)                 → 15:65 )
+;                 → 15:66 `),…
+);                → 15:66 `),…
 
-// 23:22
-($splice0) => $splice0()  → 23:25 $Solid.createRoot(()…
-.                         → 23:31 .
-createRoot                → 23:32 createRoot
-(                         → 23:42 (
-()                        → 23:43 () 
-=>                        → 23:46 =>
-null                      → 23:49 null
- !==                      → 23:53  !== 
-undefined                 → 23:58 undefined
-)                         → 23:67 )
-);                        → 23:68 `),…
+// 22:22
+($prelude0) => {  → 22:25 createRoot(()…
+createRoot        → 22:25 createRoot
+(                 → 22:35 (
+()                → 22:36 () 
+=>                → 22:39 =>
+null              → 22:42 null
+ !==              → 22:46  !== 
+undefined         → 22:51 undefined
+)                 → 22:60 )
+;                 → 22:61 `),…
+);                → 22:61 `),…
 
-// 27:22
-($splice0) => $splice0()  → 27:25 $Solid.createRoot(()…
-.                         → 27:31 .
-createRoot                → 27:32 createRoot
-(                         → 27:42 (
-()                        → 27:43 () 
-=>                        → 27:46 =>
-null                      → 27:49 null
- ===                      → 27:53  === 
-undefined                 → 27:58 undefined
-)                         → 27:67 )
-);                        → 27:68 `),…
+// 26:22
+($prelude0) => {  → 26:25 createRoot(()…
+createRoot        → 26:25 createRoot
+(                 → 26:35 (
+()                → 26:36 () 
+=>                → 26:39 =>
+null              → 26:42 null
+ ===              → 26:46  === 
+undefined         → 26:51 undefined
+)                 → 26:60 )
+;                 → 26:61 `),…
+);                → 26:61 `),…
 
-// 38:22
-($splice0, $splice1, $splice2, $splice3, $splice4) => $splice0()  → 38:25 $Solid.createRoot(()…
-.                                                                 → 38:31 .
-createRoot                                                        → 38:32 createRoot
-(                                                                 → 38:42 (
-()                                                                → 38:43 () 
-=>                                                                → 38:46 =>
- {                                                                → 38:48  {
-const                                                             → 39:9 const 
-names                                                             → 39:15 names
- =                                                                → 39:20  = 
-[                                                                 → 39:23 [
-"a"                                                               → 39:24 "a"
-]                                                                 → 39:27 ]
-;                                                                 → 39:28 ;
-return                                                            → 40:9 return 
-[                                                                 → 40:16 [
-$splice1()                                                        → 41:11 $nothing…
- ===                                                              → 41:19  === 
-undefined                                                         → 41:24 undefined
-,                                                                 → 41:33 ,
-$splice2()                                                        → 42:11 $nothing…
- !==                                                              → 42:19  !== 
-null                                                              → 42:24 null
-,                                                                 → 42:28 ,
-$splice3()                                                        → 43:11 $empty…
- ===                                                              → 43:17  === 
-null                                                              → 43:22 null
-,                                                                 → 43:26 ,
-$splice4()                                                        → 44:11 $empty…
- !==                                                              → 44:17  !== 
-undefined                                                         → 44:22 undefined
-,                                                                 → 44:31 ,
-names                                                             → 45:11 names
-[                                                                 → 45:16 [
-1                                                                 → 45:17 1
-]                                                                 → 45:18 ]
- ===                                                              → 45:19  === 
-undefined                                                         → 45:24 undefined
-,                                                                 → 45:33 ,
-names                                                             → 46:11 names
-[                                                                 → 46:16 [
-1                                                                 → 46:17 1
-]                                                                 → 46:18 ]
- !==                                                              → 46:19  !== 
-null                                                              → 46:24 null
-,                                                                 → 46:28 ,
-;                                                                 → 47:10 ;
-}                                                                 → 48:7 }
-)                                                                 → 48:8 )
-);                                                                → 48:9 `),…
+// 37:22
+($prelude0, $splice1, $splice2, $splice3, $splice4) => {  → 37:25 createRoot(()…
+createRoot                                                → 37:25 createRoot
+(                                                         → 37:35 (
+()                                                        → 37:36 () 
+=>                                                        → 37:39 =>
+ {                                                        → 37:41  {
+const                                                     → 38:9 const 
+names                                                     → 38:15 names
+ =                                                        → 38:20  = 
+[                                                         → 38:23 [
+"a"                                                       → 38:24 "a"
+]                                                         → 38:27 ]
+;                                                         → 38:28 ;
+return                                                    → 39:9 return 
+[                                                         → 39:16 [
+$splice1()                                                → 40:11 $nothing…
+ ===                                                      → 40:19  === 
+undefined                                                 → 40:24 undefined
+,                                                         → 40:33 ,
+$splice2()                                                → 41:11 $nothing…
+ !==                                                      → 41:19  !== 
+null                                                      → 41:24 null
+,                                                         → 41:28 ,
+$splice3()                                                → 42:11 $empty…
+ ===                                                      → 42:17  === 
+null                                                      → 42:22 null
+,                                                         → 42:26 ,
+$splice4()                                                → 43:11 $empty…
+ !==                                                      → 43:17  !== 
+undefined                                                 → 43:22 undefined
+,                                                         → 43:31 ,
+names                                                     → 44:11 names
+[                                                         → 44:16 [
+1                                                         → 44:17 1
+]                                                         → 44:18 ]
+ ===                                                      → 44:19  === 
+undefined                                                 → 44:24 undefined
+,                                                         → 44:33 ,
+names                                                     → 45:11 names
+[                                                         → 45:16 [
+1                                                         → 45:17 1
+]                                                         → 45:18 ]
+ !==                                                      → 45:19  !== 
+null                                                      → 45:24 null
+,                                                         → 45:28 ,
+;                                                         → 46:10 ;
+}                                                         → 47:7 }
+)                                                         → 47:8 )
+;                                                         → 47:9 `),…
+);                                                        → 47:9 `),…

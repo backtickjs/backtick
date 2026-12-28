@@ -3,13 +3,15 @@ import { it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import {
   type Client,
-  cs,
+  prelude,
   type Spliceable,
   type SplicesAs,
 } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createRoot } from "solid-js";
+`;
 
 // Data declared with an interface splices as data declared with a type alias
 // does: member by member. An interface has no index signature, so it's checked
@@ -26,9 +28,7 @@ it("interfaceSplice", async (t) => {
   await snapshotCase(
     t,
     "interfaceSplice",
-    cs`$Solid.createRoot(
-      () => $todo.title + " " + $todo.done + " " + $todo.tags[0],
-    )`,
+    cs`createRoot(() => $todo.title + " " + $todo.done + " " + $todo.tags[0])`,
   );
 });
 
@@ -43,7 +43,7 @@ it("interfaceScriptMember", async (t) => {
   await snapshotCase(
     t,
     "interfaceScriptMember",
-    cs`$Solid.createRoot(() => $labelled.label.toUpperCase())`,
+    cs`createRoot(() => $labelled.label.toUpperCase())`,
   );
 });
 

@@ -1,32 +1,33 @@
-// 8:15
+// 8:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ For: require("solid-js").For, createSignal: require("solid-js").createSignal, }));
 }
 
-// 13:23
+// 15:23
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => {
-    const [ids, setIds] = $splice0().createSignal([1, 2, 3]);
-    const swap = () => {
-        const held = ids();
-        setIds(held.with(0, held[2]).with(2, held[0]));
-    };
-    const drop = () => {
-        setIds(ids().filter((id) => id !== 2));
-    };
-    return (<div>
+exports.default = (($prelude0) => {
+    const { createSignal, For } = $prelude0();
+    return () => {
+        const [ids, setIds] = createSignal([1, 2, 3]);
+        const swap = () => {
+            const held = ids();
+            setIds(held.with(0, held[2]).with(2, held[0]));
+        };
+        const drop = () => {
+            setIds(ids().filter((id) => id !== 2));
+        };
+        return (<div>
       <span onclick={swap}>swap</span>
       <span onclick={drop}>drop</span>
       <div>
-        {($Solid => <$Solid.For each={ids()}>
-          {(id) => <span>{"row " + id}</span>}
-        </$Solid.For>)($splice1())}
+        <For each={ids()}>{(id) => <span>{"row " + id}</span>}</For>
       </div>
     </div>);
+    };
 });
 }
 

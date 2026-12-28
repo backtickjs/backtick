@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createRoot } from "solid-js";
+`;
 
 // Statements a script writes as any JavaScript function would, each running as
 // the language says.
@@ -11,7 +13,7 @@ describe("statements", () => {
   it("`var`, scoped to the function, and in a `for` header", async () => {
     assert.equal(
       await evaluate(
-        cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+        cs.lift(0 || (() => __cs_createRoot(() => {
           {
             var __cs_late = 1;
           }
@@ -29,7 +31,7 @@ describe("statements", () => {
   it("`let` without an initializer, and several declarators", async () => {
     assert.deepEqual(
       await evaluate(
-        cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+        cs.lift(0 || (() => __cs_createRoot(() => {
           let __cs_x;
           const __cs_a = 1,
             __cs_b = 2;
@@ -43,7 +45,7 @@ describe("statements", () => {
   it("a labeled `break` and `continue`", async () => {
     assert.deepEqual(
       await evaluate(
-        cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+        cs.lift(0 || (() => __cs_createRoot(() => {
           const __cs_seen: string[] = [];
           outer: for (let __cs_i = 0; __cs_i < 3; __cs_i++) {
             for (let __cs_j = 0; __cs_j < 3; __cs_j++) {
@@ -62,7 +64,7 @@ describe("statements", () => {
   it("`finally`, which runs however the block ends", async () => {
     assert.deepEqual(
       await evaluate(
-        cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+        cs.lift(0 || (() => __cs_createRoot(() => {
           const __cs_log: string[] = [];
           const __cs_run = (__cs_fail: boolean) => {
             try {
@@ -93,7 +95,7 @@ describe("statements", () => {
   it("a destructured `catch` binding", async () => {
     assert.equal(
       await evaluate(
-        cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+        cs.lift(0 || (() => __cs_createRoot(() => {
           try {
             throw new Error("boom");
           } catch ({ message: __cs_message }: any) {
@@ -105,3 +107,6 @@ describe("statements", () => {
     );
   });
 });
+
+
+  import { createRoot as __cs_createRoot } from "solid-js";

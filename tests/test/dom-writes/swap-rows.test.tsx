@@ -1,18 +1,20 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { watchWrites } from "./writes.ts";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 // js-framework-benchmark's "swap rows": the second row and the second-to-last
 // change places. The rows between them stay where they are, so what moves is
 // the two rows and nothing else.
 const SwappableRows = cs`() => {
-  const [ids, setIds] = $Solid.createSignal<number[]>([1, 2, 3, 4, 5]);
+  const [ids, setIds] = createSignal<number[]>([1, 2, 3, 4, 5]);
   const swap = () => {
     const held = ids();
     setIds(held.with(1, held[3]).with(3, held[1]));
@@ -22,13 +24,13 @@ const SwappableRows = cs`() => {
       <button onclick={swap}>swap</button>
       <table>
         <tbody>
-          <$Solid.For each={ids()}>
+          <For each={ids()}>
             {(id: number) => (
               <tr id={"row-" + id}>
                 <td>{"row " + id}</td>
               </tr>
             )}
-          </$Solid.For>
+          </For>
         </tbody>
       </table>
     </div>

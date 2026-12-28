@@ -1,81 +1,78 @@
-// 6:15
-() => require  → 6:18 require("solid-js")`;…
-(              → 6:25 (
-"solid-js"     → 6:26 "solid-js"
-)              → 6:36 )
-);             → 6:37 `;…
+// 6:12
+() => ({                                              → 6:20 …
+createSignal: require("solid-js").createSignal, }));  → 7:12 createSignal…
 
-// 20:49
-($splice0) => (  → 20:52 (c:…
-c                → 20:53 c
-)                → 20:61 ) 
-=>               → 20:63 =>
- {               → 20:65  {
-return           → 21:3 return 
-c                → 21:10 c
- ===             → 21:11  === 
-$splice0()       → 21:16 ${Color.Blue}…
-?                → 21:30 ?
-"blue"           → 21:32 "blue"
-:                → 21:39 :
-"red"            → 21:41 "red"
-;                → 21:46 ;
-}                → 22:1 }
-);               → 22:2 `;…
+// 22:49
+($splice0) => (  → 22:52 (c:…
+c                → 22:53 c
+)                → 22:61 ) 
+=>               → 22:63 =>
+ {               → 22:65  {
+return           → 23:3 return 
+c                → 23:10 c
+ ===             → 23:11  === 
+$splice0()       → 23:16 ${Color.Blue}…
+?                → 23:30 ?
+"blue"           → 23:32 "blue"
+:                → 23:39 :
+"red"            → 23:41 "red"
+;                → 23:46 ;
+}                → 24:1 }
+);               → 24:2 `;…
 
-// 24:16
-($splice0, $splice1, $splice2, $splice3) => ()   → 24:19 ()…
-=>                                               → 24:22 =>
- {                                               → 24:24  {
-const                                            → 25:3 const 
-[                                                → 25:9 [
-held                                             → 25:10 held
-,                                                → 25:14 , 
-setHeld                                          → 25:16 setHeld
-]                                                → 25:23 ]
- =                                               → 25:24  = 
-$splice0()                                       → 25:27 $Solid.createSignal(${Color.Red});…
-.                                                → 25:33 .
-createSignal                                     → 25:34 createSignal
-(                                                → 25:46 (
-$splice1()                                       → 25:47 ${Color.Red});…
-)                                                → 25:59 )
-;                                                → 25:60 ;
-return                                           → 26:3 return 
-(                                                → 26:10 (
-<                                                → 27:5 <
-span                                             → 27:6 span
-onclick                                          → 27:11 onclick
-=                                                → 27:18 =
-{                                                → 27:19 {
-()                                               → 27:20 () 
-=>                                               → 27:23 =>
-setHeld                                          → 27:26 setHeld
-(                                                → 27:33 (
-$splice2()                                       → 27:34 ${Color.Blue})}>{$colorName(held())}</span>…
-)                                                → 27:47 )
-}                                                → 27:48 }
->                                                → 27:49 >
-{                                                → 27:50 {
-$splice3()                                       → 27:51 $colorName(held())}</span>…
-(                                                → 27:61 (
-held                                             → 27:62 held
-()                                               → 27:66 ()
-)                                                → 27:68 )
-}                                                → 27:69 }
-</                                               → 27:70 </
-span                                             → 27:72 span
->                                                → 27:76 >
-)                                                → 27:77 …
-;                                                → 28:4 ;
-}                                                → 29:1 }
-);                                               → 29:2 `;…
+// 26:16
+($prelude0, $splice1, $splice2, $splice3) => {  → 26:19 ()…
+()                                              → 26:19 () 
+=>                                              → 26:22 =>
+ {                                              → 26:24  {
+const                                           → 27:3 const 
+[                                               → 27:9 [
+held                                            → 27:10 held
+,                                               → 27:14 , 
+setHeld                                         → 27:16 setHeld
+]                                               → 27:23 ]
+ =                                              → 27:24  = 
+createSignal                                    → 27:27 createSignal
+(                                               → 27:39 (
+$splice1()                                      → 27:40 ${Color.Red});…
+)                                               → 27:52 )
+;                                               → 27:53 ;
+return                                          → 28:3 return 
+(                                               → 28:10 (
+<                                               → 29:5 <
+span                                            → 29:6 span
+onclick                                         → 29:11 onclick
+=                                               → 29:18 =
+{                                               → 29:19 {
+()                                              → 29:20 () 
+=>                                              → 29:23 =>
+setHeld                                         → 29:26 setHeld
+(                                               → 29:33 (
+$splice2()                                      → 29:34 ${Color.Blue})}>{$colorName(held())}</span>…
+)                                               → 29:47 )
+}                                               → 29:48 }
+>                                               → 29:49 >
+{                                               → 29:50 {
+$splice3()                                      → 29:51 $colorName(held())}</span>…
+(                                               → 29:61 (
+held                                            → 29:62 held
+()                                              → 29:66 ()
+)                                               → 29:68 )
+}                                               → 29:69 }
+</                                              → 29:70 </
+span                                            → 29:72 span
+>                                               → 29:76 >
+)                                               → 29:77 …
+;                                               → 30:4 ;
+}                                               → 31:1 }
+;                                               → 31:2 `;…
+);                                              → 31:2 `;…
 
-// 32:35
-($splice0) => ($Swatch => <  → 32:38 <$Swatch…
-$Swatch                      → 32:39 $Swatch
-/>                           → 32:46  />`);…
-)(                           → 32:49 `);…
-$splice0()                   → 32:39 $Swatch…
-)                            → 32:46  />`);…
-);                           → 32:49 `);…
+// 34:35
+($splice0) => ($Swatch => <  → 34:38 <$Swatch…
+$Swatch                      → 34:39 $Swatch
+/>                           → 34:46  />`);…
+)(                           → 34:49 `);…
+$splice0()                   → 34:39 $Swatch…
+)                            → 34:46  />`);…
+);                           → 34:49 `);…

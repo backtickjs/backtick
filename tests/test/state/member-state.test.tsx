@@ -1,9 +1,11 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { Signal } from "solid-js";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 type Row = {
   readonly id: number;
@@ -22,21 +24,21 @@ const MemberRows = cs`() => {
     return Array.from({ length: 3 }, (_, at) => {
       return {
         id: from + at,
-        label: $Solid.createSignal("row " + (from + at)),
+        label: createSignal("row " + (from + at)),
       };
     });
   };
 
-  const [held, setHeld] = $Solid.createSignal(build(1));
+  const [held, setHeld] = createSignal(build(1));
 
   return (
     <div>
       <ul class="rows">
-        <$Solid.For each={held()}>
+        <For each={held()}>
           {(row: Row) => (
             <li onclick={() => row.label[1]("pressed")}>{row.label[0]()}</li>
           )}
-        </$Solid.For>
+        </For>
       </ul>
     </div>
   );

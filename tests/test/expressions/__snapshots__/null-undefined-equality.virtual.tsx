@@ -1,30 +1,29 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createRoot } from "solid-js";
+`;
 
 // `null` and `undefined` are two values, each equal only to itself.
 describe("null and undefined", () => {
   it("are each equal to themselves", async () => {
+    assert.equal(await evaluate(cs.lift(0 || (() => __cs_createRoot(() => null === null))())), true);
     assert.equal(
-      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => null === null))())),
-      true,
-    );
-    assert.equal(
-      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => undefined === undefined))())),
+      await evaluate(cs.lift(0 || (() => __cs_createRoot(() => undefined === undefined))())),
       true,
     );
   });
 
   it("are not equal to each other", async () => {
     assert.equal(
-      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => null !== undefined))())),
+      await evaluate(cs.lift(0 || (() => __cs_createRoot(() => null !== undefined))())),
       true,
     );
     assert.equal(
-      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => null === undefined))())),
+      await evaluate(cs.lift(0 || (() => __cs_createRoot(() => null === undefined))())),
       false,
     );
   });
@@ -35,7 +34,7 @@ describe("null and undefined", () => {
     const nothing: number | undefined = undefined;
     const empty = null;
     assert.deepEqual(
-      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+      await evaluate(cs.lift(0 || (() => __cs_createRoot(() => {
         const __cs_names = ["a"];
         return [
           (cs.splice((nothing))) === undefined,
@@ -50,3 +49,6 @@ describe("null and undefined", () => {
     );
   });
 });
+
+
+  import { createRoot as __cs_createRoot } from "solid-js";

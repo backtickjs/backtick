@@ -1,9 +1,4 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 <                     → <
 div                   → div
                       →  
@@ -49,11 +44,9 @@ span                  → span
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(                     → (
-\n                    → \n  
-(Solid)               → $Solid [-highlight]
-$Solid                → $Solid [-semantic -navigation]
-.For                  → .For
+<                     → <
+__cs_For              → For
+                      →  
 each                  → each
 =                     → =
 {                     → {
@@ -85,13 +78,10 @@ __cs_n                → n
 i                     → i
 >                     → >
 }                     → }
-$Solid                → $Solid [-semantic -navigation]
-.For                  → .For
-)(cs.splice(          →  [-semantic -navigation]
-(Solid)               → $Solid.For [-highlight]
-))                    →  [-semantic -navigation]
-\n                    → \n
-)                     → )
+<                     → <
+/                     → /
+__cs_For              → For
+>                     → >
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
 <                     → <

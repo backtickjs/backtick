@@ -1,7 +1,7 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "279mhwpt9ivgx:63:4": (module, exports, require) => {
+  "1mx48upr9g1tv:65:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -9,7 +9,7 @@ const $scripts = {
       (($ScriptBoundTagCarried) =>
         (0, web_1.createComponent)($ScriptBoundTagCarried, {}))($splice0());
   },
-  "279mhwpt9ivgx:32:30": (module, exports, require) => {
+  "1mx48upr9g1tv:34:30": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -17,49 +17,56 @@ const $scripts = {
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<div><button>more`);
-    exports.default = ($splice0, $splice1) => () => {
-      const [count, setCount] = $splice0().createSignal(0);
-      const Badge = (p) =>
-        (() => {
-          var _el$ = _tmpl$();
-          (0, web_3.insert)(_el$, () => "outer " + p.n, null);
-          (0, web_3.insert)(_el$, () => p.children, null);
-          return _el$;
+    exports.default = ($prelude0, $splice1) => {
+      const { createSignal } = $prelude0();
+      return () => {
+        const [count, setCount] = createSignal(0);
+        const Badge = (p) =>
+          (() => {
+            var _el$ = _tmpl$();
+            (0, web_3.insert)(_el$, () => "outer " + p.n, null);
+            (0, web_3.insert)(_el$, () => p.children, null);
+            return _el$;
+          })();
+        return (() => {
+          var _el$2 = _tmpl$2(),
+            _el$3 = _el$2.firstChild;
+          (0, web_3.insert)(_el$2, () => $splice1(count, Badge), _el$3);
+          _el$3.$$click = () => setCount(count() + 1);
+          return _el$2;
         })();
-      return (() => {
-        var _el$2 = _tmpl$2(),
-          _el$3 = _el$2.firstChild;
-        (0, web_3.insert)(_el$2, () => $splice1(count, Badge), _el$3);
-        _el$3.$$click = () => setCount(count() + 1);
-        return _el$2;
-      })();
+      };
     };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "279mhwpt9ivgx:11:14": (module, exports, require) => {
+  "1mx48upr9g1tv:11:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      createSignal: require("solid-js").createSignal,
+    });
   },
-  "wvf7cn8gm4ja:376:9": (module, exports, require) => {
+  "46amb309ijak:378:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) =>
-      $splice0().untrack(() => $splice1());
+    exports.default = ($prelude0, $splice1) => {
+      const { untrack } = $prelude0();
+      return untrack(() => $splice1());
+    };
   },
-  "wvf7cn8gm4ja:10:14": (module, exports, require) => {
+  "46amb309ijak:10:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({ untrack: require("solid-js").untrack });
   },
-  "279mhwpt9ivgx:25:9": (module, exports, require) => {
+  "1mx48upr9g1tv:27:9": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     exports.default = ($splice0) =>
       (($Section) => (0, web_1.createComponent)($Section, {}))($splice0());
   },
-  "279mhwpt9ivgx:16:18": (module, exports, require) => {
+  "1mx48upr9g1tv:18:18": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -88,7 +95,7 @@ const $scripts = {
       })();
     };
   },
-  "279mhwpt9ivgx:46:18": (module, exports, require) => {
+  "1mx48upr9g1tv:48:18": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -120,21 +127,21 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("279mhwpt9ivgx:63:4");
-const $cs1 = $script("279mhwpt9ivgx:32:30");
-const $cs2 = $script("279mhwpt9ivgx:11:14");
-const $cs3 = $script("wvf7cn8gm4ja:376:9");
-const $cs4 = $script("wvf7cn8gm4ja:10:14");
-const $cs5 = $script("279mhwpt9ivgx:25:9");
-const $cs6 = $script("279mhwpt9ivgx:16:18");
-const $cs7 = $script("279mhwpt9ivgx:46:18");
-const $value0 = $cached("279mhwpt9ivgx:11:14", () => $cs2());
+const $cs0 = $script("1mx48upr9g1tv:65:4");
+const $cs1 = $script("1mx48upr9g1tv:34:30");
+const $cs2 = $script("1mx48upr9g1tv:11:11");
+const $cs3 = $script("46amb309ijak:378:9");
+const $cs4 = $script("46amb309ijak:10:11");
+const $cs5 = $script("1mx48upr9g1tv:27:9");
+const $cs6 = $script("1mx48upr9g1tv:18:18");
+const $cs7 = $script("1mx48upr9g1tv:48:18");
+const $value0 = $cached("1mx48upr9g1tv:11:11", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("wvf7cn8gm4ja:10:14", () => $cs4());
+const $value2 = $cached("46amb309ijak:10:11", () => $cs4());
 const $thunk3 = () => $value2;
 const $thunk4 = (count, Badge) =>
   $cs3($thunk3, () => $cs5(() => $cs6(() => ({ body: $cs7(Badge, count) }))));
-const $value5 = $cached("279mhwpt9ivgx:32:30", () => $cs1($thunk1, $thunk4));
+const $value5 = $cached("1mx48upr9g1tv:34:30", () => $cs1($thunk1, $thunk4));
 const $thunk6 = () => $value5;
 const $value7 = $cs0($thunk6);
 module.exports = $value7;

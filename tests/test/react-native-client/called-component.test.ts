@@ -7,33 +7,34 @@ import { drawReactNative } from "./drawReactNative.ts";
 // made once for the bundle, so the component it returns is one component, and
 // keeps its state when the parent renders again.
 const source = `
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
-
-const RN = cs\`require("react-native")\`;
+const cs = prelude\`
+  import { useState } from "react";
+  import { Pressable, Text, View } from "react-native";
+\`;
 
 const Counter = cs\`(() => {
   const color = "#0a7ea4";
   return () => {
-    const [count, setCount] = $React.useState(0);
+    const [count, setCount] = useState(0);
     return (
-      <$RN.Pressable testID="counter" onPress={() => setCount(count + 1)}>
-        <$RN.Text style={{ color }}>counter {count};</$RN.Text>
-      </$RN.Pressable>
+      <Pressable testID="counter" onPress={() => setCount(count + 1)}>
+        <Text style={{ color }}>counter {count};</Text>
+      </Pressable>
     );
   };
 })()\`;
 
 const Parent = cs\`() => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
-    <$RN.View>
-      <$RN.Pressable testID="parent" onPress={() => setCount(count + 1)}>
-        <$RN.Text>parent {count};</$RN.Text>
-      </$RN.Pressable>
+    <View>
+      <Pressable testID="parent" onPress={() => setCount(count + 1)}>
+        <Text>parent {count};</Text>
+      </Pressable>
       <$Counter />
-    </$RN.View>
+    </View>
   );
 }\`;
 

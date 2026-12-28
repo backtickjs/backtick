@@ -1,22 +1,24 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { watchWrites } from "./writes.ts";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 // js-framework-benchmark's "remove row": one row in the middle goes. The rows
 // after it close up by staying where they are, so what is written is the one
 // removal.
 const RemovableRows = cs`() => {
-  const [ids, setIds] = $Solid.createSignal<number[]>([1, 2, 3, 4, 5]);
+  const [ids, setIds] = createSignal<number[]>([1, 2, 3, 4, 5]);
   return (
     <table>
       <tbody>
-        <$Solid.For each={ids()}>
+        <For each={ids()}>
           {(id: number) => (
             <tr id={"row-" + id}>
               <td>
@@ -28,7 +30,7 @@ const RemovableRows = cs`() => {
               </td>
             </tr>
           )}
-        </$Solid.For>
+        </For>
       </tbody>
     </table>
   );

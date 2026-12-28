@@ -1,70 +1,67 @@
-// 6:15
-() => require  → 6:18 require("solid-js")`;…
-(              → 6:25 (
-"solid-js"     → 6:26 "solid-js"
-)              → 6:36 )
-);             → 6:37 `;…
+// 6:12
+() => ({                                          → 6:20 …
+createRoot: require("solid-js").createRoot, }));  → 7:12 createRoot…
 
-// 14:9
-($splice0) => $splice0()  → 14:12 $Solid.createRoot(()…
-.                         → 14:18 .
-createRoot                → 14:19 createRoot
-(                         → 14:29 (
-()                        → 14:30 () 
-=>                        → 14:33 =>
- {                        → 14:35  {
-const                     → 15:11 const 
-undefined                 → 15:17 undefined
- =                        → 15:26  = 
-1                         → 15:29 1
-;                         → 15:30 ;
-return                    → 16:11 return 
-undefined                 → 16:18 undefined
-;                         → 16:27 ;
-}                         → 17:9 }
-)                         → 17:10 )
-);                        → 17:11 `,…
+// 16:9
+($prelude0) => {  → 16:12 createRoot(()…
+createRoot        → 16:12 createRoot
+(                 → 16:22 (
+()                → 16:23 () 
+=>                → 16:26 =>
+ {                → 16:28  {
+const             → 17:11 const 
+undefined         → 17:17 undefined
+ =                → 17:26  = 
+1                 → 17:29 1
+;                 → 17:30 ;
+return            → 18:11 return 
+undefined         → 18:18 undefined
+;                 → 18:27 ;
+}                 → 19:9 }
+)                 → 19:10 )
+;                 → 19:11 `,…
+);                → 19:11 `,…
 
-// 23:9
-($splice0) => $splice0()  → 23:12 $Solid.createRoot(()…
-.                         → 23:18 .
-createRoot                → 23:19 createRoot
-(                         → 23:29 (
-()                        → 23:30 () 
-=>                        → 23:33 =>
-(                         → 23:36 (
-(                         → 23:37 (
-undefined                 → 23:38 undefined
-)                         → 23:55 ) 
-=>                        → 23:57 =>
-undefined                 → 23:60 undefined
- +                        → 23:69  + 
-1                         → 23:72 1
-)                         → 23:73 )
-(                         → 23:74 (
-2                         → 23:75 2
-)                         → 23:76 )
-)                         → 23:77 )
-);                        → 23:78 `,…
+// 25:9
+($prelude0) => {  → 25:12 createRoot(()…
+createRoot        → 25:12 createRoot
+(                 → 25:22 (
+()                → 25:23 () 
+=>                → 25:26 =>
+(                 → 25:29 (
+(                 → 25:30 (
+undefined         → 25:31 undefined
+)                 → 25:48 ) 
+=>                → 25:50 =>
+undefined         → 25:53 undefined
+ +                → 25:62  + 
+1                 → 25:65 1
+)                 → 25:66 )
+(                 → 25:67 (
+2                 → 25:68 2
+)                 → 25:69 )
+)                 → 25:70 )
+;                 → 25:71 `,…
+);                → 25:71 `,…
 
-// 32:9
-($splice0) => $splice0()  → 32:12 $Solid.createRoot(()…
-.                         → 32:18 .
-createRoot                → 32:19 createRoot
-(                         → 32:29 (
-()                        → 32:30 () 
-=>                        → 32:33 =>
- {                        → 32:35  {
-{                         → 33:11 {
-const                     → 34:13 const 
-undefined                 → 34:19 undefined
- =                        → 34:28  = 
-1                         → 34:31 1
-;                         → 34:32 ;
-}                         → 35:11 }
-return                    → 36:11 return 
-undefined                 → 36:18 undefined
-;                         → 36:27 ;
-}                         → 37:9 }
-)                         → 37:10 )
-);                        → 37:11 `,…
+// 34:9
+($prelude0) => {  → 34:12 createRoot(()…
+createRoot        → 34:12 createRoot
+(                 → 34:22 (
+()                → 34:23 () 
+=>                → 34:26 =>
+ {                → 34:28  {
+{                 → 35:11 {
+const             → 36:13 const 
+undefined         → 36:19 undefined
+ =                → 36:28  = 
+1                 → 36:31 1
+;                 → 36:32 ;
+}                 → 37:11 }
+return            → 38:11 return 
+undefined         → 38:18 undefined
+;                 → 38:27 ;
+}                 → 39:9 }
+)                 → 39:10 )
+;                 → 39:11 `,…
+);                → 39:11 `,…

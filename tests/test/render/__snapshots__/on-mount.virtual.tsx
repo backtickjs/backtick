@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createSignal, onMount } from "solid-js";
+`;
 
 // What the page held each time a script logged, read through the console
 // `onMount` reaches from a script.
@@ -27,8 +29,8 @@ describe("onMount", () => {
   it("runs once, after the drawing is in the page", async () => {
     const drawing = await evaluate(
       cs.lift(0 || (() => () => {
-        const [__cs_count, __cs_setCount] = (cs.splice((Solid))).createSignal(0);
-        (cs.splice((Solid))).onMount(() => {
+        const [__cs_count, __cs_setCount] = __cs_createSignal(0);
+        __cs_onMount(() => {
           window.console.log();
           __cs_setCount(__cs_count() + 1);
         });
@@ -44,9 +46,9 @@ describe("onMount", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_said, __cs_setSaid] = (cs.splice((Solid))).createSignal("not yet");
+          const [__cs_said, __cs_setSaid] = __cs_createSignal("not yet");
           return (
-            <button onclick={() => (cs.splice((Solid))).onMount(() => __cs_setSaid("ran"))}>
+            <button onclick={() => __cs_onMount(() => __cs_setSaid("ran"))}>
               {__cs_said()}
             </button>
           );
@@ -57,3 +59,6 @@ describe("onMount", () => {
     assert.equal(screen.getByRole("button").textContent, "ran");
   });
 });
+
+
+  import { createSignal as __cs_createSignal, onMount as __cs_onMount } from "solid-js";

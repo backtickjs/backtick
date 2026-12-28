@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { Client } from "@backtickjs/core";
 import type { Signal } from "solid-js";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn, fontSize } from "./dom.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A child reading a signal it was handed, in all three positions at once: a prop,
 // a text child, and a branch deciding which elements exist. The script that
@@ -34,7 +36,7 @@ const ReadingRow = async ({
 )`;
 
 const ReadingPanel = cs`() => {
-  const selected = $Solid.createSignal(0);
+  const selected = createSignal(0);
   return (
     <div>
       <span onclick={() => selected[1](1)}>select</span>

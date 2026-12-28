@@ -1,13 +1,15 @@
 import {
   createJsxElement,
-  cs,
+  prelude,
   type Client,
   type JsxElementOf,
   type ServerComponent,
 } from "@backtickjs/core";
 import type { JSX as SolidJSX } from "solid-js";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { untrack } from "solid-js";
+`;
 
 export declare namespace JSX {
   export type FunctionMaybe<T = unknown> = SolidJSX.FunctionMaybe<T>;
@@ -373,7 +375,7 @@ export function jsx(
 ): Client<SolidJSX.Element> {
   // Core's element, as this package types it: a stand-in for a Solid element.
   const element = createJsxElement(type, props) as Client<SolidJSX.Element>;
-  return cs`$Solid.untrack(() => $element)`;
+  return cs`untrack(() => $element)`;
 }
 
 export const jsxs = jsx;

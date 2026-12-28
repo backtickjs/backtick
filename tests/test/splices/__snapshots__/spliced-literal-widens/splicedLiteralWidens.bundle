@@ -1,27 +1,31 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "1g1rljfumeqmf:34:48": (module, exports, require) => {
+  "4tvdo2q0wqhk:36:48": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = ($splice0) => $splice0()();
   },
-  "1g1rljfumeqmf:25:29": (module, exports, require) => {
+  "4tvdo2q0wqhk:27:29": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default =
-      ($splice0, $splice1, $splice2, $splice3, $splice4) => () => {
-        const [n, setN] = $splice0().createSignal($splice1());
+    exports.default = ($prelude0, $splice1, $splice2, $splice3) => {
+      const { createSignal } = $prelude0();
+      return () => {
+        const [n, setN] = createSignal($splice1());
         setN(6);
-        const [c, setC] = $splice2().createSignal($splice3());
-        setC($splice4());
+        const [c, setC] = createSignal($splice2());
+        setC($splice3());
         return [n(), c()];
       };
+    };
   },
-  "1g1rljfumeqmf:5:14": (module, exports, require) => {
+  "4tvdo2q0wqhk:5:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      createSignal: require("solid-js").createSignal,
+    });
   },
 };
 const $script = (id) => {
@@ -36,16 +40,16 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("1g1rljfumeqmf:34:48");
-const $cs1 = $script("1g1rljfumeqmf:25:29");
-const $cs2 = $script("1g1rljfumeqmf:5:14");
-const $value0 = $cached("1g1rljfumeqmf:5:14", () => $cs2());
+const $cs0 = $script("4tvdo2q0wqhk:36:48");
+const $cs1 = $script("4tvdo2q0wqhk:27:29");
+const $cs2 = $script("4tvdo2q0wqhk:5:11");
+const $value0 = $cached("4tvdo2q0wqhk:5:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $thunk2 = () => 5;
 const $thunk3 = () => 0;
 const $thunk4 = () => 1;
-const $value5 = $cached("1g1rljfumeqmf:25:29", () =>
-  $cs1($thunk1, $thunk2, $thunk1, $thunk3, $thunk4),
+const $value5 = $cached("4tvdo2q0wqhk:27:29", () =>
+  $cs1($thunk1, $thunk2, $thunk3, $thunk4),
 );
 const $thunk6 = () => $value5;
 const $value7 = $cs0($thunk6);

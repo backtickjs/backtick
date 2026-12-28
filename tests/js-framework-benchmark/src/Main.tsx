@@ -1,7 +1,9 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { Accessor, Setter } from "solid-js";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { For, batch, createSelector, createSignal } from "solid-js";
+`;
 
 type Row = {
   id: number;
@@ -76,7 +78,7 @@ export const Main = cs`() => {
   const buildData = (count: number) => {
     let data: Row[] = new Array(count);
     for (let i = 0; i < count; i++) {
-      const [label, setLabel] = $Solid.createSignal(
+      const [label, setLabel] = createSignal(
         adjectives[random(adjectives.length)] +
           " " +
           colors[random(colors.length)] +
@@ -101,13 +103,13 @@ export const Main = cs`() => {
     </div>
   );
 
-  const [data, setData] = $Solid.createSignal<Row[]>([]);
-  const [selected, setSelected] = $Solid.createSignal<number | null>(null);
+  const [data, setData] = createSignal<Row[]>([]);
+  const [selected, setSelected] = createSignal<number | null>(null);
   const run = () => setData(buildData(1_000));
   const runLots = () => setData(buildData(10_000));
   const add = () => setData((d) => [...d, ...buildData(1_000)]);
   const update = () =>
-    $Solid.batch(() => {
+    batch(() => {
       for (let i = 0, d = data(), len = d.length; i < len; i += 10)
         d[i].setLabel((l) => l + " !!!");
     });
@@ -121,7 +123,7 @@ export const Main = cs`() => {
       setData(list);
     }
   };
-  const isSelected = $Solid.createSelector(selected);
+  const isSelected = createSelector(selected);
 
   return (
     <div class="container">
@@ -144,7 +146,7 @@ export const Main = cs`() => {
       </div>
       <table class="table table-hover table-striped test-data">
         <tbody>
-          <$Solid.For each={data()}>
+          <For each={data()}>
             {(row) => {
               let rowId = row.id;
               return (
@@ -177,7 +179,7 @@ export const Main = cs`() => {
                 </tr>
               );
             }}
-          </$Solid.For>
+          </For>
         </tbody>
       </table>
       <span class="preloadicon glyphicon glyphicon-remove" aria-hidden="true" />

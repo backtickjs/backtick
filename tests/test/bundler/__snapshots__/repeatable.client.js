@@ -1,47 +1,49 @@
-// 6:15
+// 6:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ For: require("solid-js").For, createSignal: require("solid-js").createSignal, }));
 }
 
-// 13:17
+// 15:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (n) => n * 2);
 }
 
-// 14:14
+// 16:14
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (n) => (m) => n + m);
 }
 
-// 17:10
+// 19:10
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => <h2>{$splice0().title}</h2>);
 }
 
-// 20:16
+// 22:16
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => "shared");
 }
 
-// 22:20
+// 24:20
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6, $splice7) => () => {
-    const [count, setCount] = $splice0().createSignal(1);
-    const rows = [1, 2, 3];
-    const total = count() + $splice1(rows);
-    return (<section>
+exports.default = (($prelude0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6) => {
+    const { createSignal, For } = $prelude0();
+    return () => {
+        const [count, setCount] = createSignal(1);
+        const rows = [1, 2, 3];
+        const total = count() + $splice1(rows);
+        return (<section>
       {$splice2(rows)}
       {$splice3(rows)}
       <p>{$splice4(rows)(count())}</p>
@@ -49,15 +51,14 @@ exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, 
       <p>{$splice6(rows)}</p>
       <p>{total}</p>
       <ul>
-        {($Solid => <$Solid.For each={rows}>
-          {(row) => <li>{row + count()}</li>}
-        </$Solid.For>)($splice7(rows))}
+        <For each={rows}>{(row) => <li>{row + count()}</li>}</For>
       </ul>
     </section>);
+    };
 });
 }
 
-// 25:29
+// 27:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

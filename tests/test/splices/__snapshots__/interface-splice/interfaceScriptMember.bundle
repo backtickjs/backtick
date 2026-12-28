@@ -1,18 +1,22 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "3h56g59u9set3:46:4": (module, exports, require) => {
+  "21zhg8dde9uvw:46:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) =>
-      $splice0().createRoot(() => $splice1().label.toUpperCase());
+    exports.default = ($prelude0, $splice1) => {
+      const { createRoot } = $prelude0();
+      return createRoot(() => $splice1().label.toUpperCase());
+    };
   },
-  "3h56g59u9set3:12:14": (module, exports, require) => {
+  "21zhg8dde9uvw:12:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      createRoot: require("solid-js").createRoot,
+    });
   },
-  "3h56g59u9set3:40:36": (module, exports, require) => {
+  "21zhg8dde9uvw:40:36": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = () => "computed";
@@ -30,12 +34,12 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("3h56g59u9set3:46:4");
-const $cs1 = $script("3h56g59u9set3:12:14");
-const $cs2 = $script("3h56g59u9set3:40:36");
-const $value0 = $cached("3h56g59u9set3:12:14", () => $cs1());
+const $cs0 = $script("21zhg8dde9uvw:46:4");
+const $cs1 = $script("21zhg8dde9uvw:12:11");
+const $cs2 = $script("21zhg8dde9uvw:40:36");
+const $value0 = $cached("21zhg8dde9uvw:12:11", () => $cs1());
 const $thunk1 = () => $value0;
-const $value2 = $cached("3h56g59u9set3:40:36", () => $cs2());
+const $value2 = $cached("21zhg8dde9uvw:40:36", () => $cs2());
 const $thunk3 = () => ({ label: $value2 });
 const $value4 = $cs0($thunk1, $thunk3);
 module.exports = $value4;

@@ -1,17 +1,14 @@
-// 6:15
-() => require  → 6:18 require("solid-js")`;…
-(              → 6:25 (
-"solid-js"     → 6:26 "solid-js"
-)              → 6:36 )
-);             → 6:37 `;…
+// 6:12
+() => ({                                          → 6:20 …
+createRoot: require("solid-js").createRoot, }));  → 7:12 createRoot…
 
-// 22:31
-($splice0) => $splice0()  → 22:34 $Solid.createRoot(()…
-.                         → 22:40 .
-createRoot                → 22:41 createRoot
-(                         → 22:51 (
-()                        → 22:52 () 
-=>                        → 22:55 =>
-CLIENT_FLAG               → 22:58 CLIENT_FLAG
-)                         → 22:69 )
-);                        → 22:70 `),…
+// 24:31
+($prelude0) => {  → 24:34 createRoot(()…
+createRoot        → 24:34 createRoot
+(                 → 24:44 (
+()                → 24:45 () 
+=>                → 24:48 =>
+CLIENT_FLAG       → 24:51 CLIENT_FLAG
+)                 → 24:62 )
+;                 → 24:63 `),…
+);                → 24:63 `),…

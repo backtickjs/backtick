@@ -1,43 +1,42 @@
-// 8:15
+// 8:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ ErrorBoundary: require("solid-js").ErrorBoundary, Index: require("solid-js").Index, Match: require("solid-js").Match, Suspense: require("solid-js").Suspense, Switch: require("solid-js").Switch, Portal: require("solid-js/web").Portal, }));
 }
 
-// 9:18
+// 17:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js/web"));
-}
-
-// 15:17
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => (<ul>
-    {($Solid => <$Solid.Index each={$splice1()}>
+exports.default = (($prelude0, $splice1) => {
+    const { Index } = $prelude0();
+    return (<ul>
+    <Index each={$splice1()}>
       {(row, index) => <li>{index + ": " + row()}</li>}
-    </$Solid.Index>)($splice0())}
-  </ul>));
+    </Index>
+  </ul>);
+});
 }
 
-// 23:18
+// 25:18
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => (($Solid => <$Solid.Switch fallback={<p>none</p>}>
-    {($Solid => <$Solid.Match when={1 > 2}>
+exports.default = (($prelude0) => {
+    const { Switch, Match } = $prelude0();
+    return (<Switch fallback={<p>none</p>}>
+    <Match when={1 > 2}>
       <p>wrong</p>
-    </$Solid.Match>)($splice1())}
-    {($Solid => <$Solid.Match when={2 > 1}>
+    </Match>
+    <Match when={2 > 1}>
       <p>right</p>
-    </$Solid.Match>)($splice2())}
-  </$Solid.Switch>)($splice0())));
+    </Match>
+  </Switch>);
+});
 }
 
-// 37:17
+// 39:17
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -46,32 +45,41 @@ exports.default = (() => () => {
 });
 }
 
-// 40:16
+// 42:16
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => (($Solid => <$Solid.ErrorBoundary fallback={<p>caught</p>}>
+exports.default = (($prelude0, $splice1) => {
+    const { ErrorBoundary } = $prelude0();
+    return () => (<ErrorBoundary fallback={<p>caught</p>}>
     {($Thrower => <$Thrower />)($splice1())}
-  </$Solid.ErrorBoundary>)($splice0())));
+  </ErrorBoundary>);
+});
 }
 
-// 46:19
+// 48:19
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => () => (($Solid => <$Solid.Suspense fallback={<p>loading</p>}>
+exports.default = (($prelude0) => {
+    const { Suspense } = $prelude0();
+    return () => (<Suspense fallback={<p>loading</p>}>
     <p>loaded</p>
-  </$Solid.Suspense>)($splice0())));
+  </Suspense>);
+});
 }
 
-// 52:18
+// 54:18
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => () => (<div>
+exports.default = (($prelude0) => {
+    const { Portal } = $prelude0();
+    return () => (<div>
     <p>here</p>
-    {($SolidWeb => <$SolidWeb.Portal>
+    <Portal>
       <p>elsewhere</p>
-    </$SolidWeb.Portal>)($splice0())}
-  </div>));
+    </Portal>
+  </div>);
+});
 }

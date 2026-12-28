@@ -1,20 +1,16 @@
-// 7:15
+// 7:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createRoot: require("solid-js").createRoot, geometry: require("app").geometry, }));
 }
 
-// 11:18
+// 15:18
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("app").geometry);
-}
-
-// 13:18
-(module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => $splice0().createRoot(() => new ($splice1().Circle)(2).diameter));
+exports.default = (($prelude0) => {
+    const { createRoot, geometry } = $prelude0();
+    return createRoot(() => new geometry.Circle(2).diameter);
+});
 }

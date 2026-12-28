@@ -1,14 +1,5 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
@@ -23,11 +14,7 @@ null                  → null
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
@@ -42,11 +29,7 @@ undefined             → undefined
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
@@ -61,11 +44,7 @@ undefined             → undefined
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
@@ -80,11 +59,7 @@ undefined             → undefined
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )

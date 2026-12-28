@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A prop built from the parent's signal, read twice by the server component
 // it's handed to. In Solid, a prop is a getter, so each read runs its
@@ -16,7 +18,7 @@ async function Compare({ value }: { value: Client<{ count: number }> }) {
 }
 
 const Parent = cs.lift(0 || (() => () => {
-  const [__cs_count] = (cs.splice((Solid))).createSignal(0);
+  const [__cs_count] = __cs_createSignal(0);
   return <div>{(cs.splice((<Compare value={cs.lift(0 || (() => ({ count: __cs_count() }))())} />)))}</div>;
 })());
 
@@ -24,3 +26,6 @@ it("a prop read twice is evaluated twice", async () => {
   render(await evaluate(() => cs.lift(0 || (() => (($Parent) => <$Parent />)(cs.splice((Parent))))())));
   assert.ok(screen.getByText("different"));
 });
+
+
+  import { createSignal as __cs_createSignal } from "solid-js";

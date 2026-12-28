@@ -1,17 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createRoot, createSignal } from "solid-js";
+`;
 
 // A script is one value for the bundle, made at its top: every read is that
 // value, as a module-level `const` is in plain TypeScript. A signal made once
 // is one signal, which every component reading it shares.
-const count = cs.lift(0 || (() => (cs.splice((Solid))).createSignal(0))());
+const count = cs.lift(0 || (() => __cs_createSignal(0))());
 
 const Shown = cs.lift(0 || (() => () => <span>{"count " + (cs.splice((count)))[0]()}</span>)());
 const Bump = cs.lift(0 || (() => () => (
@@ -29,7 +31,7 @@ const shared = cs.lift(0 || (() => (
 describe("a script", () => {
   it("is one value at every read", async () => {
     assert.equal(
-      await evaluate(cs.lift(0 || (() => (cs.splice((Solid))).createRoot(() => {
+      await evaluate(cs.lift(0 || (() => __cs_createRoot(() => {
         const __cs_pair = [(cs.splice((count))), (cs.splice((count)))];
         return __cs_pair[0] === __cs_pair[1];
       }))())),
@@ -50,3 +52,6 @@ describe("a script", () => {
 it("shared", async (t) => {
   await snapshotCase(t, "shared", shared);
 });
+
+
+  import { createRoot as __cs_createRoot, createSignal as __cs_createSignal } from "solid-js";

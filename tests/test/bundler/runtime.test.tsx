@@ -5,12 +5,14 @@ import {
   type Bundle,
   type Client,
   createRuntime,
-  cs,
+  prelude,
   runtime,
 } from "@backtickjs/core";
 
 // What an app provides, for a bundle to import.
-const answer = cs`require("app").answer`;
+const cs = prelude`
+  import { answer } from "app";
+`;
 
 async function bundleOf<T>(value: Client<T>): Promise<Bundle<T>> {
   const { code } = await build({
@@ -48,7 +50,7 @@ function runOnPage(code: string): unknown {
 
 describe("$runtime", () => {
   it("loads a bundle through the runtime that ran the script", async () => {
-    const screen = await bundleOf(cs`$answer + 1`);
+    const screen = await bundleOf(cs`answer + 1`);
     const { runtime: app, requests } = appRuntime({ "/screen": screen });
     const root = await bundleOf(
       cs`$runtime.load("https://app.example/screen")`,

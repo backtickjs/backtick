@@ -1,14 +1,5 @@
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-require               → require [+semantic -navigation]
-"solid-js"            → "solid-js"
-("solid-js")          → ("solid-js")
-)())                  → ` [-semantic -navigation]
-cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
@@ -69,11 +60,7 @@ max                   → max
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )
@@ -187,11 +174,7 @@ twice                 → twice
 )                     → )
 )())                  → ` [-semantic -navigation]
 cs.lift(0 || (() =>   → cs` [-semantic -navigation]
-(cs.splice(           →  [-semantic -navigation]
-(Solid)               → $Solid
-))                    →  [-semantic -navigation]
-.                     → .
-createRoot            → createRoot
+__cs_createRoot       → createRoot
 (                     → (
 (                     → (
 )                     → )

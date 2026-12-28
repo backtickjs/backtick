@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 import { render, screen } from "@solidjs/testing-library";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
-const SolidWeb = cs.lift(0 || (() => cs.require<typeof import("solid-js/web")>("solid-js/web"))());
+const cs = prelude`
+  import { ErrorBoundary, Index, Match, Suspense, Switch } from "solid-js";
+  import { Portal } from "solid-js/web";
+`;
 
 // Solid's control flow in a script, as Solid types and draws it.
 
@@ -14,21 +16,21 @@ const rows = ["first", "second"];
 
 const indexed = cs.lift(0 || (() => (
   <ul>
-    {(void (Solid), (($Solid) => <$Solid.Index each={(cs.splice((rows)))}>
+    <__cs_Index each={(cs.splice((rows)))}>
       {(__cs_row: () => string, __cs_index: number) => <li>{__cs_index + ": " + __cs_row()}</li>}
-    </$Solid.Index>)(cs.splice((Solid))))}
+    </__cs_Index>
   </ul>
 ))());
 
 const switched = cs.lift(0 || (() => (
-  (void (Solid), (($Solid) => <$Solid.Switch fallback={<p>none</p>}>
-    {(void (Solid), (($Solid) => <$Solid.Match when={1 > 2}>
+  <__cs_Switch fallback={<p>none</p>}>
+    <__cs_Match when={1 > 2}>
       <p>wrong</p>
-    </$Solid.Match>)(cs.splice((Solid))))}
-    {(void (Solid), (($Solid) => <$Solid.Match when={2 > 1}>
+    </__cs_Match>
+    <__cs_Match when={2 > 1}>
       <p>right</p>
-    </$Solid.Match>)(cs.splice((Solid))))}
-  </$Solid.Switch>)(cs.splice((Solid))))
+    </__cs_Match>
+  </__cs_Switch>
 ))());
 
 // A boundary, a portal and what they hold are components, drawn where they're
@@ -38,23 +40,23 @@ const Thrower = cs.lift(0 || (() => () => {
   throw "drawn wrong";
 })());
 const caught = cs.lift(0 || (() => () => (
-  (void (Solid), (($Solid) => <$Solid.ErrorBoundary fallback={<p>caught</p>}>
+  <__cs_ErrorBoundary fallback={<p>caught</p>}>
     {(($Thrower) => <$Thrower />)(cs.splice((Thrower)))}
-  </$Solid.ErrorBoundary>)(cs.splice((Solid))))
+  </__cs_ErrorBoundary>
 ))());
 
 const suspended = cs.lift(0 || (() => () => (
-  (void (Solid), (($Solid) => <$Solid.Suspense fallback={<p>loading</p>}>
+  <__cs_Suspense fallback={<p>loading</p>}>
     <p>loaded</p>
-  </$Solid.Suspense>)(cs.splice((Solid))))
+  </__cs_Suspense>
 ))());
 
 const portaled = cs.lift(0 || (() => () => (
   <div>
     <p>here</p>
-    {(void (SolidWeb), (($SolidWeb) => <$SolidWeb.Portal>
+    <__cs_Portal>
       <p>elsewhere</p>
-    </$SolidWeb.Portal>)(cs.splice((SolidWeb))))}
+    </__cs_Portal>
   </div>
 ))());
 
@@ -98,3 +100,7 @@ it("indexed", async (t) => {
 it("switched", async (t) => {
   await snapshotCase(t, "switched", switched);
 });
+
+
+  import { ErrorBoundary as __cs_ErrorBoundary, Index as __cs_Index, Match as __cs_Match, Suspense as __cs_Suspense, Switch as __cs_Switch } from "solid-js";
+  import { Portal as __cs_Portal } from "solid-js/web";

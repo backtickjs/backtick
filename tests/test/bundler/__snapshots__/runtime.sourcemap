@@ -1,14 +1,5 @@
 cs.lift(0 || (() =>           → cs` [-semantic -navigation]
-require                       → require [+semantic -navigation]
-"app"                         → "app"
-("app")                       → ("app")
-.                             → .
-answer                        → answer
-)())                          → ` [-semantic -navigation]
-cs.lift(0 || (() =>           → cs` [-semantic -navigation]
-(cs.splice(                   →  [-semantic -navigation]
-(answer)                      → $answer
-))                            →  [-semantic -navigation]
+__cs_answer                   → answer
                               →  
 +                             → +
                               →  

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A server component's script, run where its splice stands, as Solid runs a
 // component: untracked. It reads a signal of its own while it sets up, which a
@@ -12,7 +14,7 @@ const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-j
 // build it again, with a signal never written and a timer never fired.
 async function Held({ again }: { again: Client<() => boolean> }) {
   return cs.lift(0 || (() => (() => {
-    const [__cs_shown, __cs_setShown] = (cs.splice((Solid))).createSignal(false);
+    const [__cs_shown, __cs_setShown] = __cs_createSignal(false);
 
     const __cs_started = window.setTimeout(() => {
       if ((cs.splice((again)))()) {
@@ -26,7 +28,7 @@ async function Held({ again }: { again: Client<() => boolean> }) {
 }
 
 const held = cs.lift(0 || (() => (() => {
-  const [__cs_builds, __cs_setBuilds] = (cs.splice((Solid))).createSignal(0);
+  const [__cs_builds, __cs_setBuilds] = __cs_createSignal(0);
   return (
     <div>
       <span>{"builds " + __cs_builds()}</span>
@@ -51,3 +53,6 @@ describe("a server component that reads a signal as it sets up", () => {
     assert.ok(screen.getByText("builds 1"));
   });
 });
+
+
+  import { createSignal as __cs_createSignal } from "solid-js";

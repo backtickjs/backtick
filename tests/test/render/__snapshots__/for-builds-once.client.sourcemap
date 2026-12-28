@@ -1,170 +1,159 @@
-// 9:15
-() => require  → 9:18 require("solid-js")`;…
-(              → 9:25 (
-"solid-js"     → 9:26 "solid-js"
-)              → 9:36 )
-);             → 9:37 `;…
+// 9:12
+() => ({                                              → 9:20 …
+For: require("solid-js").For,                         → 10:12 For,…
+createSignal: require("solid-js").createSignal, }));  → 10:17 createSignal…
 
-// 21:21
-($splice0, $splice1, $splice2) => (  → 21:24 (props:…
-props                                → 21:25 props
-)                                    → 21:55 ) 
-=>                                   → 21:57 =>
- {                                   → 21:59  {
-const                                → 22:3 const 
-[                                    → 22:9 [
-items                                → 22:10 items
-,                                    → 22:15 , 
-setItems                             → 22:17 setItems
-]                                    → 22:25 ]
- =                                   → 22:26  = 
-$splice0()                           → 22:29 $Solid.createSignal<string[]>([]);…
-.                                    → 22:35 .
-createSignal                         → 22:36 createSignal
-(                                    → 22:48 <string[]>([]);…
-[]                                   → 22:59 []
-)                                    → 22:61 )
-;                                    → 22:62 ;
-const                                → 24:3 const 
-started                              → 24:9 started
- =                                   → 24:16  = 
-window                               → 24:19 window
-.                                    → 24:25 .
-setTimeout                           → 24:26 setTimeout
-(                                    → 24:36 (
-()                                   → 24:37 () 
-=>                                   → 24:40 =>
- {                                   → 24:42  {
-if (                                 → 25:5 if (
-props                                → 25:9 props
-.                                    → 25:14 .
-more                                 → 25:15 more
-()                                   → 25:19 ()
-)                                    → 25:21 ) 
-{                                    → 25:23 {
-setItems                             → 26:7 setItems
-(                                    → 26:15 (
-$splice1()                           → 26:16 $answerItems);…
-)                                    → 26:28 )
-;                                    → 26:29 ;
-}                                    → 27:5 }
-}                                    → 28:3 }
-,                                    → 28:4 , 
-0                                    → 28:6 0
-)                                    → 28:7 )
-;                                    → 28:8 ;
-return                               → 30:3 return 
-(                                    → 30:10 (
-($Solid => <                         → 31:5 <$Solid.For…
-$Solid                               → 31:6 $Solid
-.                                    → 31:12 .
-For                                  → 31:13 For
-each                                 → 31:17 each
-=                                    → 31:21 =
-{                                    → 31:22 {
-items                                → 31:23 items
-()                                   → 31:28 ()
-}                                    → 31:30 }
->                                    → 31:31 >
-{                                    → 31:32 {
-(                                    → 31:33 (
-item                                 → 31:34 item
-)                                    → 31:46 ) 
-=>                                   → 31:48 =>
-<                                    → 31:51 <
-em                                   → 31:52 em
->                                    → 31:54 >
-{                                    → 31:55 {
-item                                 → 31:56 item
-}                                    → 31:60 }
-</                                   → 31:61 </
-em                                   → 31:63 em
->                                    → 31:65 >
-}                                    → 31:66 }
-</                                   → 31:67 </
-$Solid                               → 31:69 $Solid
-.                                    → 31:75 .
-For                                  → 31:76 For
->                                    → 31:79 >
-)(                                   → 31:80 …
-$splice2()                           → 31:6 $Solid.For…
-)                                    → 31:12 .For…
-)                                    → 31:80 …
-;                                    → 32:4 ;
-}                                    → 33:1 }
-);                                   → 33:2 `;…
+// 23:21
+($prelude0, $splice1) => {  → 23:24 (props:…
+(                           → 23:24 (
+props                       → 23:25 props
+)                           → 23:55 ) 
+=>                          → 23:57 =>
+ {                          → 23:59  {
+const                       → 24:3 const 
+[                           → 24:9 [
+items                       → 24:10 items
+,                           → 24:15 , 
+setItems                    → 24:17 setItems
+]                           → 24:25 ]
+ =                          → 24:26  = 
+createSignal                → 24:29 createSignal
+(                           → 24:41 <string[]>([]);…
+[]                          → 24:52 []
+)                           → 24:54 )
+;                           → 24:55 ;
+const                       → 26:3 const 
+started                     → 26:9 started
+ =                          → 26:16  = 
+window                      → 26:19 window
+.                           → 26:25 .
+setTimeout                  → 26:26 setTimeout
+(                           → 26:36 (
+()                          → 26:37 () 
+=>                          → 26:40 =>
+ {                          → 26:42  {
+if (                        → 27:5 if (
+props                       → 27:9 props
+.                           → 27:14 .
+more                        → 27:15 more
+()                          → 27:19 ()
+)                           → 27:21 ) 
+{                           → 27:23 {
+setItems                    → 28:7 setItems
+(                           → 28:15 (
+$splice1()                  → 28:16 $answerItems);…
+)                           → 28:28 )
+;                           → 28:29 ;
+}                           → 29:5 }
+}                           → 30:3 }
+,                           → 30:4 , 
+0                           → 30:6 0
+)                           → 30:7 )
+;                           → 30:8 ;
+return                      → 32:3 return 
+<                           → 32:10 <
+For                         → 32:11 For
+each                        → 32:15 each
+=                           → 32:19 =
+{                           → 32:20 {
+items                       → 32:21 items
+()                          → 32:26 ()
+}                           → 32:28 }
+>                           → 32:29 >
+{                           → 32:30 {
+(                           → 32:31 (
+item                        → 32:32 item
+)                           → 32:44 ) 
+=>                          → 32:46 =>
+<                           → 32:49 <
+em                          → 32:50 em
+>                           → 32:52 >
+{                           → 32:53 {
+item                        → 32:54 item
+}                           → 32:58 }
+</                          → 32:59 </
+em                          → 32:61 em
+>                           → 32:63 >
+}                           → 32:64 }
+</                          → 32:65 </
+For                         → 32:67 For
+>                           → 32:70 >
+;                           → 32:71 ;
+}                           → 33:1 }
+;                           → 33:2 `;…
+);                          → 33:2 `;…
 
 // 35:23
-($splice0, $splice1) => ()   → 35:26 ()…
-=>                           → 35:29 =>
- {                           → 35:31  {
-const                        → 36:3 const 
-[                            → 36:9 [
-asked                        → 36:10 asked
-,                            → 36:15 , 
-setAsked                     → 36:17 setAsked
-]                            → 36:25 ]
- =                           → 36:26  = 
-$splice0()                   → 36:29 $Solid.createSignal(0);…
-.                            → 36:35 .
-createSignal                 → 36:36 createSignal
-(                            → 36:48 (
-0                            → 36:49 0
-)                            → 36:50 )
-;                            → 36:51 ;
-return                       → 38:3 return 
-(                            → 38:10 (
-<                            → 39:5 <
-div                          → 39:6 div
->                            → 39:9 >
-<                            → 40:7 <
-span                         → 40:8 span
->                            → 40:12 >
-{                            → 40:13 {
-"asked "                     → 40:14 "asked "
- +                           → 40:22  + 
-asked                        → 40:25 asked
-()                           → 40:30 ()
-}                            → 40:32 }
-</                           → 40:33 </
-span                         → 40:35 span
->                            → 40:39 >
-{($WaitingList => <          → 41:7 <$WaitingList…
-$WaitingList                 → 41:8 $WaitingList
-more                         → 42:9 more
-=                            → 42:13 =
-{                            → 42:14 {
-()                           → 42:15 () 
-=>                           → 42:18 =>
- {                           → 42:20  {
-setAsked                     → 43:11 setAsked
-(                            → 43:19 (
-asked                        → 43:20 asked
-()                           → 43:25 ()
- +                           → 43:27  + 
-1                            → 43:30 1
-)                            → 43:31 )
-;                            → 43:32 ;
-return                       → 44:11 return 
-asked                        → 44:18 asked
-()                           → 44:23 ()
- <                           → 44:25  < 
-5                            → 44:28 5
-;                            → 44:29 ;
-}                            → 45:9 }
-}                            → 45:10 }
-/>                           → 45:11 …
-)(                           → 46:9 …
-$splice1()                   → 41:8 $WaitingList…
-)                            → 41:20 …
-}                            → 47:5 </div>…
-</                           → 47:5 </
-div                          → 47:7 div
->                            → 47:10 >
-)                            → 47:11 …
-;                            → 48:4 ;
-}                            → 49:1 }
-);                           → 49:2 `;…
+($prelude0, $splice1) => {  → 35:26 ()…
+()                          → 35:26 () 
+=>                          → 35:29 =>
+ {                          → 35:31  {
+const                       → 36:3 const 
+[                           → 36:9 [
+asked                       → 36:10 asked
+,                           → 36:15 , 
+setAsked                    → 36:17 setAsked
+]                           → 36:25 ]
+ =                          → 36:26  = 
+createSignal                → 36:29 createSignal
+(                           → 36:41 (
+0                           → 36:42 0
+)                           → 36:43 )
+;                           → 36:44 ;
+return                      → 38:3 return 
+(                           → 38:10 (
+<                           → 39:5 <
+div                         → 39:6 div
+>                           → 39:9 >
+<                           → 40:7 <
+span                        → 40:8 span
+>                           → 40:12 >
+{                           → 40:13 {
+"asked "                    → 40:14 "asked "
+ +                          → 40:22  + 
+asked                       → 40:25 asked
+()                          → 40:30 ()
+}                           → 40:32 }
+</                          → 40:33 </
+span                        → 40:35 span
+>                           → 40:39 >
+{($WaitingList => <         → 41:7 <$WaitingList…
+$WaitingList                → 41:8 $WaitingList
+more                        → 42:9 more
+=                           → 42:13 =
+{                           → 42:14 {
+()                          → 42:15 () 
+=>                          → 42:18 =>
+ {                          → 42:20  {
+setAsked                    → 43:11 setAsked
+(                           → 43:19 (
+asked                       → 43:20 asked
+()                          → 43:25 ()
+ +                          → 43:27  + 
+1                           → 43:30 1
+)                           → 43:31 )
+;                           → 43:32 ;
+return                      → 44:11 return 
+asked                       → 44:18 asked
+()                          → 44:23 ()
+ <                          → 44:25  < 
+5                           → 44:28 5
+;                           → 44:29 ;
+}                           → 45:9 }
+}                           → 45:10 }
+/>                          → 45:11 …
+)(                          → 46:9 …
+$splice1()                  → 41:8 $WaitingList…
+)                           → 41:20 …
+}                           → 47:5 </div>…
+</                          → 47:5 </
+div                         → 47:7 div
+>                           → 47:10 >
+)                           → 47:11 …
+;                           → 48:4 ;
+}                           → 49:1 }
+;                           → 49:2 `;…
+);                          → 49:2 `;…
 
 // 52:42
 ($splice0) => ($ForBuildsOnce => <  → 52:45 <$ForBuildsOnce…

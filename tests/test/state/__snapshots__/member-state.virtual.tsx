@@ -1,9 +1,11 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import type { Signal } from "solid-js";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 type Row = {
   readonly id: number;
@@ -22,21 +24,21 @@ const MemberRows = cs.lift(0 || (() => () => {
     return Array.from({ length: 3 }, (__cs__, __cs_at) => {
       return {
         id: __cs_from + __cs_at,
-        label: (cs.splice((Solid))).createSignal("row " + (__cs_from + __cs_at)),
+        label: __cs_createSignal("row " + (__cs_from + __cs_at)),
       };
     });
   };
 
-  const [__cs_held, __cs_setHeld] = (cs.splice((Solid))).createSignal(__cs_build(1));
+  const [__cs_held, __cs_setHeld] = __cs_createSignal(__cs_build(1));
 
   return (
     <div>
       <ul class="rows">
-        {(void (Solid), (($Solid) => <$Solid.For each={__cs_held()}>
+        <__cs_For each={__cs_held()}>
           {(__cs_row: Row) => (
             <li onclick={() => __cs_row.label[1]("pressed")}>{__cs_row.label[0]()}</li>
           )}
-        </$Solid.For>)(cs.splice((Solid))))}
+        </__cs_For>
       </ul>
     </div>
   );
@@ -45,3 +47,6 @@ const MemberRows = cs.lift(0 || (() => () => {
 it("MemberRows", async (t) => {
   await snapshotCase(t, "MemberRows", cs.lift(0 || (() => (($MemberRows) => <$MemberRows />)(cs.splice((MemberRows))))()));
 });
+
+
+  import { For as __cs_For, createSignal as __cs_createSignal } from "solid-js";

@@ -1,6 +1,8 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { For } from "solid-js";
+`;
 
 // A host tag is checked as a call, and each of its errors is reported where the
 // JSX that made it is written: a prop's under the prop, a missing one and an
@@ -20,8 +22,11 @@ export const unknown = cs.lift(0 || (() => (($Card) => <$Card title="x" nope={1}
 
 export const wrongChild = cs.lift(0 || (() => (
   // @ts-expect-error: the child reads each item as a string, not a number.
-  (void (Solid), (($Solid) => <$Solid.For each={[1]}>{(__cs_n: string) => __cs_n}</$Solid.For>)(cs.splice((Solid))))
+  <__cs_For each={[1]}>{(__cs_n: string) => __cs_n}</__cs_For>
 ))());
 
 // @ts-expect-error: Solid's JSX takes no `key`, so neither does a host tag.
 export const keyed = cs.lift(0 || (() => (($Card) => <$Card key="a" title="x" />)(cs.splice((Card))))());
+
+
+  import { For as __cs_For } from "solid-js";

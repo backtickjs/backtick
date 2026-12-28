@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createMemo, createSignal } from "solid-js";
+`;
 
 // Each script logs where it runs, so a test counts the runs by counting the
 // logs.
@@ -27,8 +29,8 @@ describe("computed", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(1);
-          const __cs_doubled = (cs.splice((Solid))).createMemo(() => {
+          const [__cs_n, __cs_setN] = __cs_createSignal(1);
+          const __cs_doubled = __cs_createMemo(() => {
             window.console.log();
             return __cs_n() * 2;
           });
@@ -55,8 +57,8 @@ describe("computed", () => {
     render(
       await evaluate(
         cs.lift(0 || (() => () => {
-          const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal(1);
-          const __cs_isBig = (cs.splice((Solid))).createMemo(() => __cs_n() > 2);
+          const [__cs_n, __cs_setN] = __cs_createSignal(1);
+          const __cs_isBig = __cs_createMemo(() => __cs_n() > 2);
           const __cs_label = () => {
             window.console.log();
             return __cs_isBig() ? "big" : "small";
@@ -82,3 +84,6 @@ describe("computed", () => {
     assert.ok(screen.getByText("big"));
   });
 });
+
+
+  import { createMemo as __cs_createMemo, createSignal as __cs_createSignal } from "solid-js";

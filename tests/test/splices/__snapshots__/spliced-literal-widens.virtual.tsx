@@ -1,8 +1,10 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // What a splice hands over keeps the width the host gave it.
 //
@@ -23,9 +25,9 @@ enum Color {
 const five = 5;
 
 const splicedLiteralWidens = cs.lift(0 || (() => () => {
-  const [__cs_n, __cs_setN] = (cs.splice((Solid))).createSignal((cs.splice((five))));
+  const [__cs_n, __cs_setN] = __cs_createSignal((cs.splice((five))));
   __cs_setN(6);
-  const [__cs_c, __cs_setC] = (cs.splice((Solid))).createSignal((cs.splice(Color.Red)));
+  const [__cs_c, __cs_setC] = __cs_createSignal((cs.splice(Color.Red)));
   __cs_setC((cs.splice(Color.Blue)));
   return [__cs_n(), __cs_c()];
 })());
@@ -33,3 +35,6 @@ const splicedLiteralWidens = cs.lift(0 || (() => () => {
 it("splicedLiteralWidens", async (t) => {
   await snapshotCase(t, "splicedLiteralWidens", cs.lift(0 || (() => (cs.splice((splicedLiteralWidens)))())()));
 });
+
+
+  import { createSignal as __cs_createSignal } from "solid-js";

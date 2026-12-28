@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { snapshotCase } from "../snapshotCase.ts";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-js"))());
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A block whose drawing is a conditional, and a write that answers it.
 //
@@ -29,7 +31,7 @@ const Solid = cs.lift(0 || (() => cs.require<typeof import("solid-js")>("solid-j
 // ends one: once it stops saying yes, nothing is written and nothing runs
 // again. Without that, this case does not stop.
 const Held = cs.lift(0 || (() => (__cs_props: { again: () => boolean }) => {
-  const [__cs_shown, __cs_setShown] = (cs.splice((Solid))).createSignal(false);
+  const [__cs_shown, __cs_setShown] = __cs_createSignal(false);
 
   const __cs_started = window.setTimeout(() => {
     if (__cs_props.again()) {
@@ -41,7 +43,7 @@ const Held = cs.lift(0 || (() => (__cs_props: { again: () => boolean }) => {
 })());
 
 const ConditionalDrawing = cs.lift(0 || (() => () => {
-  const [__cs_builds, __cs_setBuilds] = (cs.splice((Solid))).createSignal(0);
+  const [__cs_builds, __cs_setBuilds] = __cs_createSignal(0);
 
   return (
     <div>
@@ -88,3 +90,6 @@ describe("what each case compiles and bundles to", () => {
     await snapshotCase(t, "conditionalDrawing", cs.lift(0 || (() => (($ConditionalDrawing) => <$ConditionalDrawing />)(cs.splice((ConditionalDrawing))))()));
   });
 });
+
+
+  import { createSignal as __cs_createSignal } from "solid-js";

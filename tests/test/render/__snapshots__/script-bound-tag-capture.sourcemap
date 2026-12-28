@@ -1,9 +1,4 @@
 cs.lift(0 || (() =>      → cs` [-semantic -navigation]
-require                  → require [+semantic -navigation]
-"solid-js"               → "solid-js"
-("solid-js")             → ("solid-js")
-)())                     → ` [-semantic -navigation]
-cs.lift(0 || (() =>      → cs` [-semantic -navigation]
 (                        → (
 )                        → )
                          →  
@@ -22,11 +17,7 @@ __cs_setCount            → setCount
                          →  
 =                        → =
                          →  
-(cs.splice(              →  [-semantic -navigation]
-(Solid)                  → $Solid
-))                       →  [-semantic -navigation]
-.                        → .
-createSignal             → createSignal
+__cs_createSignal        → createSignal
 (                        → (
 0                        → 0
 )                        → )
@@ -194,9 +185,9 @@ section                  → section
 cs.lift(0 || (() =>      → cs` [-semantic -navigation]
 (                        → (
 \n                       → \n          
-(Solid)                  → $Solid [-highlight]
-$Solid                   → $Solid [-semantic -navigation]
-.For                     → .For
+<                        → <
+__cs_For                 → For
+                         →  
 each                     → each
 =                        → =
 {                        → {
@@ -208,7 +199,6 @@ each                     → each
 ]                        → ]
 }                        → }
 >                        → >
-\n                       → \n            
 {                        → {
 (                        → (
 __cs_m                   → m
@@ -237,12 +227,10 @@ __cs_count               → count
 /                        → /
 >                        → >
 }                        → }
-\n                       → \n          
-$Solid                   → $Solid [-semantic -navigation]
-.For                     → .For
-)(cs.splice(             →  [-semantic -navigation]
-(Solid)                  → $Solid.For [-highlight]
-))                       →  [-semantic -navigation]
+<                        → <
+/                        → /
+__cs_For                 → For
+>                        → >
 \n                       → \n        
 )                        → )
 )())                     → ` [-semantic -navigation]

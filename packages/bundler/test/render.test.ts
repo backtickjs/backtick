@@ -6,13 +6,17 @@ import {
   create,
   createJsxElement,
   createRuntime,
-  cs,
+  prelude,
 } from "@backtickjs/core";
 import { Hono } from "hono";
 import { createRender } from "../dist/index.js";
 import { UnsupportedModuleError } from "../dist/UnsupportedModuleError.js";
 
-const greet = cs`require("app").greet`;
+const cs = prelude`
+  import { greet } from "app";
+`;
+
+const greet = cs`greet`;
 
 const request = (modules?: string) =>
   new Request("http://app.test/", {
@@ -37,7 +41,7 @@ async function refused(request: Request, input: Client<unknown> = greet) {
 }
 
 test("a render is its input bundled as CommonJS for the client's modules", async () => {
-  const response = await render(request(phone), cs`$greet("world")`);
+  const response = await render(request(phone), cs`greet("world")`);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("content-type"), "text/javascript");
   assert.match(await response.text(), /require\("app"/);
@@ -143,7 +147,7 @@ test("getModules gives the client's modules in place of the header", async () =>
     },
   });
   const sent = request();
-  const response = await render(sent, cs`$greet("world")`);
+  const response = await render(sent, cs`greet("world")`);
   assert.equal(response.status, 200);
   assert.deepEqual(seen, [sent]);
   assert.match(await response.text(), /require\("app"/);

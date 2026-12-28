@@ -1,34 +1,38 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "28f9mypm55ee:27:4": (module, exports, require) => {
+  "3gmryuyrfq1bk:29:4": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
-    exports.default = ($splice0, $splice1, $splice2) =>
-      (() => {
+    exports.default = ($prelude0, $splice1, $splice2) => {
+      const { For } = $prelude0();
+      return (() => {
         var _el$ = _tmpl$();
-        (0, web_3.insert)(_el$, () =>
-          (($Solid) =>
-            (0, web_2.createComponent)($Solid.For, {
-              get each() {
-                return $splice1();
-              },
-              children: (row) => $splice2(row),
-            }))($splice0()),
+        (0, web_2.insert)(
+          _el$,
+          (0, web_3.createComponent)(For, {
+            get each() {
+              return $splice1();
+            },
+            children: (row) => $splice2(row),
+          }),
         );
         return _el$;
       })();
+    };
   },
-  "28f9mypm55ee:5:14": (module, exports, require) => {
+  "3gmryuyrfq1bk:5:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      For: require("solid-js").For,
+    });
   },
-  "28f9mypm55ee:30:30": (module, exports, require) => {
+  "3gmryuyrfq1bk:32:30": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -54,10 +58,10 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("28f9mypm55ee:27:4");
-const $cs1 = $script("28f9mypm55ee:5:14");
-const $cs2 = $script("28f9mypm55ee:30:30");
-const $value0 = $cached("28f9mypm55ee:5:14", () => $cs1());
+const $cs0 = $script("3gmryuyrfq1bk:29:4");
+const $cs1 = $script("3gmryuyrfq1bk:5:11");
+const $cs2 = $script("3gmryuyrfq1bk:32:30");
+const $value0 = $cached("3gmryuyrfq1bk:5:11", () => $cs1());
 const $thunk1 = () => $value0;
 const $thunk2 = () => [1, 2, 3];
 const $thunk3 = (row) => $cs2(row);

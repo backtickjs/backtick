@@ -1,14 +1,14 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "2dnydpnea67j9:42:44": (module, exports, require) => {
+  "30pwgh85ba9st:45:44": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     exports.default = ($splice0) =>
       (($Counter) => (0, web_1.createComponent)($Counter, {}))($splice0());
   },
-  "2dnydpnea67j9:14:16": (module, exports, require) => {
+  "30pwgh85ba9st:17:16": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
@@ -16,10 +16,11 @@ const $scripts = {
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<b>+`);
-    exports.default = ($splice0, $splice1) => () => {
-      const [count, setCount] = $splice0().createSignal(0);
-      return (($Acme) =>
-        (0, web_2.createComponent)($Acme.Button, {
+    exports.default = ($prelude0) => {
+      const { createSignal, Button } = $prelude0();
+      return () => {
+        const [count, setCount] = createSignal(0);
+        return (0, web_2.createComponent)(Button, {
           variant: "primary",
           get icon() {
             return _tmpl$2();
@@ -30,18 +31,18 @@ const $scripts = {
             (0, web_3.insert)(_el$, () => "Pressed " + count() + " times");
             return _el$;
           },
-        }))($splice1());
+        });
+      };
     };
   },
-  "2dnydpnea67j9:9:14": (module, exports, require) => {
+  "30pwgh85ba9st:9:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
-  },
-  "2dnydpnea67j9:10:13": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("acme-ui");
+    exports.default = () => ({
+      createSignal: require("solid-js").createSignal,
+      Acme: require("acme-ui"),
+      Button: require("acme-ui").Button,
+    });
   },
 };
 const $script = (id) => {
@@ -56,15 +57,12 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2dnydpnea67j9:42:44");
-const $cs1 = $script("2dnydpnea67j9:14:16");
-const $cs2 = $script("2dnydpnea67j9:9:14");
-const $cs3 = $script("2dnydpnea67j9:10:13");
-const $value0 = $cached("2dnydpnea67j9:9:14", () => $cs2());
+const $cs0 = $script("30pwgh85ba9st:45:44");
+const $cs1 = $script("30pwgh85ba9st:17:16");
+const $cs2 = $script("30pwgh85ba9st:9:11");
+const $value0 = $cached("30pwgh85ba9st:9:11", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("2dnydpnea67j9:10:13", () => $cs3());
+const $value2 = $cached("30pwgh85ba9st:17:16", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
-const $value4 = $cached("2dnydpnea67j9:14:16", () => $cs1($thunk1, $thunk3));
-const $thunk5 = () => $value4;
-const $value6 = $cs0($thunk5);
-module.exports = $value6;
+const $value4 = $cs0($thunk3);
+module.exports = $value4;

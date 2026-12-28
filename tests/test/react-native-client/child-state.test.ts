@@ -6,30 +6,31 @@ import { drawReactNative } from "./drawReactNative.ts";
 // React keeps a child's state while its type stays the same function, so the
 // child's count must survive the parent's.
 const source = `
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
-
-const RN = cs\`require("react-native")\`;
+const cs = prelude\`
+  import { useState } from "react";
+  import { Pressable, Text, View } from "react-native";
+\`;
 
 const Child = cs\`() => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
-    <$RN.Pressable testID="child" onPress={() => setCount(count + 1)}>
-      <$RN.Text>child {count}</$RN.Text>
-    </$RN.Pressable>
+    <Pressable testID="child" onPress={() => setCount(count + 1)}>
+      <Text>child {count}</Text>
+    </Pressable>
   );
 }\`;
 
 const Parent = cs\`() => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
-    <$RN.View>
-      <$RN.Pressable testID="parent" onPress={() => setCount(count + 1)}>
-        <$RN.Text>parent {count}</$RN.Text>
-      </$RN.Pressable>
+    <View>
+      <Pressable testID="parent" onPress={() => setCount(count + 1)}>
+        <Text>parent {count}</Text>
+      </Pressable>
       <$Child />
-    </$RN.View>
+    </View>
   );
 }\`;
 

@@ -1,51 +1,66 @@
-// 6:15
+// 6:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ createRoot: require("solid-js").createRoot, }));
 }
 
-// 12:22
+// 13:33
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createRoot(() => null === null));
+exports.default = (($prelude0) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => null === null);
+});
 }
 
-// 16:22
+// 15:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createRoot(() => undefined === undefined));
+exports.default = (($prelude0) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => undefined === undefined);
+});
 }
 
-// 23:22
+// 22:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createRoot(() => null !== undefined));
+exports.default = (($prelude0) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => null !== undefined);
+});
 }
 
-// 27:22
+// 26:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0) => $splice0().createRoot(() => null === undefined));
+exports.default = (($prelude0) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => null === undefined);
+});
 }
 
-// 38:22
+// 37:22
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4) => $splice0().createRoot(() => {
-    const names = ["a"];
-    return [
-        $splice1() === undefined,
-        $splice2() !== null,
-        $splice3() === null,
-        $splice4() !== undefined,
-        names[1] === undefined,
-        names[1] !== null,
-    ];
-}));
+exports.default = (($prelude0, $splice1, $splice2, $splice3, $splice4) => {
+    const { createRoot } = $prelude0();
+    return createRoot(() => {
+        const names = ["a"];
+        return [
+            $splice1() === undefined,
+            $splice2() !== null,
+            $splice3() === null,
+            $splice4() !== undefined,
+            names[1] === undefined,
+            names[1] !== null,
+        ];
+    });
+});
 }

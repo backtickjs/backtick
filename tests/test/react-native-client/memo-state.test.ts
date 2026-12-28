@@ -6,30 +6,31 @@ import { drawReactNative } from "./drawReactNative.ts";
 // by a parent that re-renders. An expression is a value, as `memo(…)` at
 // module level is: one component for the bundle, which keeps its state.
 const source = `
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
+const cs = prelude\`
+  import { memo, useState } from "react";
+  import { Pressable, Text, View } from "react-native";
+\`;
 
-const RN = cs\`require("react-native")\`;
-
-const Row = cs\`$React.memo(() => {
-  const [count, setCount] = $React.useState(0);
+const Row = cs\`memo(() => {
+  const [count, setCount] = useState(0);
   return (
-    <$RN.Pressable testID="row" onPress={() => setCount(count + 1)}>
-      <$RN.Text>row {count}</$RN.Text>
-    </$RN.Pressable>
+    <Pressable testID="row" onPress={() => setCount(count + 1)}>
+      <Text>row {count}</Text>
+    </Pressable>
   );
 })\`;
 
 const Parent = cs\`() => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
-    <$RN.View>
-      <$RN.Pressable testID="parent" onPress={() => setCount(count + 1)}>
-        <$RN.Text>parent {count}</$RN.Text>
-      </$RN.Pressable>
+    <View>
+      <Pressable testID="parent" onPress={() => setCount(count + 1)}>
+        <Text>parent {count}</Text>
+      </Pressable>
       <$Row />
-    </$RN.View>
+    </View>
   );
 }\`;
 
@@ -52,31 +53,32 @@ it("a memo component keeps its state when its parent re-renders", async () => {
 // runs once per parent, in `useMemo`, as React makes a component once when it
 // can't be made at module level.
 const kept = `
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
-
-const RN = cs\`require("react-native")\`;
+const cs = prelude\`
+  import { memo, useMemo, useState } from "react";
+  import { Pressable, Text, View } from "react-native";
+\`;
 
 const Row = cs\`() => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
-    <$RN.Pressable testID="row" onPress={() => setCount(count + 1)}>
-      <$RN.Text>row {count}</$RN.Text>
-    </$RN.Pressable>
+    <Pressable testID="row" onPress={() => setCount(count + 1)}>
+      <Text>row {count}</Text>
+    </Pressable>
   );
 }\`;
 
 const Parent = cs\`() => {
-  const MemoRow = $React.useMemo(() => $React.memo($Row), []);
-  const [count, setCount] = $React.useState(0);
+  const MemoRow = useMemo(() => memo($Row), []);
+  const [count, setCount] = useState(0);
   return (
-    <$RN.View>
-      <$RN.Pressable testID="parent" onPress={() => setCount(count + 1)}>
-        <$RN.Text>parent {count}</$RN.Text>
-      </$RN.Pressable>
+    <View>
+      <Pressable testID="parent" onPress={() => setCount(count + 1)}>
+        <Text>parent {count}</Text>
+      </Pressable>
       <MemoRow />
-    </$RN.View>
+    </View>
   );
 }\`;
 

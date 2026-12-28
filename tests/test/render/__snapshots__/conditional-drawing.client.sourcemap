@@ -1,177 +1,174 @@
-// 8:15
-() => require  → 8:18 require("solid-js")`;…
-(              → 8:25 (
-"solid-js"     → 8:26 "solid-js"
-)              → 8:36 )
-);             → 8:37 `;…
+// 8:12
+() => ({                                              → 8:20 …
+createSignal: require("solid-js").createSignal, }));  → 9:12 createSignal…
 
-// 31:14
-($splice0) => (  → 31:17 (props:…
-props            → 31:18 props
-)                → 31:49 ) 
-=>               → 31:51 =>
- {               → 31:53  {
-const            → 32:3 const 
-[                → 32:9 [
-shown            → 32:10 shown
-,                → 32:15 , 
-setShown         → 32:17 setShown
-]                → 32:25 ]
- =               → 32:26  = 
-$splice0()       → 32:29 $Solid.createSignal(false);…
-.                → 32:35 .
-createSignal     → 32:36 createSignal
-(                → 32:48 (
-false            → 32:49 false
-)                → 32:54 )
-;                → 32:55 ;
-const            → 34:3 const 
-started          → 34:9 started
- =               → 34:16  = 
-window           → 34:19 window
-.                → 34:25 .
-setTimeout       → 34:26 setTimeout
-(                → 34:36 (
-()               → 34:37 () 
-=>               → 34:40 =>
- {               → 34:42  {
-if (             → 35:5 if (
-props            → 35:9 props
-.                → 35:14 .
-again            → 35:15 again
-()               → 35:20 ()
-)                → 35:22 ) 
-{                → 35:24 {
-setShown         → 36:7 setShown
-(                → 36:15 (
-true             → 36:16 true
-)                → 36:20 )
-;                → 36:21 ;
-}                → 37:5 }
-}                → 38:3 }
-,                → 38:4 , 
-0                → 38:6 0
-)                → 38:7 )
-;                → 38:8 ;
-return           → 40:3 return 
-<>               → 40:10 <>
-{                → 40:12 {
-shown            → 40:13 shown
-()               → 40:18 ()
-?                → 40:21 ?
-<                → 40:23 <
-em               → 40:24 em
->                → 40:26 >
-shown            → 40:27 shown
-</               → 40:32 </
-em               → 40:34 em
->                → 40:36 >
-:                → 40:38 :
-<                → 40:40 <
-i                → 40:41 i
->                → 40:42 >
-waiting          → 40:43 waiting
-</               → 40:50 </
-i                → 40:52 i
->                → 40:53 >
-}                → 40:54 }
-</>              → 40:55 </>
-;                → 40:58 ;
-}                → 41:1 }
-);               → 41:2 `;…
+// 33:14
+($prelude0) => {  → 33:17 (props:…
+(                 → 33:17 (
+props             → 33:18 props
+)                 → 33:49 ) 
+=>                → 33:51 =>
+ {                → 33:53  {
+const             → 34:3 const 
+[                 → 34:9 [
+shown             → 34:10 shown
+,                 → 34:15 , 
+setShown          → 34:17 setShown
+]                 → 34:25 ]
+ =                → 34:26  = 
+createSignal      → 34:29 createSignal
+(                 → 34:41 (
+false             → 34:42 false
+)                 → 34:47 )
+;                 → 34:48 ;
+const             → 36:3 const 
+started           → 36:9 started
+ =                → 36:16  = 
+window            → 36:19 window
+.                 → 36:25 .
+setTimeout        → 36:26 setTimeout
+(                 → 36:36 (
+()                → 36:37 () 
+=>                → 36:40 =>
+ {                → 36:42  {
+if (              → 37:5 if (
+props             → 37:9 props
+.                 → 37:14 .
+again             → 37:15 again
+()                → 37:20 ()
+)                 → 37:22 ) 
+{                 → 37:24 {
+setShown          → 38:7 setShown
+(                 → 38:15 (
+true              → 38:16 true
+)                 → 38:20 )
+;                 → 38:21 ;
+}                 → 39:5 }
+}                 → 40:3 }
+,                 → 40:4 , 
+0                 → 40:6 0
+)                 → 40:7 )
+;                 → 40:8 ;
+return            → 42:3 return 
+<>                → 42:10 <>
+{                 → 42:12 {
+shown             → 42:13 shown
+()                → 42:18 ()
+?                 → 42:21 ?
+<                 → 42:23 <
+em                → 42:24 em
+>                 → 42:26 >
+shown             → 42:27 shown
+</                → 42:32 </
+em                → 42:34 em
+>                 → 42:36 >
+:                 → 42:38 :
+<                 → 42:40 <
+i                 → 42:41 i
+>                 → 42:42 >
+waiting           → 42:43 waiting
+</                → 42:50 </
+i                 → 42:52 i
+>                 → 42:53 >
+}                 → 42:54 }
+</>               → 42:55 </>
+;                 → 42:58 ;
+}                 → 43:1 }
+;                 → 43:2 `;…
+);                → 43:2 `;…
 
-// 43:28
-($splice0, $splice1) => ()   → 43:31 ()…
-=>                           → 43:34 =>
- {                           → 43:36  {
-const                        → 44:3 const 
-[                            → 44:9 [
-builds                       → 44:10 builds
-,                            → 44:16 , 
-setBuilds                    → 44:18 setBuilds
-]                            → 44:27 ]
- =                           → 44:28  = 
-$splice0()                   → 44:31 $Solid.createSignal(0);…
-.                            → 44:37 .
-createSignal                 → 44:38 createSignal
-(                            → 44:50 (
-0                            → 44:51 0
-)                            → 44:52 )
-;                            → 44:53 ;
-return                       → 46:3 return 
-(                            → 46:10 (
-<                            → 47:5 <
-div                          → 47:6 div
->                            → 47:9 >
-<                            → 48:7 <
-span                         → 48:8 span
->                            → 48:12 >
-{                            → 48:13 {
-"builds "                    → 48:14 "builds "
- +                           → 48:23  + 
-builds                       → 48:26 builds
-()                           → 48:32 ()
-}                            → 48:34 }
-</                           → 48:35 </
-span                         → 48:37 span
->                            → 48:41 >
-<                            → 49:7 <
-section                      → 49:8 section
->                            → 49:15 >
-{($Held => <                 → 50:9 <$Held…
-$Held                        → 50:10 $Held
-again                        → 51:11 again
-=                            → 51:16 =
-{                            → 51:17 {
-()                           → 51:18 () 
-=>                           → 51:21 =>
- {                           → 51:23  {
-setBuilds                    → 52:13 setBuilds
-(                            → 52:22 (
-builds                       → 52:23 builds
-()                           → 52:29 ()
- +                           → 52:31  + 
-1                            → 52:34 1
-)                            → 52:35 )
-;                            → 52:36 ;
-return                       → 53:13 return 
-builds                       → 53:20 builds
-()                           → 53:26 ()
- <                           → 53:28  < 
-5                            → 53:31 5
-;                            → 53:32 ;
-}                            → 54:11 }
-}                            → 54:12 }
-/>                           → 54:13 …
-)(                           → 55:11 …
-$splice1()                   → 50:10 $Held…
-)                            → 50:15 …
-}                            → 56:7 </section>…
-</                           → 56:7 </
-section                      → 56:9 section
->                            → 56:16 >
-</                           → 57:5 </
-div                          → 57:7 div
->                            → 57:10 >
-)                            → 57:11 …
-;                            → 58:4 ;
-}                            → 59:1 }
-);                           → 59:2 `;…
+// 45:28
+($prelude0, $splice1) => {  → 45:31 ()…
+()                          → 45:31 () 
+=>                          → 45:34 =>
+ {                          → 45:36  {
+const                       → 46:3 const 
+[                           → 46:9 [
+builds                      → 46:10 builds
+,                           → 46:16 , 
+setBuilds                   → 46:18 setBuilds
+]                           → 46:27 ]
+ =                          → 46:28  = 
+createSignal                → 46:31 createSignal
+(                           → 46:43 (
+0                           → 46:44 0
+)                           → 46:45 )
+;                           → 46:46 ;
+return                      → 48:3 return 
+(                           → 48:10 (
+<                           → 49:5 <
+div                         → 49:6 div
+>                           → 49:9 >
+<                           → 50:7 <
+span                        → 50:8 span
+>                           → 50:12 >
+{                           → 50:13 {
+"builds "                   → 50:14 "builds "
+ +                          → 50:23  + 
+builds                      → 50:26 builds
+()                          → 50:32 ()
+}                           → 50:34 }
+</                          → 50:35 </
+span                        → 50:37 span
+>                           → 50:41 >
+<                           → 51:7 <
+section                     → 51:8 section
+>                           → 51:15 >
+{($Held => <                → 52:9 <$Held…
+$Held                       → 52:10 $Held
+again                       → 53:11 again
+=                           → 53:16 =
+{                           → 53:17 {
+()                          → 53:18 () 
+=>                          → 53:21 =>
+ {                          → 53:23  {
+setBuilds                   → 54:13 setBuilds
+(                           → 54:22 (
+builds                      → 54:23 builds
+()                          → 54:29 ()
+ +                          → 54:31  + 
+1                           → 54:34 1
+)                           → 54:35 )
+;                           → 54:36 ;
+return                      → 55:13 return 
+builds                      → 55:20 builds
+()                          → 55:26 ()
+ <                          → 55:28  < 
+5                           → 55:31 5
+;                           → 55:32 ;
+}                           → 56:11 }
+}                           → 56:12 }
+/>                          → 56:13 …
+)(                          → 57:11 …
+$splice1()                  → 52:10 $Held…
+)                           → 52:15 …
+}                           → 58:7 </section>…
+</                          → 58:7 </
+section                     → 58:9 section
+>                           → 58:16 >
+</                          → 59:5 </
+div                         → 59:7 div
+>                           → 59:10 >
+)                           → 59:11 …
+;                           → 60:4 ;
+}                           → 61:1 }
+;                           → 61:2 `;…
+);                          → 61:2 `;…
 
-// 63:33
-($splice0) => ($ConditionalDrawing => <  → 63:36 <$ConditionalDrawing…
-$ConditionalDrawing                      → 63:37 $ConditionalDrawing
-/>                                       → 63:56  />`));…
-)(                                       → 63:59 `));…
-$splice0()                               → 63:37 $ConditionalDrawing…
-)                                        → 63:56  />`));…
-);                                       → 63:59 `));…
+// 65:33
+($splice0) => ($ConditionalDrawing => <  → 65:36 <$ConditionalDrawing…
+$ConditionalDrawing                      → 65:37 $ConditionalDrawing
+/>                                       → 65:56  />`));…
+)(                                       → 65:59 `));…
+$splice0()                               → 65:37 $ConditionalDrawing…
+)                                        → 65:56  />`));…
+);                                       → 65:59 `));…
 
-// 88:49
-($splice0) => ($ConditionalDrawing => <  → 88:52 <$ConditionalDrawing…
-$ConditionalDrawing                      → 88:53 $ConditionalDrawing
-/>                                       → 88:72  />`);…
-)(                                       → 88:75 `);…
-$splice0()                               → 88:53 $ConditionalDrawing…
-)                                        → 88:72  />`);…
-);                                       → 88:75 `);…
+// 90:49
+($splice0) => ($ConditionalDrawing => <  → 90:52 <$ConditionalDrawing…
+$ConditionalDrawing                      → 90:53 $ConditionalDrawing
+/>                                       → 90:72  />`);…
+)(                                       → 90:75 `);…
+$splice0()                               → 90:53 $ConditionalDrawing…
+)                                        → 90:72  />`);…
+);                                       → 90:75 `);…

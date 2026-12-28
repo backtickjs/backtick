@@ -1,56 +1,60 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "n7dzmp8jv364:48:32": (module, exports, require) => {
+  "3afdgf8pbdg5o:48:32": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     exports.default = ($splice0) =>
       (($Rows) => (0, web_1.createComponent)($Rows, {}))($splice0());
   },
-  "n7dzmp8jv364:32:13": (module, exports, require) => {
+  "3afdgf8pbdg5o:34:13": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     const web_4 = require("solid-js/web");
-    const web_5 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>clear`),
       _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($splice0, $splice1) => () => {
-      const [ids, setIds] = $splice0().createSignal([1, 2, 3]);
-      const clear = () => {
-        setIds([]);
+    exports.default = ($prelude0) => {
+      const { createSignal, For } = $prelude0();
+      return () => {
+        const [ids, setIds] = createSignal([1, 2, 3]);
+        const clear = () => {
+          setIds([]);
+        };
+        return [
+          (() => {
+            var _el$ = _tmpl$();
+            _el$.$$click = clear;
+            return _el$;
+          })(),
+          (0, web_4.createComponent)(For, {
+            get each() {
+              return ids();
+            },
+            children: (id) =>
+              (() => {
+                var _el$2 = _tmpl$2();
+                (0, web_3.insert)(_el$2, "row " + id);
+                return _el$2;
+              })(),
+          }),
+        ];
       };
-      return [
-        (() => {
-          var _el$ = _tmpl$();
-          _el$.$$click = clear;
-          return _el$;
-        })(),
-        (0, web_5.memo)(() =>
-          (($Solid) =>
-            (0, web_4.createComponent)($Solid.For, {
-              get each() {
-                return ids();
-              },
-              children: (id) =>
-                (() => {
-                  var _el$2 = _tmpl$2();
-                  (0, web_3.insert)(_el$2, "row " + id);
-                  return _el$2;
-                })(),
-            }))($splice1()),
-        ),
-      ];
     };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "n7dzmp8jv364:10:14": (module, exports, require) => {
+  "3afdgf8pbdg5o:10:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      For: require("solid-js").For,
+      createRoot: require("solid-js").createRoot,
+      createSignal: require("solid-js").createSignal,
+      insert: require("solid-js/web").insert,
+    });
   },
 };
 const $script = (id) => {
@@ -65,12 +69,12 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("n7dzmp8jv364:48:32");
-const $cs1 = $script("n7dzmp8jv364:32:13");
-const $cs2 = $script("n7dzmp8jv364:10:14");
-const $value0 = $cached("n7dzmp8jv364:10:14", () => $cs2());
+const $cs0 = $script("3afdgf8pbdg5o:48:32");
+const $cs1 = $script("3afdgf8pbdg5o:34:13");
+const $cs2 = $script("3afdgf8pbdg5o:10:11");
+const $value0 = $cached("3afdgf8pbdg5o:10:11", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("n7dzmp8jv364:32:13", () => $cs1($thunk1, $thunk1));
+const $value2 = $cached("3afdgf8pbdg5o:34:13", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
 const $value4 = $cs0($thunk3);
 module.exports = $value4;

@@ -1,42 +1,46 @@
 // @backtickjs
 "use strict";
 const $scripts = {
-  "37kcato6mbc4o:42:35": (module, exports, require) => {
+  "1dvu9i79rhgp8:44:35": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     exports.default = ($splice0) =>
       (($Widened) => (0, web_1.createComponent)($Widened, {}))($splice0());
   },
-  "37kcato6mbc4o:24:16": (module, exports, require) => {
+  "1dvu9i79rhgp8:26:16": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     const web_1 = require("solid-js/web");
     const web_2 = require("solid-js/web");
     const web_3 = require("solid-js/web");
     var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default =
-      ($splice0, $splice1, $splice2, $splice3, $splice4) => () => {
-        const [flag, setFlag] = $splice0().createSignal(true);
-        const [tone, setTone] = $splice1().createSignal($splice2());
-        const [step, setStep] = $splice3().createSignal(() => 0);
+    exports.default = ($prelude0, $splice1, $splice2) => {
+      const { createSignal } = $prelude0();
+      return () => {
+        const [flag, setFlag] = createSignal(true);
+        const [tone, setTone] = createSignal($splice1());
+        const [step, setStep] = createSignal(() => 0);
         return (() => {
           var _el$ = _tmpl$();
           _el$.$$click = () => {
             setFlag(false);
-            setTone($splice4());
+            setTone($splice2());
             setStep(() => () => 1);
           };
           (0, web_3.insert)(_el$, () => flag() + " " + tone() + " " + step()());
           return _el$;
         })();
       };
+    };
     (0, web_2.delegateEvents)(["click"]);
   },
-  "37kcato6mbc4o:5:14": (module, exports, require) => {
+  "1dvu9i79rhgp8:5:11": (module, exports, require) => {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => require("solid-js");
+    exports.default = () => ({
+      createSignal: require("solid-js").createSignal,
+    });
   },
 };
 const $script = (id) => {
@@ -51,15 +55,15 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("37kcato6mbc4o:42:35");
-const $cs1 = $script("37kcato6mbc4o:24:16");
-const $cs2 = $script("37kcato6mbc4o:5:14");
-const $value0 = $cached("37kcato6mbc4o:5:14", () => $cs2());
+const $cs0 = $script("1dvu9i79rhgp8:44:35");
+const $cs1 = $script("1dvu9i79rhgp8:26:16");
+const $cs2 = $script("1dvu9i79rhgp8:5:11");
+const $value0 = $cached("1dvu9i79rhgp8:5:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $thunk2 = () => "warm";
 const $thunk3 = () => "cool";
-const $value4 = $cached("37kcato6mbc4o:24:16", () =>
-  $cs1($thunk1, $thunk1, $thunk2, $thunk1, $thunk3),
+const $value4 = $cached("1dvu9i79rhgp8:26:16", () =>
+  $cs1($thunk1, $thunk2, $thunk3),
 );
 const $thunk5 = () => $value4;
 const $value6 = $cs0($thunk5);

@@ -1,57 +1,54 @@
-// 12:15
-() => require  → 12:18 require("solid-js")`;…
-(              → 12:25 (
-"solid-js"     → 12:26 "solid-js"
-)              → 12:36 )
-);             → 12:37 `;…
+// 12:12
+() => ({                                          → 12:20 …
+createRoot: require("solid-js").createRoot, }));  → 13:12 createRoot…
 
-// 29:5
-($splice0, $splice1, $splice2, $splice3) => $splice0()  → 29:8 $Solid.createRoot(…
-.                                                       → 29:14 .
-createRoot                                              → 29:15 createRoot
-(                                                       → 29:25 (
-()                                                      → 30:7 () 
-=>                                                      → 30:10 =>
-$splice1()                                              → 30:13 $todo.title…
-.                                                       → 30:18 .
-title                                                   → 30:19 title
- +                                                      → 30:24  + 
-" "                                                     → 30:27 " "
- +                                                      → 30:30  + 
-$splice2()                                              → 30:33 $todo.done…
-.                                                       → 30:38 .
-done                                                    → 30:39 done
- +                                                      → 30:43  + 
-" "                                                     → 30:46 " "
- +                                                      → 30:49  + 
-$splice3()                                              → 30:52 $todo.tags[0],…
-.                                                       → 30:57 .
-tags                                                    → 30:58 tags
-[                                                       → 30:62 [
-0                                                       → 30:63 0
-]                                                       → 30:64 ]
-)                                                       → 30:65 ,…
-);                                                      → 31:6 `,…
+// 31:5
+($prelude0, $splice1, $splice2, $splice3) => {  → 31:8 createRoot(()…
+createRoot                                      → 31:8 createRoot
+(                                               → 31:18 (
+()                                              → 31:19 () 
+=>                                              → 31:22 =>
+$splice1()                                      → 31:25 $todo.title…
+.                                               → 31:30 .
+title                                           → 31:31 title
+ +                                              → 31:36  + 
+" "                                             → 31:39 " "
+ +                                              → 31:42  + 
+$splice2()                                      → 31:45 $todo.done…
+.                                               → 31:50 .
+done                                            → 31:51 done
+ +                                              → 31:55  + 
+" "                                             → 31:58 " "
+ +                                              → 31:61  + 
+$splice3()                                      → 31:64 $todo.tags[0])`,…
+.                                               → 31:69 .
+tags                                            → 31:70 tags
+[                                               → 31:74 [
+0                                               → 31:75 0
+]                                               → 31:76 ]
+)                                               → 31:77 )
+;                                               → 31:78 `,…
+);                                              → 31:78 `,…
 
 // 40:37
 () => "computed"  → 40:40 "computed"`…
 );                → 40:50 `…
 
 // 46:5
-($splice0, $splice1) => $splice0()  → 46:8 $Solid.createRoot(()…
-.                                   → 46:14 .
-createRoot                          → 46:15 createRoot
-(                                   → 46:25 (
-()                                  → 46:26 () 
-=>                                  → 46:29 =>
-$splice1()                          → 46:32 $labelled.label.toUpperCase())`,…
-.                                   → 46:41 .
-label                               → 46:42 label
-.                                   → 46:47 .
-toUpperCase                         → 46:48 toUpperCase
-()                                  → 46:59 ()
-)                                   → 46:61 )
-);                                  → 46:62 `,…
+($prelude0, $splice1) => {  → 46:8 createRoot(()…
+createRoot                  → 46:8 createRoot
+(                           → 46:18 (
+()                          → 46:19 () 
+=>                          → 46:22 =>
+$splice1()                  → 46:25 $labelled.label.toUpperCase())`,…
+.                           → 46:34 .
+label                       → 46:35 label
+.                           → 46:40 .
+toUpperCase                 → 46:41 toUpperCase
+()                          → 46:52 ()
+)                           → 46:54 )
+;                           → 46:55 `,…
+);                          → 46:55 `,…
 
 // 60:24
 ($splice0) => $splice0()  → 60:27 $withMethod.title`;…

@@ -1,15 +1,17 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // An element a script writes, rather than one the host wrote and the script
 // spliced in. What it lowers to is the node a tree entry builds, so the two
 // spellings draw the same thing — the difference is where the element is
 // written, not what it is.
 const Card = cs`() => {
-  const [label, setLabel] = $Solid.createSignal("hi");
+  const [label, setLabel] = createSignal("hi");
 
   // A handler written inline and one held under a name: both are client code,
   // and a handler prop takes a function and nothing else.

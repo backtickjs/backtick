@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { it } from "node:test";
-import { cs, type Client } from "@backtickjs/core";
+import { prelude, type Client } from "@backtickjs/core";
 import { bundle } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { For, createSignal } from "solid-js";
+`;
 
 // A bundle is a function of what was spliced alone: bundling it again, or after
 // other bundles, writes the same code. Scripts are where most of the bundler's
@@ -20,7 +22,7 @@ function Card(props: { readonly title: string | Client<string> }) {
 const shared = cs`"shared"`;
 
 const page = () => cs`() => {
-  const [count, setCount] = $Solid.createSignal(1);
+  const [count, setCount] = createSignal(1);
   const rows = [1, 2, 3];
   const total = count() + ${cs`rows.length`};
   return (
@@ -32,9 +34,7 @@ const page = () => cs`() => {
       <p>{$shared}</p>
       <p>{total}</p>
       <ul>
-        <$Solid.For each={rows}>
-          {(row: number) => <li>{row + count()}</li>}
-        </$Solid.For>
+        <For each={rows}>{(row: number) => <li>{row + count()}</li>}</For>
       </ul>
     </section>
   );

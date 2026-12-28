@@ -1,16 +1,18 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // What a signal holds is the initial widened, so a second value of the same
 // kind goes in after it. Each write is the assertion — every one is an error
-// the moment `$Solid.createSignal` reads its initial narrowly.
+// the moment `createSignal` reads its initial narrowly.
 //
 // A function is the one initial that does not widen on its own: what an arrow
 // answers with widens only against a contextual type. Written out, the type
-// argument is the contextual type — `$Solid.createSignal<() => number>` holds a
+// argument is the contextual type — `createSignal<() => number>` holds a
 // function answering with any number rather than only the one it was built
 // from. Solid's setter calls a function it is handed, so storing one wraps it.
 //
@@ -22,9 +24,9 @@ enum Tone {
 }
 
 const Widened = cs`() => {
-  const [flag, setFlag] = $Solid.createSignal(true);
-  const [tone, setTone] = $Solid.createSignal(${Tone.Warm});
-  const [step, setStep] = $Solid.createSignal<() => number>(() => 0);
+  const [flag, setFlag] = createSignal(true);
+  const [tone, setTone] = createSignal(${Tone.Warm});
+  const [step, setStep] = createSignal<() => number>(() => 0);
   return (
     <span
       onclick={() => {

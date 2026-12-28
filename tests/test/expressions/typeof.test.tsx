@@ -1,13 +1,15 @@
 import { it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // `typeof` answers JavaScript's names, since TypeScript narrows by them: every
 // kind of value a script can hold, a host's own value among them.
 const typeofTable = cs`() => {
-  const count = $Solid.createSignal(0);
+  const count = createSignal(0);
   return [
     typeof undefined,
     typeof null,

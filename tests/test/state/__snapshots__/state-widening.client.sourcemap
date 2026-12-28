@@ -1,118 +1,111 @@
-// 5:15
-() => require  → 5:18 require("solid-js")`;…
-(              → 5:25 (
-"solid-js"     → 5:26 "solid-js"
-)              → 5:36 )
-);             → 5:37 `;…
+// 5:12
+() => ({                                              → 5:20 …
+createSignal: require("solid-js").createSignal, }));  → 6:12 createSignal…
 
-// 24:17
-($splice0, $splice1, $splice2, $splice3, $splice4) => ()   → 24:20 ()…
-=>                                                         → 24:23 =>
- {                                                         → 24:25  {
-const                                                      → 25:3 const 
-[                                                          → 25:9 [
-flag                                                       → 25:10 flag
-,                                                          → 25:14 , 
-setFlag                                                    → 25:16 setFlag
-]                                                          → 25:23 ]
- =                                                         → 25:24  = 
-$splice0()                                                 → 25:27 $Solid.createSignal(true);…
-.                                                          → 25:33 .
-createSignal                                               → 25:34 createSignal
-(                                                          → 25:46 (
-true                                                       → 25:47 true
-)                                                          → 25:51 )
-;                                                          → 25:52 ;
-const                                                      → 26:3 const 
-[                                                          → 26:9 [
-tone                                                       → 26:10 tone
-,                                                          → 26:14 , 
-setTone                                                    → 26:16 setTone
-]                                                          → 26:23 ]
- =                                                         → 26:24  = 
-$splice1()                                                 → 26:27 $Solid.createSignal(${Tone.Warm});…
-.                                                          → 26:33 .
-createSignal                                               → 26:34 createSignal
-(                                                          → 26:46 (
-$splice2()                                                 → 26:47 ${Tone.Warm});…
-)                                                          → 26:59 )
-;                                                          → 26:60 ;
-const                                                      → 27:3 const 
-[                                                          → 27:9 [
-step                                                       → 27:10 step
-,                                                          → 27:14 , 
-setStep                                                    → 27:16 setStep
-]                                                          → 27:23 ]
- =                                                         → 27:24  = 
-$splice3()                                                 → 27:27 $Solid.createSignal<()…
-.                                                          → 27:33 .
-createSignal                                               → 27:34 createSignal
-(                                                          → 27:46 <()…
-()                                                         → 27:61 () 
-=>                                                         → 27:64 =>
-0                                                          → 27:67 0
-)                                                          → 27:68 )
-;                                                          → 27:69 ;
-return                                                     → 28:3 return 
-(                                                          → 28:10 (
-<                                                          → 29:5 <
-span                                                       → 29:6 span
-onclick                                                    → 30:7 onclick
-=                                                          → 30:14 =
-{                                                          → 30:15 {
-()                                                         → 30:16 () 
-=>                                                         → 30:19 =>
- {                                                         → 30:21  {
-setFlag                                                    → 31:9 setFlag
-(                                                          → 31:16 (
-false                                                      → 31:17 false
-)                                                          → 31:22 )
-;                                                          → 31:23 ;
-setTone                                                    → 32:9 setTone
-(                                                          → 32:16 (
-$splice4()                                                 → 32:17 ${Tone.Cool});…
-)                                                          → 32:29 )
-;                                                          → 32:30 ;
-setStep                                                    → 33:9 setStep
-(                                                          → 33:16 (
-()                                                         → 33:17 () 
-=>                                                         → 33:20 =>
-()                                                         → 33:23 () 
-=>                                                         → 33:26 =>
-1                                                          → 33:29 1
-)                                                          → 33:30 )
-;                                                          → 33:31 ;
-}                                                          → 34:7 }
-}                                                          → 34:8 }
->                                                          → 34:9 …
-{                                                          → 36:7 {
-flag                                                       → 36:8 flag
-()                                                         → 36:12 ()
- +                                                         → 36:14  + 
-" "                                                        → 36:17 " "
- +                                                         → 36:20  + 
-tone                                                       → 36:23 tone
-()                                                         → 36:27 ()
- +                                                         → 36:29  + 
-" "                                                        → 36:32 " "
- +                                                         → 36:35  + 
-step                                                       → 36:38 step
-()                                                         → 36:42 ()
-()                                                         → 36:44 ()
-}                                                          → 36:46 }
-</                                                         → 37:5 </
-span                                                       → 37:7 span
->                                                          → 37:11 >
-)                                                          → 37:12 …
-;                                                          → 38:4 ;
-}                                                          → 39:1 }
-);                                                         → 39:2 `;…
+// 26:17
+($prelude0, $splice1, $splice2) => {  → 26:20 ()…
+()                                    → 26:20 () 
+=>                                    → 26:23 =>
+ {                                    → 26:25  {
+const                                 → 27:3 const 
+[                                     → 27:9 [
+flag                                  → 27:10 flag
+,                                     → 27:14 , 
+setFlag                               → 27:16 setFlag
+]                                     → 27:23 ]
+ =                                    → 27:24  = 
+createSignal                          → 27:27 createSignal
+(                                     → 27:39 (
+true                                  → 27:40 true
+)                                     → 27:44 )
+;                                     → 27:45 ;
+const                                 → 28:3 const 
+[                                     → 28:9 [
+tone                                  → 28:10 tone
+,                                     → 28:14 , 
+setTone                               → 28:16 setTone
+]                                     → 28:23 ]
+ =                                    → 28:24  = 
+createSignal                          → 28:27 createSignal
+(                                     → 28:39 (
+$splice1()                            → 28:40 ${Tone.Warm});…
+)                                     → 28:52 )
+;                                     → 28:53 ;
+const                                 → 29:3 const 
+[                                     → 29:9 [
+step                                  → 29:10 step
+,                                     → 29:14 , 
+setStep                               → 29:16 setStep
+]                                     → 29:23 ]
+ =                                    → 29:24  = 
+createSignal                          → 29:27 createSignal
+(                                     → 29:39 <()…
+()                                    → 29:54 () 
+=>                                    → 29:57 =>
+0                                     → 29:60 0
+)                                     → 29:61 )
+;                                     → 29:62 ;
+return                                → 30:3 return 
+(                                     → 30:10 (
+<                                     → 31:5 <
+span                                  → 31:6 span
+onclick                               → 32:7 onclick
+=                                     → 32:14 =
+{                                     → 32:15 {
+()                                    → 32:16 () 
+=>                                    → 32:19 =>
+ {                                    → 32:21  {
+setFlag                               → 33:9 setFlag
+(                                     → 33:16 (
+false                                 → 33:17 false
+)                                     → 33:22 )
+;                                     → 33:23 ;
+setTone                               → 34:9 setTone
+(                                     → 34:16 (
+$splice2()                            → 34:17 ${Tone.Cool});…
+)                                     → 34:29 )
+;                                     → 34:30 ;
+setStep                               → 35:9 setStep
+(                                     → 35:16 (
+()                                    → 35:17 () 
+=>                                    → 35:20 =>
+()                                    → 35:23 () 
+=>                                    → 35:26 =>
+1                                     → 35:29 1
+)                                     → 35:30 )
+;                                     → 35:31 ;
+}                                     → 36:7 }
+}                                     → 36:8 }
+>                                     → 36:9 …
+{                                     → 38:7 {
+flag                                  → 38:8 flag
+()                                    → 38:12 ()
+ +                                    → 38:14  + 
+" "                                   → 38:17 " "
+ +                                    → 38:20  + 
+tone                                  → 38:23 tone
+()                                    → 38:27 ()
+ +                                    → 38:29  + 
+" "                                   → 38:32 " "
+ +                                    → 38:35  + 
+step                                  → 38:38 step
+()                                    → 38:42 ()
+()                                    → 38:44 ()
+}                                     → 38:46 }
+</                                    → 39:5 </
+span                                  → 39:7 span
+>                                     → 39:11 >
+)                                     → 39:12 …
+;                                     → 40:4 ;
+}                                     → 41:1 }
+;                                     → 41:2 `;…
+);                                    → 41:2 `;…
 
-// 42:36
-($splice0) => ($Widened => <  → 42:39 <$Widened…
-$Widened                      → 42:40 $Widened
-/>                            → 42:48  />`);…
-)(                            → 42:51 `);…
-$splice0()                    → 42:40 $Widened…
-)                             → 42:48  />`);…
-);                            → 42:51 `);…
+// 44:36
+($splice0) => ($Widened => <  → 44:39 <$Widened…
+$Widened                      → 44:40 $Widened
+/>                            → 44:48  />`);…
+)(                            → 44:51 `);…
+$splice0()                    → 44:40 $Widened…
+)                             → 44:48  />`);…
+);                            → 44:51 `);…

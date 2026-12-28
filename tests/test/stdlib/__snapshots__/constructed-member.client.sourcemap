@@ -1,34 +1,23 @@
-// 7:15
-() => require  → 7:18 require("solid-js")`;…
-(              → 7:25 (
-"solid-js"     → 7:26 "solid-js"
-)              → 7:36 )
-);             → 7:37 `;…
+// 7:12
+() => ({                                      → 7:20 …
+createRoot: require("solid-js").createRoot,   → 8:12 createRoot…
+geometry: require("app").geometry, }));       → 9:12 geometry…
 
-// 11:18
-() => require  → 11:21 require("app").geometry`;…
-(              → 11:28 (
-"app"          → 11:29 "app"
-)              → 11:34 )
-.              → 11:35 .
-geometry       → 11:36 geometry
-);             → 11:44 `;…
-
-// 13:18
-($splice0, $splice1) => $splice0()  → 13:21 $Solid.createRoot(()…
-.                                   → 13:27 .
-createRoot                          → 13:28 createRoot
-(                                   → 13:38 (
-()                                  → 13:39 () 
-=>                                  → 13:42 =>
-new (                               → 13:45 new…
-$splice1()                          → 13:49 $geometry.Circle(2).diameter)`;…
-.                                   → 13:58 .
-Circle                              → 13:59 Circle
-)(                                  → 13:65 (2).diameter)`;…
-2                                   → 13:66 2
-)                                   → 13:67 )
-.                                   → 13:68 .
-diameter                            → 13:69 diameter
-)                                   → 13:77 )
-);                                  → 13:78 `;…
+// 15:18
+($prelude0) => {  → 15:21 createRoot(()…
+createRoot        → 15:21 createRoot
+(                 → 15:31 (
+()                → 15:32 () 
+=>                → 15:35 =>
+new               → 15:38 new 
+geometry          → 15:42 geometry
+.                 → 15:50 .
+Circle            → 15:51 Circle
+(                 → 15:57 (
+2                 → 15:58 2
+)                 → 15:59 )
+.                 → 15:60 .
+diameter          → 15:61 diameter
+)                 → 15:69 )
+;                 → 15:70 `;…
+);                → 15:70 `;…

@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { build } from "../dist/index.js";
 
-const greet = cs`require("app").greet`;
+const cs = prelude`
+  import { greet } from "app";
+`;
+
+const greet = cs`greet`;
 
 test("the value is `module.exports`, its packages `require` calls", async () => {
   const { code } = await build({
@@ -11,7 +15,7 @@ test("the value is `module.exports`, its packages `require` calls", async () => 
     modules: { app: "1.0.0" },
   });
   assert.match(code, /require\("app"\)\.greet/);
-  assert.match(code, /\nmodule\.exports = \(\$value0\);$/);
+  assert.match(code, /\nmodule\.exports = \(\$value\d+\);$/);
   assert.doesNotMatch(code, /^(import|export) /m);
 });
 

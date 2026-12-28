@@ -6,18 +6,19 @@ import { drawReactNative } from "./drawReactNative.ts";
 // it's handed to. A splice of code runs it at each read, so the two reads
 // build two objects. `state/prop-read-twice.test.tsx` is the same in Solid.
 const source = `
-import { type Client, cs } from "@backtickjs/core";
+import { type Client, prelude } from "@backtickjs/core";
 
-const React = cs\`require("react")\`;
-
-const RN = cs\`require("react-native")\`;
+const cs = prelude\`
+  import { useState } from "react";
+  import { Text } from "react-native";
+\`;
 
 async function Compare({ value }: { value: Client<{ count: number }> }) {
-  return cs\`<$RN.Text>{$value === $value ? "same" : "different"}</$RN.Text>\`;
+  return cs\`<Text>{$value === $value ? "same" : "different"}</Text>\`;
 }
 
 const Parent = cs\`() => {
-  const [count] = $React.useState(0);
+  const [count] = useState(0);
   return <>{\${<Compare value={cs\`({ count })\`} />}}</>;
 }\`;
 

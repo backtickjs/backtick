@@ -1,22 +1,25 @@
-// 9:15
+// 9:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => require("solid-js"));
+exports.default = (() => ({ For: require("solid-js").For, createSignal: require("solid-js").createSignal, }));
 }
 
-// 21:21
+// 23:21
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1, $splice2) => (props) => {
-    const [items, setItems] = $splice0().createSignal([]);
-    const started = window.setTimeout(() => {
-        if (props.more()) {
-            setItems($splice1());
-        }
-    }, 0);
-    return (($Solid => <$Solid.For each={items()}>{(item) => <em>{item}</em>}</$Solid.For>)($splice2()));
+exports.default = (($prelude0, $splice1) => {
+    const { createSignal, For } = $prelude0();
+    return (props) => {
+        const [items, setItems] = createSignal([]);
+        const started = window.setTimeout(() => {
+            if (props.more()) {
+                setItems($splice1());
+            }
+        }, 0);
+        return <For each={items()}>{(item) => <em>{item}</em>}</For>;
+    };
 });
 }
 
@@ -24,15 +27,18 @@ exports.default = (($splice0, $splice1, $splice2) => (props) => {
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (($splice0, $splice1) => () => {
-    const [asked, setAsked] = $splice0().createSignal(0);
-    return (<div>
+exports.default = (($prelude0, $splice1) => {
+    const { createSignal } = $prelude0();
+    return () => {
+        const [asked, setAsked] = createSignal(0);
+        return (<div>
       <span>{"asked " + asked()}</span>
       {($WaitingList => <$WaitingList more={() => {
-                setAsked(asked() + 1);
-                return asked() < 5;
-            }}/>)($splice1())}
+                    setAsked(asked() + 1);
+                    return asked() < 5;
+                }}/>)($splice1())}
     </div>);
+    };
 });
 }
 

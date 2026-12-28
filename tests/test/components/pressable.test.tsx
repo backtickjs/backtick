@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { evaluate } from "../evaluate.ts";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A drawing read the way Testing Library reads one: by role and by text, with
 // a click a user would make.
@@ -15,7 +17,7 @@ const Solid = cs`require("solid-js")`;
 // and `Text` takes a press, and this takes both — so a checkbox and a label are
 // one tap target while staying separately styled.
 const Row = cs`() => {
-  const [count, setCount] = $Solid.createSignal(0);
+  const [count, setCount] = createSignal(0);
   return (
     <button
       id="row"
