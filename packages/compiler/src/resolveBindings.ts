@@ -80,7 +80,14 @@ export interface ResolvedScopes {
  * `refs` are a hole's placeholder, or an unbraced `$name`, a tag's name among
  * them.
  */
-export type ResolvedParam = ResolvedSplice | ResolvedCapture;
+export type ResolvedParam = ResolvedPrelude | ResolvedSplice | ResolvedCapture;
+
+/** The file's prelude, and the names the script reads from it. */
+interface ResolvedPrelude {
+  kind: "prelude";
+  expression: ts.Expression;
+  names: string[];
+}
 
 interface ResolvedSplice {
   kind: "splice";

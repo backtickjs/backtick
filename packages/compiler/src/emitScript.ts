@@ -74,7 +74,7 @@ export function scriptEdits(
   const at = (identifier: ts.Identifier) =>
     script.toSourceRange(identifier).start;
   params.forEach((param, index) => {
-    if (param.kind === "capture") {
+    if (param.kind !== "splice") {
       return;
     }
     const edit: Edit = {
@@ -111,7 +111,7 @@ export function scriptEdits(
 export function emitScript(
   ts: typeof import("typescript"),
   script: ClientScript,
-  params: readonly string[],
+  params: readonly ResolvedParam[],
   edits: ReadonlyMap<number, Edit>,
 ): EmittedScript {
   const sourceFile = script.sourceFile;
@@ -237,12 +237,16 @@ export function emitScript(
         f.createArrowFunction(
           undefined,
           undefined,
-          params.map((name) =>
-            f.createParameterDeclaration(undefined, undefined, name),
+          params.map((param, index) =>
+            f.createParameterDeclaration(
+              undefined,
+              undefined,
+              paramName(param, index),
+            ),
           ),
           undefined,
           f.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-          body,
+          withPrelude(ts, f, params, body),
         ),
         statement,
       );
@@ -269,6 +273,44 @@ export function emitScript(
     code,
     map: moved(output.sourceMapText!, script),
   };
+}
+
+// A script's body, after the names it reads from its prelude:
+// `{ const { useState } = $prelude0(); return body; }`.
+function withPrelude(
+  ts: typeof import("typescript"),
+  f: ts.NodeFactory,
+  params: readonly ResolvedParam[],
+  body: ts.Expression,
+): ts.ConciseBody {
+  const prelude = params.find((param) => param.kind === "prelude");
+  if (prelude === undefined) {
+    return body;
+  }
+  const names = f.createVariableDeclaration(
+    f.createObjectBindingPattern(
+      prelude.names.map((name) =>
+        f.createBindingElement(undefined, undefined, name),
+      ),
+    ),
+    undefined,
+    undefined,
+    f.createCallExpression(
+      f.createIdentifier(paramName(prelude, params.indexOf(prelude))),
+      undefined,
+      [],
+    ),
+  );
+  return f.createBlock(
+    [
+      f.createVariableStatement(
+        undefined,
+        f.createVariableDeclarationList([names], ts.NodeFlags.Const),
+      ),
+      f.createReturnStatement(body),
+    ],
+    true,
+  );
 }
 
 // A map into the script's text, moved to where each position stands in the

@@ -1,11 +1,6 @@
 import type ts from "typescript";
 import type { Diagnostic } from "./diagnostics.js";
-import {
-  type EmittedScript,
-  emitScript,
-  paramName,
-  scriptEdits,
-} from "./emitScript.js";
+import { type EmittedScript, emitScript, scriptEdits } from "./emitScript.js";
 import { isClass } from "./isClass.js";
 import type { CompiledScript } from "./compileScript.js";
 import { isComponentTag } from "./isComponentTag.js";
@@ -192,6 +187,11 @@ export function rewriteScript(
   const paramsLiteral = ts.factory.createArrayLiteralExpression(
     params.map((param) => {
       switch (param.kind) {
+        case "prelude":
+          return objectLiteral({
+            kind: string("splice"),
+            bindings: ts.factory.createArrayLiteralExpression([], false),
+          });
         case "splice":
           return objectLiteral({
             kind: string("splice"),
@@ -219,7 +219,7 @@ export function rewriteScript(
   const emitted = emitScript(
     ts,
     clientScript,
-    params.map(paramName),
+    params,
     scriptEdits(clientScript, bindings, params),
   );
 
