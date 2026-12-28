@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { describe, it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { type Client, createRuntime, prelude } from "@backtickjs/core";
+import { reactVersions } from "./reactVersions.tsx";
 
 // A CommonJS package's default export is its `default` to a client, where Node
 // reads all of `module.exports`: typed as the client gets it, however it's
@@ -54,5 +55,25 @@ describe("a default import in a prelude", () => {
       return new Doubled(2).double();
     })()`);
     assert.equal(value, 4);
+  });
+});
+
+describe("a default import of a package without one", () => {
+  it("is the package, however the app's module map has it", async () => {
+    const { code } = await build({
+      input: reactVersions,
+      modules: { react: "19.2.3" },
+    });
+    const react = createRequire(import.meta.url)("react");
+    for (const module of [
+      react, // `require("react")`
+      { ...react, default: react }, // `import * as React`, as Metro has it
+    ]) {
+      const runtime = createRuntime({
+        moduleMap: { react: module },
+        installedPackages: { react: "19.2.3" },
+      });
+      assert.deepEqual(runtime.exec(code), [react.version, react.version]);
+    }
   });
 });

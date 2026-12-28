@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => ({ Slider: require("acme-ui/slider").default, Package: require("acme-ui/slider"), }));
+exports.default = (() => ({ Slider: require("acme-ui/slider").default ?? require("acme-ui/slider"), Package: require("acme-ui/slider"), }));
 }
 
 // 12:23

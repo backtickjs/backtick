@@ -20,11 +20,15 @@ describe("a prelude's script", () => {
         'import { "a-b" as c } from "@x/y";',
         '({ c: require("@x/y")["a-b"], })',
       ],
-      ['import a from "x";', '({ a: require("x").default, })'],
+      ['import a from "x";', '({ a: require("x").default ?? require("x"), })'],
+      [
+        'import { default as a } from "x";',
+        '({ a: require("x").default ?? require("x"), })',
+      ],
       ['import * as a from "x";', '({ a: require("x"), })'],
       [
         'import a, { b } from "x"; import { c } from "y";',
-        '({ a: require("x").default, b: require("x").b, c: require("y").c, })',
+        '({ a: require("x").default ?? require("x"), b: require("x").b, c: require("y").c, })',
       ],
       ["", "({ })"],
     ] as const) {

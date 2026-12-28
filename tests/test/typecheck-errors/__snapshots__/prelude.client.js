@@ -2,7 +2,7 @@
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => ({ createSignal: require("solid-js").createSignal, Button: require("acme-ui").Button, nope: require("solid-js").nope, missing: require("not-installed").default, }));
+exports.default = (() => ({ createSignal: require("solid-js").createSignal, Button: require("acme-ui").Button, nope: require("solid-js").nope, missing: require("not-installed").default ?? require("not-installed"), }));
 }
 
 // 14:30

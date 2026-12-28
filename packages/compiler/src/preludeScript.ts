@@ -19,6 +19,10 @@ export function importedNames(
       return [];
     }
     const required = `require(${moduleSpecifier.getText(file)})`;
+    // A package without a default export, as React, is its own, as TypeScript
+    // types it. Not told by `__esModule`, as bundlers do: a module map may hold
+    // an ES module, which has no such flag.
+    const defaultExport = `${required}.default ?? ${required}`;
     const imported = (
       name: ts.Identifier,
       code: string,
@@ -31,7 +35,7 @@ export function importedNames(
     const { name, namedBindings } = importClause;
     const names: ImportedName[] = [];
     if (name !== undefined) {
-      names.push(imported(name, `${required}.default`));
+      names.push(imported(name, defaultExport));
     }
     if (namedBindings === undefined) {
       return names;
@@ -44,10 +48,13 @@ export function importedNames(
       propertyName = name,
       isTypeOnly,
     } of namedBindings.elements) {
-      const member = ts.isStringLiteral(propertyName)
-        ? `[${propertyName.getText(file)}]`
-        : `.${propertyName.text}`;
-      names.push(imported(name, `${required}${member}`, isTypeOnly));
+      const code =
+        propertyName.text === "default"
+          ? defaultExport
+          : ts.isStringLiteral(propertyName)
+            ? `${required}[${propertyName.getText(file)}]`
+            : `${required}.${propertyName.text}`;
+      names.push(imported(name, code, isTypeOnly));
     }
     return names;
   });

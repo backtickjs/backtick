@@ -1,11 +1,11 @@
-// 10:12
+// 11:12
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = (() => ({ Slider: require("acme-ui/slider").default, Named: require("acme-ui/slider").default, Package: require("acme-ui/slider"), }));
+exports.default = (() => ({ Slider: require("acme-ui/slider").default ?? require("acme-ui/slider"), Named: require("acme-ui/slider").default ?? require("acme-ui/slider"), Package: require("acme-ui/slider"), }));
 }
 
-// 32:28
+// 33:28
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -15,7 +15,7 @@ exports.default = (($prelude0) => {
 });
 }
 
-// 33:28
+// 34:28
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -25,7 +25,7 @@ exports.default = (($prelude0) => {
 });
 }
 
-// 34:28
+// 35:28
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -35,7 +35,7 @@ exports.default = (($prelude0) => {
 });
 }
 
-// 38:29
+// 39:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -52,7 +52,7 @@ exports.default = (($prelude0) => {
 });
 }
 
-// 50:29
+// 51:29
 (module, exports, require) => {
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
