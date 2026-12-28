@@ -3,7 +3,7 @@ import type ts from "typescript";
 /** const <name> = <value>; */
 export function constant(
   ts: typeof import("typescript"),
-  name: ts.Identifier,
+  name: ts.BindingName,
   value: ts.Expression,
 ): ts.VariableStatement {
   return ts.factory.createVariableStatement(

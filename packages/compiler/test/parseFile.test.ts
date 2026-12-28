@@ -13,7 +13,7 @@ describe("a file's prelude", () => {
       const Box = cs\`View\`;
     `;
     const { prelude, scripts } = parseSourceText(ts, "host.tsx", host);
-    const { file, start, text } = prelude!;
+    const { file, start } = prelude!;
     assert.deepStrictEqual(
       file.statements.map((node) => node.getText()),
       [
@@ -21,7 +21,7 @@ describe("a file's prelude", () => {
         'import { Text, View } from "react-native";',
       ],
     );
-    assert.strictEqual(host.slice(start, start + text.length), text);
+    assert.strictEqual(host.slice(start, start + file.text.length), file.text);
     assert.strictEqual(scripts.length, 1);
   });
 

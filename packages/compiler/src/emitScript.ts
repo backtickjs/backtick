@@ -4,6 +4,7 @@ import type ts from "typescript";
 import type { ClientScript } from "./parseFile.js";
 import type { BindingResolution, ResolvedParam } from "./resolveBindings.js";
 import { namesValue } from "./inTypePosition.js";
+import { constant } from "./nodeFactory.js";
 import { tagRoot } from "./tagRoot.js";
 
 /** A script as the client runs it, and where its code came from. */
@@ -246,7 +247,7 @@ export function emitScript(
           ),
           undefined,
           f.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-          withPrelude(ts, f, params, body),
+          withPrelude(ts, params, body),
         ),
         statement,
       );
@@ -279,7 +280,6 @@ export function emitScript(
 // `{ const { useState } = $prelude0(); return body; }`.
 function withPrelude(
   ts: typeof import("typescript"),
-  f: ts.NodeFactory,
   params: readonly ResolvedParam[],
   body: ts.Expression,
 ): ts.ConciseBody {
@@ -287,28 +287,19 @@ function withPrelude(
   if (prelude === undefined) {
     return body;
   }
-  const names = f.createVariableDeclaration(
-    f.createObjectBindingPattern(
-      prelude.names.map((name) =>
-        f.createBindingElement(undefined, undefined, name),
-      ),
-    ),
-    undefined,
-    undefined,
-    f.createCallExpression(
-      f.createIdentifier(paramName(prelude, params.indexOf(prelude))),
-      undefined,
-      [],
+  const f = ts.factory;
+  const names = f.createObjectBindingPattern(
+    prelude.names.map((name) =>
+      f.createBindingElement(undefined, undefined, name),
     ),
   );
+  const read = f.createCallExpression(
+    f.createIdentifier(paramName(prelude, params.indexOf(prelude))),
+    undefined,
+    [],
+  );
   return f.createBlock(
-    [
-      f.createVariableStatement(
-        undefined,
-        f.createVariableDeclarationList([names], ts.NodeFlags.Const),
-      ),
-      f.createReturnStatement(body),
-    ],
+    [constant(ts, names, read), f.createReturnStatement(body)],
     true,
   );
 }

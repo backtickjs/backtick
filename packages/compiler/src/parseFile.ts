@@ -15,8 +15,7 @@ export interface ParsedFile {
  */
 export interface Prelude {
   sourceNode: ts.TaggedTemplateExpression;
-  text: string;
-  // the text, parsed
+  // its text, parsed
   file: ts.SourceFile;
   // where the text starts in the host file
   start: number;
@@ -149,7 +148,7 @@ function getPrelude(
     ts.ScriptTarget.Latest,
     true,
   );
-  return { prelude: { sourceNode, text, file, start }, diagnostics };
+  return { prelude: { sourceNode, file, start }, diagnostics };
 }
 
 // Whether a prelude is the file's `const cs = prelude`…`;`, at its top level.

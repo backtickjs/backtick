@@ -143,7 +143,7 @@ export function resolveBindings(
   // The prelude's imports count as the host's, for scripts' names to resolve.
   const file = ts.createSourceFile(
     sourceFile.fileName,
-    `${combined.text}\n${prelude?.text ?? ""}`,
+    `${combined.text}\n${prelude?.file.text ?? ""}`,
     ts.ScriptTarget.Latest,
     true,
   );

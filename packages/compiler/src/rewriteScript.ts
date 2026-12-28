@@ -4,6 +4,7 @@ import { type EmittedScript, emitScript, scriptEdits } from "./emitScript.js";
 import { isClass } from "./isClass.js";
 import type { CompiledScript } from "./compileScript.js";
 import { isComponentTag } from "./isComponentTag.js";
+import { constant } from "./nodeFactory.js";
 import type { ClientScript } from "./parseFile.js";
 import type { BindingResolution, ResolvedParam } from "./resolveBindings.js";
 import { readsRequire, requiredPackage } from "./requires.js";
@@ -34,31 +35,22 @@ export function moduleDeclaration(
 ): ts.VariableStatement {
   const f = ts.factory;
   const string = (text: string) => f.createStringLiteral(text);
-  return f.createVariableStatement(
-    undefined,
-    f.createVariableDeclarationList(
+  return constant(
+    ts,
+    name,
+    f.createObjectLiteralExpression(
       [
-        f.createVariableDeclaration(
-          name,
-          undefined,
-          undefined,
-          f.createObjectLiteralExpression(
-            [
-              f.createPropertyAssignment("id", string(id)),
-              f.createPropertyAssignment("code", string(code)),
-              f.createPropertyAssignment("map", string(map)),
-              f.createPropertyAssignment("params", params),
-              f.createPropertyAssignment(
-                "dependencies",
-                f.createArrayLiteralExpression(dependencies.map(string), false),
-              ),
-              f.createPropertyAssignment("scope", string(scope)),
-            ],
-            true,
-          ),
+        f.createPropertyAssignment("id", string(id)),
+        f.createPropertyAssignment("code", string(code)),
+        f.createPropertyAssignment("map", string(map)),
+        f.createPropertyAssignment("params", params),
+        f.createPropertyAssignment(
+          "dependencies",
+          f.createArrayLiteralExpression(dependencies.map(string), false),
         ),
+        f.createPropertyAssignment("scope", string(scope)),
       ],
-      ts.NodeFlags.Const,
+      true,
     ),
   );
 }
