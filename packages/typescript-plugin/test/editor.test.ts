@@ -43,7 +43,9 @@ function languageServiceFor(
     getDefaultLibFileName: (options) => ts.getDefaultLibFilePath(options),
     fileExists: (name) => name in files || ts.sys.fileExists(name),
     readFile,
-    directoryExists: ts.sys.directoryExists,
+    directoryExists: (name) =>
+      Object.keys(files).some((file) => file.startsWith(join(name, "/"))) ||
+      ts.sys.directoryExists(name),
     getDirectories: ts.sys.getDirectories,
     realpath: ts.sys.realpath,
   };
@@ -350,6 +352,27 @@ describe("a prelude in the editor", () => {
       const definitions = service.getDefinitionAtPosition(fixture, position);
       assert.match(definitions?.[0]?.fileName ?? "", /signal\.d\.ts$/);
     }
+  });
+
+  it("types a default import as the package's default export", () => {
+    // A CommonJS package, whose default is all of its exports to Node.
+    const slider = join(import.meta.dirname, "node_modules", "slider");
+    const file = join(import.meta.dirname, "default.mts");
+    const service = languageServiceFor(file, {
+      [file]:
+        'import { prelude } from "@backtickjs/core";\n' +
+        'const cs = prelude`import Slider from "slider";`;\n' +
+        "export const make = cs`(): Slider => new Slider(1)`;\n",
+      [join(slider, "package.json")]: '{ "name": "slider" }',
+      [join(slider, "index.d.ts")]:
+        "export default class Slider { constructor(value: number); }",
+    });
+    assert.deepEqual(
+      service
+        .getSemanticDiagnostics(file)
+        .map(({ messageText }) => messageText),
+      [],
+    );
   });
 
   // What an editor suggests for `name` at the end of the first `text`.

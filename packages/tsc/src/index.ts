@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import { unmangle } from "@backtickjs/compiler";
 import { getBacktickLanguagePlugin } from "@backtickjs/language-plugin";
 import {
+  bundlePreludeImports,
   getBacktickDiagnostics,
   unmangleDiagnostic,
 } from "@backtickjs/language-service";
@@ -135,6 +136,7 @@ function patchDecorateProgram() {
     volarDecorateProgram(language, program);
     refuseJavaScriptEmit(program.getCompilerOptions());
     unmangleDeclarations(program);
+    bundlePreludeImports(program);
 
     const getSemanticDiagnostics = program.getSemanticDiagnostics.bind(program);
     program.getSemanticDiagnostics = (sourceFile, cancellationToken) => {

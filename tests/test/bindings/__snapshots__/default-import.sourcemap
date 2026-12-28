@@ -1,0 +1,228 @@
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+new                   → new
+                      →  
+__cs_Slider           → Slider
+(                     → (
+3                     → 3
+)                     → )
+.                     → .
+value                 → value
+                      →  
++                     → +
+                      →  
+__cs_Slider           → Slider
+.                     → .
+max                   → max
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+new                   → new
+                      →  
+__cs_Named            → Named
+(                     → (
+4                     → 4
+)                     → )
+.                     → .
+value                 → value
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+new                   → new
+                      →  
+__cs_Package          → Package
+.                     → .
+default               → default
+(                     → (
+5                     → 5
+)                     → )
+.                     → .
+value                 → value
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+(                     → (
+__cs_slider           → slider
+:                     → :
+                      →  
+__cs_Slider           → Slider
+<                     → <
+3                     → 3
+>                     → >
+,                     → ,
+                      →  
+__cs_same             → same
+:                     → :
+                      →  
+__cs_Type             → Type
+<                     → <
+3                     → 3
+>                     → >
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n      
+const                 → const
+                      →  
+__cs_three            → three
+:                     → :
+                      →  
+3                     → 3
+                      →  
+=                     → =
+                      →  
+__cs_slider           → slider
+.                     → .
+value                 → value
+;                     → ;
+\n                    → \n      
+const                 → const
+                      →  
+__cs_refs             → refs
+:                     → :
+                      →  
+{                     → {
+                      →  
+slider                → slider
+:                     → :
+                      →  
+__cs_Slider           → Slider
+                      →  
+|                     → |
+                      →  
+null                  → null
+;                     → ;
+                      →  
+props                 → props
+:                     → :
+                      →  
+__cs_Package          → Package
+.                     → .
+SliderProps           → SliderProps
+                      →  
+}                     → }
+                      →  
+=                     → =
+                      →  
+{                     → {
+\n                    → \n        
+slider                → slider
+:                     → :
+                      →  
+__cs_same             → same
+,                     → ,
+\n                    → \n        
+props                 → props
+:                     → :
+                      →  
+{                     → {
+                      →  
+value                 → value
+:                     → :
+                      →  
+__cs_three            → three
+                      →  
+}                     → }
+,                     → ,
+\n                    → \n      
+}                     → }
+;                     → ;
+\n                    → \n      
+return                → return
+                      →  
+__cs_refs             → refs
+.                     → .
+props                 → props
+.                     → .
+value                 → value
+                      →  
++                     → +
+                      →  
+Number                → Number
+(                     → (
+__cs_refs             → refs
+.                     → .
+slider                → slider
+                      →  
+===                   → ===
+                      →  
+__cs_same             → same
+)                     → )
+;                     → ;
+\n                    → \n    
+}                     → }
+)                     → )
+(                     → (
+new                   → new
+                      →  
+__cs_Slider           → Slider
+(                     → (
+3                     → 3
+)                     → )
+,                     → ,
+                      →  
+new                   → new
+                      →  
+__cs_Slider           → Slider
+(                     → (
+3                     → 3
+)                     → )
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n      
+class                 → class
+                      →  
+__cs_Doubled          → Doubled
+                      →  
+extends               → extends
+                      →  
+__cs_Slider           → Slider
+                      →  
+{                     → {
+\n                    → \n        
+double                → double
+                      →  
+=                     → =
+                      →  
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+this                  → this
+.                     → .
+value                 → value
+                      →  
+*                     → *
+                      →  
+2                     → 2
+;                     → ;
+\n                    → \n      
+}                     → }
+\n                    → \n      
+return                → return
+                      →  
+new                   → new
+                      →  
+__cs_Doubled          → Doubled
+(                     → (
+2                     → 2
+)                     → )
+.                     → .
+double                → double
+(                     → (
+)                     → )
+;                     → ;
+\n                    → \n    
+}                     → }
+)                     → )
+(                     → (
+)                     → )
+)())                  → ` [-semantic -navigation]

@@ -1,0 +1,50 @@
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+new                   → new
+                      →  
+__cs_Slider           → Slider
+.                     → .
+default               → default
+(                     → (
+1                     → 1
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+__cs_Package          → Package
+.                     → .
+default               → default
+.                     → .
+default               → default
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+new                   → new
+                      →  
+__cs_Slider           → Slider
+(                     → (
+"1"                   → "1"
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+__cs_slider           → slider
+:                     → :
+                      →  
+__cs_Slider           → Slider
+)                     → )
+:                     → :
+                      →  
+string                → string
+                      →  
+=>                    → =>
+                      →  
+__cs_slider           → slider
+.                     → .
+value                 → value
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+new                   → new
+                      →  
+__cs_Type             → Type
+(                     → (
+1                     → 1
+)                     → )
+)())                  → ` [-semantic -navigation]

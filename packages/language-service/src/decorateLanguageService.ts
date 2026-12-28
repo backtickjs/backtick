@@ -1,6 +1,7 @@
 import { mangle } from "@backtickjs/compiler";
 import type { Language } from "@volar/language-core";
 import type ts from "typescript";
+import { bundlePreludeImports } from "./bundlePreludeImports.js";
 import { getBacktickDiagnostics } from "./getBacktickDiagnostics.js";
 import { importOnItsSide } from "./importSides.js";
 import {
@@ -94,6 +95,11 @@ export function decorateLanguageService(
 
   return new Proxy(inner, {
     get(target, property, receiver) {
+      // Each edit makes a new program, which the call about to be made checks.
+      const program = inner.getProgram();
+      if (program !== undefined) {
+        bundlePreludeImports(program);
+      }
       return Object.hasOwn(overrides, property)
         ? overrides[property as keyof ts.LanguageService]
         : Reflect.get(target, property, receiver);
