@@ -44,17 +44,31 @@ export function decorateLanguageService(
       return completions && unmangleCompletionInfo(completions);
     },
 
-    getCompletionEntryDetails: (fileName, position, name, ...rest) => {
-      // The editor echoes back the unmangled `name` we returned above, but the
-      // virtual code is keyed by the mangled name; look that up first, falling
-      // back to the name as given for genuine (never-mangled) host symbols.
-      const details =
+    getCompletionEntryDetails: (
+      fileName,
+      position,
+      name,
+      formatOptions,
+      source,
+      ...rest
+    ) => {
+      const detailsOf = (entry: string) =>
         inner.getCompletionEntryDetails(
           fileName,
           position,
-          mangle(name),
+          entry,
+          formatOptions,
+          source,
           ...rest,
-        ) ?? inner.getCompletionEntryDetails(fileName, position, name, ...rest);
+        );
+      // The editor echoes back the unmangled `name` we returned above, but the
+      // virtual code is keyed by the mangled name; look that up first, falling
+      // back to the name as given for genuine (never-mangled) host symbols.
+      // One with a source is imported when accepted, by its name as given.
+      const details =
+        source === undefined
+          ? (detailsOf(mangle(name)) ?? detailsOf(name))
+          : detailsOf(name);
       return details && unmangleCompletionEntryDetails(details);
     },
   };

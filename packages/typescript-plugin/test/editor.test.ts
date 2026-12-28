@@ -328,3 +328,65 @@ describe("a required module in the editor", () => {
     assert.ok(names?.includes("createProgram"));
   });
 });
+
+describe("a prelude in the editor", () => {
+  const fixture = join(import.meta.dirname, "fixtures", "prelude.ts");
+  const source = readFileSync(fixture, "utf8");
+  const service = languageServiceFor(fixture);
+  // Where a name is imported, and where a script reads it.
+  const imported = source.indexOf("createSignal }");
+  const read = source.indexOf("createSignal(");
+
+  it("hovers and goes to a name as the package's", () => {
+    for (const position of [imported, read]) {
+      const info = service.getQuickInfoAtPosition(fixture, position);
+      const shown = ts.displayPartsToString(info?.displayParts);
+      assert.match(shown, /createSignal</);
+      assert.doesNotMatch(shown, /__cs_/);
+      const definitions = service.getDefinitionAtPosition(fixture, position);
+      assert.match(definitions?.[0]?.fileName ?? "", /signal\.d\.ts$/);
+    }
+  });
+
+  // What an editor suggests for `name` at the end of the first `text`.
+  const preferences = { includeCompletionsForModuleExports: true };
+  const suggested = (text: string, name: string) => {
+    const position = source.indexOf(text) + text.length;
+    const entries = service
+      .getCompletionsAtPosition(fixture, position, preferences)
+      ?.entries.filter((entry) => entry.name === name);
+    return { position, entries: entries ?? [] };
+  };
+
+  it("suggests a name it imports once, not to import it again", () => {
+    const { entries } = suggested("cs`createSig", "createSignal");
+    assert.deepEqual(
+      entries.map((entry) => entry.source),
+      [undefined],
+    );
+  });
+
+  it("takes the import of a name a script completes", () => {
+    const { position, entries } = suggested("cs`createMem", "createMemo");
+    assert.equal(entries.length, 1);
+    const details = service.getCompletionEntryDetails(
+      fixture,
+      position,
+      "createMemo",
+      ts.getDefaultFormatCodeSettings(),
+      entries[0]!.source,
+      preferences,
+      entries[0]!.data,
+    );
+    const [change] = details?.codeActions?.[0]?.changes ?? [];
+    const [edit] = change?.textChanges ?? [];
+    assert.ok(edit);
+    const { start, length } = edit.span;
+    const text =
+      source.slice(0, start) + edit.newText + source.slice(start + length);
+    assert.match(
+      text,
+      /import \{ type Accessor, createSignal, createMemo \} from "solid-js";/,
+    );
+  });
+});

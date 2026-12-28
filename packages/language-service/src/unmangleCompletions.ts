@@ -5,15 +5,25 @@ import { unmangleDisplayPart } from "./unmangleDisplayPart";
 export function unmangleCompletionInfo<T extends ts.CompletionInfo>(
   completions: T,
 ): T {
+  const { entries } = completions;
+  // A script's names: one a prelude imports isn't offered as an import again,
+  // as TypeScript, which has it as `__cs_x`, would.
+  const known = new Set(
+    entries.filter(({ name }) => name !== unmangle(name)).map(unmangledName),
+  );
   return {
     ...completions,
-    entries: completions.entries.map((entry) => ({
-      ...entry,
-      name: unmangle(entry.name),
-      insertText: entry.insertText && unmangle(entry.insertText),
-    })),
+    entries: entries
+      .filter(({ name, source }) => source === undefined || !known.has(name))
+      .map((entry) => ({
+        ...entry,
+        name: unmangledName(entry),
+        insertText: entry.insertText && unmangle(entry.insertText),
+      })),
   };
 }
+
+const unmangledName = ({ name }: ts.CompletionEntry) => unmangle(name);
 
 export function unmangleCompletionEntryDetails(
   details: ts.CompletionEntryDetails,
