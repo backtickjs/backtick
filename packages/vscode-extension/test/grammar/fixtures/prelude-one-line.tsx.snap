@@ -1,0 +1,40 @@
+>const cs = prelude`import { useState } from "react"`;
+#^^^^^ source.tsx meta.var.expr.tsx storage.type.tsx
+#     ^ source.tsx meta.var.expr.tsx
+#      ^^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx
+#        ^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+#         ^ source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+#          ^ source.tsx meta.var.expr.tsx
+#           ^^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx entity.name.function.tagged-template.tsx
+#                  ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx string.template.tsx punctuation.definition.string.template.begin.tsx
+#                   ^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx keyword.control.import.tsx
+#                         ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx
+#                          ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx meta.block.tsx punctuation.definition.block.tsx
+#                           ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx meta.block.tsx
+#                            ^^^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx meta.block.tsx variable.other.readwrite.alias.tsx
+#                                    ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx meta.block.tsx
+#                                     ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx meta.block.tsx punctuation.definition.block.tsx
+#                                      ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx
+#                                       ^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx keyword.control.from.tsx
+#                                           ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx
+#                                            ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx string.quoted.double.tsx punctuation.definition.string.begin.tsx
+#                                             ^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx string.quoted.double.tsx
+#                                                  ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx meta.embedded.prelude.tsx meta.import.tsx string.quoted.double.tsx punctuation.definition.string.end.tsx
+#                                                   ^ source.tsx meta.var.expr.tsx meta.tagged-template.prelude.tsx string.template.tsx punctuation.definition.string.template.end.tsx
+#                                                    ^ source.tsx punctuation.terminator.statement.tsx
+>const after = cs`useState(1)`;
+#^^^^^ source.tsx meta.var.expr.tsx storage.type.tsx
+#     ^ source.tsx meta.var.expr.tsx
+#      ^^^^^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx meta.definition.variable.tsx variable.other.constant.tsx
+#           ^ source.tsx meta.var.expr.tsx meta.var-single-variable.expr.tsx
+#            ^ source.tsx meta.var.expr.tsx keyword.operator.assignment.tsx
+#             ^ source.tsx meta.var.expr.tsx
+#              ^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx entity.name.function.tagged-template.tsx
+#                ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx string.template.tsx punctuation.definition.string.template.begin.tsx
+#                 ^^^^^^^^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.function-call.tsx entity.name.function.tsx
+#                         ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.brace.round.tsx
+#                          ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx constant.numeric.decimal.tsx
+#                           ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx meta.embedded.client-script.tsx meta.brace.round.tsx
+#                            ^ source.tsx meta.var.expr.tsx meta.tagged-template.client-script.tsx string.template.tsx punctuation.definition.string.template.end.tsx
+#                             ^ source.tsx punctuation.terminator.statement.tsx
+>

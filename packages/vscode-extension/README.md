@@ -8,7 +8,8 @@ release.
 ## Features
 
 - **Client scripts highlighted as TSX.** The body of every `` cs`…` `` template
-  is coloured as the TSX it is, not as a string.
+  is coloured as the TSX it is, not as a string, and so are the imports in a
+  `` prelude`…` ``.
 - **Splices marked.** Each `$name` that carries a server value into a script is
   coloured as a splice, so you can see what crosses to the client.
 - **Type-checking inside scripts.** Errors, completions and hover information

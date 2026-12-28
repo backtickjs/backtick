@@ -28,6 +28,36 @@
           "include": "source.tsx#expression"
         }
       ]
+    },
+    {
+      "name": "meta.tagged-template.prelude.tsx",
+      "begin": "(?<![$_[:alnum:]])(prelude)(`)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.tagged-template.tsx"
+        },
+        "2": {
+          "name": "string.template.tsx punctuation.definition.string.template.begin.tsx"
+        }
+      },
+      "end": "`",
+      "endCaptures": {
+        "0": {
+          "name": "string.template.tsx punctuation.definition.string.template.end.tsx"
+        }
+      },
+      "contentName": "meta.embedded.prelude.tsx",
+      "patterns": [
+        {
+          "include": "#prelude-import"
+        },
+        {
+          "include": "source.tsx#comment"
+        },
+        {
+          "include": "source.tsx#punctuation-semicolon"
+        }
+      ]
     }
   ],
   "repository": {
@@ -41,6 +71,25 @@
         },
         {
           "include": "source.tsx#jsx-tag"
+        }
+      ]
+    },
+    "prelude-import": {
+      "comment": "An import in a prelude. TypeScript's own rule ends at a `;` or a line's end, so without a `;` before the closing backtick it reads past it, and the file after it as a string. This one ends at the backtick too.",
+      "name": "meta.import.tsx",
+      "begin": "(?<![$_.[:alnum:]])(import)(?:\\s+(type)(?!\\s+from\\b))?(?![$_[:alnum:]])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.import.tsx"
+        },
+        "2": {
+          "name": "keyword.control.type.tsx"
+        }
+      },
+      "end": "(?=[;`]|$)",
+      "patterns": [
+        {
+          "include": "source.tsx#import-export-declaration"
         }
       ]
     }

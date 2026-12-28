@@ -55,7 +55,8 @@
           "source.js.jsx"
         ],
         "embeddedLanguages": {
-          "meta.embedded.client-script.tsx": "typescriptreact"
+          "meta.embedded.client-script.tsx": "typescriptreact",
+          "meta.embedded.prelude.tsx": "typescriptreact"
         }
       },
       {
