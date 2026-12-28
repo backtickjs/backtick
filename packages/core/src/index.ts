@@ -5,7 +5,7 @@
 
 // The tag, and how a host language spells a script standing in for a value;
 // a script as one value for the bundle.
-export { cs } from "./cs.js";
+export { cs, prelude } from "./cs.js";
 export type { Client } from "./Client.js";
 
 // What a host may hand a client: data or a script.

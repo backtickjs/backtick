@@ -52,3 +52,22 @@ export const cs = Object.assign(
   },
   { awaited, create, lift, require, splice },
 );
+
+/**
+ * A file's `cs`, with imports that all its scripts read by name.
+ *
+ *     const cs = prelude`
+ *       import { useState } from "react";
+ *       import { Text } from "react-native";
+ *     `;
+ */
+export const prelude: (strings: TemplateStringsArray) => typeof cs =
+  Object.assign(
+    (_strings: TemplateStringsArray): typeof cs => {
+      throw new Error(
+        "`prelude` was not compiled. Load the server with @backtickjs/node-plugin or @backtickjs/bun-plugin.",
+      );
+    },
+    // Compiled code only: `const cs = prelude.cs`. Not in the type.
+    { cs },
+  );
