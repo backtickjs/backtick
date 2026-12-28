@@ -1,7 +1,7 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "2o0fd8vprbuxv:11:35",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => "hi";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUsC,YAAM,IAAI","names":[],"ignoreList":[],"sources":["expressions/undefined-return.test.tsx"]}',
@@ -9,7 +9,7 @@ const $module0 = {
   dependencies: [],
   scope: "module",
 };
-const $module1 = {
+const $module_2 = {
   id: "2o0fd8vprbuxv:13:24",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => () => {\n    const stored = $splice0();\n    const caught = $splice1()();\n    return 1;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAY2B,CAAAA,QAAA,EAAAC,QAAA;IACzB,MAAMC,MAAM,GAAGF,QAAA,EAAM;IACrB,MAAMG,MAAM,GAAGF,QAAA,EAAM,EAAE;IACvB,OAAO,CAAC;AACV,CAAC","names":["$splice0","$splice1","stored","caught"],"ignoreList":[],"sources":["expressions/undefined-return.test.tsx"]}',
@@ -20,7 +20,7 @@ const $module1 = {
   dependencies: [],
   scope: "module",
 };
-const $module2 = {
+const $module_3 = {
   id: "2o0fd8vprbuxv:20:43",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmB8CA,QAAA,IAAAA,QAAA,EAAgB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/undefined-return.test.tsx"]}',
@@ -28,12 +28,12 @@ const $module2 = {
   dependencies: [],
   scope: "function",
 };
-const lying = cs.create($module0, []);
-const undefinedReturn = cs.create($module1, [lying, lying]);
+const lying = cs.create($module_1, []);
+const undefinedReturn = cs.create($module_2, [lying, lying]);
 it("undefinedReturn", async (t) => {
   await snapshotCase(
     t,
     "undefinedReturn",
-    cs.create($module2, [undefinedReturn]),
+    cs.create($module_3, [undefinedReturn]),
   );
 });

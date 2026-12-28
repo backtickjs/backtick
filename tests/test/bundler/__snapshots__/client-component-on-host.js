@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { cs } from "@backtickjs/core";
-const $module0 = {
+const $module_1 = {
   id: "wrorvmxf9sod:8:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`);\nexports.default = () => props => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, () => props.n);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAOiB,MAACA,KAAoB;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAASD,KAAK,CAACI,CAAC;IAAA,OAAAH,IAAA;AAAA,IAAK","names":["props","_el$","_tmpl$","_$insert","n"],"ignoreList":[],"sources":["bundler/client-component-on-host.test.tsx"]}',
@@ -13,7 +13,7 @@ const $module0 = {
 };
 // A client component written as a tag on the host, past the typechecker:
 // refused when bundling, as it is a tag in a script.
-const Badge = cs.create($module0, []);
+const Badge = cs.create($module_1, []);
 it("refuses a script as a tag on the host", async () => {
   await assert.rejects(
     build({

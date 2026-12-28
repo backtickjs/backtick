@@ -17,13 +17,37 @@ describe("a script's module", () => {
       "@backtickjs/core",
     );
     const lines = code.split("\n");
-    const declared = lines.findIndex((line) => line === "const $module0 = {");
+    const declared = lines.findIndex((line) => line === "const $module_1 = {");
     assert.ok(declared > lines.findIndex((line) => line.startsWith("import ")));
     assert.ok(
       declared <
         lines.findIndex((line) => line.startsWith("export function row")),
     );
     assert.match(code, /params: \[\{ kind: "splice", bindings: \[\] \}\]/);
-    assert.match(code, /return cs\.create\(\$module0, \[label\]\);/);
+    assert.match(code, /return cs\.create\(\$module_1, \[label\]\);/);
+  });
+
+  it("has a name the host file doesn't use", () => {
+    const code = transpile(
+      ts,
+      "host.tsx",
+      [
+        `import { cs } from "@backtickjs/core";`,
+        "export const one = ($module_1: number) => cs`1`;",
+        "const $module_2 = 2;",
+        "export const two = cs`[${cs`$module_2`}]`;",
+      ].join("\n"),
+      "@backtickjs/core",
+    );
+    assert.match(code, /\(\$module_1\) => cs\.create\(\$module_3, \[\]\)/);
+    const declared = [...code.matchAll(/^const (\$module_\d+) = /gm)].map(
+      ([, name]) => name,
+    );
+    assert.deepStrictEqual(declared.toSorted(), [
+      "$module_2",
+      "$module_3",
+      "$module_4",
+      "$module_5",
+    ]);
   });
 });

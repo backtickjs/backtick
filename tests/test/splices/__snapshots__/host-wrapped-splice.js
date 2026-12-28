@@ -1,7 +1,7 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "10b50l16ofw4d:17:9",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => () => {\n    const outer = $splice0();\n    return $splice1(outer);\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgBY,CAAAA,QAAA,EAAAC,QAAA;IACR,MAAMC,KAAK,GAAGF,QAAA,EAAM;IACpB,OAAOC,QAAA,CAAAC,KAAA,CAGH;AACN,CAAC","names":["$splice0","$splice1","outer"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
@@ -12,7 +12,7 @@ const $module0 = {
   dependencies: [],
   scope: "function",
 };
-const $module1 = {
+const $module_2 = {
   id: "10b50l16ofw4d:19:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $capture1) => () => {\n    const middle = 10;\n    return middle + $splice0($capture1);\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBoB,CAAAA,QAAA,EAAAC,SAAA;IACd,MAAMC,MAAM,GAAG,EAAE;IACjB,OAAOA,MAAM,GAAGF,QAAA,CAAAC,SAAA,CAAkB;AACpC,CAAC","names":["$splice0","$capture1","middle"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
@@ -23,7 +23,7 @@ const $module1 = {
   dependencies: [],
   scope: "function",
 };
-const $module2 = {
+const $module_3 = {
   id: "10b50l16ofw4d:21:29",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoBgCA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
@@ -31,7 +31,7 @@ const $module2 = {
   dependencies: [],
   scope: "function",
 };
-const $module3 = {
+const $module_4 = {
   id: "10b50l16ofw4d:27:9",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()() + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BYA,QAAA,IAAAA,QAAA,EAAM,EAAE,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
@@ -39,7 +39,7 @@ const $module3 = {
   dependencies: [],
   scope: "function",
 };
-const $module4 = {
+const $module_5 = {
   id: "10b50l16ofw4d:38:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0()() + $splice1()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAc,EAAE,GAAGC,QAAA,EAAc,EAAE","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
@@ -50,7 +50,7 @@ const $module4 = {
   dependencies: [],
   scope: "function",
 };
-const $module5 = {
+const $module_6 = {
   id: "10b50l16ofw4d:38:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCiB,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
@@ -58,7 +58,7 @@ const $module5 = {
   dependencies: [],
   scope: "function",
 };
-const $module6 = {
+const $module_7 = {
   id: "10b50l16ofw4d:38:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 2;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqCoC,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
@@ -78,13 +78,13 @@ const $module6 = {
 // it goes there. Anything that resolves a hole by comparing spans gets this one
 // wrong.
 function wrap(start) {
-  return cs.create($module0, [
+  return cs.create($module_1, [
     start,
-    foo(cs.create($module1, [same(cs.create($module2, []))])),
+    foo(cs.create($module_2, [same(cs.create($module_3, []))])),
   ]);
 }
 function foo(start) {
-  return cs.create($module3, [start]);
+  return cs.create($module_4, [start]);
 }
 function same(script) {
   return script;
@@ -93,9 +93,9 @@ it("hostWrappedSplice", async (t) => {
   await snapshotCase(
     t,
     "hostWrappedSplice",
-    cs.create($module4, [
-      wrap(cs.create($module5, [])),
-      wrap(cs.create($module6, [])),
+    cs.create($module_5, [
+      wrap(cs.create($module_6, [])),
+      wrap(cs.create($module_7, [])),
     ]),
   );
 });

@@ -1,7 +1,7 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "6r4m74y7k80e:10:40",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAS2CA,QAAA,IAAAA,QAAA,EAAM","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-string.test.tsx"]}',
@@ -13,5 +13,5 @@ const $module0 = {
 // backslashes intact.
 const value = 'say "hi"\n\\done';
 it("spliceString", async (t) => {
-  await snapshotCase(t, "spliceString", cs.create($module0, [value]));
+  await snapshotCase(t, "spliceString", cs.create($module_1, [value]));
 });

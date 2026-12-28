@@ -25,11 +25,11 @@ export interface RuntimeScript {
 
 /**
  * A script's module, declared once at the top of its host file, every run of
- * the script sharing it: `const $module0 = { id, code, … };`.
+ * the script sharing it: `const $module_1 = { id, code, … };`.
  */
 export function moduleDeclaration(
   ts: typeof import("typescript"),
-  name: string,
+  name: ts.Identifier,
   { id, scope, params }: RuntimeScript,
   { code, map, dependencies }: CompiledScript,
 ): ts.VariableStatement {
@@ -64,16 +64,13 @@ export function moduleDeclaration(
   );
 }
 
-/** A script as the client gets it, `cs.create($module0, [...args])`. */
+/** A script as the client gets it, `cs.create($module_1, [...args])`. */
 export function createCall(
   ts: typeof import("typescript"),
-  moduleName: string,
+  moduleName: ts.Identifier,
   { args }: RuntimeScript,
 ): ts.Expression {
-  return call(ts, "cs", "create", [
-    ts.factory.createIdentifier(moduleName),
-    args,
-  ]);
+  return call(ts, "cs", "create", [moduleName, args]);
 }
 
 export interface RewrittenScript {

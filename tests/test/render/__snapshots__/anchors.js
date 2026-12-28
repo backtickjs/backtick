@@ -5,7 +5,7 @@ import { cs } from "@backtickjs/core";
 import { screen } from "@solidjs/testing-library";
 import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "n7dzmp8jv364:10:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js");\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBASiB,MAAAA,OAAO,CAAC,UAAU,CAAC","names":["require"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -13,7 +13,7 @@ const $module0 = {
   dependencies: ["solid-js"],
   scope: "module",
 };
-const $module1 = {
+const $module_2 = {
   id: "n7dzmp8jv364:11:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("solid-js/web");\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAUoB,MAAAA,OAAO,CAAC,cAAc,CAAC","names":["require"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -21,7 +21,7 @@ const $module1 = {
   dependencies: ["solid-js/web"],
   scope: "module",
 };
-const $module2 = {
+const $module_3 = {
   id: "n7dzmp8jv364:32:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nconst web_4 = require("solid-js/web");\nconst web_5 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>clear`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = ($splice0, $splice1) => () => {\n    const [ids, setIds] = $splice0().createSignal([1, 2, 3]);\n    const clear = () => {\n        setIds([]);\n    };\n    return [(() => {\n            var _el$ = _tmpl$();\n            _el$.$$click = clear;\n            return _el$;\n        })(), (0, web_5.memo)(() => ($Solid => (0, web_4.createComponent)($Solid.For, {\n            get each() {\n                return ids();\n            },\n            children: id => (() => {\n                var _el$2 = _tmpl$2();\n                (0, web_3.insert)(_el$2, "row " + id);\n                return _el$2;\n            })()\n        }))($splice1()))];\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;;;kBA+BgB,CAAAA,QAAA,EAAAC,QAAA;IACd,MAAM,CAACC,GAAG,EAAEC,MAAM,CAAC,GAAGH,QAAA,EAAM,CAACI,YAAY,CAAW,CAAC,CAAC,EAAE,CAAC,EAAE,CAAC,CAAC,CAAC;IAC9D,MAAMC,KAAK,GAAGA,GAAA;QACZF,MAAM,CAAC,EAAE,CAAC;IACZ,CAAC;IACD;YAAA,IAAAG,IAAA,GAAAC,MAAA;YAAAD,IAAA,CAAAE,OAAA,GAEmBH,KAAK;YAAA,OAAAC,IAAA;QAAA,MAAAG,cAAA,QACpB,CAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM,CAACE,GAAG;YAAA,IAACC,IAAIA;gBAAA,OAAEX,GAAG,EAAE;YAAA;YAAAY,QAAA,EACnBC,EAAU;gBAAA,IAAAC,KAAA,GAAAC,OAAA;gBAAAC,gBAAA,EAAAF,KAAA,EAAY,MAAM,GAAGD,EAAE;gBAAA,OAAAC,KAAA;YAAA;SAAQ,CAChC,EAFZf,QAAA,EAAM,CAGT;AAEJ,CAAC;AAAAkB,wBAAA","names":["$splice0","$splice1","ids","setIds","createSignal","clear","_el$","_tmpl$","$$click","_$memo","$Solid","_$createComponent","For","each","children","id","_el$2","_tmpl$2","_$insert","_$delegateEvents"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -32,7 +32,7 @@ const $module2 = {
   dependencies: ["solid-js/web"],
   scope: "module",
 };
-const $module3 = {
+const $module_4 = {
   id: "n7dzmp8jv364:48:32",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA+CmCA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -40,7 +40,7 @@ const $module3 = {
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const $module4 = {
+const $module_5 = {
   id: "n7dzmp8jv364:92:33",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4) => $splice0().createRoot(dispose => {\n    const parent = document.getElementById($splice1());\n    $splice2().insert(parent, $splice3(), parent.querySelector($splice4()));\n    return dispose;\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2FoC,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,KAAAJ,QAAA,EAAM,CAACK,UAAU,CAAEC,OAAmB;IACtE,MAAMC,MAAM,GAAGC,QAAQ,CAACC,cAAc,CAACR,QAAA,EAAG,CAAE;IAC5CC,QAAA,EAAS,CAACQ,MAAM,CAACH,MAAM,EAAEJ,QAAA,EAAM,EAAEI,MAAM,CAACI,aAAa,CAACP,QAAA,EAAS,CAAC,CAAC;IACjE,OAAOE,OAAO;AAChB,CAAC,CAAC","names":["$splice0","$splice1","$splice2","$splice3","$splice4","createRoot","dispose","parent","document","getElementById","insert","querySelector"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -54,7 +54,7 @@ const $module4 = {
   dependencies: [],
   scope: "function",
 };
-const $module5 = {
+const $module_6 = {
   id: "n7dzmp8jv364:105:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAwGoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -62,7 +62,7 @@ const $module5 = {
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const $module6 = {
+const $module_7 = {
   id: "n7dzmp8jv364:125:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA4HoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -70,7 +70,7 @@ const $module6 = {
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const $module7 = {
+const $module_8 = {
   id: "n7dzmp8jv364:140:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA2IoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -78,7 +78,7 @@ const $module7 = {
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const $module8 = {
+const $module_9 = {
   id: "n7dzmp8jv364:151:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsJoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -86,7 +86,7 @@ const $module8 = {
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const $module9 = {
+const $module_10 = {
   id: "n7dzmp8jv364:152:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAuJoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
@@ -94,8 +94,8 @@ const $module9 = {
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const Solid = cs.create($module0, []);
-const SolidWeb = cs.create($module1, []);
+const Solid = cs.create($module_1, []);
+const SolidWeb = cs.create($module_2, []);
 // Where a render draws, and what it may move.
 //
 // An anchor is one of the target's children: drawn in front of, and kept in
@@ -114,9 +114,9 @@ const SolidWeb = cs.create($module1, []);
 //
 // The anchor tests below draw this into a target that is already holding
 // something and empty it, which a claim to the whole target would take with it.
-const Rows = cs.create($module2, [Solid, Solid]);
+const Rows = cs.create($module_3, [Solid, Solid]);
 it("Rows", async (t) => {
-  await snapshotCase(t, "Rows", cs.create($module3, [Rows]));
+  await snapshotCase(t, "Rows", cs.create($module_4, [Rows]));
 });
 // What a target holds, by tag — `#text` for the text nodes a drawing inserted,
 // as a document names them.
@@ -150,7 +150,7 @@ function target(html) {
 async function drawAt(value, parent, selector) {
   const id = parent.id;
   const unmount = await evaluate(
-    cs.create($module4, [Solid, id, SolidWeb, value, selector]),
+    cs.create($module_5, [Solid, id, SolidWeb, value, selector]),
   );
   undo.push(unmount);
 }
@@ -159,7 +159,7 @@ describe("where a render draws", () => {
     const container = target(
       "<header></header><comment></comment><footer></footer>",
     );
-    await drawAt(cs.create($module5, [Rows]), container, "comment");
+    await drawAt(cs.create($module_6, [Rows]), container, "comment");
     assert.deepEqual(tags(container), [
       "header",
       "span",
@@ -177,7 +177,7 @@ describe("where a render draws", () => {
     const container = target(
       "<header></header><comment></comment><footer></footer>",
     );
-    await drawAt(cs.create($module6, [Rows]), container, "comment");
+    await drawAt(cs.create($module_7, [Rows]), container, "comment");
     const [before] = nodesIn(container);
     const after = nodesIn(container).at(-1);
     await userEvent.click(clearButton());
@@ -189,7 +189,7 @@ describe("where a render draws", () => {
     // An anchor is always a node, so the path that empties a whole target is
     // one this cannot take — an empty target holding only the anchor included.
     const container = target("<comment></comment>");
-    await drawAt(cs.create($module7, [Rows]), container, "comment");
+    await drawAt(cs.create($module_8, [Rows]), container, "comment");
     await userEvent.click(clearButton());
     assert.deepEqual(tags(container), ["span", "comment"]);
   });
@@ -197,8 +197,8 @@ describe("where a render draws", () => {
     // One page, two drawings: each at its own anchor, and a write to one leaves
     // the other where it is.
     const container = target("<comment-1></comment-1><comment-2></comment-2>");
-    await drawAt(cs.create($module8, [Rows]), container, "comment-1");
-    await drawAt(cs.create($module9, [Rows]), container, "comment-2");
+    await drawAt(cs.create($module_9, [Rows]), container, "comment-1");
+    await drawAt(cs.create($module_10, [Rows]), container, "comment-2");
     assert.deepEqual(tags(container), [
       "span",
       "span",

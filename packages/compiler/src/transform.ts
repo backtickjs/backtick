@@ -54,7 +54,7 @@ export function transform(
     for (const [template, { runtime }] of rewrittenFile.scripts) {
       if (runtime !== null) {
         const compiled = compileScript(ts, runtime.emitted, name, plugins);
-        const moduleName = `$module${modules.length}`;
+        const moduleName = ts.factory.createUniqueName("$module");
         modules.push(moduleDeclaration(ts, moduleName, runtime, compiled));
         byStart.set(
           template.getStart(rewrittenFile.sourceFile),

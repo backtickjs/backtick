@@ -2,7 +2,7 @@ import { jsx as _jsx } from "@backtickjs/jsx-solid/jsx-runtime";
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "2xjp8x9bcyeyr:13:28",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>x`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAY+B,MAAAA,MAAA,EAAc","names":["_tmpl$"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
@@ -10,7 +10,7 @@ const $module0 = {
   dependencies: ["solid-js/web"],
   scope: "function",
 };
-const $module1 = {
+const $module_2 = {
   id: "2xjp8x9bcyeyr:15:20",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const tree = $splice0();\n    return tree;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcuBA,QAAA;IACrB,MAAMC,IAAI,GAAGD,QAAA,EAAc;IAC3B,OAAOC,IAAI;AACb,CAAC","names":["$splice0","tree"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
@@ -18,7 +18,7 @@ const $module1 = {
   dependencies: [],
   scope: "module",
 };
-const $module2 = {
+const $module_3 = {
   id: "2xjp8x9bcyeyr:16:17",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAeoB,MAAAA,MAAA,EAAO","names":["_tmpl$"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
@@ -26,7 +26,7 @@ const $module2 = {
   dependencies: ["solid-js/web"],
   scope: "module",
 };
-const $module3 = {
+const $module_4 = {
   id: "2xjp8x9bcyeyr:20:22",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const tree = $splice0();\n    return tree;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmByBA,QAAA;IACvB,MAAMC,IAAI,GAAGD,QAAA,EAAgB;IAC7B,OAAOC,IAAI;AACb,CAAC","names":["$splice0","tree"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
@@ -34,7 +34,7 @@ const $module3 = {
   dependencies: [],
   scope: "module",
 };
-const $module4 = {
+const $module_5 = {
   id: "2xjp8x9bcyeyr:29:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = ($splice0, $splice1) => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, () => $splice0()(), null);\n    (0, web_2.insert)(_el$, () => $splice1()(), null);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBA4BO,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAEEF,QAAA,EAAY,EAAE;IAAAI,gBAAA,EAAAF,IAAA,QACdD,QAAA,EAAc,EAAE;IAAA,OAAAC,IAAA;AAAA,IAEpB","names":["$splice0","$splice1","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
@@ -53,13 +53,13 @@ const $module4 = {
 // value says which entry and what to hand it, and that is the whole of what an
 // instance-to-be is. There was once a second way to say it — naming the entry,
 // and calling what that named — and this is the case it existed for.
-const HeldRow = async () => cs.create($module0, []);
-const heldElement = cs.create($module1, [cs.create($module2, [])]);
-const heldComponent = cs.create($module3, [_jsx(HeldRow, {})]);
+const HeldRow = async () => cs.create($module_1, []);
+const heldElement = cs.create($module_2, [cs.create($module_3, [])]);
+const heldComponent = cs.create($module_4, [_jsx(HeldRow, {})]);
 it("treeInVariable", async (t) => {
   await snapshotCase(
     t,
     "treeInVariable",
-    cs.create($module4, [heldElement, heldComponent]),
+    cs.create($module_5, [heldElement, heldComponent]),
   );
 });

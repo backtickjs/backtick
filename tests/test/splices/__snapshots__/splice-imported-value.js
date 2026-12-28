@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { sep } from "node:path";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "1vr745dtaiti0:23:47",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAsBkDA,QAAA,IAAAA,QAAA,EAAI","names":["$splice0"],"ignoreList":[],"sources":["splices/splice-imported-value.test.tsx"]}',
@@ -27,5 +27,5 @@ const $module0 = {
 // A value rather than a function, so the `.value` snapshot beside this is the
 // spliced value itself.
 it("spliceImportedValue", async (t) => {
-  await snapshotCase(t, "spliceImportedValue", cs.create($module0, [sep]));
+  await snapshotCase(t, "spliceImportedValue", cs.create($module_1, [sep]));
 });

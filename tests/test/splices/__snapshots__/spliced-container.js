@@ -1,7 +1,7 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "3hhvicr225pmx:14:16",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAamB,OAAC","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
@@ -9,7 +9,7 @@ const $module0 = {
   dependencies: [],
   scope: "module",
 };
-const $module1 = {
+const $module_2 = {
   id: "3hhvicr225pmx:16:14",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "origin";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeiB,cAAQ","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
@@ -17,7 +17,7 @@ const $module1 = {
   dependencies: [],
   scope: "module",
 };
-const $module2 = {
+const $module_3 = {
   id: "3hhvicr225pmx:21:44",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().x + 1;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoB+CA,QAAA,IAAAA,QAAA,EAAM,CAACC,CAAC,GAAG,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
@@ -34,9 +34,9 @@ const $module2 = {
 // host wrote. Read the other way — from the client's type back to what the host
 // may write — this shape is the one TypeScript cannot infer, and a splice has
 // nowhere to name it, since the compiler writes the call.
-const originX = cs.create($module0, []);
-const label = cs.create($module1, []);
+const originX = cs.create($module_1, []);
+const label = cs.create($module_2, []);
 const point = { x: originX, label };
 it("splicedContainer", async (t) => {
-  await snapshotCase(t, "splicedContainer", cs.create($module2, [point]));
+  await snapshotCase(t, "splicedContainer", cs.create($module_3, [point]));
 });

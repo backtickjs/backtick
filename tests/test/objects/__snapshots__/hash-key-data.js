@@ -1,7 +1,7 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "m50lyvn0wkye:8:39",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAO0CA,QAAA,UAAMA,QAAA,EAAqB","names":["$splice0"],"ignoreList":[],"sources":["objects/hash-key-data.test.tsx"]}',
@@ -15,6 +15,6 @@ it("hashKeyData", async (t) => {
   await snapshotCase(
     t,
     "hashKeyData",
-    cs.create($module0, [{ "#call": "#f0" }]),
+    cs.create($module_1, [{ "#call": "#f0" }]),
   );
 });

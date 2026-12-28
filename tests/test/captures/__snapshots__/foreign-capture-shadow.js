@@ -1,7 +1,7 @@
 import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
-const $module0 = {
+const $module_1 = {
   id: "3edfah3nbeqnm:18:9",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const base = 100;\n    return $splice0(base);\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBYA,QAAA;IACR,MAAMC,IAAI,GAAG,GAAG;IAChB,OAAOD,QAAA,CAAAC,IAAA,CAAsB;AAC/B,CAAC","names":["$splice0","base"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
@@ -9,7 +9,7 @@ const $module0 = {
   dependencies: [],
   scope: "function",
 };
-const $module1 = {
+const $module_2 = {
   id: "3edfah3nbeqnm:20:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $capture1) => $capture1 + $splice0($capture1);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBgB,CAAAA,QAAA,EAAAC,SAAA,KAAAA,SAAI,GAAGD,QAAA,CAAAC,SAAA,CAAQ","names":["$splice0","$capture1"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
@@ -20,7 +20,7 @@ const $module1 = {
   dependencies: [],
   scope: "function",
 };
-const $module2 = {
+const $module_3 = {
   id: "3edfah3nbeqnm:24:29",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const base = 1;\n    return $splice0(base)();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuBgCA,QAAA;IAC9B,MAAMC,IAAI,GAAG,CAAC;IACd,OAAOD,QAAA,CAAAC,IAAA,CAAsB,EAAE;AACjC,CAAC","names":["$splice0","base"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
@@ -28,7 +28,7 @@ const $module2 = {
   dependencies: [],
   scope: "module",
 };
-const $module3 = {
+const $module_4 = {
   id: "3edfah3nbeqnm:26:21",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $capture0 => $capture0;\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyBwBA,SAAA,IAAAA,SAAI","names":["$capture0"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
@@ -36,7 +36,7 @@ const $module3 = {
   dependencies: [],
   scope: "module",
 };
-const $module4 = {
+const $module_5 = {
   id: "3edfah3nbeqnm:30:48",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBA6BmDA,QAAA,IAAAA,QAAA,EAAqB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["captures/foreign-capture-shadow.test.tsx"]}',
@@ -56,15 +56,15 @@ const $module4 = {
 // threaded to — carrying the fragment somewhere the outer `base` does not
 // enclose is a different error.
 function innerBase(carried) {
-  return cs.create($module0, [cs.create($module1, [carried])]);
+  return cs.create($module_1, [cs.create($module_2, [carried])]);
 }
-const foreignCaptureShadow = cs.create($module2, [
-  innerBase(cs.create($module3, [])),
+const foreignCaptureShadow = cs.create($module_3, [
+  innerBase(cs.create($module_4, [])),
 ]);
 it("foreignCaptureShadow", async (t) => {
   await snapshotCase(
     t,
     "foreignCaptureShadow",
-    cs.create($module4, [foreignCaptureShadow]),
+    cs.create($module_5, [foreignCaptureShadow]),
   );
 });
