@@ -3,38 +3,30 @@ import { describe, it } from "node:test";
 import { parseSourceText } from "@backtickjs/compiler";
 import ts from "typescript";
 
-describe("a file's preludes", () => {
-  it("are each found, wherever they stand, their imports parsed", () => {
+describe("a file's prelude", () => {
+  it("is found, its imports parsed", () => {
     const host = `
-      const one = () => {
-        const cs = prelude\`import { useState } from "react";\`;
-        return cs\`useState\`;
-      };
-      const two = () => {
-        const cs = prelude\`
-          import { Text, View } from "react-native";
-        \`;
-        return cs\`View\`;
-      };
+      const cs = prelude\`
+        import { useState } from "react";
+        import { Text, View } from "react-native";
+      \`;
+      const Box = cs\`View\`;
     `;
-    const { preludes, scripts } = parseSourceText(ts, "host.tsx", host);
+    const { prelude, scripts } = parseSourceText(ts, "host.tsx", host);
+    const { file, start, text } = prelude!;
     assert.deepStrictEqual(
-      preludes.map(({ file }) => file.statements.map((node) => node.getText())),
+      file.statements.map((node) => node.getText()),
       [
-        ['import { useState } from "react";'],
-        ['import { Text, View } from "react-native";'],
+        'import { useState } from "react";',
+        'import { Text, View } from "react-native";',
       ],
     );
-    assert.strictEqual(scripts.length, 2);
-    for (const { file, start, text } of preludes) {
-      const at = start + file.statements[0]!.getStart(file);
-      assert.ok(host.startsWith("import {", at));
-      assert.strictEqual(host.slice(start, start + text.length), text);
-    }
+    assert.strictEqual(host.slice(start, start + text.length), text);
+    assert.strictEqual(scripts.length, 1);
   });
 
-  it("are none in a file without one", () => {
-    const { preludes } = parseSourceText(ts, "host.tsx", "cs`1`;");
-    assert.deepStrictEqual(preludes, []);
+  it("is none in a file without one", () => {
+    const { prelude } = parseSourceText(ts, "host.tsx", "cs`1`;");
+    assert.strictEqual(prelude, undefined);
   });
 });

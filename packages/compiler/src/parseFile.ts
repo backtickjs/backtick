@@ -1,14 +1,16 @@
 import type ts from "typescript";
+import type { Diagnostic } from "./diagnostics.js";
 import type { SourceRange } from "./SourceRange.js";
 
 export interface ParsedFile {
   sourceFile: ts.SourceFile;
   scripts: ClientScript[];
-  preludes: Prelude[];
+  prelude: Prelude | undefined;
+  diagnostics: Diagnostic[];
 }
 
 /**
- * A `prelude`…``: the imports that the scripts of the `cs` it makes read.
+ * A file's `prelude`…``: the imports that its scripts read by name.
  * Nothing is spliced into it, so its text is as the host file has it.
  */
 export interface Prelude {
@@ -89,36 +91,51 @@ export function parseSourceFile(
   sourceFile: ts.SourceFile,
 ): ParsedFile {
   const scripts = getDirectScripts(ts, null, sourceFile);
-  const preludes = getPreludes(ts, sourceFile);
-  return { sourceFile, scripts, preludes };
+  const { prelude, diagnostics } = getPrelude(ts, sourceFile);
+  return { sourceFile, scripts, prelude, diagnostics };
 }
 
-function getPreludes(
+// The file's prelude, its first, and an error at each one after it.
+function getPrelude(
   ts: typeof import("typescript"),
   sourceFile: ts.SourceFile,
-): Prelude[] {
-  const preludes: Prelude[] = [];
+): { prelude: Prelude | undefined; diagnostics: Diagnostic[] } {
+  const found: ts.TaggedTemplateExpression[] = [];
   const visit = (node: ts.Node): void => {
     if (
       ts.isTaggedTemplateExpression(node) &&
       ts.isIdentifier(node.tag) &&
       node.tag.text === "prelude"
     ) {
-      const start = node.template.getStart(sourceFile) + 1; // past `
-      const text = sourceFile.text.slice(start, node.template.getEnd() - 1);
-      const file = ts.createSourceFile(
-        sourceFile.fileName,
-        text,
-        ts.ScriptTarget.Latest,
-        true,
-      );
-      preludes.push({ sourceNode: node, text, file, start });
+      found.push(node);
     } else {
       node.forEachChild(visit);
     }
   };
   visit(sourceFile);
-  return preludes;
+
+  const [sourceNode, ...extra] = found;
+  if (sourceNode === undefined) {
+    return { prelude: undefined, diagnostics: [] };
+  }
+  const diagnostics = extra.map((node) => ({
+    range: { start: node.getStart(sourceFile), end: node.getEnd() },
+    message:
+      "A file has one `prelude`, which all its scripts read. Move these " +
+      "imports to the first.",
+    category: ts.DiagnosticCategory.Error,
+    code: 0,
+  }));
+
+  const start = sourceNode.template.getStart(sourceFile) + 1; // past `
+  const text = sourceFile.text.slice(start, sourceNode.template.getEnd() - 1);
+  const file = ts.createSourceFile(
+    sourceFile.fileName,
+    text,
+    ts.ScriptTarget.Latest,
+    true,
+  );
+  return { prelude: { sourceNode, text, file, start }, diagnostics };
 }
 
 function getDirectScripts(

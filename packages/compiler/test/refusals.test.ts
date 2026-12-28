@@ -223,6 +223,29 @@ describe("refusals", () => {
   });
 });
 
+describe("a second prelude in a file", () => {
+  it("is refused where it stands", () => {
+    const second = 'prelude`import { View } from "react-native";`';
+    const host =
+      'const cs = prelude`import { useState } from "react";`;\n' +
+      `const box = () => { const cs = ${second}; return cs\`1\`; };\n`;
+    const { diagnostics } = virtualize(ts, "test.tsx", host);
+    assert.deepStrictEqual(
+      diagnostics.map(({ message, range }) => [
+        message,
+        host.slice(range.start, range.end),
+      ]),
+      [
+        [
+          "A file has one `prelude`, which all its scripts read. Move these " +
+            "imports to the first.",
+          second,
+        ],
+      ],
+    );
+  });
+});
+
 describe('an import `with { backtick: "client" }`', () => {
   it("is refused, naming the `require` that replaces it", () => {
     const { diagnostics } = virtualize(

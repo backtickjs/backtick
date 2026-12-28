@@ -26,7 +26,7 @@ export function rewriteFile(
   const sourceFile = parsedFile.sourceFile;
 
   const scripts = new Map<ts.TaggedTemplateExpression, RewrittenScript>();
-  const diagnostics: Diagnostic[] = [];
+  const diagnostics: Diagnostic[] = [...parsedFile.diagnostics];
 
   // One hash per file, shared by binding keys and script locations: both need
   // to distinguish this file from a same-named file in another codebase.
