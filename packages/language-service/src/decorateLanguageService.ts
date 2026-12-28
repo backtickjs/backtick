@@ -2,6 +2,7 @@ import { mangle } from "@backtickjs/compiler";
 import type { Language } from "@volar/language-core";
 import type ts from "typescript";
 import { getBacktickDiagnostics } from "./getBacktickDiagnostics.js";
+import { importOnItsSide } from "./importSides.js";
 import {
   unmangleCompletionEntryDetails,
   unmangleCompletionInfo,
@@ -10,6 +11,7 @@ import { unmangleDiagnostic } from "./unmangleDiagnostics.js";
 import { unmangleQuickInfo } from "./unmangleQuickInfo.js";
 
 export function decorateLanguageService(
+  ts: typeof import("typescript"),
   inner: ts.LanguageService,
   language: Language<string>,
 ): ts.LanguageService {
@@ -69,7 +71,24 @@ export function decorateLanguageService(
         source === undefined
           ? (detailsOf(mangle(name)) ?? detailsOf(name))
           : detailsOf(name);
+      details?.codeActions?.forEach((action) => {
+        action.changes = importOnItsSide(
+          ts,
+          language,
+          position,
+          action.changes,
+        );
+      });
       return details && unmangleCompletionEntryDetails(details);
+    },
+
+    getCodeFixesAtPosition: (fileName, start, end, ...rest) => {
+      const fixes = inner.getCodeFixesAtPosition(fileName, start, end, ...rest);
+      return fixes.map((fix) =>
+        fix.fixName === "import"
+          ? { ...fix, changes: importOnItsSide(ts, language, end, fix.changes) }
+          : fix,
+      );
     },
   };
 

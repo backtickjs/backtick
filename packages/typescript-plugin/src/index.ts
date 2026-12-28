@@ -10,6 +10,7 @@ const plugin: ts.server.PluginModuleFactory = createLanguageServicePlugin(
     ],
     setup: (language) => {
       info.languageService = decorateLanguageService(
+        ts,
         info.languageService,
         language,
       );

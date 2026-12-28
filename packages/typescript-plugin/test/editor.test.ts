@@ -13,16 +13,20 @@ import {
 import ts from "typescript";
 
 // What an editor gets for a file with scripts in it: a language service built
-// the way the tsserver plugin builds one, over the files on disk.
-function languageServiceFor(fileName: string): ts.LanguageService {
+// the way the tsserver plugin builds one, over the files on disk and `files`.
+function languageServiceFor(
+  fileName: string,
+  files: Record<string, string> = {},
+): ts.LanguageService {
   // Read from disk rather than through the host, which the language decorates
   // below to answer from itself.
-  const snapshotOf = (name: string) =>
-    ts.sys.fileExists(name)
-      ? ts.ScriptSnapshot.fromString(ts.sys.readFile(name)!)
-      : undefined;
+  const readFile = (name: string) => files[name] ?? ts.sys.readFile(name);
+  const snapshotOf = (name: string) => {
+    const text = readFile(name);
+    return text === undefined ? undefined : ts.ScriptSnapshot.fromString(text);
+  };
   const host: ts.LanguageServiceHost = {
-    getScriptFileNames: () => [fileName],
+    getScriptFileNames: () => [fileName, ...Object.keys(files)],
     getScriptVersion: () => "1",
     getScriptSnapshot: (name) => snapshotOf(name),
     getCurrentDirectory: () => import.meta.dirname,
@@ -37,8 +41,8 @@ function languageServiceFor(fileName: string): ts.LanguageService {
       jsxImportSource: "@backtickjs/jsx-solid",
     }),
     getDefaultLibFileName: (options) => ts.getDefaultLibFilePath(options),
-    fileExists: ts.sys.fileExists,
-    readFile: ts.sys.readFile,
+    fileExists: (name) => name in files || ts.sys.fileExists(name),
+    readFile,
     directoryExists: ts.sys.directoryExists,
     getDirectories: ts.sys.getDirectories,
     realpath: ts.sys.realpath,
@@ -63,7 +67,7 @@ function languageServiceFor(fileName: string): ts.LanguageService {
     ts.createLanguageService(host),
   );
   initialize(language);
-  return decorateLanguageService(proxy, language);
+  return decorateLanguageService(ts, proxy, language);
 }
 
 const fixture = join(import.meta.dirname, "fixtures", "splices.ts");
@@ -429,6 +433,138 @@ describe("a script half typed, in the editor", () => {
     assert.deepEqual(
       wrong.map(({ start, code }) => [start, code]),
       [[source.indexOf("wrong:"), 2322]],
+    );
+  });
+});
+
+// A script's imports go to the prelude, and the host code's to the top.
+describe("an import an editor adds", () => {
+  const dir = join(import.meta.dirname, "fixtures");
+  const file = join(dir, "importing.tsx");
+  const preferences = { includeCompletionsForModuleExports: true };
+  const format = ts.getDefaultFormatCodeSettings();
+
+  // The imports of the host code and of the prelude, once `name` is imported
+  // where `|` is in `code`: as completed there, or by the quick fix.
+  function imports(
+    code: string,
+    name: string,
+    how: "completion" | "fix",
+    { host = "", prelude = 'import { createSignal } from "solid-js";' } = {},
+  ): { host: string[]; prelude: string[] } {
+    const top =
+      `import { prelude } from "@backtickjs/core";\n${host}` +
+      `const cs = prelude\`${prelude}\`;\n`;
+    const text = top + code.replace("|", "");
+    const position = top.length + code.indexOf("|");
+    const service = languageServiceFor(file, {
+      [file]: text,
+      [join(dir, "own.ts")]: "export const OwnCard = () => null;",
+      [join(dir, "uses.ts")]: 'import "solid-js"; import "typescript";',
+    });
+
+    let changes: readonly ts.FileTextChanges[] | undefined;
+    if (how === "completion") {
+      const entry = service
+        .getCompletionsAtPosition(file, position, preferences)
+        ?.entries.find((each) => each.name === name && each.source);
+      changes = service.getCompletionEntryDetails(
+        file,
+        position,
+        name,
+        format,
+        entry?.source,
+        preferences,
+        entry?.data,
+      )?.codeActions?.[0]?.changes;
+    } else {
+      changes = service
+        .getCodeFixesAtPosition(
+          file,
+          position - name.length,
+          position,
+          [2304],
+          format,
+          preferences,
+        )
+        .find(({ fixName }) => fixName === "import")?.changes;
+    }
+    const [edit] = changes?.[0]?.textChanges ?? [];
+    assert.ok(edit, `an import of ${name} in ${code}`);
+    const { start, length } = edit.span;
+    const after =
+      text.slice(0, start) + edit.newText + text.slice(start + length);
+    const [before, inside] = after.split("const cs = prelude`");
+    const lines = (part: string) => part.match(/import .*?;/g) ?? [];
+    return {
+      host: lines(before!).slice(1),
+      prelude: lines(inside!.split("`")[0]!),
+    };
+  }
+
+  const signal = 'import { createSignal } from "solid-js";';
+
+  it("goes to the prelude from a script", () => {
+    for (const how of ["completion", "fix"] as const) {
+      assert.deepEqual(
+        imports("export const a = cs`createMemo|`;", "createMemo", how),
+        {
+          host: [],
+          prelude: ['import { createSignal, createMemo } from "solid-js";'],
+        },
+      );
+      assert.deepEqual(
+        imports("export const a = cs`createProgram|`;", "createProgram", how),
+        {
+          host: [],
+          prelude: [signal, 'import { createProgram } from "typescript";'],
+        },
+      );
+    }
+    // Where it's empty, and where the host imports from the same package.
+    const memo = 'import { createMemo } from "solid-js";';
+    const code = "export const a = cs`createMemo|`;";
+    assert.deepEqual(
+      imports(code, "createMemo", "completion", { prelude: "" }),
+      { host: [], prelude: [memo] },
+    );
+    const root = 'import { createRoot } from "solid-js";';
+    assert.deepEqual(
+      imports(code, "createMemo", "completion", { host: `${root}\n` }),
+      { host: [root], prelude: [signal, memo] },
+    );
+  });
+
+  it("goes to the top from host code, a splice's included", () => {
+    const own = 'import { OwnCard } from "./own.js";';
+    for (const code of [
+      "export const h = OwnCard|;",
+      "export const a = cs`$OwnCard|`;",
+      "export const a = cs`${OwnCard|}`;",
+    ]) {
+      assert.deepEqual(
+        imports(code, "OwnCard", "completion"),
+        { host: [own], prelude: [signal] },
+        code,
+      );
+    }
+    for (const code of [
+      "export const h = OwnCard|;",
+      "export const a = cs`$OwnCard|`;",
+    ]) {
+      assert.deepEqual(
+        imports(code, "OwnCard", "fix"),
+        { host: [own], prelude: [signal] },
+        code,
+      );
+    }
+    // A package that only the prelude imports from.
+    assert.deepEqual(
+      imports("export const h = createMemo|;", "createMemo", "completion"),
+      {
+        host: ['import { createMemo } from "solid-js";'],
+        prelude: [signal],
+      },
     );
   });
 });
