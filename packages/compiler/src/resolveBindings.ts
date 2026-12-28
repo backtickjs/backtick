@@ -34,9 +34,10 @@ import { programOf } from "./programOf.js";
  *
  *  - `hostReferences`: every script identifier that resolves to a host
  *    binding — a name the host file declares in scope around the script,
- *    imports and all, and no script does. The client has no such binding, so
- *    the virtual code reports the read: it has to be spliced. A name that
- *    resolves to nothing is the client's global, read as written.
+ *    imports and types and all, and no script does. The client has no such
+ *    binding, so the virtual code reports the read of a value: it has to be
+ *    spliced. A name that resolves to nothing is the client's global, read as
+ *    written.
  *
  * The file is checked as one text: the host code as written, each script
  * `(() => …)` where its template stands, a nested script where it stands in
@@ -135,12 +136,14 @@ export function resolveBindings(
   const checker = programOf(ts, file).getTypeChecker();
   const binding =
     ts.SymbolFlags.Variable | ts.SymbolFlags.Function | ts.SymbolFlags.Class;
-  // what the host declares by a name: the above, an enum, a namespace, an import
+  // what the host declares by a name: the above, an enum, a namespace, an
+  // import, a type
   const hostBinding =
     binding |
     ts.SymbolFlags.Enum |
     ts.SymbolFlags.Module |
-    ts.SymbolFlags.Alias;
+    ts.SymbolFlags.Alias |
+    ts.SymbolFlags.Type;
 
   const scriptAt = (position: number): ClientScript | undefined =>
     combined.pieces.find(
@@ -217,9 +220,7 @@ export function resolveBindings(
   const hostReferences = new Set<ts.Identifier>();
 
   const visit = (node: ts.Node): void => {
-    // A type's names are never runtime bindings, but for a `typeof`, however
-    // deep in a type, and a class's `extends`, which read values.
-    if (ts.isIdentifier(node) && !inTypePosition(ts, node)) {
+    if (ts.isIdentifier(node)) {
       const script = scriptAt(node.getStart(file));
       if (script === undefined) {
         return;
@@ -235,13 +236,17 @@ export function resolveBindings(
         if (
           (symbol.flags & hostBinding) !== 0 &&
           !inGlobalAugmentation(ts, declaration) &&
+          // `T` in `Host.T` is a member, `Host`'s.
+          !(ts.isQualifiedName(node.parent) && node.parent.right === node) &&
           identifier !== undefined
         ) {
           hostReferences.add(identifier);
         }
         return;
       }
-      if ((symbol.flags & binding) === 0) {
+      // A type's names are never runtime bindings, but for a `typeof`, however
+      // deep in a type, and a class's `extends`, which read values.
+      if ((symbol.flags & binding) === 0 || inTypePosition(ts, node)) {
         return;
       }
       const key = keyOf(declaration);
