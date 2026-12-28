@@ -1,5 +1,6 @@
 import type ts from "typescript";
 import { buildMappings, type SourceMapping } from "./buildMappings.js";
+import { flattenScripts } from "./flattenScripts.js";
 import type { ClientScript, ParsedFile, Prelude, Splice } from "./parseFile.js";
 import { importedNames } from "./preludeScript.js";
 import type { RewrittenFile } from "./rewriteFile.js";
@@ -37,6 +38,15 @@ export function printVirtualCode(
       ...renderPrelude(ts, sourceFile, rewrittenFile, parsedFile.prelude),
     );
   }
+  // A script with errors, as one is while it's typed, is there for what an
+  // editor suggests in it. Last, as it may not parse, and nothing after it
+  // would.
+  for (const script of flattenScripts(parsedFile.scripts)) {
+    if (rewrittenFile.scripts.get(script.sourceNode)?.leftAsWritten) {
+      const written = writeScript(ts, sourceFile, rewrittenFile, script);
+      segments.push("\n;", ...written.map(unreported));
+    }
+  }
 
   return {
     virtualCode: segmentsToString(segments),
@@ -72,19 +82,22 @@ function renderPrelude(
   segments.push(...renderVerbatim(sourceFile.text, at, end - at));
   // Its errors already said, nothing else is reported in it.
   const { leftAsWritten } = rewrittenFile.scripts.get(prelude.sourceNode)!;
-  return leftAsWritten
-    ? segments.map((segment) =>
-        typeof segment === "string"
-          ? segment
-          : [
-              segment[0],
-              segment[1],
-              segment[2],
-              segment[3],
-              { semantic: true, verification: false },
-            ],
-      )
-    : segments;
+  return leftAsWritten ? segments.map(unreported) : segments;
+}
+
+// Nothing is reported in it.
+function unreported(segment: Segment): Segment {
+  if (typeof segment === "string") {
+    return segment;
+  }
+  const [text, source, start, length, data] = segment;
+  return [
+    text,
+    source,
+    start,
+    length,
+    { semantic: true, ...data, verification: false },
+  ];
 }
 
 function renderScript(
@@ -102,6 +115,15 @@ function renderScript(
   if (rewritten.leftAsWritten) {
     return ["cs.lift(undefined as never)"];
   }
+  return writeScript(ts, sourceFile, rewrittenFile, script);
+}
+
+function writeScript(
+  ts: typeof import("typescript"),
+  sourceFile: ts.SourceFile,
+  rewrittenFile: RewrittenFile,
+  script: ClientScript,
+): Segment[] {
   return virtualScript(ts, script, rewrittenFile, (splice) =>
     renderSplice(
       ts,

@@ -390,3 +390,45 @@ describe("a prelude in the editor", () => {
     );
   });
 });
+
+// Most of what's typed doesn't parse until it's finished.
+describe("a script half typed, in the editor", () => {
+  const fixture = join(import.meta.dirname, "fixtures", "typing.tsx");
+  const source = readFileSync(fixture, "utf8");
+  const service = languageServiceFor(fixture);
+  const after = (text: string) => source.indexOf(text) + text.length;
+  const suggested = (text: string) =>
+    service
+      .getCompletionsAtPosition(fixture, after(text), {
+        includeCompletionsForModuleExports: true,
+      })
+      ?.entries.map(({ name }) => name) ?? [];
+
+  it("completes members, the script's and a splice's", () => {
+    assert.deepEqual(suggested("return props."), ["title"]);
+    assert.deepEqual(suggested("return $user."), ["name"]);
+  });
+
+  it("completes a tag that isn't imported yet", () => {
+    assert.ok(suggested("<Sho").includes("Show"));
+  });
+
+  it("shows a call's parameters", () => {
+    const help = service.getSignatureHelpItems(
+      fixture,
+      after("=> createSignal("),
+      {},
+    );
+    assert.ok(help && help.items.length > 0);
+  });
+
+  it("leaves the errors in the rest of the file as they are", () => {
+    const wrong = service
+      .getSemanticDiagnostics(fixture)
+      .filter(({ code }) => code !== 0 && code !== 1003 && code !== 1005);
+    assert.deepEqual(
+      wrong.map(({ start, code }) => [start, code]),
+      [[source.indexOf("wrong:"), 2322]],
+    );
+  });
+});
