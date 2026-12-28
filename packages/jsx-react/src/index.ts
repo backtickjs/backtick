@@ -1,3 +1,5 @@
+import type { Client } from "@backtickjs/core";
+import type { ReactElement } from "react";
 import { type JSX, jsx } from "./jsx-runtime.js";
 
 /**
@@ -9,7 +11,7 @@ export function createElement(
   type: JSX.ElementType,
   config: object | null,
   ...children: unknown[]
-): JSX.Element {
+): Client<ReactElement> {
   const { key, ...props } = (config ?? {}) as {
     key?: string | number;
     [prop: string]: unknown;

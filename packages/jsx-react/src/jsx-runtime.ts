@@ -58,16 +58,16 @@ export function jsx(
   type: JSX.ElementType,
   props: unknown,
   key?: string | number,
-): JSX.Element {
+): Client<ReactElement> {
   // Core's element, as this package types it: a stand-in for a React element.
   const element = createJsxElement(
     type as (props: never) => unknown,
     props,
-  ) as unknown as JSX.Element;
+  ) as Client<ReactElement>;
   if (key === undefined) {
     return element;
   }
-  return cs`createElement(Fragment, { key: $key }, $element)` as JSX.Element;
+  return cs`createElement(Fragment, { key: $key }, $element)`;
 }
 
 export const jsxs = jsx;
