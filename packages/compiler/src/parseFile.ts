@@ -118,14 +118,28 @@ function getPrelude(
   if (sourceNode === undefined) {
     return { prelude: undefined, diagnostics: [] };
   }
-  const diagnostics = extra.map((node) => ({
+  const error = (node: ts.Node, message: string): Diagnostic => ({
     range: { start: node.getStart(sourceFile), end: node.getEnd() },
-    message:
-      "A file has one `prelude`, which all its scripts read. Move these " +
-      "imports to the first.",
+    message,
     category: ts.DiagnosticCategory.Error,
     code: 0,
-  }));
+  });
+  const diagnostics = extra.map((node) =>
+    error(
+      node,
+      "A file has one `prelude`, which all its scripts read. Move these " +
+        "imports to the first.",
+    ),
+  );
+  if (!isFileCs(ts, sourceNode)) {
+    diagnostics.unshift(
+      error(
+        sourceNode,
+        "A `prelude` makes the file's own `cs`. Write it at the top of the " +
+          "file, not exported: const cs = prelude`…`;",
+      ),
+    );
+  }
 
   const start = sourceNode.template.getStart(sourceFile) + 1; // past `
   const text = sourceFile.text.slice(start, sourceNode.template.getEnd() - 1);
@@ -136,6 +150,28 @@ function getPrelude(
     true,
   );
   return { prelude: { sourceNode, text, file, start }, diagnostics };
+}
+
+// Whether a prelude is the file's `const cs = prelude`…`;`, at its top level.
+function isFileCs(
+  ts: typeof import("typescript"),
+  node: ts.TaggedTemplateExpression,
+): boolean {
+  const declaration = node.parent;
+  if (
+    !ts.isVariableDeclaration(declaration) ||
+    !ts.isIdentifier(declaration.name) ||
+    declaration.name.text !== "cs"
+  ) {
+    return false;
+  }
+  const list = declaration.parent;
+  return (
+    (list.flags & ts.NodeFlags.BlockScoped) === ts.NodeFlags.Const &&
+    ts.isVariableStatement(list.parent) &&
+    list.parent.modifiers === undefined &&
+    ts.isSourceFile(list.parent.parent)
+  );
 }
 
 function getDirectScripts(

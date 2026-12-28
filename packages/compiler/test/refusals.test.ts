@@ -223,26 +223,54 @@ describe("refusals", () => {
   });
 });
 
-describe("a second prelude in a file", () => {
-  it("is refused where it stands", () => {
-    const second = 'prelude`import { View } from "react-native";`';
-    const host =
-      'const cs = prelude`import { useState } from "react";`;\n' +
-      `const box = () => { const cs = ${second}; return cs\`1\`; };\n`;
-    const { diagnostics } = virtualize(ts, "test.tsx", host);
+describe("a prelude", () => {
+  const imports = 'prelude`import { View } from "react-native";`';
+  // What's refused in a file, each with where it stands.
+  const refused = (host: string) =>
+    virtualize(ts, "test.tsx", host).diagnostics.map(({ message, range }) => [
+      message,
+      host.slice(range.start, range.end),
+    ]);
+
+  it("is refused after a file's first", () => {
     assert.deepStrictEqual(
-      diagnostics.map(({ message, range }) => [
-        message,
-        host.slice(range.start, range.end),
-      ]),
+      refused(
+        'const cs = prelude`import { useState } from "react";`;\n' +
+          `const box = () => { const cs = ${imports}; return cs\`1\`; };\n`,
+      ),
       [
         [
           "A file has one `prelude`, which all its scripts read. Move these " +
             "imports to the first.",
-          second,
+          imports,
         ],
       ],
     );
+  });
+
+  it("is refused where it isn't the file's own `cs`", () => {
+    assert.deepStrictEqual(refused(`const cs = ${imports};`), []);
+    for (const host of [
+      `const ui = ${imports};`,
+      `let cs = ${imports};`,
+      `export const cs = ${imports};`,
+      `const { cs } = ${imports};`,
+      `const cs = [${imports}];`,
+      `const box = () => { const cs = ${imports}; };`,
+      `${imports};`,
+    ]) {
+      assert.deepStrictEqual(
+        refused(host),
+        [
+          [
+            "A `prelude` makes the file's own `cs`. Write it at the top of the " +
+              "file, not exported: const cs = prelude`…`;",
+            imports,
+          ],
+        ],
+        host,
+      );
+    }
   });
 });
 
