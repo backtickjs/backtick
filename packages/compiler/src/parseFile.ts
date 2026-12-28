@@ -4,6 +4,20 @@ import type { SourceRange } from "./SourceRange.js";
 export interface ParsedFile {
   sourceFile: ts.SourceFile;
   scripts: ClientScript[];
+  preludes: Prelude[];
+}
+
+/**
+ * A `prelude`…``: the imports that the scripts of the `cs` it makes read.
+ * Nothing is spliced into it, so its text is as the host file has it.
+ */
+export interface Prelude {
+  sourceNode: ts.TaggedTemplateExpression;
+  text: string;
+  // the text, parsed
+  file: ts.SourceFile;
+  // where the text starts in the host file
+  start: number;
 }
 
 export interface ClientScript {
@@ -75,7 +89,36 @@ export function parseSourceFile(
   sourceFile: ts.SourceFile,
 ): ParsedFile {
   const scripts = getDirectScripts(ts, null, sourceFile);
-  return { sourceFile, scripts };
+  const preludes = getPreludes(ts, sourceFile);
+  return { sourceFile, scripts, preludes };
+}
+
+function getPreludes(
+  ts: typeof import("typescript"),
+  sourceFile: ts.SourceFile,
+): Prelude[] {
+  const preludes: Prelude[] = [];
+  const visit = (node: ts.Node): void => {
+    if (
+      ts.isTaggedTemplateExpression(node) &&
+      ts.isIdentifier(node.tag) &&
+      node.tag.text === "prelude"
+    ) {
+      const start = node.template.getStart(sourceFile) + 1; // past `
+      const text = sourceFile.text.slice(start, node.template.getEnd() - 1);
+      const file = ts.createSourceFile(
+        sourceFile.fileName,
+        text,
+        ts.ScriptTarget.Latest,
+        true,
+      );
+      preludes.push({ sourceNode: node, text, file, start });
+    } else {
+      node.forEachChild(visit);
+    }
+  };
+  visit(sourceFile);
+  return preludes;
 }
 
 function getDirectScripts(

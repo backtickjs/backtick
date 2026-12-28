@@ -4,7 +4,7 @@ export type { Diagnostic } from "./diagnostics.js";
 export type { EmittedScript } from "./emitScript.js";
 export { emitScripts, type EmittedScriptAt } from "./emitScripts.js";
 export { flattenScripts } from "./flattenScripts.js";
-export type { ClientScript, ParsedFile, Splice } from "./parseFile.js";
+export type { ClientScript, ParsedFile, Prelude, Splice } from "./parseFile.js";
 export { parseSourceFile, parseSourceText } from "./parseFile.js";
 export { type ResolvedParam, resolveBindings } from "./resolveBindings.js";
 export type { Plugin } from "./compileScript.js";
