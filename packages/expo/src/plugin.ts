@@ -31,6 +31,8 @@ export default function expo(): (
   return (code, id) => {
     const compiled = babel.transformSync(code, {
       filename: id,
+      // in development, Worklets' plugin reads the file, which isn't on the disk
+      envName: "production",
       babelrc: false,
       configFile: false,
       // readable, as the framework's step left it

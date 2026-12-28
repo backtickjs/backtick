@@ -55,6 +55,7 @@
     "@types/ws": "^8.18.2",
     "expo": "~57.0.26",
     "prettier": "^3.6.2",
+    "react-native-worklets": "0.13.0",
     "typescript": "^6.0.3",
     "ws": "^8.22.0"
   }

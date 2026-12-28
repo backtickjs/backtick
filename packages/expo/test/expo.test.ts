@@ -51,4 +51,14 @@ export default (props) => [Platform.OS, props?.x ?? 0, { ...props }];`,
     assert.match(code, /Platform\.OS, props\?\.x \?\? 0, \{\n\s*\.\.\.props/);
     assert.equal(JSON.parse(map).version, 3);
   });
+
+  it("compiles a worklet, with no file to read", () => {
+    const { code } = step(
+      `import { useAnimatedStyle } from "react-native-reanimated";
+export default (x) => () => useAnimatedStyle(() => ({ width: x.value }));`,
+      "missing/script.jsx",
+    );
+    // its text for the UI thread, with what it closes over
+    assert.match(code, /const\[x\]=this\.__closure;return\{width:x\.value\};/);
+  });
 });
