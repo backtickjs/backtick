@@ -2,7 +2,7 @@ import type ts from "typescript";
 import type { CodeInformation } from "./CodeInformation.js";
 import type { ClientScript, Splice } from "./parseFile.js";
 import type { RewrittenFile } from "./rewriteFile.js";
-import type { Segment } from "./segmentsToString.js";
+import { append, type Segment } from "./segmentsToString.js";
 import { inTypePosition } from "./inTypePosition.js";
 import { requiredPackage } from "./requires.js";
 import { tagRoot } from "./tagRoot.js";
@@ -130,7 +130,7 @@ export function virtualScript(
       const range = script.toSourceRange(node);
       if (splice.kind === "braced") {
         added("(cs.splice(", splice.expression.getStart(script.sourceFile));
-        out.push(...renderSplice(splice));
+        append(out, renderSplice(splice));
         added("))", splice.expression.getEnd());
       } else {
         // The name parenthesized too, as 1-char padding: `(count)` against

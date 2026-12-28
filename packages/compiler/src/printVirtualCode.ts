@@ -5,7 +5,7 @@ import type { ClientScript, ParsedFile, Prelude, Splice } from "./parseFile.js";
 import { importedNames } from "./preludeScript.js";
 import type { RewrittenFile } from "./rewriteFile.js";
 import { mayAwait } from "./rewriteScript.js";
-import { type Segment, segmentsToString } from "./segmentsToString.js";
+import { append, type Segment, segmentsToString } from "./segmentsToString.js";
 import { mangle } from "./unmangle.js";
 import { virtualScript } from "./virtualScript.js";
 
@@ -26,7 +26,7 @@ export function printVirtualCode(
   for (const script of parsedFile.scripts) {
     const start = script.sourceNode.getStart(sourceFile);
     segments.push(...renderVerbatim(sourceFile.text, cursor, start - cursor));
-    segments.push(...renderScript(ts, sourceFile, rewrittenFile, script));
+    append(segments, renderScript(ts, sourceFile, rewrittenFile, script));
     cursor = script.sourceNode.getEnd();
   }
   segments.push(
@@ -44,7 +44,8 @@ export function printVirtualCode(
   for (const script of flattenScripts(parsedFile.scripts)) {
     if (rewrittenFile.scripts.get(script.sourceNode)?.leftAsWritten) {
       const written = writeScript(ts, sourceFile, rewrittenFile, script);
-      segments.push("\n;", ...written.map(unreported));
+      segments.push("\n;");
+      append(segments, written.map(unreported));
     }
   }
 
@@ -165,7 +166,7 @@ function renderSplice(
     ts.forEachChild(node, (child) => {
       const start = child.getStart(sourceFile);
       segments.push(...renderVerbatim(sourceFile.text, at, start - at));
-      segments.push(...render(child, inner));
+      append(segments, render(child, inner));
       at = child.getEnd();
     });
     segments.push(...renderVerbatim(sourceFile.text, at, node.getEnd() - at));
