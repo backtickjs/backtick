@@ -1,12 +1,13 @@
-import { cs } from "@backtickjs/core";
-import type { ReactNode } from "react";
+import { prelude } from "@backtickjs/core";
 import { ThemedText } from "../components/ThemedText.js";
 import { ThemedView } from "../components/ThemedView.js";
 
-const React = cs`require("react")`;
-const RN = cs`require("react-native")`;
+const cs = prelude`
+  import { type ReactNode, useEffect, useState } from "react";
+  import { Animated, ScrollView, StyleSheet, View } from "react-native";
+`;
 
-const styles = cs`$RN.StyleSheet.create({
+const styles = cs`StyleSheet.create({
   page: {
     flex: 1,
   },
@@ -38,13 +39,13 @@ const steps = [
   },
   {
     title: "$ puts a value into client code",
-    text: "In server/screens/Home.tsx, $origin is a server value, and $React and $styles are cs values, all used on the phone.",
+    text: "In server/screens/Home.tsx, $origin is a server value, and $Counter and $styles are cs values, all used on the phone.",
     code: '$origin + "/assets/logo.png"',
   },
   {
     title: "Packages come from the app",
-    text: "In a script, require gives you a package from client/runtime.ts, already in the app. Adding a package there needs a new version of your app.",
-    code: 'cs`require("react-native")`',
+    text: "A file's prelude imports packages from client/runtime.ts, already in the app. Adding a package there needs a new version of your app.",
+    code: 'import { View } from "react-native";',
   },
   {
     title: "Deploying your server updates screens",
@@ -55,9 +56,9 @@ const steps = [
 
 // Fades and slides its children in, after the cards before it.
 const Appear = cs`(props: { index: number; children: ReactNode }) => {
-  const [progress] = $React.useState(() => new $RN.Animated.Value(0));
-  $React.useEffect(() => {
-    $RN.Animated.timing(progress, {
+  const [progress] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    Animated.timing(progress, {
       toValue: 1,
       duration: 400,
       delay: props.index * 90,
@@ -69,11 +70,9 @@ const Appear = cs`(props: { index: number; children: ReactNode }) => {
     outputRange: [24, 0],
   });
   return (
-    <$RN.Animated.View
-      style={{ opacity: progress, transform: [{ translateY }] }}
-    >
+    <Animated.View style={{ opacity: progress, transform: [{ translateY }] }}>
       {props.children}
-    </$RN.Animated.View>
+    </Animated.View>
   );
 }`;
 
@@ -88,16 +87,16 @@ function Fact(props: {
   return cs`(
     <$Appear index={$props.index}>
       <$ThemedView type="backgroundElement" style={$styles.fact}>
-        <$RN.View style={$styles.heading}>
-          <$RN.View style={$styles.step}>
+        <View style={$styles.heading}>
+          <View style={$styles.step}>
             <$ThemedText type="small" style={{ color: "white" }}>
               {$step}
             </$ThemedText>
-          </$RN.View>
+          </View>
           <$ThemedText type="heading" style={{ flex: 1 }}>
             {$props.title}
           </$ThemedText>
-        </$RN.View>
+        </View>
         <$ThemedText type="small" color="textSecondary">
           {$props.text}
         </$ThemedText>
@@ -115,9 +114,7 @@ export function HowItWorks() {
   ));
   return cs`(
     <$ThemedView style={$styles.page}>
-      <$RN.ScrollView contentContainerStyle={$styles.screen}>
-        {$facts}
-      </$RN.ScrollView>
+      <ScrollView contentContainerStyle={$styles.screen}>{$facts}</ScrollView>
     </$ThemedView>
   )`;
 }

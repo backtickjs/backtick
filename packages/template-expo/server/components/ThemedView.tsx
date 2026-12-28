@@ -1,8 +1,10 @@
-import { cs } from "@backtickjs/core";
-import type { ReactNode } from "react";
+import { prelude } from "@backtickjs/core";
 import { useColors } from "../colors.js";
 
-const RN = cs`require("react-native")`;
+const cs = prelude`
+  import type { ReactNode } from "react";
+  import { View } from "react-native";
+`;
 
 // A view with the phone's light or dark background.
 export const ThemedView = cs`(props: {
@@ -12,13 +14,13 @@ export const ThemedView = cs`(props: {
 }) => {
   const colors = $useColors();
   return (
-    <$RN.View
+    <View
       style={[
         { backgroundColor: colors[props.type ?? "background"] },
         props.style,
       ]}
     >
       {props.children}
-    </$RN.View>
+    </View>
   );
 }`;

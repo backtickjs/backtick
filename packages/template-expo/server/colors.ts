@@ -1,6 +1,8 @@
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const RN = cs`require("react-native")`;
+const cs = prelude`
+  import { useColorScheme } from "react-native";
+`;
 
 // The app's colors in light and dark mode, as Expo's template has them.
 export const Colors = {
@@ -22,4 +24,4 @@ export const Colors = {
 
 // The colors for the phone's light or dark mode.
 export const useColors = cs`() =>
-  $Colors[$RN.useColorScheme() === "dark" ? "dark" : "light"]`;
+  $Colors[useColorScheme() === "dark" ? "dark" : "light"]`;

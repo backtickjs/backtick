@@ -1,17 +1,18 @@
-import { cs, runtime } from "@backtickjs/core";
-import type { ReactNode } from "react";
+import { prelude, runtime } from "@backtickjs/core";
 
-const Navigation = cs`require("@react-navigation/native")`;
-const React = cs`require("react")`;
+const cs = prelude`
+  import { useRoute } from "@react-navigation/native";
+  import { type ReactNode, use } from "react";
+`;
 
 // Outside React: a component that suspends on its first render loses its state.
 // Keyed by route, so each screen's request is freed when it closes.
 const screens = cs`new WeakMap<object, Promise<ReactNode>>()`;
 
 export const FetchedScreen = cs`(props: { src: string }) => {
-  const route = $Navigation.useRoute();
+  const route = useRoute();
   if (!$screens.has(route)) {
     $screens.set(route, $runtime.load<ReactNode>(props.src));
   }
-  return $React.use($screens.get(route)!);
+  return use($screens.get(route)!);
 }`;
