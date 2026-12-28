@@ -112,47 +112,9 @@ export function rewriteScript(
     end: sourceNode.getEnd(),
   };
 
-  // A script that doesn't parse is reported as TypeScript's parser read it,
-  // except for a `\`` in its code: the host's template reads it as an escape,
-  // but the script's text is taken as written, where it's a backslash and a
-  // stray backtick. In a string or a comment it is a backtick, and parses.
-  const parseErrors = parseDiagnostics(fileWithPlaceholders);
-  const escapedBacktick = parseErrors.find(
-    (diagnostic) =>
-      clientScript.textWithPlaceholders.slice(
-        diagnostic.start!,
-        diagnostic.start! + 2,
-      ) === "\\`",
-  );
-  if (escapedBacktick !== undefined) {
-    return leftAsWritten([
-      {
-        range: {
-          start: clientScript.toSourceOffset(escapedBacktick.start!),
-          end: clientScript.toSourceOffset(escapedBacktick.start! + 2),
-        },
-        message:
-          "A `cs` client script can't hold a template literal, which `\\`` " +
-          'would start. Build the string with `+`, e.g. n + "%".',
-        category: ts.DiagnosticCategory.Error,
-        code: 0,
-      },
-    ]);
-  }
-  if (parseErrors.length > 0) {
-    return leftAsWritten(
-      parseErrors.map((diagnostic) => ({
-        range: {
-          start: clientScript.toSourceOffset(diagnostic.start!),
-          end: clientScript.toSourceOffset(
-            diagnostic.start! + diagnostic.length!,
-          ),
-        },
-        message: ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"),
-        category: ts.DiagnosticCategory.Error,
-        code: diagnostic.code,
-      })),
-    );
+  const errors = syntaxErrors(ts, clientScript);
+  if (errors.length > 0) {
+    return leftAsWritten(errors);
   }
 
   // A script is one expression or one class: statements go in a function.
@@ -326,6 +288,48 @@ function unsplicedSpans(
       category: ts.DiagnosticCategory.Error,
       code: 0,
     }));
+}
+
+// A script that doesn't parse is reported as TypeScript's parser read it,
+// except for a `\`` in its code: the host's template reads it as an escape,
+// but the script's text is taken as written, where it's a backslash and a
+// stray backtick. In a string or a comment it is a backtick, and parses.
+function syntaxErrors(
+  ts: typeof import("typescript"),
+  clientScript: ClientScript,
+): Diagnostic[] {
+  const parseErrors = parseDiagnostics(clientScript.fileWithPlaceholders);
+  const escapedBacktick = parseErrors.find(
+    (diagnostic) =>
+      clientScript.textWithPlaceholders.slice(
+        diagnostic.start!,
+        diagnostic.start! + 2,
+      ) === "\\`",
+  );
+  if (escapedBacktick !== undefined) {
+    return [
+      {
+        range: {
+          start: clientScript.toSourceOffset(escapedBacktick.start!),
+          end: clientScript.toSourceOffset(escapedBacktick.start! + 2),
+        },
+        message:
+          "A `cs` client script can't hold a template literal, which `\\`` " +
+          'would start. Build the string with `+`, e.g. n + "%".',
+        category: ts.DiagnosticCategory.Error,
+        code: 0,
+      },
+    ];
+  }
+  return parseErrors.map((diagnostic) => ({
+    range: {
+      start: clientScript.toSourceOffset(diagnostic.start!),
+      end: clientScript.toSourceOffset(diagnostic.start! + diagnostic.length!),
+    },
+    message: ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"),
+    category: ts.DiagnosticCategory.Error,
+    code: diagnostic.code,
+  }));
 }
 
 // What a script may not write, though TypeScript would read it.
