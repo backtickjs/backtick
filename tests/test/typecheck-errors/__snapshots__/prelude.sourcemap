@@ -1,0 +1,86 @@
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+(                                         → (
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
+{                                         → {
+\n                                        → \n  
+const                                     → const
+                                          →  
+[                                         → [
+,                                         → ,
+                                          →  
+__cs_setCount                             → setCount
+]                                         → ]
+                                          →  
+=                                         → =
+                                          →  
+__cs_createSignal                         → createSignal
+(                                         → (
+0                                         → 0
+)                                         → )
+;                                         → ;
+\n  // @ts-expect-error: a number's setter takes no string.\n  → \n  // @ts-expect-error: a number's setter takes no string.\n  
+__cs_setCount                             → setCount
+(                                         → (
+"1"                                       → "1"
+)                                         → )
+;                                         → ;
+\n                                        → \n
+}                                         → }
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+(                                         → (
+\n  // @ts-expect-error: the button has no such variant.\n  → \n  // @ts-expect-error: the button has no such variant.\n  
+<                                         → <
+__cs_Button                               → Button
+                                          →  
+variant                                   → variant
+=                                         → =
+"large"                                   → "large"
+                                          →  
+onClick                                   → onClick
+=                                         → =
+{                                         → {
+(                                         → (
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
+{                                         → {
+}                                         → }
+}                                         → }
+>                                         → >
+\n                                        → \n    
+Save\n                                    → Save\n  
+<                                         → <
+/                                         → /
+__cs_Button                               → Button
+>                                         → >
+\n                                        → \n
+)                                         → )
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+__cs_JSX                                  → JSX
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+createEffect                              → createEffect
+(                                         → (
+(                                         → (
+)                                         → )
+                                          →  
+=>                                        → =>
+                                          →  
+{                                         → {
+}                                         → }
+)                                         → )
+)())                                      → ` [-semantic -navigation]
+cs.lift(0 || (() =>                       → cs` [-semantic -navigation]
+[                                         → [
+__cs_nope                                 → nope
+,                                         → ,
+                                          →  
+__cs_missing                              → missing
+]                                         → ]
+)())                                      → ` [-semantic -navigation]

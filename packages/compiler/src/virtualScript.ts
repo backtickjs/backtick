@@ -116,7 +116,8 @@ export function virtualScript(
     Object.values(script.splices).find((splice) => splice.refs.includes(node));
 
   const identifier = (node: ts.Identifier): void => {
-    if (inTypePosition(ts, node)) {
+    // A type is read as written, but for the prelude's, renamed below.
+    if (inTypePosition(ts, node) && !bindings.has(node)) {
       verbatim(node.getStart(file), node.getEnd());
       return;
     }

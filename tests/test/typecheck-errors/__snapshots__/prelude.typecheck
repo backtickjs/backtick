@@ -1,0 +1,9 @@
+9:12 error TS2305: Module '"solid-js"' has no exported member 'nope'.
+11:23 error TS2307: Cannot find module 'not-installed' or its corresponding type declarations.
+17:12 error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'number | ((prev: number) => number)'.
+22:11 error TS2322: Type '"large"' is not assignable to type 'ButtonVariant'.
+28:31 error TS1361: 'JSX' cannot be used as a value because it was imported using 'import type'.
+31:31 error TS2304: Cannot find name 'createEffect'.
+34:25 error TS2304: Cannot find name 'createSignal'.

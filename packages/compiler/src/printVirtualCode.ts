@@ -1,9 +1,11 @@
 import type ts from "typescript";
 import { buildMappings, type SourceMapping } from "./buildMappings.js";
-import type { ClientScript, ParsedFile, Splice } from "./parseFile.js";
+import type { ClientScript, ParsedFile, Prelude, Splice } from "./parseFile.js";
+import { importedNames } from "./preludeScript.js";
 import type { RewrittenFile } from "./rewriteFile.js";
 import { mayAwait } from "./rewriteScript.js";
 import { type Segment, segmentsToString } from "./segmentsToString.js";
+import { mangle } from "./unmangle.js";
 import { virtualScript } from "./virtualScript.js";
 
 interface VirtualizedFile {
@@ -29,11 +31,42 @@ export function printVirtualCode(
   segments.push(
     ...renderVerbatim(sourceFile.text, cursor, sourceFile.text.length - cursor),
   );
+  if (parsedFile.prelude !== undefined) {
+    segments.push("\n", ...renderPrelude(ts, sourceFile, parsedFile.prelude));
+  }
 
   return {
     virtualCode: segmentsToString(segments),
     mappings: buildMappings(segments),
   };
+}
+
+// A prelude's imports as the file's own, each name renamed as a script's are
+// (`useState as __cs_useState`), so the host's code and its scripts don't read
+// each other's. Last, so one that doesn't parse breaks nothing else.
+function renderPrelude(
+  ts: typeof import("typescript"),
+  sourceFile: ts.SourceFile,
+  prelude: Prelude,
+): Segment[] {
+  const segments: Segment[] = [];
+  let at = prelude.start;
+  for (const { name } of importedNames(ts, prelude)) {
+    const start = prelude.start + name.getStart(prelude.file);
+    const { length } = name.text;
+    segments.push(...renderVerbatim(sourceFile.text, at, start - at));
+    if (
+      ts.isImportSpecifier(name.parent) &&
+      name.parent.propertyName === undefined
+    ) {
+      segments.push([name.text, undefined, start, length], " as ");
+    }
+    segments.push([mangle(name.text), undefined, start, length]);
+    at = start + length;
+  }
+  const end = prelude.start + prelude.file.text.length;
+  segments.push(...renderVerbatim(sourceFile.text, at, end - at));
+  return segments;
 }
 
 function renderScript(

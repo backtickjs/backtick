@@ -1,0 +1,164 @@
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+__cs_props            → props
+:                     → :
+                      →  
+{                     → {
+                      →  
+children              → children
+:                     → :
+                      →  
+__cs_JSX              → JSX
+.                     → .
+Element               → Element
+                      →  
+}                     → }
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+{                     → {
+\n                    → \n  
+const                 → const
+                      →  
+[                     → [
+__cs_count            → count
+,                     → ,
+                      →  
+__cs_setCount         → setCount
+]                     → ]
+                      →  
+=                     → =
+                      →  
+__cs_createSignal     → createSignal
+(                     → (
+0                     → 0
+)                     → )
+;                     → ;
+\n                    → \n  
+return                → return
+                      →  
+(                     → (
+\n                    → \n    
+<                     → <
+__cs_Button           → Button
+                      →  
+variant               → variant
+=                     → =
+"primary"             → "primary"
+                      →  
+onClick               → onClick
+=                     → =
+{                     → {
+(                     → (
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+__cs_setCount         → setCount
+(                     → (
+__cs_count            → count
+(                     → (
+)                     → )
+                      →  
++                     → +
+                      →  
+1                     → 1
+)                     → )
+}                     → }
+>                     → >
+\n                    → \n      
+{                     → {
+__cs_props            → props
+.                     → .
+children              → children
+}                     → }
+                      →  
+{                     → {
+__cs_count            → count
+(                     → (
+)                     → )
+}                     → }
+\n                    → \n    
+<                     → <
+/                     → /
+__cs_Button           → Button
+>                     → >
+\n                    → \n  
+)                     → )
+;                     → ;
+\n                    → \n
+}                     → }
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(Counter)             → $Counter [-highlight]
+$Counter              → $Counter [-semantic -navigation]
+Pressed               → Pressed
+$Counter              → $Counter [-semantic -navigation]
+)(cs.splice(          →  [-semantic -navigation]
+(Counter)             → $Counter [-highlight]
+))                    →  [-semantic -navigation]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(Counter)             → $Counter [-highlight]
+$Counter              → $Counter [-semantic -navigation]
+{                     → {
+(cs.splice(           →  [-semantic -navigation]
+(Acme)                → $Acme
+))                    →  [-semantic -navigation]
+}                     → }
+$Counter              → $Counter [-semantic -navigation]
+)(cs.splice(          →  [-semantic -navigation]
+(Counter)             → $Counter [-highlight]
+))                    →  [-semantic -navigation]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(                     → (
+(                     → (
+__cs_createSignal     → createSignal
+:                     → :
+                      →  
+string                → string
+)                     → )
+                      →  
+=>                    → =>
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+__cs_createSignal     → createSignal
+                      →  
++                     → +
+                      →  
+typeof                → typeof
+                      →  
+__cs_Acme             → Acme
+.                     → .
+Button                → Button
+)())                  → ` [-semantic -navigation]
+))                    →  [-semantic -navigation]
+)                     → )
+(                     → (
+\n                    → \n        
+"own "                → "own "
+,                     → ,
+\n                    → \n      
+)                     → )
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+[                     → [
+typeof                → typeof
+                      →  
+__cs_Button           → Button
+,                     → ,
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(reactVersion)        → $reactVersion
+))                    →  [-semantic -navigation]
+]                     → ]
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+1                     → 1
+)())                  → ` [-semantic -navigation]
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+__cs_Acme             → Acme
+)())                  → ` [-semantic -navigation]

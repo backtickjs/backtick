@@ -1,0 +1,5 @@
+<button class="primary" onclick={[function]}>
+  {"Pressed"}
+  {" "}
+  {"0"}
+</button>
