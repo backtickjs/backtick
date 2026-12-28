@@ -39,20 +39,22 @@ npm start       # your app, in another terminal
 
 ```tsx
 import { createRender } from "@backtickjs/bundler";
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 import { Hono } from "hono";
 import { db } from "./db.js";
 
-const React = cs`require("react")`;
-const RN = cs`require("react-native")`;
+const cs = prelude`
+  import { useState } from "react";
+  import { Pressable, Text } from "react-native";
+`;
 
 // Runs on the phone.
 const Like = cs`(props: { count: number }) => {
-  const [count, setCount] = $React.useState(props.count);
+  const [count, setCount] = useState(props.count);
   return (
-    <$RN.Pressable onPress={() => setCount(count + 1)}>
-      <$RN.Text>♥ {count}</$RN.Text>
-    </$RN.Pressable>
+    <Pressable onPress={() => setCount(count + 1)}>
+      <Text>♥ {count}</Text>
+    </Pressable>
   );
 }`;
 
@@ -61,7 +63,7 @@ async function Post({ id }: { id: string }) {
   const { title, likes } = await db.posts.get(id);
   return cs`(
     <>
-      <$RN.Text>{$title}</$RN.Text>
+      <Text>{$title}</Text>
       <$Like count={$likes} />
     </>
   )`;

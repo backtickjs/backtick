@@ -1,6 +1,6 @@
 # @backtickjs/jsx-react
 
-React's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against React's own types, and a compile plugin that runs React's JSX transform on each script at build time. React itself is required in a script, as React Native and any other package is: `` const React = cs`require("react")` ``. React is a peer dependency: this package is built against React 19.2.3, and works with any later 19.x.
+React's JSX for [Backtick.js](https://backtickjs.dev): a JSX runtime that type-checks the JSX in your server components against React's own types, and a compile plugin that runs React's JSX transform on each script at build time. Scripts import React itself in their file's `prelude`, as they do React Native and any other package. React is a peer dependency: this package is built against React 19.2.3, and works with any later 19.x.
 
 For React Native, use [`@backtickjs/jsx-react-native`](https://github.com/backtickjs/backtick/tree/main/packages/jsx-react-native): the same JSX, typed without the web's elements.
 
@@ -47,12 +47,14 @@ A client component, with a hook from React, and a server component that draws it
 
 ```tsx
 // server/Home.tsx
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs`require("react")`;
+const cs = prelude`
+  import { useState } from "react";
+`;
 
 const Counter = cs`() => {
-  const [count, setCount] = $React.useState(0);
+  const [count, setCount] = useState(0);
   return (
     <button onClick={() => setCount(count + 1)}>Clicked {count} times</button>
   );

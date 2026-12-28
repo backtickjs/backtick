@@ -13,8 +13,8 @@ const steps = [
   },
   {
     title: "$ puts a value into client code",
-    text: "In server/pages/Home.tsx, $Counter is a cs value from the same file, used in the browser.",
-    code: "<$Counter />",
+    text: "In server/pages/HowItWorks.tsx, $step is a server value. In Home.tsx, $Counter is a cs value. Both are used in the browser.",
+    code: "{$step}",
   },
   {
     title: "Packages come from the client",

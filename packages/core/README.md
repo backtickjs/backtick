@@ -1,8 +1,8 @@
 # @backtickjs/core
 
-The `cs` tag and the types around it. A client script, written `` cs`…` `` inside a server component, is code that runs on the client; values from the server cross into it as splices written `$name`, type-checked on both sides. Every Backtick.js app imports `cs` from here, whatever its UI framework.
+The `cs` and `prelude` tags and the types around them. A client script, written `` cs`…` `` inside a server component, is code that runs on the client; values from the server cross into it as splices written `$name`, type-checked on both sides. A file's `prelude` imports the client's packages for its scripts. Every Backtick.js app imports them from here, whatever its UI framework.
 
-`cs` is compiled at build time, so a project also needs a build plugin (`@backtickjs/node-plugin` or `@backtickjs/bun-plugin`), its framework's JSX package (`@backtickjs/jsx-react`, `@backtickjs/jsx-react-native` or `@backtickjs/jsx-solid`) and `@backtickjs/tsc` for type checking. Called without the compiler, `cs` throws. The [Quick start](https://backtickjs.dev/docs/) sets all of this up.
+Both are compiled at build time, so a project also needs a build plugin (`@backtickjs/node-plugin` or `@backtickjs/bun-plugin`), its framework's JSX package (`@backtickjs/jsx-react`, `@backtickjs/jsx-react-native` or `@backtickjs/jsx-solid`) and `@backtickjs/tsc` for type checking. Called without the compiler, they throw. The [Quick start](https://backtickjs.dev/docs/) sets all of this up.
 
 ## Install
 
@@ -15,13 +15,15 @@ npm install @backtickjs/core
 A server component reads data on the server and returns a client script. A client component is a script written as an arrow function, used as a `<$Name>` tag:
 
 ```tsx
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs`require("react")`;
+const cs = prelude`
+  import { useState } from "react";
+`;
 
 // A client component: it runs on the client.
 const Counter = cs`(props: { start: number }) => {
-  const [count, setCount] = $React.useState(props.start);
+  const [count, setCount] = useState(props.start);
   return <button onClick={() => setCount(count + 1)}>{count}</button>;
 }`;
 
@@ -37,27 +39,34 @@ export async function Home() {
 }
 ```
 
-`$node` and `$Counter` are splices: `node` is a server variable, written into the bundle as data; `Counter` is a script. `React` is a script too: the package the client provides. What can be spliced is `Spliceable`: data, and scripts.
+`$node` and `$Counter` are splices: `node` is a server variable, written into the bundle as data; `Counter` is a script. `useState` has no `$`: it comes from the prelude, not from your server. What can be spliced is `Spliceable`: data, and scripts.
 
 A script is one value for the bundle, made when it loads, as a module-level `const` is: a context or a store every component shares is written as one. Code that runs at each use is a function, called where it's used.
 
 ```tsx
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const React = cs`require("react")`;
-const ThemeContext = cs`$React.createContext("light")`;
-const Label = cs`() => <p>{$React.useContext($ThemeContext)}</p>`;
+const cs = prelude`
+  import { createContext, useContext } from "react";
+`;
+
+const ThemeContext = cs`createContext("light")`;
+const Label = cs`() => <p>{useContext($ThemeContext)}</p>`;
 // In a script: <$ThemeContext.Provider value="dark"><$Label /></$ThemeContext.Provider>
 ```
 
-To use a package the client provides, `require` it in a script. It's typed as the package types it, and the server never loads it:
+### The prelude
+
+A file's `prelude` holds the imports its scripts read, by name and without a `$`. They're typed as the packages type them, and the server never loads them. The `cs` it gives is the file's own: a file has one prelude, at its top level, as `const cs`, and doesn't export it. A file whose scripts use no package imports `cs` from here instead.
+
+A prelude holds only imports, and only of packages. Your own files are imported outside it, and spliced with `$`. A package must be installed where the server's file finds it, for its types. The client must provide it, and the server must list it in the bundler's `modules`.
+
+A script that reads any of a prelude's names needs every package the prelude imports from, types aside: the bundler refuses it for an app that lacks one. For a package that only some of your apps have, use `require` in the script that needs it, with the package's name written out:
 
 ```ts
 const Native = cs`require("my-native-module")`;
 // In a script: cs`<p>{$Native.greet()}</p>`
 ```
-
-`require` takes the package's name, written out. The package must be installed where the server's file finds it, for its types. The client must provide it, and the server must list it in the bundler's `modules`: a script that requires any other is refused, even in a branch that wouldn't run.
 
 To draw for clients on two majors of a package, install both, one under an alias: `"acme-ui-2": "npm:acme-ui@2"`. Clients provide either as `acme-ui`, so require that name for both, cast to the types of the second; `supports`, in a server component, picks the one the client can run:
 
@@ -114,6 +123,7 @@ A test draws a screen with a module map of its own, stand-ins included; its modu
 ## API
 
 - `cs`: the tag for client scripts. Compiled at build time; throws if called uncompiled.
+- `prelude`: the tag for a file's client imports. Gives the file's `cs`. Compiled at build time too.
 - `Client<T>`: the type of a script that stands for a `T` on the client.
 - `Spliceable`: what a server may splice into a script.
 - `Spliced<T>`: what a spliceable value becomes on the client (`Client<U>` becomes `U`; arrays and objects map member by member).
