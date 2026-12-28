@@ -12,7 +12,7 @@ const $module0 = {
 const $module1 = {
   id: "njvzopgmpqpe:9:11",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = $capture0 => (() => {\n    var _el$ = _tmpl$();\n    _el$.$$click = () => $capture0;\n    return _el$;\n})();\n(0, web_2.delegateEvents)(["click"]);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAQcA,SAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAD,IAAA,CAAAE,OAAA,GAAe,MAAMH,SAAC;IAAA,OAAAC,IAAA;AAAA,IAAI","names":["$capture0","_el$","_tmpl$","$$click"],"ignoreList":[],"sources":["captures/jsx-capture.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAQcA,SAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAD,IAAA,CAAAE,OAAA,GAAe,MAAMH,SAAC;IAAA,OAAAC,IAAA;AAAA,IAAI;AAAAG,wBAAA","names":["$capture0","_el$","_tmpl$","$$click","_$delegateEvents"],"ignoreList":[],"sources":["captures/jsx-capture.test.tsx"]}',
   params: [{ kind: "capture", key: "x$njvzopgmpqpe$0" }],
   dependencies: ["solid-js/web"],
   scope: "module",

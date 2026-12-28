@@ -32,7 +32,7 @@ const $module2 = {
 const $module3 = {
   id: "1mvwm543il5d8:17:13",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<button>bump`);\nexports.default = ($splice0, $splice1) => () => (() => {\n    var _el$ = _tmpl$();\n    _el$.$$click = () => $splice0()[1]($splice1()[0]() + 1);\n    return _el$;\n})();\n(0, web_2.delegateEvents)(["click"]);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAgBgB,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAD,IAAA,CAAAE,OAAA,GACG,MAAMJ,QAAA,EAAM,CAAC,CAAC,CAAC,CAACC,QAAA,EAAM,CAAC,CAAC,CAAC,EAAE,GAAG,CAAC,CAAC;IAAA,OAAAC,IAAA;AAAA,IAClD","names":["$splice0","$splice1","_el$","_tmpl$","$$click"],"ignoreList":[],"sources":["once/shared.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAgBgB,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAD,IAAA,CAAAE,OAAA,GACG,MAAMJ,QAAA,EAAM,CAAC,CAAC,CAAC,CAACC,QAAA,EAAM,CAAC,CAAC,CAAC,EAAE,GAAG,CAAC,CAAC;IAAA,OAAAC,IAAA;AAAA,IAClD;AAAAG,wBAAA","names":["$splice0","$splice1","_el$","_tmpl$","$$click","_$delegateEvents"],"ignoreList":[],"sources":["once/shared.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

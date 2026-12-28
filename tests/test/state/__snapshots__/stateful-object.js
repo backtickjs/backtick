@@ -20,7 +20,7 @@ const $module1 = {
 const $module2 = {
   id: "3lv8hiiiks11m:21:23",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<button>`);\nexports.default = $splice0 => () => {\n    const c = $splice0()(10);\n    return (() => {\n        var _el$ = _tmpl$();\n        _el$.$$click = () => {\n            c.add(5);\n        };\n        (0, web_3.insert)(_el$, () => c.get());\n        return _el$;\n    })();\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAoB0BA,QAAA;IACxB,MAAMC,CAAC,GAAGD,QAAA,EAAQ,CAAC,EAAE,CAAC;IACtB;QAAA,IAAAE,IAAA,GAAAC,MAAA;QAAAD,IAAA,CAAAE,OAAA,GAEa;YACPH,CAAC,CAACI,GAAG,CAAC,CAAC,CAAC;QACV,CAAC;QAAAC,gBAAA,EAAAJ,IAAA,QAEAD,CAAC,CAACM,GAAG,EAAE;QAAA,OAAAL,IAAA;IAAA;AAGd,CAAC","names":["$splice0","c","_el$","_tmpl$","$$click","add","_$insert","get"],"ignoreList":[],"sources":["state/stateful-object.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAoB0BA,QAAA;IACxB,MAAMC,CAAC,GAAGD,QAAA,EAAQ,CAAC,EAAE,CAAC;IACtB;QAAA,IAAAE,IAAA,GAAAC,MAAA;QAAAD,IAAA,CAAAE,OAAA,GAEa;YACPH,CAAC,CAACI,GAAG,CAAC,CAAC,CAAC;QACV,CAAC;QAAAC,gBAAA,EAAAJ,IAAA,QAEAD,CAAC,CAACM,GAAG,EAAE;QAAA,OAAAL,IAAA;IAAA;AAGd,CAAC;AAAAM,wBAAA","names":["$splice0","c","_el$","_tmpl$","$$click","add","_$insert","get","_$delegateEvents"],"ignoreList":[],"sources":["state/stateful-object.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "module",

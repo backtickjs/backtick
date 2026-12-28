@@ -12,7 +12,7 @@ const $module0 = {
 const $module1 = {
   id: "113w7b2u3u7m6:16:4",
   code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span></span><span>`);\nexports.default = ($splice0, $splice1) => (() => {\n    var _el$ = _tmpl$(), _el$2 = _el$.firstChild, _el$3 = _el$2.nextSibling;\n    (0, web_3.addEventListener)(_el$2, "click", $splice0(), true);\n    (0, web_3.addEventListener)(_el$3, "click", $splice1(), true);\n    return _el$;\n})();\n(0, web_2.delegateEvents)(["click"]);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAeO,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA;IAAAC,0BAAA,EAAAJ,KAAA,WAEgBJ,QAAA,EAAU;IAAAQ,0BAAA,EAAAF,KAAA,WACVL,QAAA,EAAU;IAAA,OAAAC,IAAA;AAAA,IAE5B","names":["$splice0","$splice1","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","_$addEventListener"],"ignoreList":[],"sources":["jsx/jsx-polymorphic-prop.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAeO,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA;IAAAC,0BAAA,EAAAJ,KAAA,WAEgBJ,QAAA,EAAU;IAAAQ,0BAAA,EAAAF,KAAA,WACVL,QAAA,EAAU;IAAA,OAAAC,IAAA;AAAA,IAE5B;AAAAO,wBAAA","names":["$splice0","$splice1","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","_$addEventListener","_$delegateEvents"],"ignoreList":[],"sources":["jsx/jsx-polymorphic-prop.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

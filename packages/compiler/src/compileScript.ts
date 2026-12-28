@@ -31,8 +31,8 @@ export function compileScript(
   sourceName: string,
   plugins: readonly Plugin[],
 ): CompiledScript {
-  let code = `export default (\n${script.code}\n);`;
-  const maps = [down(renamed(script.map, sourceName))];
+  let { code } = script;
+  const maps = [renamed(script.map, sourceName)];
   for (const plugin of plugins) {
     const compiled = plugin(code, `${sourceName}.jsx`);
     code = compiled.code;

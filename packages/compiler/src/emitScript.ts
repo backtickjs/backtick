@@ -9,11 +9,11 @@ import { tagRoot } from "./tagRoot.js";
 /** A script as the client runs it, and where its code came from. */
 export interface EmittedScript {
   /**
-   * The script as an expression, `($splice0, …) => body`, a parameter per
-   * entry of a script's `params` (see `paramName`). Types are gone and
-   * everything else, JSX included, is as the script wrote it, for the
-   * framework's own compiler to read when a bundle is built. How it is
-   * delivered is the bundle's to write.
+   * The module whose default export is the script: a function,
+   * `($splice0, …) => body`, a parameter per entry of a script's `params` (see
+   * `paramName`). Types are gone and everything else, JSX included, is as the
+   * script wrote it, for the framework's own compiler to read when a bundle is
+   * built. How it is delivered is the bundle's to write.
    */
   readonly code: string;
   /**
@@ -247,7 +247,7 @@ export function emitScript(
         statement,
       );
       return f.updateSourceFile(file, [
-        ts.setOriginalNode(f.createExpressionStatement(entry), statement),
+        f.createExportDefault(f.createParenthesizedExpression(entry)),
       ]);
     };
 
@@ -263,11 +263,8 @@ export function emitScript(
     },
     transformers: { before: [transformer] },
   });
-  // The file's one expression statement, without its `;` or the comment
-  // naming a map file.
-  const code = output.outputText
-    .replace(/\n\/\/# sourceMappingURL=.*$/, "")
-    .replace(/;\s*$/, "");
+  // Without the comment naming a map file.
+  const code = output.outputText.replace(/\n\/\/# sourceMappingURL=.*$/, "");
   return {
     code,
     map: moved(output.sourceMapText!, script),
