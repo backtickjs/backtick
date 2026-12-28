@@ -13,13 +13,13 @@ const steps = [
   },
   {
     title: "$ puts a value into client code",
-    text: "In server/pages/Home.tsx, $Solid and $Counter are cs values, both used in the browser.",
-    code: "$Solid.createSignal(0)",
+    text: "In server/pages/Home.tsx, $Counter is a cs value from the same file, used in the browser.",
+    code: "<$Counter />",
   },
   {
     title: "Packages come from the client",
-    text: "In a script, require gives you a package from client/index.ts, already in the browser. Adding a package there needs a new build.",
-    code: 'cs`require("solid-js")`',
+    text: "A file's prelude imports packages from client/index.ts, already in the browser. Adding a package there needs a new build.",
+    code: 'import { createSignal } from "solid-js";',
   },
   {
     title: "Deploying your server updates pages",

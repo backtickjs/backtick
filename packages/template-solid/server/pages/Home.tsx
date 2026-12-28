@@ -1,11 +1,13 @@
 // Server and client code share this file.
-import { cs } from "@backtickjs/core";
+import { prelude } from "@backtickjs/core";
 
-const Solid = cs`require("solid-js")`;
+const cs = prelude`
+  import { createSignal } from "solid-js";
+`;
 
 // A client component: it runs in the browser, like any Solid component.
 const Counter = cs`() => {
-  const [count, setCount] = $Solid.createSignal(0);
+  const [count, setCount] = createSignal(0);
   return (
     <button type="button" class="button" onClick={() => setCount(count() + 1)}>
       Clicked {count()} {count() === 1 ? "time" : "times"}
