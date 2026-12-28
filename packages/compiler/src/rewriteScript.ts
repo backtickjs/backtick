@@ -505,7 +505,9 @@ function strictReason(name: string): string | null {
 
 // A file's parse errors. Internal to TypeScript, which reports them only
 // through a program; a script has no program of its own.
-function parseDiagnostics(file: ts.SourceFile): readonly ts.Diagnostic[] {
+export function parseDiagnostics(
+  file: ts.SourceFile,
+): readonly ts.Diagnostic[] {
   return (file as unknown as { parseDiagnostics: ts.Diagnostic[] })
     .parseDiagnostics;
 }

@@ -32,7 +32,10 @@ export function printVirtualCode(
     ...renderVerbatim(sourceFile.text, cursor, sourceFile.text.length - cursor),
   );
   if (parsedFile.prelude !== undefined) {
-    segments.push("\n", ...renderPrelude(ts, sourceFile, parsedFile.prelude));
+    segments.push(
+      "\n",
+      ...renderPrelude(ts, sourceFile, rewrittenFile, parsedFile.prelude),
+    );
   }
 
   return {
@@ -47,6 +50,7 @@ export function printVirtualCode(
 function renderPrelude(
   ts: typeof import("typescript"),
   sourceFile: ts.SourceFile,
+  rewrittenFile: RewrittenFile,
   prelude: Prelude,
 ): Segment[] {
   const segments: Segment[] = [];
@@ -66,7 +70,21 @@ function renderPrelude(
   }
   const end = prelude.start + prelude.file.text.length;
   segments.push(...renderVerbatim(sourceFile.text, at, end - at));
-  return segments;
+  // Its errors already said, nothing else is reported in it.
+  const { leftAsWritten } = rewrittenFile.scripts.get(prelude.sourceNode)!;
+  return leftAsWritten
+    ? segments.map((segment) =>
+        typeof segment === "string"
+          ? segment
+          : [
+              segment[0],
+              segment[1],
+              segment[2],
+              segment[3],
+              { semantic: true, verification: false },
+            ],
+      )
+    : segments;
 }
 
 function renderScript(
