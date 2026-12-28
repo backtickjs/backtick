@@ -16,7 +16,7 @@ import ts from "typescript";
 
 const estree: Printer = builtinPrinters.estree;
 const { mapDoc } = prettierDoc.utils;
-const { group, ifBreak, indent, softline } = prettierDoc.builders;
+const { group, hardline, ifBreak, indent, softline } = prettierDoc.builders;
 
 type Print = (selector: Array<string | number>) => Doc;
 type TextToDoc = (text: string, options: Options) => Promise<Doc>;
@@ -42,10 +42,35 @@ const embed: NonNullable<Printer["embed"]> = (
     }
   }
 
+  // One with a `${…}` is an error, so it's left as written.
+  if (
+    node?.type === "TaggedTemplateExpression" &&
+    node.tag.type === "Identifier" &&
+    node.tag.name === "prelude" &&
+    node.quasi.expressions.length === 0
+  ) {
+    const imports = node.quasi.quasis[0]!.value.raw;
+    const parser = parserForFile(filepathOf(options) ?? "input.tsx");
+    return (textToDoc) => printPrelude(imports, parser, textToDoc);
+  }
+
   // Not ours — defer to Prettier's built-in embedding so it can still
   // format css/graphql/styled-components and the like.
   return estree.embed?.call(estree, path, options) ?? null;
 };
+
+// Its imports, each on its own line, as at the top of a file.
+async function printPrelude(
+  imports: string,
+  parser: string,
+  textToDoc: TextToDoc,
+): Promise<Doc> {
+  if (imports.trim() === "") {
+    return "prelude``";
+  }
+  const body = await textToDoc(imports, { parser });
+  return ["prelude`", indent([hardline, body]), hardline, "`"];
+}
 
 async function printScript(
   script: ClientScript,

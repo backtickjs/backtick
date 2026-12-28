@@ -29,6 +29,7 @@ const parserByExtension: Record<string, string> = {
 // Prettier options a fixture is formatted with, besides its parser.
 const optionsByFixture: Record<string, prettier.Options> = {
   "semi-false.tsx": { semi: false },
+  "prelude-semi-false.tsx": { semi: false },
 };
 
 const fixtureNames = readdirSync(fixturesDir)

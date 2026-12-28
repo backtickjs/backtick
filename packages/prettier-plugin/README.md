@@ -50,7 +50,7 @@ export const Greeting = cs`(
 )`;
 ```
 
-A splice of a bare identifier in code prints in its short form (`${name}` becomes `$name`); any other splice keeps its braces and is formatted as host code. A script that is a single JSX element gets parentheses only when it breaks across lines, and a trailing semicolon after a script's final expression is dropped. Formatting is idempotent.
+A splice of a bare identifier in code prints in its short form (`${name}` becomes `$name`); any other splice keeps its braces and is formatted as host code. A script that is a single JSX element gets parentheses only when it breaks across lines, and a trailing semicolon after a script's final expression is dropped. A file's `` prelude`…` `` is formatted as imports, each on its own line. Formatting is idempotent.
 
 ## Related
 
