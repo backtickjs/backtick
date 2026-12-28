@@ -211,9 +211,7 @@ export function rewriteScript(
   );
   const argsLiteral = ts.factory.createArrayLiteralExpression(
     params.flatMap((param) =>
-      param.kind === "capture"
-        ? []
-        : [clientScript.splices[param.key]!.expression],
+      param.kind === "capture" ? [] : [param.expression],
     ),
     false,
   );

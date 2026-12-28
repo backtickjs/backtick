@@ -75,7 +75,7 @@ export interface ResolvedScopes {
 
 /**
  * One of a script's parameters as the compiler knows it: `ClientScript`'s `Param`,
- * with the splice's key and where it is read in place of its host value.
+ * with the splice's host expression and where it is read.
  * `refs` are a hole's placeholder, or an unbraced `$name`, a tag's name among
  * them.
  */
@@ -83,7 +83,7 @@ export type ResolvedParam = ResolvedSplice | ResolvedCapture;
 
 interface ResolvedSplice {
   kind: "splice";
-  key: string;
+  expression: ts.Expression;
   bindings: string[];
   refs: ts.Identifier[];
 }
@@ -167,9 +167,9 @@ export function resolveBindings(
   const scriptParams = new Map<ClientScript, ScriptParams>();
   for (const script of combined.parents.keys()) {
     scriptParams.set(script, {
-      splices: Object.values(script.splices).map(({ key, refs }) => ({
+      splices: Object.values(script.splices).map(({ expression, refs }) => ({
         kind: "splice",
-        key,
+        expression,
         bindings: [],
         refs,
       })),
