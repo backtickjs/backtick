@@ -107,6 +107,20 @@ export function rewriteScript(
     return leftAsWritten(errors);
   }
 
+  const imports = importsIn(ts, fileWithPlaceholders);
+  if (imports.length > 0) {
+    return leftAsWritten(
+      imports.map((node) => ({
+        range: clientScript.toSourceRange(node),
+        message:
+          "A `cs` client script can't hold an import. Write it in the file's " +
+          `prelude: const cs = prelude\`${node.getText()}\`;`,
+        category: ts.DiagnosticCategory.Error,
+        code: 0,
+      })),
+    );
+  }
+
   // A script is one expression or one class: statements go in a function.
   // A class is written as a declaration, `class Foo {}`.
   const [statement] = fileWithPlaceholders.statements;
@@ -418,8 +432,9 @@ function refusals(
       ) {
         refuse(
           root,
-          `\`<${written}>\` names nothing this script declares. A host value ` +
-            `used as a tag is spliced: \`<$${written}>\`.`,
+          `\`<${written}>\` names nothing this script declares. Import it in ` +
+            "the file's prelude if it's a package's. A host value used as a " +
+            `tag is spliced: \`<$${written}>\`.`,
         );
       }
     }
@@ -510,4 +525,22 @@ export function parseDiagnostics(
 ): readonly ts.Diagnostic[] {
   return (file as unknown as { parseDiagnostics: ts.Diagnostic[] })
     .parseDiagnostics;
+}
+
+// A script's imports, wherever they stand: in a function too, where they
+// aren't JavaScript but TypeScript parses them.
+function importsIn(
+  ts: typeof import("typescript"),
+  file: ts.SourceFile,
+): ts.ImportDeclaration[] {
+  const imports: ts.ImportDeclaration[] = [];
+  const visit = (node: ts.Node): void => {
+    if (ts.isImportDeclaration(node)) {
+      imports.push(node);
+    } else {
+      ts.forEachChild(node, visit);
+    }
+  };
+  visit(file);
+  return imports;
 }

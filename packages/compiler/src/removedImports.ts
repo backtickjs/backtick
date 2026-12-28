@@ -16,6 +16,10 @@ export function removedImportDiagnostics(
       return [];
     }
     const { moduleSpecifier } = statement as ts.ImportDeclaration;
+    const imported = sourceFile.text.slice(
+      statement.getStart(sourceFile),
+      moduleSpecifier.getEnd(),
+    );
     return [
       {
         range: {
@@ -23,8 +27,8 @@ export function removedImportDiagnostics(
           end: attributes.getEnd(),
         },
         message:
-          '`with { backtick: "client" }` was removed. Require the package in ' +
-          `a script: cs\`require(${moduleSpecifier.getText(sourceFile)})\`.`,
+          '`with { backtick: "client" }` was removed. Import the package in ' +
+          `the file's prelude: const cs = prelude\`${imported};\`;`,
         category: ts.DiagnosticCategory.Error,
         code: 0,
       },

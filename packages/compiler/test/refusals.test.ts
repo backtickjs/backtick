@@ -117,10 +117,29 @@ describe("refusals", () => {
     assert.deepStrictEqual(refusals("a("), ["')' expected."]);
   });
 
+  it("an import in a script is refused, naming the prelude", () => {
+    const line = 'import { useState } from "react";';
+    for (const body of [
+      line,
+      `${line} () => useState(0)`,
+      `() => { ${line} return useState(0); }`,
+    ]) {
+      assert.deepStrictEqual(
+        refusals(body),
+        [
+          "A `cs` client script can't hold an import. Write it in the file's " +
+            `prelude: const cs = prelude\`${line}\`;`,
+        ],
+        body,
+      );
+    }
+  });
+
   it("a tag naming what the script doesn't declare is refused", () => {
     assert.deepStrictEqual(refusals("<Card />"), [
-      "`<Card>` names nothing this script declares. A host value used as a " +
-        "tag is spliced: `<$Card>`.",
+      "`<Card>` names nothing this script declares. Import it in the file's " +
+        "prelude if it's a package's. A host value used as a tag is spliced: " +
+        "`<$Card>`.",
     ]);
     assert.deepStrictEqual(
       refusals("(() => { const Card = () => 1; return <Card />; })()"),
@@ -131,8 +150,9 @@ describe("refusals", () => {
 
   it("a member tag naming what the script doesn't declare is refused", () => {
     assert.deepStrictEqual(refusals("<ui.Card />"), [
-      "`<ui.Card>` names nothing this script declares. A host value used " +
-        "as a tag is spliced: `<$ui.Card>`.",
+      "`<ui.Card>` names nothing this script declares. Import it in the " +
+        "file's prelude if it's a package's. A host value used as a tag is " +
+        "spliced: `<$ui.Card>`.",
     ]);
     assert.deepStrictEqual(
       refusals(
@@ -275,7 +295,7 @@ describe("a prelude", () => {
 });
 
 describe('an import `with { backtick: "client" }`', () => {
-  it("is refused, naming the `require` that replaces it", () => {
+  it("is refused, naming the prelude that replaces it", () => {
     const { diagnostics } = virtualize(
       ts,
       "test.tsx",
@@ -285,8 +305,9 @@ describe('an import `with { backtick: "client" }`', () => {
     assert.deepStrictEqual(
       diagnostics.map(({ message }) => message),
       [
-        '`with { backtick: "client" }` was removed. Require the package in a ' +
-          'script: cs`require("react-native")`.',
+        '`with { backtick: "client" }` was removed. Import the package in ' +
+          "the file's prelude: const cs = prelude`import { View } from " +
+          '"react-native";`;',
       ],
     );
   });
