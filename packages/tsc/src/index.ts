@@ -44,7 +44,8 @@ export const createProgram = proxyCreateProgram(ts, ts.createProgram, () => ({
 // The names in it are the compiler's, though: `(__cs_n: number)` where a reader
 // expects `(n: number)`. An `afterDeclarations` transformer renames them where
 // the emitter prints them, on identifiers alone, so nothing inside a string
-// literal is touched. Not at the file system: `sys.writeFile` writes through
+// literal is touched. What a prelude imports keeps its prefix, as the host
+// file may have the same name for something else. Not at the file system: `sys.writeFile` writes through
 // `openSync`, and the CLI bundle's `sys` is not this module's anyway.
 function unmangleDeclarations(program: ts.Program): void {
   const emit = program.emit.bind(program);
@@ -63,6 +64,9 @@ function unmangleDeclarations(program: ts.Program): void {
         // to hand over from here: `visitEachChild` builds with the factory it
         // is given rather than with this module's TypeScript.
         (context) => (node) => {
+          const imported = ts.isSourceFile(node)
+            ? preludeImports(node)
+            : new Set<string>();
           const visit = (child: ts.Node): ts.Node => {
             if (ts.isIdentifier(child)) {
               // Read through `escapedText` rather than `text`: an identifier
@@ -70,7 +74,7 @@ function unmangleDeclarations(program: ts.Program): void {
               // one starting with `__` is stored with a `_` in front of it.
               const written = ts.unescapeLeadingUnderscores(child.escapedText);
               const plain = unmangle(written);
-              return plain === written
+              return plain === written || imported.has(written)
                 ? child
                 : context.factory.createIdentifier(plain);
             }
@@ -80,6 +84,23 @@ function unmangleDeclarations(program: ts.Program): void {
         },
       ],
     });
+}
+
+// The names a declaration file imports from a prelude, as the compiler wrote
+// them: only those imports have its prefix.
+function preludeImports(file: ts.SourceFile): Set<string> {
+  const names = new Set<string>();
+  const visit = (node: ts.Node): void => {
+    if (ts.isIdentifier(node)) {
+      const name = ts.unescapeLeadingUnderscores(node.escapedText);
+      if (unmangle(name) !== name) {
+        names.add(name);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  file.statements.filter(ts.isImportDeclaration).forEach(visit);
+  return names;
 }
 
 // The JavaScript this would write is the virtual code — `cs.lift(…)`,
