@@ -254,8 +254,7 @@ export function resolveBindings(
         if (
           (symbol.flags & hostBinding) !== 0 &&
           !inGlobalAugmentation(ts, declaration) &&
-          // `T` in `Host.T` is a member, `Host`'s.
-          !(ts.isQualifiedName(node.parent) && node.parent.right === node) &&
+          !isMember(ts, node) &&
           identifier !== undefined
         ) {
           if (imported.has(node.text)) {
@@ -480,4 +479,17 @@ function declared(
     at = at.parent;
   }
   return at;
+}
+
+// Whether a name is another's member: `T` in the type `Host.T`, `size` in
+// `Host.size`.
+function isMember(
+  ts: typeof import("typescript"),
+  node: ts.Identifier,
+): boolean {
+  const { parent } = node;
+  return (
+    (ts.isQualifiedName(parent) && parent.right === node) ||
+    (ts.isPropertyAccessExpression(parent) && parent.name === node)
+  );
 }

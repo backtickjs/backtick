@@ -1,0 +1,15 @@
+cs.lift(0 || (() =>   → cs` [-semantic -navigation]
+(cs.splice(           →  [-semantic -navigation]
+(sizes)               → $sizes
+))                    →  [-semantic -navigation]
+.                     → .
+small                 → small
+                      →  
++                     → +
+                      →  
+(cs.splice(           →  [-semantic -navigation]
+(sizes)               → $sizes
+))                    →  [-semantic -navigation]
+.                     → .
+small                 → small
+)())                  → ` [-semantic -navigation]

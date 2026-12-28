@@ -1,0 +1,26 @@
+// @backtickjs
+"use strict";
+const $scripts = {
+  "3vngn2d69n691:10:44": (module, exports, require) => {
+    "use strict";
+    Object.defineProperty(exports, "__esModule", { value: true });
+    exports.default = ($splice0, $splice1) =>
+      $splice0().small + $splice1().small;
+  },
+};
+const $script = (id) => {
+  const module = { exports: {} };
+  $scripts[id](module, module.exports, require);
+  return module.exports.default;
+};
+const $cache = module.cache ?? new Map();
+const $cached = (key, make) => {
+  if (!$cache.has(key)) {
+    $cache.set(key, make());
+  }
+  return $cache.get(key);
+};
+const $cs0 = $script("3vngn2d69n691:10:44");
+const $thunk0 = () => ({ small: 1 });
+const $value1 = $cs0($thunk0, $thunk0);
+module.exports = $value1;

@@ -1,0 +1,9 @@
+// 10:45
+($splice0, $splice1) => $splice0()  → 10:48 $sizes.small…
+.                                   → 10:54 .
+small                               → 10:55 small
+ +                                  → 10:60  + 
+$splice1()                          → 10:63 $sizes.small`);…
+.                                   → 10:69 .
+small                               → 10:70 small
+);                                  → 10:75 `);…

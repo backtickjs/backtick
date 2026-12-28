@@ -33,5 +33,12 @@ describe("a script's host references", () => {
       `),
       ["Host"],
     );
+    assert.deepStrictEqual(
+      hostReferences(`
+        namespace sizes { export const small = 1 }
+        cs\`\${sizes}.small + $sizes.small\`;
+      `),
+      [],
+    );
   });
 });
