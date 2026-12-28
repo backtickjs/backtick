@@ -19,7 +19,6 @@
     { "path": "packages/tspatch-plugin" },
     { "path": "packages/typescript-plugin" },
     { "path": "packages/jsx-react" },
-    { "path": "packages/jsx-react-native" },
     { "path": "packages/jsx-solid" },
     { "path": "packages/vscode-extension" },
     { "path": "tests" }

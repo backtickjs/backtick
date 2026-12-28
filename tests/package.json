@@ -17,7 +17,6 @@
     "@backtickjs/compiler": "0.14.1",
     "@backtickjs/core": "0.14.1",
     "@backtickjs/jsx-react": "0.14.1",
-    "@backtickjs/jsx-react-native": "0.14.1",
     "@backtickjs/jsx-solid": "0.14.1",
     "@backtickjs/prettier-plugin": "0.14.1",
     "@backtickjs/tsc": "0.14.1",
