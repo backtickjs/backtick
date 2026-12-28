@@ -4,7 +4,6 @@ import { type EmittedScript, emitScript, scriptEdits } from "./emitScript.js";
 import { isClass } from "./isClass.js";
 import type { CompiledScript } from "./compileScript.js";
 import { isComponentTag } from "./isComponentTag.js";
-import { call } from "./nodeFactory.js";
 import type { ClientScript } from "./parseFile.js";
 import type { BindingResolution, ResolvedParam } from "./resolveBindings.js";
 import { readsRequire, requiredPackage } from "./requires.js";
@@ -67,10 +66,15 @@ export function moduleDeclaration(
 /** A script as the client gets it, `cs.create($module_1, [...args])`. */
 export function createCall(
   ts: typeof import("typescript"),
+  cs: ts.Expression,
   moduleName: ts.Identifier,
   { args }: RuntimeScript,
 ): ts.Expression {
-  return call(ts, "cs", "create", [moduleName, args]);
+  return ts.factory.createCallExpression(
+    ts.factory.createPropertyAccessExpression(cs, "create"),
+    undefined,
+    [moduleName, args],
+  );
 }
 
 export interface RewrittenScript {
@@ -87,6 +91,8 @@ export function rewriteScript(
   clientScript: ClientScript,
   fileHash: string,
   bindings: BindingResolution,
+  // what the compiled file calls its prelude
+  preludeName: ts.Identifier,
   params: readonly ResolvedParam[] = [],
 ): RewrittenScript {
   const { sourceFile, sourceNode, fileWithPlaceholders } = clientScript;
@@ -207,9 +213,16 @@ export function rewriteScript(
     false,
   );
   const argsLiteral = ts.factory.createArrayLiteralExpression(
-    params.flatMap((param) =>
-      param.kind === "capture" ? [] : [param.expression],
-    ),
+    params.flatMap((param) => {
+      switch (param.kind) {
+        case "prelude":
+          return [preludeName];
+        case "splice":
+          return [param.expression];
+        case "capture":
+          return [];
+      }
+    }),
     false,
   );
 

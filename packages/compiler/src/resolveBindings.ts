@@ -1,6 +1,7 @@
 import type ts from "typescript";
 import { inTypePosition } from "./inTypePosition.js";
 import type { ClientScript, ParsedFile } from "./parseFile.js";
+import { importedNames } from "./preludeScript.js";
 import { programOf } from "./programOf.js";
 
 /**
@@ -39,6 +40,10 @@ import { programOf } from "./programOf.js";
  *    spliced. A name that resolves to nothing is the client's global, read as
  *    written.
  *
+ * A name the file's prelude imports is the prelude's, whatever the host has by
+ * it: it's bound by that name, and a script that reads its value has the
+ * prelude as a parameter.
+ *
  * The file is checked as one text: the host code as written, each script
  * `(() => …)` where its template stands, a nested script where it stands in
  * its splice's host expression, as it lands at runtime. A reference is free
@@ -68,9 +73,9 @@ export interface ResolvedScopes {
   bindings: BindingResolution;
   // the scripts' identifiers that read a host binding
   hostReferences: Set<ts.Identifier>;
-  // `params.get(script)[i]` is the script's parameter `i` (`$splice<i>`,
-  // `$capture<i>`): splices in the order the script first reads them, then
-  // captures
+  // `params.get(script)[i]` is the script's parameter `i` (`$prelude<i>`,
+  // `$splice<i>`, `$capture<i>`): the prelude, splices in the order the script
+  // first reads them, then captures
   params: Map<ClientScript, ResolvedParam[]>;
 }
 
@@ -85,7 +90,6 @@ export type ResolvedParam = ResolvedPrelude | ResolvedSplice | ResolvedCapture;
 /** The file's prelude, and the names the script reads from it. */
 interface ResolvedPrelude {
   kind: "prelude";
-  expression: ts.Expression;
   names: string[];
 }
 
@@ -103,6 +107,8 @@ interface ResolvedCapture {
 
 // A script's parameters as the pass finds them, by key.
 interface ScriptParams {
+  // the names it reads from the prelude, in first-use order
+  preludeNames: Set<string>;
   // in first-use order, tags among them
   splices: ResolvedSplice[];
   // in first-use order
@@ -130,15 +136,19 @@ interface Combined {
 
 export function resolveBindings(
   ts: typeof import("typescript"),
-  { sourceFile, scripts }: ParsedFile,
+  { sourceFile, scripts, prelude }: ParsedFile,
   fileHash: string,
 ): ResolvedScopes {
   const combined = combine(ts, sourceFile, scripts);
+  // The prelude's imports count as the host's, for scripts' names to resolve.
   const file = ts.createSourceFile(
     sourceFile.fileName,
-    combined.text,
+    `${combined.text}\n${prelude?.text ?? ""}`,
     ts.ScriptTarget.Latest,
     true,
+  );
+  const imported = new Set(
+    prelude && importedNames(ts, prelude).map(({ name }) => name.text),
   );
   const checker = programOf(ts, file).getTypeChecker();
   const binding =
@@ -177,6 +187,7 @@ export function resolveBindings(
   const scriptParams = new Map<ClientScript, ScriptParams>();
   for (const script of combined.parents.keys()) {
     scriptParams.set(script, {
+      preludeNames: new Set(),
       splices: Object.values(script.splices).map(({ expression, refs }) => ({
         kind: "splice",
         expression,
@@ -247,7 +258,14 @@ export function resolveBindings(
           !(ts.isQualifiedName(node.parent) && node.parent.right === node) &&
           identifier !== undefined
         ) {
-          hostReferences.add(identifier);
+          if (imported.has(node.text)) {
+            bindings.set(identifier, node.text);
+            if (!inTypePosition(ts, node)) {
+              scriptParams.get(script)!.preludeNames.add(node.text);
+            }
+          } else {
+            hostReferences.add(identifier);
+          }
         }
         return;
       }
@@ -313,13 +331,19 @@ export function resolveBindings(
   }
 
   const params = new Map<ClientScript, ResolvedParam[]>();
-  for (const [script, { splices, captures }] of scriptParams) {
+  for (const [script, found] of scriptParams) {
+    const { preludeNames, splices, captures } = found;
     for (const splice of splices) {
       // Narrowed only now: whether anything captures a binding is not known
       // until every script that could has been read.
       splice.bindings = splice.bindings.filter((key) => escaped.has(key));
     }
-    params.set(script, [...splices, ...captures.values()]);
+    const resolved: ResolvedParam[] = [];
+    if (preludeNames.size > 0) {
+      resolved.push({ kind: "prelude", names: [...preludeNames] });
+    }
+    resolved.push(...splices, ...captures.values());
+    params.set(script, resolved);
   }
 
   return { bindings, hostReferences, params };

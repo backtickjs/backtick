@@ -4,6 +4,7 @@ import { flattenScripts } from "./flattenScripts.js";
 import { hashText } from "./hashText.js";
 import { hostElementDiagnostics } from "./hostElements.js";
 import type { ParsedFile } from "./parseFile.js";
+import { preludeScript } from "./preludeScript.js";
 import { removedImportDiagnostics } from "./removedImports.js";
 import { type BindingResolution, resolveBindings } from "./resolveBindings.js";
 import { type RewrittenScript, rewriteScript } from "./rewriteScript.js";
@@ -11,7 +12,10 @@ import { splicesReadEarly } from "./splicesReadEarly.js";
 
 export interface RewrittenFile {
   sourceFile: ts.SourceFile;
+  // its prelude among them, as the script it's short for
   scripts: Map<ts.TaggedTemplateExpression, RewrittenScript>;
+  // what the compiled file calls its prelude
+  preludeName: ts.Identifier;
   // every script's own bindings, by identifier (see `resolveBindings`)
   bindings: BindingResolution;
   // the scripts' identifiers that read a host binding (see `resolveBindings`)
@@ -38,12 +42,18 @@ export function rewriteFile(
     fileHash,
   );
 
-  for (const script of flattenScripts(parsedFile.scripts)) {
+  const { prelude } = parsedFile;
+  const preludeName = ts.factory.createUniqueName("$prelude");
+  for (const script of [
+    ...(prelude ? [preludeScript(ts, sourceFile, prelude)] : []),
+    ...flattenScripts(parsedFile.scripts),
+  ]) {
     const rewritten = rewriteScript(
       ts,
       script,
       fileHash,
       bindings,
+      preludeName,
       params.get(script),
     );
     scripts.set(script.sourceNode, rewritten);
@@ -54,5 +64,12 @@ export function rewriteFile(
   diagnostics.push(...hostElementDiagnostics(ts, sourceFile));
   diagnostics.push(...splicesReadEarly(ts, parsedFile));
 
-  return { sourceFile, scripts, bindings, hostReferences, diagnostics };
+  return {
+    sourceFile,
+    scripts,
+    preludeName,
+    bindings,
+    hostReferences,
+    diagnostics,
+  };
 }

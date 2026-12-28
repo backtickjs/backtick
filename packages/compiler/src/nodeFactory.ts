@@ -1,18 +1,16 @@
 import type ts from "typescript";
 
-/** <receiver>.<method>(...args) */
-export function call(
+/** const <name> = <value>; */
+export function constant(
   ts: typeof import("typescript"),
-  receiver: string,
-  method: string,
-  args: ts.Expression[],
-): ts.CallExpression {
-  return ts.factory.createCallExpression(
-    ts.factory.createPropertyAccessExpression(
-      ts.factory.createIdentifier(receiver),
-      method,
-    ),
+  name: ts.Identifier,
+  value: ts.Expression,
+): ts.VariableStatement {
+  return ts.factory.createVariableStatement(
     undefined,
-    args,
+    ts.factory.createVariableDeclarationList(
+      [ts.factory.createVariableDeclaration(name, undefined, undefined, value)],
+      ts.NodeFlags.Const,
+    ),
   );
 }

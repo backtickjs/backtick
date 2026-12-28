@@ -17,7 +17,6 @@ describe("the names a script reads from its prelude", () => {
       [
         {
           kind: "prelude",
-          expression: ts.factory.createIdentifier("prelude"),
           names: ["useState", "View"],
         },
       ],

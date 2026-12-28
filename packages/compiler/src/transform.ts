@@ -1,5 +1,6 @@
 import type ts from "typescript";
 import { compileScript, type Plugin } from "./compileScript.js";
+import { constant } from "./nodeFactory.js";
 import { parseSourceFile } from "./parseFile.js";
 import { rewriteFile } from "./rewriteFile.js";
 import { createCall, moduleDeclaration } from "./rewriteScript.js";
@@ -26,7 +27,8 @@ export function transform(
 ): ts.TransformerFactory<ts.SourceFile> {
   return (context) => (sourceFile) => {
     const parsedFile = parseSourceFile(ts, sourceFile);
-    if (parsedFile.scripts.length === 0) {
+    const { prelude } = parsedFile;
+    if (parsedFile.scripts.length === 0 && prelude === undefined) {
       return sourceFile;
     }
 
@@ -56,10 +58,20 @@ export function transform(
         const compiled = compileScript(ts, runtime.emitted, name, plugins);
         const moduleName = ts.factory.createUniqueName("$module");
         modules.push(moduleDeclaration(ts, moduleName, runtime, compiled));
-        byStart.set(
-          template.getStart(rewrittenFile.sourceFile),
-          createCall(ts, moduleName, runtime),
-        );
+        const start = template.getStart(rewrittenFile.sourceFile);
+        if (template === prelude?.sourceNode) {
+          // const $prelude_1 = prelude.cs.create($module_1, []);
+          // const cs = prelude.cs;
+          const cs = ts.factory.createPropertyAccessExpression(
+            template.tag,
+            "cs",
+          );
+          const created = createCall(ts, cs, moduleName, runtime);
+          modules.push(constant(ts, rewrittenFile.preludeName, created));
+          byStart.set(start, cs);
+        } else {
+          byStart.set(start, createCall(ts, template.tag, moduleName, runtime));
+        }
       }
     }
 
@@ -67,7 +79,6 @@ export function transform(
       if (
         ts.isTaggedTemplateExpression(node) &&
         ts.isIdentifier(node.tag) &&
-        node.tag.text === "cs" &&
         node.pos >= 0
       ) {
         const runtime = byStart.get(node.getStart(rewrittenFile.sourceFile));
