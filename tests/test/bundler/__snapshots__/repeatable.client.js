@@ -1,42 +1,30 @@
 // 6:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ For: require("solid-js").For, createSignal: require("solid-js").createSignal, }));
 }
 
 // 15:17
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (n) => n * 2);
 }
 
 // 16:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (n) => (m) => n + m);
 }
 
 // 19:10
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => <h2>{$splice0().title}</h2>);
 }
 
 // 22:16
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => "shared");
 }
 
 // 24:20
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6) => {
     const { createSignal, For } = $prelude0();
     return () => {
@@ -60,28 +48,20 @@ exports.default = (($prelude0, $splice1, $splice2, $splice3, $splice4, $splice5,
 
 // 27:29
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($capture0) => $capture0.length);
 }
 
 // 49:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()(1));
 }
 
 // 50:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1) => $splice0()(1)(2) + $splice1().length);
 }
 
 // 51:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0());
 }

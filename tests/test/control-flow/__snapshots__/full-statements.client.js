@@ -1,14 +1,10 @@
 // 6:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ createRoot: require("solid-js").createRoot, }));
 }
 
 // 16:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createRoot } = $prelude0();
     return createRoot(() => {
@@ -26,8 +22,6 @@ exports.default = (($prelude0) => {
 
 // 34:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createRoot } = $prelude0();
     return createRoot(() => {
@@ -40,8 +34,6 @@ exports.default = (($prelude0) => {
 
 // 48:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createRoot } = $prelude0();
     return createRoot(() => {
@@ -62,8 +54,6 @@ exports.default = (($prelude0) => {
 
 // 67:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createRoot } = $prelude0();
     return createRoot(() => {
@@ -98,8 +88,6 @@ exports.default = (($prelude0) => {
 
 // 98:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createRoot } = $prelude0();
     return createRoot(() => {

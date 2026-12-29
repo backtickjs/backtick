@@ -3,32 +3,32 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "1i6s8vesd5nbi:8:14",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => name => {\n    return name?.concat("!");\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOiB,MAACA,IAAa;IAC7B,OAAOA,IAAI,EAAEC,MAAM,CAAC,GAAG,CAAC;AAC1B,CAAC","names":["name","concat"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => name => {\n    return name?.concat("!");\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAOiB,MAACA,IAAa;IAC7B,OAAOA,IAAI,EAAEC,MAAM,CAAC,GAAG,CAAC;AAC1B,CAAC","names":["name","concat"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_2 = {
   id: "1i6s8vesd5nbi:14:15",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => 2;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAakB,YAAM,CAAC","names":[],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = () => () => 2;\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAakB,YAAM,CAAC","names":[],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_3 = {
   id: "1i6s8vesd5nbi:16:20",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => cb => {\n    return cb?.() ?? 0;\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeuB,MAACA,EAAiB;IACvC,OAAOA,EAAE,IAAI,IAAI,CAAC;AACpB,CAAC","names":["cb"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = () => cb => {\n    return cb?.() ?? 0;\n};\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAeuB,MAACA,EAAiB;IACvC,OAAOA,EAAE,IAAI,IAAI,CAAC;AACpB,CAAC","names":["cb"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_4 = {
   id: "1i6s8vesd5nbi:24:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6) => ({\n    named: $splice0()("hi"),\n    explicit: $splice1()(undefined),\n    omitted: $splice2()(),\n    supplied: $splice3()($splice4()),\n    fallback: $splice5()(undefined),\n    omittedCallback: $splice6()()\n});\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuBO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,MAAC;IACFC,KAAK,EAAEP,QAAA,EAAM,CAAC,IAAI,CAAC;IACnBQ,QAAQ,EAAEP,QAAA,EAAM,CAACQ,SAAS,CAAC;IAC3BC,OAAO,EAAER,QAAA,EAAM,EAAE;IACjBS,QAAQ,EAAER,QAAA,EAAY,CAACC,QAAA,EAAO,CAAC;IAC/BQ,QAAQ,EAAEP,QAAA,EAAY,CAACI,SAAS,CAAC;IACjCI,eAAe,EAAEP,QAAA,EAAY;CAC9B,CAAC","names":["$splice0","$splice1","$splice2","$splice3","$splice4","$splice5","$splice6","named","explicit","undefined","omitted","supplied","fallback","omittedCallback"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6) => ({\n    named: $splice0()("hi"),\n    explicit: $splice1()(undefined),\n    omitted: $splice2()(),\n    supplied: $splice3()($splice4()),\n    fallback: $splice5()(undefined),\n    omittedCallback: $splice6()()\n});\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAuBO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,MAAC;IACFC,KAAK,EAAEP,QAAA,EAAM,CAAC,IAAI,CAAC;IACnBQ,QAAQ,EAAEP,QAAA,EAAM,CAACQ,SAAS,CAAC;IAC3BC,OAAO,EAAER,QAAA,EAAM,EAAE;IACjBS,QAAQ,EAAER,QAAA,EAAY,CAACC,QAAA,EAAO,CAAC;IAC/BQ,QAAQ,EAAEP,QAAA,EAAY,CAACI,SAAS,CAAC;IACjCI,eAAe,EAAEP,QAAA,EAAY;CAC9B,CAAC","names":["$splice0","$splice1","$splice2","$splice3","$splice4","$splice5","$splice6","named","explicit","undefined","omitted","supplied","fallback","omittedCallback"],"ignoreList":[],"sources":["objects/optional-parameter.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

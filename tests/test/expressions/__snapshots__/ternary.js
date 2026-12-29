@@ -3,16 +3,16 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "uekyc2sf8mzc:7:13",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => n => {\n    return n === null ? 0 : n + 1;\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMgB,MAACA,CAAgB;IAC/B,OAAOA,CAAC,KAAK,IAAI,GAAG,CAAC,GAAGA,CAAC,GAAG,CAAC;AAC/B,CAAC","names":["n"],"ignoreList":[],"sources":["expressions/ternary.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = () => n => {\n    return n === null ? 0 : n + 1;\n};\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAMgB,MAACA,CAAgB;IAC/B,OAAOA,CAAC,KAAK,IAAI,GAAG,CAAC,GAAGA,CAAC,GAAG,CAAC;AAC/B,CAAC","names":["n"],"ignoreList":[],"sources":["expressions/ternary.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_2 = {
   id: "uekyc2sf8mzc:15:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => ({\n    absent: $splice0()(null),\n    present: $splice1()(4)\n});\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAcO,CAAAA,QAAA,EAAAC,QAAA,MAAC;IACFC,MAAM,EAAEF,QAAA,EAAK,CAAC,IAAI,CAAC;IACnBG,OAAO,EAAEF,QAAA,EAAK,CAAC,CAAC;CACjB,CAAC","names":["$splice0","$splice1","absent","present"],"ignoreList":[],"sources":["expressions/ternary.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => ({\n    absent: $splice0()(null),\n    present: $splice1()(4)\n});\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAcO,CAAAA,QAAA,EAAAC,QAAA,MAAC;IACFC,MAAM,EAAEF,QAAA,EAAK,CAAC,IAAI,CAAC;IACnBG,OAAO,EAAEF,QAAA,EAAK,CAAC,CAAC;CACjB,CAAC","names":["$splice0","$splice1","absent","present"],"ignoreList":[],"sources":["expressions/ternary.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },

@@ -1,7 +1,5 @@
 // 8:30
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (() => {
     window.console.log("logged");
 })());
@@ -9,15 +7,11 @@ exports.default = (() => (() => {
 
 // 13:27
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => window.console.log("logged"));
 }
 
 // 15:23
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     window.console.log("logged");
 });
@@ -25,8 +19,6 @@ exports.default = (() => () => {
 
 // 19:23
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => () => {
     $splice0()();
 });
@@ -34,8 +26,6 @@ exports.default = (($splice0) => () => {
 
 // 25:23
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (() => {
     throw new Error("thrown");
 })());
@@ -43,14 +33,10 @@ exports.default = (() => (() => {
 
 // 30:24
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => undefined);
 }
 
 // 31:23
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => JSON.parse("{}"));
 }

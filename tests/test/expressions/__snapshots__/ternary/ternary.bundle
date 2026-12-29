@@ -13,16 +13,12 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0, $splice1) => ({
     absent: $splice0()(null),
     present: $splice1()(4),
   });
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => (n) => {
     return n === null ? 0 : n + 1;
   };

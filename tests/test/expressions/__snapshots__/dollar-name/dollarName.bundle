@@ -13,26 +13,18 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0) => $splice0()();
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0) => () => {
     const foo$ = 1;
     return $splice0(foo$);
   };
 });
 const $cs2 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0) => $splice0() + 2;
 });
 const $cs3 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($capture0) => $capture0;
 });
 const $thunk0 = (foo$) => $cs2(() => $cs3(foo$));

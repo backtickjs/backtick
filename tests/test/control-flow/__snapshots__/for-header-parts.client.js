@@ -1,7 +1,5 @@
 // 7:24
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     let i = 0;
     let seen = "";
@@ -15,7 +13,5 @@ exports.default = (() => () => {
 
 // 18:43
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }

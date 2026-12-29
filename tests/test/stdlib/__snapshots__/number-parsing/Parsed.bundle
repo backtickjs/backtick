@@ -13,15 +13,11 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   exports.default = ($splice0) =>
     (($Parsed) => (0, web_1.createComponent)($Parsed, {}))($splice0());
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>298.5`);
   exports.default = () => () => {

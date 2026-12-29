@@ -3,40 +3,40 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "2lbnr65iwftpe:15:41",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + "!";\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAc4CA,QAAA,IAAAA,QAAA,EAAwB,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = $splice0 => $splice0() + "!";\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAc4CA,QAAA,IAAAA,QAAA,EAAwB,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_2 = {
   id: "2lbnr65iwftpe:18:32",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    const greeting = $splice0();\n    return greeting + "!";\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiBmCA,QAAA;IACjC,MAAMC,QAAQ,GAAGD,QAAA,EAAwB;IACzC,OAAOC,QAAQ,GAAG,GAAG;AACvB,CAAC","names":["$splice0","greeting"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const greeting = $splice0();\n    return greeting + "!";\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAiBmCA,QAAA;IACjC,MAAMC,QAAQ,GAAGD,QAAA,EAAwB;IACzC,OAAOC,QAAQ,GAAG,GAAG;AACvB,CAAC","names":["$splice0","greeting"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "module",
 };
 const $module_3 = {
   id: "2lbnr65iwftpe:27:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BOA,QAAA,IAAAA,QAAA,EAAwB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA0BOA,QAAA,IAAAA,QAAA,EAAwB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_4 = {
   id: "2lbnr65iwftpe:33:14",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`);\nexports.default = () => props => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, () => props.children);\n    return _el$;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAgCiB,MAACA,KAAgC;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAASD,KAAK,CAACI,QAAQ;IAAA,OAAAH,IAAA;AAAA,IAAK","names":["props","_el$","_tmpl$","_$insert","children"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`);\nexports.default = () => props => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, () => props.children);\n    return _el$;\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAgCiB,MAACA,KAAgC;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAASD,KAAK,CAACI,QAAQ;IAAA,OAAAH,IAAA;AAAA,IAAK","names":["props","_el$","_tmpl$","_$insert","children"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [],
   dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module_5 = {
   id: "2lbnr65iwftpe:39:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = ($splice0, $splice1) => ($Badge => (0, web_1.createComponent)($Badge, {\n    get children() {\n        return $splice1();\n    }\n}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsCO,CAAAA,QAAA,EAAAC,QAAA,MAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM;IAAA,IAAAE;QAAA,OAAEH,QAAA,EAAwB;IAAA;CAAA,CAAU,EAA1CD,QAAA,EAAM,CAAoC","names":["$splice0","$splice1","$Badge","_$createComponent","children"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = ($splice0, $splice1) => ($Badge => (0, web_1.createComponent)($Badge, {\n    get children() {\n        return $splice1();\n    }\n}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBAsCO,CAAAA,QAAA,EAAAC,QAAA,MAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM;IAAA,IAAAE;QAAA,OAAEH,QAAA,EAAwB;IAAA;CAAA,CAAU,EAA1CD,QAAA,EAAM,CAAoC","names":["$splice0","$splice1","$Badge","_$createComponent","children"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -46,8 +46,8 @@ const $module_5 = {
 };
 const $module_6 = {
   id: "2lbnr65iwftpe:49:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>`);\nexports.default = ($splice0, $splice1) => (() => {\n    var _el$ = _tmpl$();\n    (0, web_3.insert)(_el$, $splice0, null);\n    (0, web_3.insert)(_el$, () => [1, 2].map(n => ($Badge => (0, web_2.createComponent)($Badge, {\n        children: n\n    }))($splice1())), null);\n    return _el$;\n})();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;kBAgDO,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAEEF,QAAA;IAAAI,gBAAA,EAAAF,IAAA,QACA,CAAC,CAAC,EAAE,CAAC,CAAC,CAACG,GAAG,CAAEC,CAAS,IACpB,CAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM;QAAAE,QAAA,EAAEH;KAAC,CAAU,EAAnBL,QAAA,EAAM,CACR,CAAC;IAAA,OAAAC,IAAA;AAAA,IAEL","names":["$splice0","$splice1","_el$","_tmpl$","_$insert","map","n","$Badge","_$createComponent","children"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>`);\nexports.default = ($splice0, $splice1) => (() => {\n    var _el$ = _tmpl$();\n    (0, web_3.insert)(_el$, $splice0, null);\n    (0, web_3.insert)(_el$, () => [1, 2].map(n => ($Badge => (0, web_2.createComponent)($Badge, {\n        children: n\n    }))($splice1())), null);\n    return _el$;\n})();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAgDO,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAEEF,QAAA;IAAAI,gBAAA,EAAAF,IAAA,QACA,CAAC,CAAC,EAAE,CAAC,CAAC,CAACG,GAAG,CAAEC,CAAS,IACpB,CAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM;QAAAE,QAAA,EAAEH;KAAC,CAAU,EAAnBL,QAAA,EAAM,CACR,CAAC;IAAA,OAAAC,IAAA;AAAA,IAEL","names":["$splice0","$splice1","_el$","_tmpl$","_$insert","map","n","$Badge","_$createComponent","children"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -57,48 +57,48 @@ const $module_6 = {
 };
 const $module_7 = {
   id: "2lbnr65iwftpe:67:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => (() => $splice0() + "!")();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkEOA,QAAA,KAAC,MAAMA,QAAA,EAAwB,GAAG,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = $splice0 => (() => $splice0() + "!")();\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAkEOA,QAAA,KAAC,MAAMA,QAAA,EAAwB,GAAG,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_8 = {
   id: "2lbnr65iwftpe:75:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => name => $splice0() + ", " + name;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0EOA,QAAA,IAACC,IAAY,IAAKD,QAAA,EAAwB,GAAG,IAAI,GAAGC,IAAI","names":["$splice0","name"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = $splice0 => name => $splice0() + ", " + name;\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA0EOA,QAAA,IAACC,IAAY,IAAKD,QAAA,EAAwB,GAAG,IAAI,GAAGC,IAAI","names":["$splice0","name"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_9 = {
   id: "2lbnr65iwftpe:83:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => [1, 2].map(n => $splice0() + n);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkFOA,QAAA,KAAC,CAAC,EAAE,CAAC,CAAC,CAACC,GAAG,CAAEC,CAAS,IAAKF,QAAA,EAAwB,GAAGE,CAAC,CAAC","names":["$splice0","map","n"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => [1, 2].map(n => $splice0() + n);\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAkFOA,QAAA,KAAC,CAAC,EAAE,CAAC,CAAC,CAACC,GAAG,CAAEC,CAAS,IAAKF,QAAA,EAAwB,GAAGE,CAAC,CAAC","names":["$splice0","map","n"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_10 = {
   id: "2lbnr65iwftpe:88:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + "?";\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuFoBA,QAAA,IAAAA,QAAA,EAAqC,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = $splice0 => $splice0() + "?";\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAuFoBA,QAAA,IAAAA,QAAA,EAAqC,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_11 = {
   id: "2lbnr65iwftpe:88:22",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0() + "!";\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuFyBA,QAAA,IAAAA,QAAA,EAAwB,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = $splice0 => $splice0() + "!";\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAuFyBA,QAAA,IAAAA,QAAA,EAAwB,GAAG,GAAG","names":["$splice0"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_12 = {
   id: "2lbnr65iwftpe:96:46",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => fetch("/rows");\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA+FiD,MAAAA,KAAK,CAAC,OAAO,CAAC","names":["fetch"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => fetch("/rows");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA+FiD,MAAAA,KAAK,CAAC,OAAO,CAAC","names":["fetch"],"ignoreList":[],"sources":["splices/await-in-splice.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "function",

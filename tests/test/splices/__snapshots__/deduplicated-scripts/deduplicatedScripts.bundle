@@ -13,16 +13,12 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0, $splice1) => ({
     a: $splice0(),
     b: $splice1(),
   });
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => 7;
 });
 const $value0 = $cached("2g4us6n03x6jl:7:13", () => $cs1());

@@ -13,13 +13,9 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0) => $splice0()();
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   const web_2 = require("solid-js/web");
   const web_3 = require("solid-js/web");
@@ -38,8 +34,6 @@ const $cs1 = $script((module, exports, require) => {
   (0, web_2.delegateEvents)(["click"]);
 });
 const $cs2 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($prelude0) => {
     const { createSignal } = $prelude0();
     return (initial) => {
@@ -54,8 +48,6 @@ const $cs2 = $script((module, exports, require) => {
   };
 });
 const $cs3 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => ({
     createSignal: require("solid-js").createSignal,
   });

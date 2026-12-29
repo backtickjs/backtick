@@ -1,14 +1,10 @@
 // 8:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ createMemo: require("solid-js").createMemo, createSignal: require("solid-js").createSignal, }));
 }
 
 // 31:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal, createMemo } = $prelude0();
     return () => {
@@ -29,8 +25,6 @@ exports.default = (($prelude0) => {
 
 // 59:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal, createMemo } = $prelude0();
     return () => {

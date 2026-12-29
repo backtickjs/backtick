@@ -1,14 +1,10 @@
 // 5:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ For: require("solid-js").For, }));
 }
 
 // 40:5
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0, $splice1) => {
     const { For } = $prelude0();
     return (<div>

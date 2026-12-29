@@ -1,14 +1,10 @@
 // 8:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ createSignal: require("solid-js").createSignal, }));
 }
 
 // 33:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal } = $prelude0();
     return (props) => {
@@ -25,8 +21,6 @@ exports.default = (($prelude0) => {
 
 // 45:28
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0, $splice1) => {
     const { createSignal } = $prelude0();
     return () => {
@@ -46,14 +40,10 @@ exports.default = (($prelude0, $splice1) => {
 
 // 65:33
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($ConditionalDrawing => <$ConditionalDrawing />)($splice0()));
 }
 
 // 90:49
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($ConditionalDrawing => <$ConditionalDrawing />)($splice0()));
 }

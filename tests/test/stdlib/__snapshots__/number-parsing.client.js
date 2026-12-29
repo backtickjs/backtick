@@ -1,7 +1,5 @@
 // 8:16
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     const whole = Number.parseInt("42px");
     const based = Number.parseInt("ff", 16);
@@ -12,7 +10,5 @@ exports.default = (() => () => {
 
 // 16:35
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Parsed => <$Parsed />)($splice0()));
 }

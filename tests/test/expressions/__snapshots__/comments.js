@@ -3,16 +3,16 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "3cekxdc91mm4n:7:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    const count = 1;\n    if (count === 1) {\n        return "one";\n    }\n    return "many";\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAMoB;IAElB,MAAMA,KAAK,GAAG,CAAC;IAEf,IAAIA,KAAK,KAAK,CAAC,EAAE;QAEf,OAAO,KAAK;IACd;IAIA,OAAO,MAAM;AACf,CAAC","names":["count"],"ignoreList":[],"sources":["expressions/comments.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => () => {\n    const count = 1;\n    if (count === 1) {\n        return "one";\n    }\n    return "many";\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAMoB;IAElB,MAAMA,KAAK,GAAG,CAAC;IAEf,IAAIA,KAAK,KAAK,CAAC,EAAE;QAEf,OAAO,KAAK;IACd;IAIA,OAAO,MAAM;AACf,CAAC","names":["count"],"ignoreList":[],"sources":["expressions/comments.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_2 = {
   id: "3cekxdc91mm4n:22:36",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqBuCA,QAAA,IAAAA,QAAA,EAAS,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/comments.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAqBuCA,QAAA,IAAAA,QAAA,EAAS,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/comments.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",

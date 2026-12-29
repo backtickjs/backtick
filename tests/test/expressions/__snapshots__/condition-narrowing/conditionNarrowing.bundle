@@ -13,8 +13,6 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0, $splice1, $splice2, $splice3) => ({
     missing: $splice0()(null, true),
     loud: $splice1()("!hi", true),
@@ -23,8 +21,6 @@ const $cs0 = $script((module, exports, require) => {
   });
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0) => (text, upper) => {
     if (upper && text !== null) {
       return text.toUpperCase();
@@ -36,8 +32,6 @@ const $cs1 = $script((module, exports, require) => {
   };
 });
 const $cs2 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => true;
 });
 const $value0 = $cached("g29mnwu0pbnr:8:24", () => $cs2());

@@ -49,7 +49,10 @@ export function compileScript(
       target: ts.ScriptTarget.ESNext,
       sourceMap: true,
     },
-    transformers: { before: [collectDependencies(ts, dependencies)] },
+    transformers: {
+      before: [collectDependencies(ts, dependencies)],
+      after: [dropModuleHeader(ts)],
+    },
   });
   maps.unshift(output.sourceMapText!);
   const body = output.outputText.replace(/\n\/\/# sourceMappingURL=.*$/, "");
@@ -86,6 +89,32 @@ function collectDependencies(
     visit(sourceFile);
     return sourceFile;
   };
+}
+
+// Drops what TypeScript starts a CommonJS module with, `"use strict"` and its
+// `__esModule` flag: the bundle is strict, and only it reads the exports.
+function dropModuleHeader(
+  ts: typeof import("typescript"),
+): ts.TransformerFactory<ts.SourceFile> {
+  const isHeader = (statement: ts.Statement): boolean => {
+    if (!ts.isExpressionStatement(statement)) {
+      return false;
+    }
+    const { expression } = statement;
+    const text = ts.isCallExpression(expression)
+      ? expression.arguments[1]
+      : expression;
+    return (
+      text !== undefined &&
+      ts.isStringLiteral(text) &&
+      (text.text === "use strict" || text.text === "__esModule")
+    );
+  };
+  return () => (sourceFile) =>
+    ts.factory.updateSourceFile(
+      sourceFile,
+      sourceFile.statements.filter((statement) => !isHeader(statement)),
+    );
 }
 
 // A script's map with its one source, the host file, named `sourceName`.

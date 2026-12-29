@@ -1,14 +1,10 @@
 // 11:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ Slider: require("acme-ui/slider").default ?? require("acme-ui/slider"), Named: require("acme-ui/slider").default ?? require("acme-ui/slider"), Package: require("acme-ui/slider"), }));
 }
 
 // 33:28
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { Slider } = $prelude0();
     return new Slider(3).value + Slider.max;
@@ -17,8 +13,6 @@ exports.default = (($prelude0) => {
 
 // 34:28
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { Named } = $prelude0();
     return new Named(4).value;
@@ -27,8 +21,6 @@ exports.default = (($prelude0) => {
 
 // 35:28
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { Package } = $prelude0();
     return new Package.default(5).value;
@@ -37,8 +29,6 @@ exports.default = (($prelude0) => {
 
 // 39:29
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { Slider } = $prelude0();
     return ((slider, same) => {
@@ -54,8 +44,6 @@ exports.default = (($prelude0) => {
 
 // 51:29
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { Slider } = $prelude0();
     return (() => {

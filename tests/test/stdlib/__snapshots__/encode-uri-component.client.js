@@ -1,7 +1,5 @@
 // 9:17
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     return (<span>
       {"/at?q=" +
@@ -16,7 +14,5 @@ exports.default = (() => () => {
 
 // 23:36
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Encoded => <$Encoded />)($splice0()));
 }

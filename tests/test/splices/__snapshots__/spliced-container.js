@@ -3,24 +3,24 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "3hhvicr225pmx:14:16",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => 1;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAamB,OAAC","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = () => 1;\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAamB,OAAC","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_2 = {
   id: "3hhvicr225pmx:16:14",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => "origin";\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeiB,cAAQ","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => "origin";\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAeiB,cAAQ","names":[],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_3 = {
   id: "3hhvicr225pmx:21:44",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().x + 1;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAoB+CA,QAAA,IAAAA,QAAA,EAAM,CAACC,CAAC,GAAG,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0().x + 1;\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAoB+CA,QAAA,IAAAA,QAAA,EAAM,CAACC,CAAC,GAAG,CAAC","names":["$splice0","x"],"ignoreList":[],"sources":["splices/spliced-container.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",

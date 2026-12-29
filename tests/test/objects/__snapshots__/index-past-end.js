@@ -3,16 +3,16 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "29zekw6yzrian:9:21",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    const names = ["zero", "one"];\n    return names[9];\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQwB;IACtB,MAAMA,KAAK,GAAG,CAAC,MAAM,EAAE,KAAK,CAAC;IAC7B,OAAOA,KAAK,CAAC,CAAC,CAAC;AACjB,CAAC","names":["names"],"ignoreList":[],"sources":["objects/index-past-end.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => () => {\n    const names = ["zero", "one"];\n    return names[9];\n};\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAQwB;IACtB,MAAMA,KAAK,GAAG,CAAC,MAAM,EAAE,KAAK,CAAC;IAC7B,OAAOA,KAAK,CAAC,CAAC,CAAC;AACjB,CAAC","names":["names"],"ignoreList":[],"sources":["objects/index-past-end.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_2 = {
   id: "29zekw6yzrian:15:40",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAc2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/index-past-end.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAc2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/index-past-end.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",

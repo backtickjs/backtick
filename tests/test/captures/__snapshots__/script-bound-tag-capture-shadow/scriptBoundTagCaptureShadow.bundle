@@ -13,8 +13,6 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   const web_2 = require("solid-js/web");
   const web_3 = require("solid-js/web");
@@ -37,8 +35,6 @@ const $cs0 = $script((module, exports, require) => {
     })();
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   const web_2 = require("solid-js/web");
   var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<h2>`);
@@ -50,8 +46,6 @@ const $cs1 = $script((module, exports, require) => {
     })();
 });
 const $cs2 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   const web_2 = require("solid-js/web");
   var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<i>`),
@@ -71,13 +65,9 @@ const $cs2 = $script((module, exports, require) => {
   };
 });
 const $cs3 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => "a";
 });
 const $cs4 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   exports.default = ($capture0) =>
     (0, web_1.createComponent)($capture0, {
@@ -85,8 +75,6 @@ const $cs4 = $script((module, exports, require) => {
     });
 });
 const $cs5 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => "b";
 });
 const $value0 = $cached("2nllclbrc6erv:11:13", () => $cs1());

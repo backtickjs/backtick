@@ -1,7 +1,5 @@
 // 8:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (p) => {
     return p?.x;
 });
@@ -9,8 +7,6 @@ exports.default = (() => (p) => {
 
 // 12:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (o) => {
     return o?.inner?.z;
 });
@@ -18,8 +14,6 @@ exports.default = (() => (o) => {
 
 // 16:15
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => (s) => {
     return s?.concat("!");
 });
@@ -27,8 +21,6 @@ exports.default = (() => (s) => {
 
 // 24:5
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6) => ({
     found: $splice0()({ x: 5 }),
     missing: $splice1()(null),

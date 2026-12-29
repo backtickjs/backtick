@@ -1,14 +1,10 @@
 // 8:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ For: require("solid-js").For, createSelector: require("solid-js").createSelector, createSignal: require("solid-js").createSignal, }));
 }
 
 // 16:24
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal, createSelector, For } = $prelude0();
     return () => {
@@ -28,14 +24,10 @@ exports.default = (($prelude0) => {
 
 // 40:30
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($SelectableRows => <$SelectableRows />)($splice0()));
 }
 
 // 76:43
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($SelectableRows => <$SelectableRows />)($splice0()));
 }

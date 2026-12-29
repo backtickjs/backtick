@@ -1,14 +1,10 @@
 // 8:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ createMemo: require("solid-js").createMemo, createSignal: require("solid-js").createSignal, onCleanup: require("solid-js").onCleanup, onMount: require("solid-js").onMount, }));
 }
 
 // 33:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { onCleanup } = $prelude0();
     return () => {
@@ -20,8 +16,6 @@ exports.default = (($prelude0) => {
 
 // 47:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal, createMemo, onCleanup } = $prelude0();
     return () => {
@@ -37,8 +31,6 @@ exports.default = (($prelude0) => {
 
 // 81:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal, onMount, onCleanup } = $prelude0();
     return () => {
@@ -54,8 +46,6 @@ exports.default = (($prelude0) => {
 
 // 103:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { onCleanup } = $prelude0();
     return () => {

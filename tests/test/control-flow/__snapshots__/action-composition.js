@@ -3,24 +3,24 @@ import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "1ownu51n7sgt:8:36",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => () => {\n    const x = 1;\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOuC;IACrC,MAAMA,CAAC,GAAG,CAAC;AACb,CAAC","names":["x"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = () => () => {\n    const x = 1;\n};\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAOuC;IACrC,MAAMA,CAAC,GAAG,CAAC;AACb,CAAC","names":["x"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "module",
 };
 const $module_2 = {
   id: "1ownu51n7sgt:12:37",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    $splice0()();\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAWwCA,QAAA;IACtCA,QAAA,EAAQ,EAAE;AACZ,CAAC","names":["$splice0"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    $splice0()();\n};\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAWwCA,QAAA;IACtCA,QAAA,EAAQ,EAAE;AACZ,CAAC","names":["$splice0"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "module",
 };
 const $module_3 = {
   id: "1ownu51n7sgt:20:4",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => {\n    $splice0()();\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmBOA,QAAA;IACDA,QAAA,EAAS,EAAE;AACb,CAAC","names":["$splice0"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    $splice0()();\n};\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAmBOA,QAAA;IACDA,QAAA,EAAS,EAAE;AACb,CAAC","names":["$splice0"],"ignoreList":[],"sources":["control-flow/action-composition.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",

@@ -1,7 +1,5 @@
 // 7:22
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     return [
         Array.isArray([]),
@@ -15,7 +13,5 @@ exports.default = (() => () => {
 
 // 18:41
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }

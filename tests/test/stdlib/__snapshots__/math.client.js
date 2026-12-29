@@ -1,7 +1,5 @@
 // 8:14
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     const rounded = Math.round(2.5) + "," + Math.round(-2.5) + "," + Math.round(-0.5);
     const edges = Math.floor(-1.5) + "," + Math.ceil(-1.5) + "," + Math.trunc(-1.5);
@@ -26,7 +24,5 @@ exports.default = (() => () => {
 
 // 35:33
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }

@@ -1,14 +1,10 @@
 // 8:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ createSignal: require("solid-js").createSignal, onMount: require("solid-js").onMount, }));
 }
 
 // 17:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal } = $prelude0();
     return () => {
@@ -23,8 +19,6 @@ exports.default = (($prelude0) => {
 
 // 35:9
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { onMount } = $prelude0();
     return () => {
@@ -35,15 +29,11 @@ exports.default = (($prelude0) => {
 
 // 50:22
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => <input aria-label="name" ref={() => { }}/>);
 }
 
 // 74:11
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal } = $prelude0();
     return () => {

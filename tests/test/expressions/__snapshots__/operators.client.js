@@ -1,7 +1,5 @@
 // 6:25
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     const n = 5;
     return [
@@ -22,15 +20,11 @@ exports.default = (() => () => {
 
 // 24:44
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }
 
 // 27:24
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     const s = "7";
     const o = { a: 1, b: 2 };
@@ -41,15 +35,11 @@ exports.default = (() => () => {
 
 // 35:43
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }
 
 // 38:29
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     let n = 3;
     n **= 2;
@@ -71,15 +61,11 @@ exports.default = (() => () => {
 
 // 57:48
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }
 
 // 61:27
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     const o = { n: 1 };
     const list = [1, 2];
@@ -94,15 +80,11 @@ exports.default = (() => () => {
 
 // 73:46
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }
 
 // 77:23
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     let n = 0;
     const last = (n++, n + 10);
@@ -112,7 +94,5 @@ exports.default = (() => () => {
 
 // 84:42
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => $splice0()());
 }

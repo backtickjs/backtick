@@ -1,7 +1,5 @@
 // 8:17
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => () => {
     const positive = Number.EPSILON > 0;
     const largest = Number.MAX_VALUE > 1e308;
@@ -31,7 +29,5 @@ exports.default = (() => () => {
 
 // 39:36
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Checked => <$Checked />)($splice0()));
 }

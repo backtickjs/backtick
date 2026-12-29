@@ -7,8 +7,8 @@ import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "3afdgf8pbdg5o:10:11",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    For: require("solid-js").For,\n    createRoot: require("solid-js").createRoot,\n    createSignal: require("solid-js").createSignal,\n    insert: require("solid-js/web").insert\n});\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBASmB;IACRA,GAAA,EAAAC,OAAA,aAAAD,GAAA;IAAKE,UAAA,EAAAD,OAAA,aAAAC,UAAA;IAAYC,YAAA,EAAAF,OAAA,aAAAE,YAAA;IACjBC,MAAA,EAAAH,OAAA,iBAAAG;CAAA","names":["For","require","createRoot","createSignal","insert"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => ({\n    For: require("solid-js").For,\n    createRoot: require("solid-js").createRoot,\n    createSignal: require("solid-js").createSignal,\n    insert: require("solid-js/web").insert\n});\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBASmB;IACRA,GAAA,EAAAC,OAAA,aAAAD,GAAA;IAAKE,UAAA,EAAAD,OAAA,aAAAC,UAAA;IAAYC,YAAA,EAAAF,OAAA,aAAAE,YAAA;IACjBC,MAAA,EAAAH,OAAA,iBAAAG;CAAA","names":["For","require","createRoot","createSignal","insert"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [],
   dependencies: ["solid-js", "solid-js/web"],
   scope: "module",
@@ -16,24 +16,24 @@ const $module_1 = {
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
   id: "3afdgf8pbdg5o:34:13",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nconst web_4 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>clear`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = $prelude0 => {\n    const { createSignal, For } = $prelude0();\n    return () => {\n        const [ids, setIds] = createSignal([1, 2, 3]);\n        const clear = () => {\n            setIds([]);\n        };\n        return [(() => {\n                var _el$ = _tmpl$();\n                _el$.$$click = clear;\n                return _el$;\n            })(), (0, web_4.createComponent)(For, {\n                get each() {\n                    return ids();\n                },\n                children: id => (() => {\n                    var _el$2 = _tmpl$2();\n                    (0, web_3.insert)(_el$2, "row " + id);\n                    return _el$2;\n                })()\n            })];\n    };\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;;;kBAiCgBA,SAAA;;WAAA;QACd,MAAM,CAACC,GAAG,EAAEC,MAAM,CAAC,GAAGC,YAAY,CAAW,CAAC,CAAC,EAAE,CAAC,EAAE,CAAC,CAAC,CAAC;QACvD,MAAMC,KAAK,GAAGA,GAAA;YACZF,MAAM,CAAC,EAAE,CAAC;QACZ,CAAC;QACD;gBAAA,IAAAG,IAAA,GAAAC,MAAA;gBAAAD,IAAA,CAAAE,OAAA,GAEmBH,KAAK;gBAAA,OAAAC,IAAA;YAAA,MAAAG,yBAAA,EACnBC,GAAG;gBAAA,IAACC,IAAIA;oBAAA,OAAET,GAAG,EAAE;gBAAA;gBAAAU,QAAA,EAAIC,EAAU;oBAAA,IAAAC,KAAA,GAAAC,OAAA;oBAAAC,gBAAA,EAAAF,KAAA,EAAY,MAAM,GAAGD,EAAE;oBAAA,OAAAC,KAAA;gBAAA;aAAQ;IAGnE,CAAC;CAAA;AAAAG,wBAAA","names":["$prelude0","ids","setIds","createSignal","clear","_el$","_tmpl$","$$click","_$createComponent","For","each","children","id","_el$2","_tmpl$2","_$insert","_$delegateEvents"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nconst web_4 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>clear`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = $prelude0 => {\n    const { createSignal, For } = $prelude0();\n    return () => {\n        const [ids, setIds] = createSignal([1, 2, 3]);\n        const clear = () => {\n            setIds([]);\n        };\n        return [(() => {\n                var _el$ = _tmpl$();\n                _el$.$$click = clear;\n                return _el$;\n            })(), (0, web_4.createComponent)(For, {\n                get each() {\n                    return ids();\n                },\n                children: id => (() => {\n                    var _el$2 = _tmpl$2();\n                    (0, web_3.insert)(_el$2, "row " + id);\n                    return _el$2;\n                })()\n            })];\n    };\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAiCgBA,SAAA;;WAAA;QACd,MAAM,CAACC,GAAG,EAAEC,MAAM,CAAC,GAAGC,YAAY,CAAW,CAAC,CAAC,EAAE,CAAC,EAAE,CAAC,CAAC,CAAC;QACvD,MAAMC,KAAK,GAAGA,GAAA;YACZF,MAAM,CAAC,EAAE,CAAC;QACZ,CAAC;QACD;gBAAA,IAAAG,IAAA,GAAAC,MAAA;gBAAAD,IAAA,CAAAE,OAAA,GAEmBH,KAAK;gBAAA,OAAAC,IAAA;YAAA,MAAAG,yBAAA,EACnBC,GAAG;gBAAA,IAACC,IAAIA;oBAAA,OAAET,GAAG,EAAE;gBAAA;gBAAAU,QAAA,EAAIC,EAAU;oBAAA,IAAAC,KAAA,GAAAC,OAAA;oBAAAC,gBAAA,EAAAF,KAAA,EAAY,MAAM,GAAGD,EAAE;oBAAA,OAAAC,KAAA;gBAAA;aAAQ;IAGnE,CAAC;CAAA;AAAAG,wBAAA","names":["$prelude0","ids","setIds","createSignal","clear","_el$","_tmpl$","$$click","_$createComponent","For","each","children","id","_el$2","_tmpl$2","_$insert","_$delegateEvents"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "module",
 };
 const $module_3 = {
   id: "3afdgf8pbdg5o:48:32",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA+CmCA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBA+CmCA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module_4 = {
   id: "3afdgf8pbdg5o:92:33",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($prelude0, $splice1, $splice2, $splice3) => {\n    const { createRoot, insert } = $prelude0();\n    return createRoot(dispose => {\n        const parent = document.getElementById($splice1());\n        insert(parent, $splice2(), parent.querySelector($splice3()));\n        return dispose;\n    });\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2FoC,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAEC,OAAmB;QAC/D,MAAMC,MAAM,GAAGC,QAAQ,CAACC,cAAc,CAACP,QAAA,EAAG,CAAE;QAC5CQ,MAAM,CAACH,MAAM,EAAEJ,QAAA,EAAM,EAAEI,MAAM,CAACI,aAAa,CAACP,QAAA,EAAS,CAAC,CAAC;QACvD,OAAOE,OAAO;IAChB,CAAC,CAAC;CAAA","names":["$prelude0","$splice1","$splice2","$splice3","createRoot","dispose","parent","document","getElementById","insert","querySelector"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = ($prelude0, $splice1, $splice2, $splice3) => {\n    const { createRoot, insert } = $prelude0();\n    return createRoot(dispose => {\n        const parent = document.getElementById($splice1());\n        insert(parent, $splice2(), parent.querySelector($splice3()));\n        return dispose;\n    });\n};\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA2FoC,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAEC,OAAmB;QAC/D,MAAMC,MAAM,GAAGC,QAAQ,CAACC,cAAc,CAACP,QAAA,EAAG,CAAE;QAC5CQ,MAAM,CAACH,MAAM,EAAEJ,QAAA,EAAM,EAAEI,MAAM,CAACI,aAAa,CAACP,QAAA,EAAS,CAAC,CAAC;QACvD,OAAOE,OAAO;IAChB,CAAC,CAAC;CAAA","names":["$prelude0","$splice1","$splice2","$splice3","createRoot","dispose","parent","document","getElementById","insert","querySelector"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -45,40 +45,40 @@ const $module_4 = {
 };
 const $module_5 = {
   id: "3afdgf8pbdg5o:105:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAwGoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBAwGoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module_6 = {
   id: "3afdgf8pbdg5o:125:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA4HoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBA4HoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module_7 = {
   id: "3afdgf8pbdg5o:140:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA2IoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBA2IoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module_8 = {
   id: "3afdgf8pbdg5o:151:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAsJoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBAsJoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module_9 = {
   id: "3afdgf8pbdg5o:152:17",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAuJoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Rows => (0, web_1.createComponent)($Rows, {}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBAuJoBA,QAAA,KAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,KAAG,EAARD,QAAA,EAAK,CAAG","names":["$splice0","$Rows","_$createComponent"],"ignoreList":[],"sources":["render/anchors.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",

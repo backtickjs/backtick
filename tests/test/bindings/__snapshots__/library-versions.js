@@ -7,32 +7,32 @@ import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
   id: "12k3xabjb0ps3:8:13",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("acme-ui");\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAOgB,MAAAA,OAAO,CAAC,SAAS,CAAC","names":["require"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => require("acme-ui");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAOgB,MAAAA,OAAO,CAAC,SAAS,CAAC","names":["require"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
   params: [],
   dependencies: ["acme-ui"],
   scope: "module",
 };
 const $module_2 = {
   id: "12k3xabjb0ps3:9:14",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("acme-ui");\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQiB,MAAAA,OAAO,CAAC,SAAS,CAA0C","names":["require"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => require("acme-ui");\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAQiB,MAAAA,OAAO,CAAC,SAAS,CAA0C","names":["require"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
   params: [],
   dependencies: ["acme-ui"],
   scope: "module",
 };
 const $module_3 = {
   id: "12k3xabjb0ps3:17:6",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Acme2 => (0, web_1.createComponent)($Acme2.Button, {\n    tone: "primary",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAgBSA,QAAA,IACD,CAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM,CAACE,MAAM;IAACC,IAAI;IAAWC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAE/B,EAFfN,QAAA,EAAM,CAGR","names":["$splice0","$Acme2","_$createComponent","Button","tone","onClick","children"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Acme2 => (0, web_1.createComponent)($Acme2.Button, {\n    tone: "primary",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBAgBSA,QAAA,IACD,CAAAC,MAAA,IAAAC,yBAAA,EAACD,MAAM,CAACE,MAAM;IAACC,IAAI;IAAWC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAE/B,EAFfN,QAAA,EAAM,CAGR","names":["$splice0","$Acme2","_$createComponent","Button","tone","onClick","children"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",
 };
 const $module_4 = {
   id: "12k3xabjb0ps3:22:6",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Acme => (0, web_1.createComponent)($Acme.Button, {\n    variant: "primary",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAqBSA,QAAA,IACD,CAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,CAACE,MAAM;IAACC,OAAO;IAAWC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAElC,EAFdN,QAAA,EAAK,CAGP","names":["$splice0","$Acme","_$createComponent","Button","variant","onClick","children"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
+  code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Acme => (0, web_1.createComponent)($Acme.Button, {\n    variant: "primary",\n    onClick: () => { },\n    children: "Save"\n}))($splice0());\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";;kBAqBSA,QAAA,IACD,CAAAC,KAAA,IAAAC,yBAAA,EAACD,KAAK,CAACE,MAAM;IAACC,OAAO;IAAWC,OAAO,EAAEA,GAAA,KAAO,CAAC;IAAAC,QAAA;CAAA,CAElC,EAFdN,QAAA,EAAK,CAGP","names":["$splice0","$Acme","_$createComponent","Button","variant","onClick","children"],"ignoreList":[],"sources":["bindings/library-versions.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: ["solid-js/web"],
   scope: "function",

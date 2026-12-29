@@ -14,8 +14,6 @@ describe("emitScripts", () => {
       script?.code,
       [
         "(module, exports, require) => {",
-        '"use strict";',
-        'Object.defineProperty(exports, "__esModule", { value: true });',
         "exports.default = (() => 1 + 1);",
         "}",
       ].join("\n"),
@@ -95,8 +93,6 @@ describe("emitScripts with plugins", () => {
       script?.code,
       [
         "(module, exports, require) => {",
-        '"use strict";',
-        'Object.defineProperty(exports, "__esModule", { value: true });',
         'const lib_1 = require("lib");',
         "const y = lib_1.x;",
         "exports.default = (() => 1 + 1);",

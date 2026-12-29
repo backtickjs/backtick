@@ -1,21 +1,15 @@
 // 9:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ For: require("solid-js").For, }));
 }
 
 // 20:10
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => <circle cx="5" cy="5" r="4" fill="none" stroke="currentColor"/>);
 }
 
 // 23:22
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0, $splice1) => {
     const { For } = $prelude0();
     return () => {
@@ -38,14 +32,10 @@ exports.default = (($prelude0, $splice1) => {
 
 // 45:41
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($SvgNamespace => <$SvgNamespace />)($splice0()));
 }
 
 // 50:55
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($SvgNamespace => <$SvgNamespace />)($splice0()));
 }

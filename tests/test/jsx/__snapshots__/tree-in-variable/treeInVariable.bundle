@@ -13,8 +13,6 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   const web_2 = require("solid-js/web");
   var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
@@ -27,44 +25,32 @@ const $cs0 = $script((module, exports, require) => {
     })();
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0) => () => {
     const tree = $splice0();
     return tree;
   };
 });
 const $cs2 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
   exports.default = () => _tmpl$();
 });
 const $cs3 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($splice0) => () => {
     const tree = $splice0();
     return tree;
   };
 });
 const $cs4 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($prelude0, $splice1) => {
     const { untrack } = $prelude0();
     return untrack(() => $splice1());
   };
 });
 const $cs5 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => ({ untrack: require("solid-js").untrack });
 });
 const $cs6 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>x`);
   exports.default = () => _tmpl$();

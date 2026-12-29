@@ -13,23 +13,17 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($prelude0, $splice1) => {
     const { createRoot } = $prelude0();
     return createRoot(() => $splice1().label.toUpperCase());
   };
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => ({
     createRoot: require("solid-js").createRoot,
   });
 });
 const $cs2 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => "computed";
 });
 const $value0 = $cached("21zhg8dde9uvw:12:11", () => $cs1());

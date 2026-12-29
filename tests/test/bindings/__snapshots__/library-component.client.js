@@ -1,14 +1,10 @@
 // 9:12
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => ({ createSignal: require("solid-js").createSignal, Acme: require("acme-ui"), Button: require("acme-ui").Button, }));
 }
 
 // 17:17
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { createSignal, Button } = $prelude0();
     return () => {
@@ -22,8 +18,6 @@ exports.default = (($prelude0) => {
 
 // 31:29
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { Button } = $prelude0();
     return (<Button variant="large" onClick={() => { }}>
@@ -34,8 +28,6 @@ exports.default = (($prelude0) => {
 
 // 39:24
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($prelude0) => {
     const { Acme } = $prelude0();
     return (<Acme.Link />);
@@ -44,14 +36,10 @@ exports.default = (($prelude0) => {
 
 // 45:45
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Counter => <$Counter />)($splice0()));
 }
 
 // 50:33
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => ($Counter => <$Counter />)($splice0()));
 }

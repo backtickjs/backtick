@@ -13,8 +13,6 @@ const $cached = (key, make) => {
   return $cache.get(key);
 };
 const $cs0 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   exports.default = ($splice0) =>
     (($ReadingPanel) => (0, web_1.createComponent)($ReadingPanel, {}))(
@@ -22,8 +20,6 @@ const $cs0 = $script((module, exports, require) => {
     );
 });
 const $cs1 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   const web_2 = require("solid-js/web");
   const web_3 = require("solid-js/web");
@@ -45,28 +41,20 @@ const $cs1 = $script((module, exports, require) => {
   (0, web_2.delegateEvents)(["click"]);
 });
 const $cs2 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => ({
     createSignal: require("solid-js").createSignal,
   });
 });
 const $cs3 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($prelude0, $splice1) => {
     const { untrack } = $prelude0();
     return untrack(() => $splice1());
   };
 });
 const $cs4 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => ({ untrack: require("solid-js").untrack });
 });
 const $cs5 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   const web_1 = require("solid-js/web");
   const web_2 = require("solid-js/web");
   const web_3 = require("solid-js/web");
@@ -108,23 +96,15 @@ const $cs5 = $script((module, exports, require) => {
     })();
 });
 const $cs6 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($capture0) => $capture0;
 });
 const $cs7 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => 0;
 });
 const $cs8 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = ($capture0) => $capture0;
 });
 const $cs9 = $script((module, exports, require) => {
-  "use strict";
-  Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = () => 1;
 });
 const $value0 = $cached("11s7a7zye1nsn:10:11", () => $cs2());

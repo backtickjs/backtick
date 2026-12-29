@@ -3,8 +3,8 @@ import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
   id: "4tvdo2q0wqhk:5:11",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => ({\n    createSignal: require("solid-js").createSignal\n});\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAImB;IACRA,YAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createSignal","require"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => ({\n    createSignal: require("solid-js").createSignal\n});\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAImB;IACRA,YAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createSignal","require"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
   params: [],
   dependencies: ["solid-js"],
   scope: "module",
@@ -12,8 +12,8 @@ const $module_1 = {
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
   id: "4tvdo2q0wqhk:27:29",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($prelude0, $splice1, $splice2, $splice3) => {\n    const { createSignal } = $prelude0();\n    return () => {\n        const [n, setN] = createSignal($splice1());\n        setN(6);\n        const [c, setC] = createSignal($splice2());\n        setC($splice3());\n        return [n(), c()];\n    };\n};\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0BgC,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAA;QAC9B,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGC,YAAY,CAACL,QAAA,EAAK,CAAC;QACrCI,IAAI,CAAC,CAAC,CAAC;QACP,MAAM,CAACE,CAAC,EAAEC,IAAI,CAAC,GAAGF,YAAY,CAACJ,QAAA,EAAY,CAAC;QAC5CM,IAAI,CAACL,QAAA,EAAa,CAAC;QACnB,OAAO,CAACC,CAAC,EAAE,EAAEG,CAAC,EAAE,CAAC;IACnB,CAAC;CAAA","names":["$prelude0","$splice1","$splice2","$splice3","n","setN","createSignal","c","setC"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = ($prelude0, $splice1, $splice2, $splice3) => {\n    const { createSignal } = $prelude0();\n    return () => {\n        const [n, setN] = createSignal($splice1());\n        setN(6);\n        const [c, setC] = createSignal($splice2());\n        setC($splice3());\n        return [n(), c()];\n    };\n};\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA0BgC,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAA;QAC9B,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGC,YAAY,CAACL,QAAA,EAAK,CAAC;QACrCI,IAAI,CAAC,CAAC,CAAC;QACP,MAAM,CAACE,CAAC,EAAEC,IAAI,CAAC,GAAGF,YAAY,CAACJ,QAAA,EAAY,CAAC;QAC5CM,IAAI,CAACL,QAAA,EAAa,CAAC;QACnB,OAAO,CAACC,CAAC,EAAE,EAAEG,CAAC,EAAE,CAAC;IACnB,CAAC;CAAA","names":["$prelude0","$splice1","$splice2","$splice3","n","setN","createSignal","c","setC"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -25,8 +25,8 @@ const $module_2 = {
 };
 const $module_3 = {
   id: "4tvdo2q0wqhk:36:48",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAmCmDA,QAAA,IAAAA,QAAA,EAAqB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAmCmDA,QAAA,IAAAA,QAAA,EAAqB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/spliced-literal-widens.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",

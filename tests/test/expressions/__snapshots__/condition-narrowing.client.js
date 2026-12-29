@@ -1,14 +1,10 @@
 // 8:25
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (() => true);
 }
 
 // 10:72
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0) => (text, upper) => {
     if (upper && text !== null) {
         return text.toUpperCase();
@@ -22,8 +18,6 @@ exports.default = (($splice0) => (text, upper) => {
 
 // 27:5
 (module, exports, require) => {
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = (($splice0, $splice1, $splice2, $splice3) => ({
     missing: $splice0()(null, true),
     loud: $splice1()("!hi", true),

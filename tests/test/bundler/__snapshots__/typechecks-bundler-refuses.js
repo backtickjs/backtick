@@ -4,48 +4,48 @@ import { cs } from "@backtickjs/core";
 import { bundle } from "../evaluate.ts";
 const $module_1 = {
   id: "3fumrri89c41s:19:30",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().title;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkBiCA,QAAA,IAAAA,QAAA,EAAK,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0().title;\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAkBiCA,QAAA,IAAAA,QAAA,EAAK,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_2 = {
   id: "3fumrri89c41s:33:30",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().title;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAgCiCA,QAAA,IAAAA,QAAA,EAAK,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0().title;\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAgCiCA,QAAA,IAAAA,QAAA,EAAK,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_3 = {
   id: "3fumrri89c41s:54:30",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0().name;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAqDiCA,QAAA,IAAAA,QAAA,EAAK,CAACC,IAAI","names":["$splice0","name"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0().name;\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAqDiCA,QAAA,IAAAA,QAAA,EAAK,CAACC,IAAI","names":["$splice0","name"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_4 = {
   id: "3fumrri89c41s:59:18",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => String($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA0DqBA,QAAA,IAAAC,MAAM,CAACD,QAAA,EAAO,CAAC","names":["$splice0","String"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => String($splice0());\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA0DqBA,QAAA,IAAAC,MAAM,CAACD,QAAA,EAAO,CAAC","names":["$splice0","String"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_5 = {
   id: "3fumrri89c41s:60:30",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => String($splice0());\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2DiCA,QAAA,IAAAC,MAAM,CAACD,QAAA,EAAO,CAAC","names":["$splice0","String"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => String($splice0());\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA2DiCA,QAAA,IAAAC,MAAM,CAACD,QAAA,EAAO,CAAC","names":["$splice0","String"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_6 = {
   id: "3fumrri89c41s:66:15",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = ($splice0, $splice1) => $splice0().first.name + $splice1().second.name;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAiEkB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAK,CAACE,KAAK,CAACC,IAAI,GAAGF,QAAA,EAAK,CAACG,MAAM,CAACD,IAAI","names":["$splice0","$splice1","first","name","second"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0().first.name + $splice1().second.name;\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAiEkB,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAK,CAACE,KAAK,CAACC,IAAI,GAAGF,QAAA,EAAK,CAACG,MAAM,CAACD,IAAI","names":["$splice0","$splice1","first","name","second"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -55,32 +55,32 @@ const $module_6 = {
 };
 const $module_7 = {
   id: "3fumrri89c41s:74:30",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0()();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAyEiCA,QAAA,IAAAA,QAAA,EAAO,EAAE","names":["$splice0"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAyEiCA,QAAA,IAAAA,QAAA,EAAO,EAAE","names":["$splice0"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_8 = {
   id: "3fumrri89c41s:83:30",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => $splice0();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBAkFiCA,QAAA,IAAAA,QAAA,EAAI","names":["$splice0"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0();\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAkFiCA,QAAA,IAAAA,QAAA,EAAI","names":["$splice0"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_9 = {
   id: "3fumrri89c41s:92:18",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = () => require("analytics").track;\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA2FqB,MAAAA,OAAO,CAAC,WAAW,CAAC,CAACC,KAAK","names":["require","track"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: '(module, exports, require) => {\nexports.default = () => require("analytics").track;\n}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA2FqB,MAAAA,OAAO,CAAC,WAAW,CAAC,CAACC,KAAK","names":["require","track"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [],
   dependencies: ["analytics"],
   scope: "function",
 };
 const $module_10 = {
   id: "3fumrri89c41s:93:30",
-  code: '(module, exports, require) => {\n"use strict";\nObject.defineProperty(exports, "__esModule", { value: true });\nexports.default = $splice0 => () => $splice0()();\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";;;kBA4FiCA,QAAA,UAAMA,QAAA,EAAQ,EAAE","names":["$splice0"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
+  code: "(module, exports, require) => {\nexports.default = $splice0 => () => $splice0()();\n}",
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA4FiCA,QAAA,UAAMA,QAAA,EAAQ,EAAE","names":["$splice0"],"ignoreList":[],"sources":["bundler/typechecks-bundler-refuses.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
