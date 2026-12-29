@@ -1,79 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2ondlw8lnj1lh:38:32": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    exports.default = ($splice0) =>
-      (($Card) => (0, web_1.createComponent)($Card, {}))($splice0());
-  },
-  "2ondlw8lnj1lh:13:13": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    const web_4 = require("solid-js/web");
-    const web_5 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
-        `<div><span></span><span style=font-size:8px>fixed</span><span>held`,
-      ),
-      _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<div style=padding:0>`);
-    exports.default = ($prelude0) => {
-      const { createSignal } = $prelude0();
-      return () => {
-        const [label, setLabel] = createSignal("hi");
-        const row = (size) => {
-          const css = "font-size: " + size + "px";
-          const press = () => setLabel("held");
-          return (() => {
-            var _el$ = _tmpl$(),
-              _el$2 = _el$.firstChild,
-              _el$3 = _el$2.nextSibling,
-              _el$4 = _el$3.nextSibling;
-            _el$2.$$click = () => setLabel("pressed");
-            (0, web_5.insert)(_el$2, label);
-            _el$4.$$click = press;
-            (0, web_4.effect)(
-              (_p$) => {
-                var _v$ = css,
-                  _v$2 = css,
-                  _v$3 = css;
-                _p$.e = (0, web_3.style)(_el$, _v$, _p$.e);
-                _p$.t = (0, web_3.style)(_el$2, _v$2, _p$.t);
-                _p$.a = (0, web_3.style)(_el$4, _v$3, _p$.a);
-                return _p$;
-              },
-              {
-                e: undefined,
-                t: undefined,
-                a: undefined,
-              },
-            );
-            return _el$;
-          })();
-        };
-        return (() => {
-          var _el$5 = _tmpl$2();
-          (0, web_5.insert)(_el$5, () => row(12));
-          return _el$5;
-        })();
-      };
-    };
-    (0, web_2.delegateEvents)(["click"]);
-  },
-  "2ondlw8lnj1lh:5:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -83,9 +12,75 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2ondlw8lnj1lh:38:32");
-const $cs1 = $script("2ondlw8lnj1lh:13:13");
-const $cs2 = $script("2ondlw8lnj1lh:5:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  exports.default = ($splice0) =>
+    (($Card) => (0, web_1.createComponent)($Card, {}))($splice0());
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  const web_4 = require("solid-js/web");
+  const web_5 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
+      `<div><span></span><span style=font-size:8px>fixed</span><span>held`,
+    ),
+    _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<div style=padding:0>`);
+  exports.default = ($prelude0) => {
+    const { createSignal } = $prelude0();
+    return () => {
+      const [label, setLabel] = createSignal("hi");
+      const row = (size) => {
+        const css = "font-size: " + size + "px";
+        const press = () => setLabel("held");
+        return (() => {
+          var _el$ = _tmpl$(),
+            _el$2 = _el$.firstChild,
+            _el$3 = _el$2.nextSibling,
+            _el$4 = _el$3.nextSibling;
+          _el$2.$$click = () => setLabel("pressed");
+          (0, web_5.insert)(_el$2, label);
+          _el$4.$$click = press;
+          (0, web_4.effect)(
+            (_p$) => {
+              var _v$ = css,
+                _v$2 = css,
+                _v$3 = css;
+              _p$.e = (0, web_3.style)(_el$, _v$, _p$.e);
+              _p$.t = (0, web_3.style)(_el$2, _v$2, _p$.t);
+              _p$.a = (0, web_3.style)(_el$4, _v$3, _p$.a);
+              return _p$;
+            },
+            {
+              e: undefined,
+              t: undefined,
+              a: undefined,
+            },
+          );
+          return _el$;
+        })();
+      };
+      return (() => {
+        var _el$5 = _tmpl$2();
+        (0, web_5.insert)(_el$5, () => row(12));
+        return _el$5;
+      })();
+    };
+  };
+  (0, web_2.delegateEvents)(["click"]);
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createSignal: require("solid-js").createSignal,
+  });
+});
 const $value0 = $cached("2ondlw8lnj1lh:5:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2ondlw8lnj1lh:13:13", () => $cs1($thunk1));

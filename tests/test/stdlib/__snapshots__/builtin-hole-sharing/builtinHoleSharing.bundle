@@ -1,50 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2k7nur2b8m0n:20:46": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0()();
-  },
-  "2k7nur2b8m0n:15:27": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => () => {
-      return $splice0() + $splice1();
-    };
-  },
-  "2k7nur2b8m0n:11:59": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0()(1)[0]();
-  },
-  "2k7nur2b8m0n:16:16": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($prelude0) => {
-      const { createSignal } = $prelude0();
-      return createSignal;
-    };
-  },
-  "2k7nur2b8m0n:7:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-  "2k7nur2b8m0n:13:16": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($prelude0) => {
-      const { createSignal } = $prelude0();
-      return (n) => createSignal(n + 10);
-    };
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -54,12 +12,46 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2k7nur2b8m0n:20:46");
-const $cs1 = $script("2k7nur2b8m0n:15:27");
-const $cs2 = $script("2k7nur2b8m0n:11:59");
-const $cs3 = $script("2k7nur2b8m0n:16:16");
-const $cs4 = $script("2k7nur2b8m0n:7:11");
-const $cs5 = $script("2k7nur2b8m0n:13:16");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0()();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0, $splice1) => () => {
+    return $splice0() + $splice1();
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0()(1)[0]();
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($prelude0) => {
+    const { createSignal } = $prelude0();
+    return createSignal;
+  };
+});
+const $cs4 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createSignal: require("solid-js").createSignal,
+  });
+});
+const $cs5 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($prelude0) => {
+    const { createSignal } = $prelude0();
+    return (n) => createSignal(n + 10);
+  };
+});
 const $value0 = $cached("2k7nur2b8m0n:7:11", () => $cs4());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2k7nur2b8m0n:16:16", () => $cs3($thunk1));

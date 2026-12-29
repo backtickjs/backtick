@@ -1,30 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2rqwzcdfi281b:11:45": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0();
-  },
-  "2rqwzcdfi281b:7:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => $splice0() + $splice1();
-  },
-  "2rqwzcdfi281b:11:54": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => 1;
-  },
-  "2rqwzcdfi281b:11:61": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => 2;
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -34,10 +12,26 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2rqwzcdfi281b:11:45");
-const $cs1 = $script("2rqwzcdfi281b:7:9");
-const $cs2 = $script("2rqwzcdfi281b:11:54");
-const $cs3 = $script("2rqwzcdfi281b:11:61");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0, $splice1) => $splice0() + $splice1();
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => 1;
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => 2;
+});
 const $value0 = $cs2();
 const $thunk1 = () => $value0;
 const $value2 = $cs3();

@@ -21,7 +21,7 @@ import type { ModuleVersions } from "../moduleVersions.js";
  * root, as code.
  */
 export interface BundleTree {
-  readonly modules: readonly (readonly [string, ScriptModule])[];
+  readonly modules: ReadonlyMap<ScriptModule, string>;
   // The values the bundle makes once, each under its label, in the order
   // they're finished: after what they read.
   // Each constant's label and code, and for a value an app's bundles share,
@@ -71,23 +71,17 @@ export async function buildBundle(
 ): Promise<BundleTree> {
   const checkModule = createModuleCheck(clientModules, refuseModule);
   let readsRuntime = false;
-  // Each script's number, in the order rendering first reaches it. Two
-  // scripts written at one source location are one declaration, so the first
-  // script with an id stands for all of them, and a reference to a shared
-  // script is a reference to the same object. Keyed by that script so a label
-  // is a lookup rather than a scan, and ordered by insertion, which is the
-  // order the tail declares them in.
-  const numbers = new Map<ClientScript, number>();
-  const scriptById = new Map<string, ClientScript>();
-  const scriptFor = (script: ClientScript): ClientScript => {
-    const existing = scriptById.get(script.module.id);
-    if (existing !== undefined) {
-      return existing;
+  // Each module's label, in the order rendering first reaches it, which is the
+  // order the bundle declares them in. Every run of a `cs` shares its module.
+  const labels = new Map<ScriptModule, string>();
+  const labelOf = (module: ScriptModule): string => {
+    let label = labels.get(module);
+    if (label === undefined) {
+      module.dependencies.forEach(checkModule);
+      label = `$cs${labels.size}`;
+      labels.set(module, label);
     }
-    script.module.dependencies.forEach(checkModule);
-    scriptById.set(script.module.id, script);
-    numbers.set(script, numbers.size);
-    return script;
+    return label;
   };
   // A binding key printed under its source name, with a numeric suffix when two
   // distinct bindings would otherwise print the same.
@@ -131,10 +125,6 @@ export async function buildBundle(
   // so the extra parameters are unused rather than wrong.
   const passKeys = (target: ClientScript, hole: number): readonly string[] =>
     bindingsOf(target.module.params[hole]);
-
-  // A script's label: `$cs` and its number.
-  const labelOf = (target: ClientScript): string =>
-    `$cs${numbers.get(target)!}`;
 
   // The thunk a splice is handed over as. One whose code reads nothing of the
   // scope it's written in, beyond its own parameters, is the same function
@@ -190,7 +180,7 @@ export async function buildBundle(
       return label;
     }
     const at: Scope = { bindings: scope.bindings, read: new Set() };
-    const code = call(labelOf(scriptFor(script)), exprCallArgs(script, at));
+    const code = call(labelOf(script.module), exprCallArgs(script, at));
     const outside = [...at.read].filter((key) => scope.bindings.has(key));
     if (outside.length > 0) {
       outside.forEach((key) => scope.read.add(key));
@@ -299,15 +289,14 @@ export async function buildBundle(
 
   // The arguments of a call of a script: a thunk per splice, then its
   // captures.
-  const exprCallArgs = (ref: ClientScript, scope: Scope): string[] => {
-    const target = scriptFor(ref);
+  const exprCallArgs = (script: ClientScript, scope: Scope): string[] => {
     const parts: string[] = [];
     // The splices lead the parameters, one `arg` each.
-    for (const [index, arg] of ref.args.entries()) {
+    for (const [index, arg] of script.args.entries()) {
       // What the hole hands over, in the order the script fixes: the bindings
       // bound there, then the captures it forwards on behalf of whatever is
       // nested inside it.
-      const passed = [...passKeys(target, index), ...capturesOf(target)];
+      const passed = [...passKeys(script, index), ...capturesOf(script)];
       // A thunk taking them, the splice rendered inside it.
       parts.push(
         thunk(scope, passed, (inner) =>
@@ -315,7 +304,7 @@ export async function buildBundle(
         ),
       );
     }
-    for (const key of capturesOf(target)) {
+    for (const key of capturesOf(script)) {
       parts.push(capExpr(key, scope));
     }
     return parts;
@@ -342,9 +331,5 @@ export async function buildBundle(
   // Every server component first, so siblings run at once; then the drawing,
   // in order. Nothing encloses the root, so nothing it holds can capture.
   const root = render(await expandServerComponents(spliceable));
-  // In table order, which is the order rendering first reached each script.
-  const modules = [...numbers.keys()].map(
-    (script) => [labelOf(script), script.module] as const,
-  );
-  return { modules, constants, root, readsRuntime };
+  return { modules: labels, constants, root, readsRuntime };
 }

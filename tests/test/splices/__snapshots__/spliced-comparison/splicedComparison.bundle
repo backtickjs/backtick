@@ -1,31 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "3jdm2y7f9tpf:15:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = (
-      $splice0,
-      $splice1,
-      $splice2,
-      $splice3,
-      $splice4,
-      $splice5,
-      $splice6,
-      $splice7,
-      $splice8,
-      $splice9,
-    ) => ({
-      under: $splice0() < $splice1(),
-      atMost: $splice2() <= $splice3(),
-      over: $splice4() > $splice5(),
-      between: $splice6() < $splice7() && $splice8() > $splice9(),
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -35,7 +12,27 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("3jdm2y7f9tpf:15:4");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = (
+    $splice0,
+    $splice1,
+    $splice2,
+    $splice3,
+    $splice4,
+    $splice5,
+    $splice6,
+    $splice7,
+    $splice8,
+    $splice9,
+  ) => ({
+    under: $splice0() < $splice1(),
+    atMost: $splice2() <= $splice3(),
+    over: $splice4() > $splice5(),
+    between: $splice6() < $splice7() && $splice8() > $splice9(),
+  });
+});
 const $thunk0 = () => 3;
 const $thunk1 = () => 9;
 const $value2 = $cs0(

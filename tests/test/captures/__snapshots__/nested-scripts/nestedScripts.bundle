@@ -1,28 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2j7oa8wxfults:11:41": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0()();
-  },
-  "2j7oa8wxfults:5:22": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => () => {
-      const x = 0;
-      return $splice0(x);
-    };
-  },
-  "2j7oa8wxfults:7:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($capture0) => $capture0;
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -32,9 +12,24 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2j7oa8wxfults:11:41");
-const $cs1 = $script("2j7oa8wxfults:5:22");
-const $cs2 = $script("2j7oa8wxfults:7:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0()();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => () => {
+    const x = 0;
+    return $splice0(x);
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($capture0) => $capture0;
+});
 const $thunk0 = (x) => $cs2(x);
 const $value1 = $cached("2j7oa8wxfults:5:22", () => $cs1($thunk0));
 const $thunk2 = () => $value1;

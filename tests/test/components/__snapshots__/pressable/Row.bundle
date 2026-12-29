@@ -1,51 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2vcj5hfwrnxsb:48:33": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    exports.default = ($splice0) =>
-      (($Row) => (0, web_1.createComponent)($Row, {}))($splice0());
-  },
-  "2vcj5hfwrnxsb:19:12": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    const web_4 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
-      `<button id=row style=display:flex;gap:8px><span style=font-weight:700></span><span>`,
-    );
-    exports.default = ($prelude0) => {
-      const { createSignal } = $prelude0();
-      return () => {
-        const [count, setCount] = createSignal(0);
-        return (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild,
-            _el$3 = _el$2.nextSibling;
-          _el$.$$click = () => setCount(count() + 1);
-          (0, web_3.insert)(_el$2, () => (count() > 0 ? "☑" : "☐"));
-          (0, web_3.insert)(_el$3, () => "pressed " + count() + " times");
-          return _el$;
-        })();
-      };
-    };
-    (0, web_2.delegateEvents)(["click"]);
-  },
-  "2vcj5hfwrnxsb:9:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -55,9 +12,47 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2vcj5hfwrnxsb:48:33");
-const $cs1 = $script("2vcj5hfwrnxsb:19:12");
-const $cs2 = $script("2vcj5hfwrnxsb:9:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  exports.default = ($splice0) =>
+    (($Row) => (0, web_1.createComponent)($Row, {}))($splice0());
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  const web_4 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
+    `<button id=row style=display:flex;gap:8px><span style=font-weight:700></span><span>`,
+  );
+  exports.default = ($prelude0) => {
+    const { createSignal } = $prelude0();
+    return () => {
+      const [count, setCount] = createSignal(0);
+      return (() => {
+        var _el$ = _tmpl$(),
+          _el$2 = _el$.firstChild,
+          _el$3 = _el$2.nextSibling;
+        _el$.$$click = () => setCount(count() + 1);
+        (0, web_3.insert)(_el$2, () => (count() > 0 ? "☑" : "☐"));
+        (0, web_3.insert)(_el$3, () => "pressed " + count() + " times");
+        return _el$;
+      })();
+    };
+  };
+  (0, web_2.delegateEvents)(["click"]);
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createSignal: require("solid-js").createSignal,
+  });
+});
 const $value0 = $cached("2vcj5hfwrnxsb:9:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2vcj5hfwrnxsb:19:12", () => $cs1($thunk1));

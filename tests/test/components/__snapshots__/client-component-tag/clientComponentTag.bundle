@@ -1,74 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2r46fw35542se:28:46": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    exports.default = ($splice0) =>
-      (($Badges) => (0, web_1.createComponent)($Badges, {}))($splice0());
-  },
-  "2r46fw35542se:17:15": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    const web_4 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><button>double`);
-    exports.default = ($prelude0, $splice1) => {
-      const { createSignal, For } = $prelude0();
-      return () => {
-        const [scale, setScale] = createSignal(1);
-        return (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild;
-          (0, web_3.insert)(
-            _el$,
-            (0, web_4.createComponent)(For, {
-              each: [1, 2],
-              children: (n) =>
-                (($Badge) =>
-                  (0, web_4.createComponent)($Badge, {
-                    get n() {
-                      return n * scale();
-                    },
-                  }))($splice1()),
-            }),
-            _el$2,
-          );
-          _el$2.$$click = () => setScale(scale() * 2);
-          return _el$;
-        })();
-      };
-    };
-    (0, web_2.delegateEvents)(["click"]);
-  },
-  "2r46fw35542se:9:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      For: require("solid-js").For,
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-  "2r46fw35542se:15:14": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`);
-    exports.default = () => (props) =>
-      (() => {
-        var _el$ = _tmpl$();
-        (0, web_2.insert)(_el$, () => "badge " + props.n);
-        return _el$;
-      })();
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -78,10 +12,70 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2r46fw35542se:28:46");
-const $cs1 = $script("2r46fw35542se:17:15");
-const $cs2 = $script("2r46fw35542se:9:11");
-const $cs3 = $script("2r46fw35542se:15:14");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  exports.default = ($splice0) =>
+    (($Badges) => (0, web_1.createComponent)($Badges, {}))($splice0());
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  const web_4 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><button>double`);
+  exports.default = ($prelude0, $splice1) => {
+    const { createSignal, For } = $prelude0();
+    return () => {
+      const [scale, setScale] = createSignal(1);
+      return (() => {
+        var _el$ = _tmpl$(),
+          _el$2 = _el$.firstChild;
+        (0, web_3.insert)(
+          _el$,
+          (0, web_4.createComponent)(For, {
+            each: [1, 2],
+            children: (n) =>
+              (($Badge) =>
+                (0, web_4.createComponent)($Badge, {
+                  get n() {
+                    return n * scale();
+                  },
+                }))($splice1()),
+          }),
+          _el$2,
+        );
+        _el$2.$$click = () => setScale(scale() * 2);
+        return _el$;
+      })();
+    };
+  };
+  (0, web_2.delegateEvents)(["click"]);
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    For: require("solid-js").For,
+    createSignal: require("solid-js").createSignal,
+  });
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`);
+  exports.default = () => (props) =>
+    (() => {
+      var _el$ = _tmpl$();
+      (0, web_2.insert)(_el$, () => "badge " + props.n);
+      return _el$;
+    })();
+});
 const $value0 = $cached("2r46fw35542se:9:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2r46fw35542se:15:14", () => $cs3());

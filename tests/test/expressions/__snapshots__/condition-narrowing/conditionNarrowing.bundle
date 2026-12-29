@@ -1,38 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "g29mnwu0pbnr:27:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1, $splice2, $splice3) => ({
-      missing: $splice0()(null, true),
-      loud: $splice1()("!hi", true),
-      quiet: $splice2()("!hi", false),
-      plain: $splice3()("zz", false),
-    });
-  },
-  "g29mnwu0pbnr:10:71": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => (text, upper) => {
-      if (upper && text !== null) {
-        return text.toUpperCase();
-      }
-      if ($splice0() && text !== null && text.charAt(0) === "!") {
-        return text.concat("?");
-      }
-      return "none";
-    };
-  },
-  "g29mnwu0pbnr:8:24": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => true;
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -42,9 +12,34 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("g29mnwu0pbnr:27:4");
-const $cs1 = $script("g29mnwu0pbnr:10:71");
-const $cs2 = $script("g29mnwu0pbnr:8:24");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0, $splice1, $splice2, $splice3) => ({
+    missing: $splice0()(null, true),
+    loud: $splice1()("!hi", true),
+    quiet: $splice2()("!hi", false),
+    plain: $splice3()("zz", false),
+  });
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => (text, upper) => {
+    if (upper && text !== null) {
+      return text.toUpperCase();
+    }
+    if ($splice0() && text !== null && text.charAt(0) === "!") {
+      return text.concat("?");
+    }
+    return "none";
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => true;
+});
 const $value0 = $cached("g29mnwu0pbnr:8:24", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("g29mnwu0pbnr:10:71", () => $cs1($thunk1));

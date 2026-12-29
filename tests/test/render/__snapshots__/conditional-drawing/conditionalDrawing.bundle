@@ -1,79 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "3kfzxnovae8ha:90:48": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    exports.default = ($splice0) =>
-      (($ConditionalDrawing) =>
-        (0, web_1.createComponent)($ConditionalDrawing, {}))($splice0());
-  },
-  "3kfzxnovae8ha:45:27": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
-      `<div><span></span><section>`,
-    );
-    exports.default = ($prelude0, $splice1) => {
-      const { createSignal } = $prelude0();
-      return () => {
-        const [builds, setBuilds] = createSignal(0);
-        return (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild,
-            _el$3 = _el$2.nextSibling;
-          (0, web_3.insert)(_el$2, () => "builds " + builds());
-          (0, web_3.insert)(_el$3, () =>
-            (($Held) =>
-              (0, web_2.createComponent)($Held, {
-                again: () => {
-                  setBuilds(builds() + 1);
-                  return builds() < 5;
-                },
-              }))($splice1()),
-          );
-          return _el$;
-        })();
-      };
-    };
-  },
-  "3kfzxnovae8ha:8:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-  "3kfzxnovae8ha:33:13": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<em>shown`),
-      _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<i>waiting`);
-    exports.default = ($prelude0) => {
-      const { createSignal } = $prelude0();
-      return (props) => {
-        const [shown, setShown] = createSignal(false);
-        const started = window.setTimeout(() => {
-          if (props.again()) {
-            setShown(true);
-          }
-        }, 0);
-        return (0, web_2.memo)(() =>
-          (0, web_2.memo)(() => !!shown())() ? _tmpl$() : _tmpl$2(),
-        );
-      };
-    };
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -83,10 +12,73 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("3kfzxnovae8ha:90:48");
-const $cs1 = $script("3kfzxnovae8ha:45:27");
-const $cs2 = $script("3kfzxnovae8ha:8:11");
-const $cs3 = $script("3kfzxnovae8ha:33:13");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  exports.default = ($splice0) =>
+    (($ConditionalDrawing) =>
+      (0, web_1.createComponent)($ConditionalDrawing, {}))($splice0());
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span></span><section>`);
+  exports.default = ($prelude0, $splice1) => {
+    const { createSignal } = $prelude0();
+    return () => {
+      const [builds, setBuilds] = createSignal(0);
+      return (() => {
+        var _el$ = _tmpl$(),
+          _el$2 = _el$.firstChild,
+          _el$3 = _el$2.nextSibling;
+        (0, web_3.insert)(_el$2, () => "builds " + builds());
+        (0, web_3.insert)(_el$3, () =>
+          (($Held) =>
+            (0, web_2.createComponent)($Held, {
+              again: () => {
+                setBuilds(builds() + 1);
+                return builds() < 5;
+              },
+            }))($splice1()),
+        );
+        return _el$;
+      })();
+    };
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createSignal: require("solid-js").createSignal,
+  });
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<em>shown`),
+    _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<i>waiting`);
+  exports.default = ($prelude0) => {
+    const { createSignal } = $prelude0();
+    return (props) => {
+      const [shown, setShown] = createSignal(false);
+      const started = window.setTimeout(() => {
+        if (props.again()) {
+          setShown(true);
+        }
+      }, 0);
+      return (0, web_2.memo)(() =>
+        (0, web_2.memo)(() => !!shown())() ? _tmpl$() : _tmpl$2(),
+      );
+    };
+  };
+});
 const $value0 = $cached("3kfzxnovae8ha:8:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("3kfzxnovae8ha:33:13", () => $cs3($thunk1));

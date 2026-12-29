@@ -1,89 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2yrpy0as5jbiq:56:40": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    exports.default = ($splice0) =>
-      (($SharingPanel) => (0, web_1.createComponent)($SharingPanel, {}))(
-        $splice0(),
-      );
-  },
-  "2yrpy0as5jbiq:30:21": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
-    exports.default = ($prelude0, $splice1, $splice2) => {
-      const { createSignal } = $prelude0();
-      return () => {
-        const size = createSignal(16);
-        return (() => {
-          var _el$ = _tmpl$();
-          (0, web_2.insert)(_el$, () => $splice1(size), null);
-          (0, web_2.insert)(_el$, () => $splice2(size), null);
-          return _el$;
-        })();
-      };
-    };
-  },
-  "2yrpy0as5jbiq:10:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-  "46amb309ijak:378:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($prelude0, $splice1) => {
-      const { untrack } = $prelude0();
-      return untrack(() => $splice1());
-    };
-  },
-  "46amb309ijak:10:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({ untrack: require("solid-js").untrack });
-  },
-  "2yrpy0as5jbiq:19:2": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    const web_4 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>press`);
-    exports.default = ($splice0, $splice1, $splice2) =>
-      (() => {
-        var _el$ = _tmpl$();
-        _el$.$$click = () => {
-          $splice1()[1]($splice2()[0]() + 1);
-        };
-        (0, web_4.effect)((_$p) =>
-          (0, web_3.style)(_el$, "font-size: " + $splice0()[0]() + "px", _$p),
-        );
-        return _el$;
-      })();
-    (0, web_2.delegateEvents)(["click"]);
-  },
-  "2yrpy0as5jbiq:34:31": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($capture0) => $capture0;
-  },
-  "2yrpy0as5jbiq:35:31": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($capture0) => $capture0;
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -93,14 +12,85 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2yrpy0as5jbiq:56:40");
-const $cs1 = $script("2yrpy0as5jbiq:30:21");
-const $cs2 = $script("2yrpy0as5jbiq:10:11");
-const $cs3 = $script("46amb309ijak:378:9");
-const $cs4 = $script("46amb309ijak:10:11");
-const $cs5 = $script("2yrpy0as5jbiq:19:2");
-const $cs6 = $script("2yrpy0as5jbiq:34:31");
-const $cs7 = $script("2yrpy0as5jbiq:35:31");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  exports.default = ($splice0) =>
+    (($SharingPanel) => (0, web_1.createComponent)($SharingPanel, {}))(
+      $splice0(),
+    );
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
+  exports.default = ($prelude0, $splice1, $splice2) => {
+    const { createSignal } = $prelude0();
+    return () => {
+      const size = createSignal(16);
+      return (() => {
+        var _el$ = _tmpl$();
+        (0, web_2.insert)(_el$, () => $splice1(size), null);
+        (0, web_2.insert)(_el$, () => $splice2(size), null);
+        return _el$;
+      })();
+    };
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createSignal: require("solid-js").createSignal,
+  });
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($prelude0, $splice1) => {
+    const { untrack } = $prelude0();
+    return untrack(() => $splice1());
+  };
+});
+const $cs4 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({ untrack: require("solid-js").untrack });
+});
+const $cs5 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  const web_4 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>press`);
+  exports.default = ($splice0, $splice1, $splice2) =>
+    (() => {
+      var _el$ = _tmpl$();
+      _el$.$$click = () => {
+        $splice1()[1]($splice2()[0]() + 1);
+      };
+      (0, web_4.effect)((_$p) =>
+        (0, web_3.style)(_el$, "font-size: " + $splice0()[0]() + "px", _$p),
+      );
+      return _el$;
+    })();
+  (0, web_2.delegateEvents)(["click"]);
+});
+const $cs6 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($capture0) => $capture0;
+});
+const $cs7 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($capture0) => $capture0;
+});
 const $value0 = $cached("2yrpy0as5jbiq:10:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("46amb309ijak:10:11", () => $cs4());

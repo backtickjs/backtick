@@ -1,29 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2o0fd8vprbuxv:20:43": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0()();
-  },
-  "2o0fd8vprbuxv:13:24": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => () => {
-      const stored = $splice0();
-      const caught = $splice1()();
-      return 1;
-    };
-  },
-  "2o0fd8vprbuxv:11:35": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => () => "hi";
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -33,9 +12,25 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2o0fd8vprbuxv:20:43");
-const $cs1 = $script("2o0fd8vprbuxv:13:24");
-const $cs2 = $script("2o0fd8vprbuxv:11:35");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0()();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0, $splice1) => () => {
+    const stored = $splice0();
+    const caught = $splice1()();
+    return 1;
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => () => "hi";
+});
 const $value0 = $cached("2o0fd8vprbuxv:11:35", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2o0fd8vprbuxv:13:24", () => $cs1($thunk1, $thunk1));

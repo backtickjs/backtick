@@ -1,33 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "3us55tag0b5zm:19:38": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0()();
-  },
-  "3us55tag0b5zm:13:19": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => () => {
-      const foo$ = 1;
-      return $splice0(foo$);
-    };
-  },
-  "3us55tag0b5zm:10:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0() + 2;
-  },
-  "3us55tag0b5zm:15:15": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($capture0) => $capture0;
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -37,10 +12,29 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("3us55tag0b5zm:19:38");
-const $cs1 = $script("3us55tag0b5zm:13:19");
-const $cs2 = $script("3us55tag0b5zm:10:9");
-const $cs3 = $script("3us55tag0b5zm:15:15");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0()();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => () => {
+    const foo$ = 1;
+    return $splice0(foo$);
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0() + 2;
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($capture0) => $capture0;
+});
 const $thunk0 = (foo$) => $cs2(() => $cs3(foo$));
 const $value1 = $cached("3us55tag0b5zm:13:19", () => $cs1($thunk0));
 const $thunk2 = () => $value1;

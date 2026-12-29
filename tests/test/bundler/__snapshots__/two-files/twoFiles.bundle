@@ -1,44 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2amz3zsgvcq23:12:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>in `);
-    exports.default = ($splice0) =>
-      (() => {
-        var _el$ = _tmpl$(),
-          _el$2 = _el$.firstChild;
-        (0, web_2.insert)(_el$, $splice0, null);
-        return _el$;
-      })();
-  },
-  "46amb309ijak:378:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($prelude0, $splice1) => {
-      const { untrack } = $prelude0();
-      return untrack(() => $splice1());
-    };
-  },
-  "46amb309ijak:10:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({ untrack: require("solid-js").untrack });
-  },
-  "3j2uof734krv0:5:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>badge`);
-    exports.default = () => _tmpl$();
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -48,10 +12,40 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2amz3zsgvcq23:12:4");
-const $cs1 = $script("46amb309ijak:378:9");
-const $cs2 = $script("46amb309ijak:10:11");
-const $cs3 = $script("3j2uof734krv0:5:9");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>in `);
+  exports.default = ($splice0) =>
+    (() => {
+      var _el$ = _tmpl$(),
+        _el$2 = _el$.firstChild;
+      (0, web_2.insert)(_el$, $splice0, null);
+      return _el$;
+    })();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($prelude0, $splice1) => {
+    const { untrack } = $prelude0();
+    return untrack(() => $splice1());
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({ untrack: require("solid-js").untrack });
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>badge`);
+  exports.default = () => _tmpl$();
+});
 const $value0 = $cached("46amb309ijak:10:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cs3();

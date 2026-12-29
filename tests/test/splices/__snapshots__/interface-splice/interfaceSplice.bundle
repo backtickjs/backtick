@@ -1,28 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "21zhg8dde9uvw:31:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($prelude0, $splice1, $splice2, $splice3) => {
-      const { createRoot } = $prelude0();
-      return createRoot(
-        () =>
-          $splice1().title + " " + $splice2().done + " " + $splice3().tags[0],
-      );
-    };
-  },
-  "21zhg8dde9uvw:12:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createRoot: require("solid-js").createRoot,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -32,8 +12,23 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("21zhg8dde9uvw:31:4");
-const $cs1 = $script("21zhg8dde9uvw:12:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($prelude0, $splice1, $splice2, $splice3) => {
+    const { createRoot } = $prelude0();
+    return createRoot(
+      () => $splice1().title + " " + $splice2().done + " " + $splice3().tags[0],
+    );
+  };
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createRoot: require("solid-js").createRoot,
+  });
+});
 const $value0 = $cached("21zhg8dde9uvw:12:11", () => $cs1());
 const $thunk1 = () => $value0;
 const $thunk2 = () => ({ title: "Ship 0.1.5", done: false, tags: ["release"] });

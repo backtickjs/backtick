@@ -1,71 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2mk8yelqt0g8o:62:40": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    exports.default = ($splice0) =>
-      (($RotatingRows) => (0, web_1.createComponent)($RotatingRows, {}))(
-        $splice0(),
-      );
-  },
-  "2mk8yelqt0g8o:18:21": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    const web_4 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
-        `<div><span>rotate</span><div>`,
-      ),
-      _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($prelude0) => {
-      const { createSignal, For } = $prelude0();
-      return () => {
-        const [names, setNames] = createSignal(["a", "b", "c"]);
-        const rotate = () => {
-          const held = names();
-          setNames([held[2], held[0], held[1]]);
-        };
-        return (() => {
-          var _el$ = _tmpl$(),
-            _el$2 = _el$.firstChild,
-            _el$3 = _el$2.nextSibling;
-          _el$2.$$click = rotate;
-          (0, web_3.insert)(
-            _el$3,
-            (0, web_4.createComponent)(For, {
-              get each() {
-                return names();
-              },
-              children: (name, index) =>
-                (() => {
-                  var _el$4 = _tmpl$2();
-                  (0, web_3.insert)(_el$4, () => name + " at " + index());
-                  return _el$4;
-                })(),
-            }),
-          );
-          return _el$;
-        })();
-      };
-    };
-    (0, web_2.delegateEvents)(["click"]);
-  },
-  "2mk8yelqt0g8o:8:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      For: require("solid-js").For,
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -75,9 +12,67 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2mk8yelqt0g8o:62:40");
-const $cs1 = $script("2mk8yelqt0g8o:18:21");
-const $cs2 = $script("2mk8yelqt0g8o:8:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  exports.default = ($splice0) =>
+    (($RotatingRows) => (0, web_1.createComponent)($RotatingRows, {}))(
+      $splice0(),
+    );
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  const web_4 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(
+      `<div><span>rotate</span><div>`,
+    ),
+    _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
+  exports.default = ($prelude0) => {
+    const { createSignal, For } = $prelude0();
+    return () => {
+      const [names, setNames] = createSignal(["a", "b", "c"]);
+      const rotate = () => {
+        const held = names();
+        setNames([held[2], held[0], held[1]]);
+      };
+      return (() => {
+        var _el$ = _tmpl$(),
+          _el$2 = _el$.firstChild,
+          _el$3 = _el$2.nextSibling;
+        _el$2.$$click = rotate;
+        (0, web_3.insert)(
+          _el$3,
+          (0, web_4.createComponent)(For, {
+            get each() {
+              return names();
+            },
+            children: (name, index) =>
+              (() => {
+                var _el$4 = _tmpl$2();
+                (0, web_3.insert)(_el$4, () => name + " at " + index());
+                return _el$4;
+              })(),
+          }),
+        );
+        return _el$;
+      })();
+    };
+  };
+  (0, web_2.delegateEvents)(["click"]);
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    For: require("solid-js").For,
+    createSignal: require("solid-js").createSignal,
+  });
+});
 const $value0 = $cached("2mk8yelqt0g8o:8:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2mk8yelqt0g8o:18:21", () => $cs1($thunk1));

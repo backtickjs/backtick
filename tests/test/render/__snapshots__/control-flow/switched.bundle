@@ -1,55 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "3vr8ows2ii2yt:25:17": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>wrong`),
-      _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<p>right`),
-      _tmpl$3 = /*#__PURE__*/ (0, web_1.template)(`<p>none`);
-    exports.default = ($prelude0) => {
-      const { Switch, Match } = $prelude0();
-      return (0, web_2.createComponent)(Switch, {
-        get fallback() {
-          return _tmpl$3();
-        },
-        get children() {
-          return [
-            (0, web_2.createComponent)(Match, {
-              when: 1 > 2,
-              get children() {
-                return _tmpl$();
-              },
-            }),
-            (0, web_2.createComponent)(Match, {
-              when: 2 > 1,
-              get children() {
-                return _tmpl$2();
-              },
-            }),
-          ];
-        },
-      });
-    };
-  },
-  "3vr8ows2ii2yt:8:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      ErrorBoundary: require("solid-js").ErrorBoundary,
-      Index: require("solid-js").Index,
-      Match: require("solid-js").Match,
-      Suspense: require("solid-js").Suspense,
-      Switch: require("solid-js").Switch,
-      Portal: require("solid-js/web").Portal,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -59,8 +12,51 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("3vr8ows2ii2yt:25:17");
-const $cs1 = $script("3vr8ows2ii2yt:8:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>wrong`),
+    _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<p>right`),
+    _tmpl$3 = /*#__PURE__*/ (0, web_1.template)(`<p>none`);
+  exports.default = ($prelude0) => {
+    const { Switch, Match } = $prelude0();
+    return (0, web_2.createComponent)(Switch, {
+      get fallback() {
+        return _tmpl$3();
+      },
+      get children() {
+        return [
+          (0, web_2.createComponent)(Match, {
+            when: 1 > 2,
+            get children() {
+              return _tmpl$();
+            },
+          }),
+          (0, web_2.createComponent)(Match, {
+            when: 2 > 1,
+            get children() {
+              return _tmpl$2();
+            },
+          }),
+        ];
+      },
+    });
+  };
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    ErrorBoundary: require("solid-js").ErrorBoundary,
+    Index: require("solid-js").Index,
+    Match: require("solid-js").Match,
+    Suspense: require("solid-js").Suspense,
+    Switch: require("solid-js").Switch,
+    Portal: require("solid-js/web").Portal,
+  });
+});
 const $value0 = $cached("3vr8ows2ii2yt:8:11", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cached("3vr8ows2ii2yt:25:17", () => $cs0($thunk1));

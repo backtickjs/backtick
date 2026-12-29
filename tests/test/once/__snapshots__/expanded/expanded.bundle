@@ -1,40 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "msc4xaaqmoyq:21:14": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => [$splice0(), $splice1()];
-  },
-  "msc4xaaqmoyq:20:14": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => ({
-      fallback: $splice0(),
-    });
-  },
-  "46amb309ijak:378:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($prelude0, $splice1) => {
-      const { untrack } = $prelude0();
-      return untrack(() => $splice1());
-    };
-  },
-  "46amb309ijak:10:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({ untrack: require("solid-js").untrack });
-  },
-  "msc4xaaqmoyq:17:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => "default";
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -44,11 +12,36 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("msc4xaaqmoyq:21:14");
-const $cs1 = $script("msc4xaaqmoyq:20:14");
-const $cs2 = $script("46amb309ijak:378:9");
-const $cs3 = $script("46amb309ijak:10:11");
-const $cs4 = $script("msc4xaaqmoyq:17:9");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0, $splice1) => [$splice0(), $splice1()];
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => ({
+    fallback: $splice0(),
+  });
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($prelude0, $splice1) => {
+    const { untrack } = $prelude0();
+    return untrack(() => $splice1());
+  };
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({ untrack: require("solid-js").untrack });
+});
+const $cs4 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => "default";
+});
 const $value0 = $cached("46amb309ijak:10:11", () => $cs3());
 const $thunk1 = () => $value0;
 const $value2 = $cs4();

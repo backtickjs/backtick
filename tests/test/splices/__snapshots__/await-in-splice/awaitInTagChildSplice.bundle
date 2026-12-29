@@ -1,35 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2lbnr65iwftpe:39:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    exports.default = ($splice0, $splice1) =>
-      (($Badge) =>
-        (0, web_1.createComponent)($Badge, {
-          get children() {
-            return $splice1();
-          },
-        }))($splice0());
-  },
-  "2lbnr65iwftpe:33:14": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`);
-    exports.default = () => (props) =>
-      (() => {
-        var _el$ = _tmpl$();
-        (0, web_2.insert)(_el$, () => props.children);
-        return _el$;
-      })();
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -39,8 +12,31 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2lbnr65iwftpe:39:4");
-const $cs1 = $script("2lbnr65iwftpe:33:14");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  exports.default = ($splice0, $splice1) =>
+    (($Badge) =>
+      (0, web_1.createComponent)($Badge, {
+        get children() {
+          return $splice1();
+        },
+      }))($splice0());
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<b>`);
+  exports.default = () => (props) =>
+    (() => {
+      var _el$ = _tmpl$();
+      (0, web_2.insert)(_el$, () => props.children);
+      return _el$;
+    })();
+});
 const $value0 = $cached("2lbnr65iwftpe:33:14", () => $cs1());
 const $thunk1 = () => $value0;
 const $thunk2 = () => "hello";

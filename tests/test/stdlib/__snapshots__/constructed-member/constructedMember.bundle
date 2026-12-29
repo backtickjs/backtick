@@ -1,26 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "vsm7e8fvf49w:15:17": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($prelude0) => {
-      const { createRoot, geometry } = $prelude0();
-      return createRoot(() => new geometry.Circle(2).diameter);
-    };
-  },
-  "vsm7e8fvf49w:7:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createRoot: require("solid-js").createRoot,
-      geometry: require("app").geometry,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -30,8 +12,22 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("vsm7e8fvf49w:15:17");
-const $cs1 = $script("vsm7e8fvf49w:7:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($prelude0) => {
+    const { createRoot, geometry } = $prelude0();
+    return createRoot(() => new geometry.Circle(2).diameter);
+  };
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createRoot: require("solid-js").createRoot,
+    geometry: require("app").geometry,
+  });
+});
 const $value0 = $cached("vsm7e8fvf49w:7:11", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cached("vsm7e8fvf49w:15:17", () => $cs0($thunk1));

@@ -4,12 +4,11 @@ import { string } from "./code.js";
 
 const MODULE_ID = "bundle.js";
 
-// A client script by id: its module run, with the app's `require` for the
-// modules it needs, and its function, the module's default export. Each id
-// is asked for once.
-const SCRIPT = `const $script = (id) => {
+// A client script's function: its module run, with the app's `require` for the
+// modules it needs, and its default export.
+const SCRIPT = `const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };`;
 
@@ -36,9 +35,9 @@ const CACHE = `const $cache = module.cache ?? new Map();\n${CACHED}`;
  * `require`, whose `module.exports` is the tree's root: the value bundled, as
  * its scripts wrote it.
  *
- * The bundle is a module table of its scripts, each compiled for its framework
- * when its host was built, and the root. Whatever runs it hands it `require`,
- * as a React Native app does for the packages it was built with.
+ * The bundle is its scripts, each a module compiled for its framework when its
+ * host was built, the values they make, and the root. Whatever runs it hands it
+ * `require`, as a React Native app does for the packages it was built with.
  *
  * `withMap` also writes its map into the host files its scripts were written
  * in: an index map, each script's own map a section where the script stands.
@@ -55,19 +54,12 @@ export function printBundle(
   if (tree.readsRuntime) {
     module.line(RUNTIME_DECLARATION);
   }
-  // Each script a module table's entry, as webpack's and Metro's are: its body
-  // under its id, run by `$script`. The modules they import are the app's.
-  module.line("const $scripts = {");
-  for (const [, entry] of tree.modules) {
-    module.write(`${string(entry.id)}: `);
-    module.script(entry);
-    module.line(",");
-  }
-  module.line("};");
   module.line(SCRIPT);
   module.line(CACHE);
-  for (const [label, entry] of tree.modules) {
-    module.line(`const ${label} = $script(${string(entry.id)});`);
+  for (const [script, label] of tree.modules) {
+    module.write(`const ${label} = $script(`);
+    module.script(script);
+    module.line(");");
   }
   for (const [label, code, key] of tree.constants) {
     module.line(

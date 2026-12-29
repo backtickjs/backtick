@@ -1,23 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "32ex0xehxjo1k:14:24": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>`);
-    exports.default = ($splice0) =>
-      (() => {
-        var _el$ = _tmpl$();
-        (0, web_2.insert)(_el$, $splice0);
-        return _el$;
-      })();
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -27,7 +12,19 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("32ex0xehxjo1k:14:24");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>`);
+  exports.default = ($splice0) =>
+    (() => {
+      var _el$ = _tmpl$();
+      (0, web_2.insert)(_el$, $splice0);
+      return _el$;
+    })();
+});
 const $thunk0 = () => "& \u003c > \" ' \u003c/script> \u003c!-- -->";
 const $value1 = $cached("32ex0xehxjo1k:14:24", () => $cs0($thunk0));
 module.exports = $value1;

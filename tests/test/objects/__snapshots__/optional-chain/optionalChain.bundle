@@ -1,60 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2dtorvijco8u0:24:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = (
-      $splice0,
-      $splice1,
-      $splice2,
-      $splice3,
-      $splice4,
-      $splice5,
-      $splice6,
-    ) => ({
-      found: $splice0()({
-        x: 5,
-      }),
-      missing: $splice1()(null),
-      deep: $splice2()({
-        inner: {
-          z: 7,
-        },
-      }),
-      cut: $splice3()({
-        inner: null,
-      }),
-      top: $splice4()(null),
-      loud: $splice5()("hi"),
-      silent: $splice6()(null),
-    });
-  },
-  "2dtorvijco8u0:8:13": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => (p) => {
-      return p?.x;
-    };
-  },
-  "2dtorvijco8u0:12:13": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => (o) => {
-      return o?.inner?.z;
-    };
-  },
-  "2dtorvijco8u0:16:14": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => (s) => {
-      return s?.concat("!");
-    };
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -64,10 +12,56 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2dtorvijco8u0:24:4");
-const $cs1 = $script("2dtorvijco8u0:8:13");
-const $cs2 = $script("2dtorvijco8u0:12:13");
-const $cs3 = $script("2dtorvijco8u0:16:14");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = (
+    $splice0,
+    $splice1,
+    $splice2,
+    $splice3,
+    $splice4,
+    $splice5,
+    $splice6,
+  ) => ({
+    found: $splice0()({
+      x: 5,
+    }),
+    missing: $splice1()(null),
+    deep: $splice2()({
+      inner: {
+        z: 7,
+      },
+    }),
+    cut: $splice3()({
+      inner: null,
+    }),
+    top: $splice4()(null),
+    loud: $splice5()("hi"),
+    silent: $splice6()(null),
+  });
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => (p) => {
+    return p?.x;
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => (o) => {
+    return o?.inner?.z;
+  };
+});
+const $cs3 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => (s) => {
+    return s?.concat("!");
+  };
+});
 const $value0 = $cached("2dtorvijco8u0:8:13", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cached("2dtorvijco8u0:12:13", () => $cs2());

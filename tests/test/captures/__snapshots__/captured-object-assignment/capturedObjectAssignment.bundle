@@ -1,35 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "bg60wbiwj07m:22:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => $splice0()();
-  },
-  "bg60wbiwj07m:8:33": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => () => {
-      const counter = {
-        count: 0,
-      };
-      const bump = $splice0(counter);
-      bump();
-      bump();
-      return counter.count;
-    };
-  },
-  "bg60wbiwj07m:10:17": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($capture0) => () => {
-      $capture0.count += 1;
-    };
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -39,9 +12,31 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("bg60wbiwj07m:22:4");
-const $cs1 = $script("bg60wbiwj07m:8:33");
-const $cs2 = $script("bg60wbiwj07m:10:17");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => $splice0()();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => () => {
+    const counter = {
+      count: 0,
+    };
+    const bump = $splice0(counter);
+    bump();
+    bump();
+    return counter.count;
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($capture0) => () => {
+    $capture0.count += 1;
+  };
+});
 const $thunk0 = (counter) => $cs2(counter);
 const $value1 = $cached("bg60wbiwj07m:8:33", () => $cs1($thunk0));
 const $thunk2 = () => $value1;

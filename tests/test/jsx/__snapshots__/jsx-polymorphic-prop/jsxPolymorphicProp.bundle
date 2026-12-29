@@ -1,33 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "113w7b2u3u7m6:16:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span></span><span>`);
-    exports.default = ($splice0, $splice1) =>
-      (() => {
-        var _el$ = _tmpl$(),
-          _el$2 = _el$.firstChild,
-          _el$3 = _el$2.nextSibling;
-        (0, web_3.addEventListener)(_el$2, "click", $splice0(), true);
-        (0, web_3.addEventListener)(_el$3, "click", $splice1(), true);
-        return _el$;
-      })();
-    (0, web_2.delegateEvents)(["click"]);
-  },
-  "113w7b2u3u7m6:9:9": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0) => () => $splice0();
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -37,8 +12,29 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("113w7b2u3u7m6:16:4");
-const $cs1 = $script("113w7b2u3u7m6:9:9");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span></span><span>`);
+  exports.default = ($splice0, $splice1) =>
+    (() => {
+      var _el$ = _tmpl$(),
+        _el$2 = _el$.firstChild,
+        _el$3 = _el$2.nextSibling;
+      (0, web_3.addEventListener)(_el$2, "click", $splice0(), true);
+      (0, web_3.addEventListener)(_el$3, "click", $splice1(), true);
+      return _el$;
+    })();
+  (0, web_2.delegateEvents)(["click"]);
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0) => () => $splice0();
+});
 const $thunk0 = () => 1;
 const $value1 = $cs1($thunk0);
 const $thunk2 = () => $value1;

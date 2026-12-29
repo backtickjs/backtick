@@ -1,83 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "2qawkfxmpw0ix:40:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    const web_4 = require("solid-js/web");
-    const web_5 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`),
-      _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(
-        `<div><img alt><span></span><span></span><span>`,
-      ),
-      _tmpl$3 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
-    exports.default = ($prelude0, $splice1) => {
-      const { For } = $prelude0();
-      return (() => {
-        var _el$ = _tmpl$();
-        (0, web_4.insert)(
-          _el$,
-          (0, web_5.createComponent)(For, {
-            get each() {
-              return $splice1();
-            },
-            children: (order) =>
-              (() => {
-                var _el$2 = _tmpl$2(),
-                  _el$3 = _el$2.firstChild,
-                  _el$4 = _el$3.nextSibling,
-                  _el$5 = _el$4.nextSibling,
-                  _el$6 = _el$5.nextSibling;
-                (0, web_4.insert)(_el$4, () => order.customer.name);
-                (0, web_4.insert)(_el$5, () => order.customer.city);
-                (0, web_4.insert)(
-                  _el$2,
-                  (0, web_5.createComponent)(For, {
-                    get each() {
-                      return order.items;
-                    },
-                    children: (item) =>
-                      (() => {
-                        var _el$7 = _tmpl$3();
-                        (0, web_4.insert)(
-                          _el$7,
-                          () => item.sku + " x" + item.qty,
-                        );
-                        return _el$7;
-                      })(),
-                  }),
-                  _el$6,
-                );
-                (0, web_4.insert)(_el$6, () => "$" + order.total);
-                (0, web_3.effect)(() =>
-                  (0, web_2.setAttribute)(
-                    _el$3,
-                    "src",
-                    "https://img.example.com/" + order.id + ".png",
-                  ),
-                );
-                return _el$2;
-              })(),
-          }),
-        );
-        return _el$;
-      })();
-    };
-  },
-  "2qawkfxmpw0ix:5:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      For: require("solid-js").For,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -87,8 +12,79 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("2qawkfxmpw0ix:40:4");
-const $cs1 = $script("2qawkfxmpw0ix:5:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  const web_4 = require("solid-js/web");
+  const web_5 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`),
+    _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(
+      `<div><img alt><span></span><span></span><span>`,
+    ),
+    _tmpl$3 = /*#__PURE__*/ (0, web_1.template)(`<span>`);
+  exports.default = ($prelude0, $splice1) => {
+    const { For } = $prelude0();
+    return (() => {
+      var _el$ = _tmpl$();
+      (0, web_4.insert)(
+        _el$,
+        (0, web_5.createComponent)(For, {
+          get each() {
+            return $splice1();
+          },
+          children: (order) =>
+            (() => {
+              var _el$2 = _tmpl$2(),
+                _el$3 = _el$2.firstChild,
+                _el$4 = _el$3.nextSibling,
+                _el$5 = _el$4.nextSibling,
+                _el$6 = _el$5.nextSibling;
+              (0, web_4.insert)(_el$4, () => order.customer.name);
+              (0, web_4.insert)(_el$5, () => order.customer.city);
+              (0, web_4.insert)(
+                _el$2,
+                (0, web_5.createComponent)(For, {
+                  get each() {
+                    return order.items;
+                  },
+                  children: (item) =>
+                    (() => {
+                      var _el$7 = _tmpl$3();
+                      (0, web_4.insert)(
+                        _el$7,
+                        () => item.sku + " x" + item.qty,
+                      );
+                      return _el$7;
+                    })(),
+                }),
+                _el$6,
+              );
+              (0, web_4.insert)(_el$6, () => "$" + order.total);
+              (0, web_3.effect)(() =>
+                (0, web_2.setAttribute)(
+                  _el$3,
+                  "src",
+                  "https://img.example.com/" + order.id + ".png",
+                ),
+              );
+              return _el$2;
+            })(),
+        }),
+      );
+      return _el$;
+    })();
+  };
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    For: require("solid-js").For,
+  });
+});
 const $value0 = $cached("2qawkfxmpw0ix:5:11", () => $cs1());
 const $thunk1 = () => $value0;
 const $thunk2 = () => [

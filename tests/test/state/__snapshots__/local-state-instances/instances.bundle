@@ -1,72 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "28l9jlj60bql7:28:18": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
-    exports.default = ($splice0, $splice1) =>
-      (() => {
-        var _el$ = _tmpl$();
-        (0, web_3.insert)(
-          _el$,
-          () =>
-            (($OwnCounter) => (0, web_2.createComponent)($OwnCounter, {}))(
-              $splice0(),
-            ),
-          null,
-        );
-        (0, web_3.insert)(
-          _el$,
-          () =>
-            (($OwnCounter) => (0, web_2.createComponent)($OwnCounter, {}))(
-              $splice1(),
-            ),
-          null,
-        );
-        return _el$;
-      })();
-  },
-  "28l9jlj60bql7:14:19": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    const web_1 = require("solid-js/web");
-    const web_2 = require("solid-js/web");
-    const web_3 = require("solid-js/web");
-    const web_4 = require("solid-js/web");
-    var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>press`);
-    exports.default = ($prelude0) => {
-      const { createSignal } = $prelude0();
-      return () => {
-        const [size, setSize] = createSignal(16);
-        return (() => {
-          var _el$ = _tmpl$();
-          _el$.$$click = () => {
-            setSize(size() + 1);
-          };
-          (0, web_4.effect)((_$p) =>
-            (0, web_3.style)(_el$, "font-size: " + size() + "px", _$p),
-          );
-          return _el$;
-        })();
-      };
-    };
-    (0, web_2.delegateEvents)(["click"]);
-  },
-  "28l9jlj60bql7:8:11": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => ({
-      createSignal: require("solid-js").createSignal,
-    });
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -76,9 +12,68 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("28l9jlj60bql7:28:18");
-const $cs1 = $script("28l9jlj60bql7:14:19");
-const $cs2 = $script("28l9jlj60bql7:8:11");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);
+  exports.default = ($splice0, $splice1) =>
+    (() => {
+      var _el$ = _tmpl$();
+      (0, web_3.insert)(
+        _el$,
+        () =>
+          (($OwnCounter) => (0, web_2.createComponent)($OwnCounter, {}))(
+            $splice0(),
+          ),
+        null,
+      );
+      (0, web_3.insert)(
+        _el$,
+        () =>
+          (($OwnCounter) => (0, web_2.createComponent)($OwnCounter, {}))(
+            $splice1(),
+          ),
+        null,
+      );
+      return _el$;
+    })();
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  const web_1 = require("solid-js/web");
+  const web_2 = require("solid-js/web");
+  const web_3 = require("solid-js/web");
+  const web_4 = require("solid-js/web");
+  var _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>press`);
+  exports.default = ($prelude0) => {
+    const { createSignal } = $prelude0();
+    return () => {
+      const [size, setSize] = createSignal(16);
+      return (() => {
+        var _el$ = _tmpl$();
+        _el$.$$click = () => {
+          setSize(size() + 1);
+        };
+        (0, web_4.effect)((_$p) =>
+          (0, web_3.style)(_el$, "font-size: " + size() + "px", _$p),
+        );
+        return _el$;
+      })();
+    };
+  };
+  (0, web_2.delegateEvents)(["click"]);
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => ({
+    createSignal: require("solid-js").createSignal,
+  });
+});
 const $value0 = $cached("28l9jlj60bql7:8:11", () => $cs2());
 const $thunk1 = () => $value0;
 const $value2 = $cached("28l9jlj60bql7:14:19", () => $cs1($thunk1));

@@ -1,38 +1,8 @@
 // @backtickjs
 "use strict";
-const $scripts = {
-  "1xzhsy4wpo5su:21:4": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = ($splice0, $splice1) => (b) => {
-      let n = 0;
-      $splice0()();
-      if (b) {
-        $splice1()();
-        n = 1;
-      }
-      return n;
-    };
-  },
-  "1xzhsy4wpo5su:8:47": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => () => {
-      const x = 1;
-    };
-  },
-  "1xzhsy4wpo5su:12:33": (module, exports, require) => {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.default = () => () => {
-      let n = 0;
-      n = 1;
-    };
-  },
-};
-const $script = (id) => {
+const $script = (run) => {
   const module = { exports: {} };
-  $scripts[id](module, module.exports, require);
+  run(module, module.exports, require);
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
@@ -42,9 +12,34 @@ const $cached = (key, make) => {
   }
   return $cache.get(key);
 };
-const $cs0 = $script("1xzhsy4wpo5su:21:4");
-const $cs1 = $script("1xzhsy4wpo5su:8:47");
-const $cs2 = $script("1xzhsy4wpo5su:12:33");
+const $cs0 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = ($splice0, $splice1) => (b) => {
+    let n = 0;
+    $splice0()();
+    if (b) {
+      $splice1()();
+      n = 1;
+    }
+    return n;
+  };
+});
+const $cs1 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => () => {
+    const x = 1;
+  };
+});
+const $cs2 = $script((module, exports, require) => {
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.default = () => () => {
+    let n = 0;
+    n = 1;
+  };
+});
 const $value0 = $cached("1xzhsy4wpo5su:8:47", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cached("1xzhsy4wpo5su:12:33", () => $cs2());
