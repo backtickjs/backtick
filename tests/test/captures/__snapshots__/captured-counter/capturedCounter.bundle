@@ -25,7 +25,7 @@ const $cs1 = $script((module, exports, require) => {
     return bump() + bump();
   };
 });
-const $value0 = $cached("3bzy2b1ku6zm2", () => $cs1());
+const $value0 = $cached("39lbq3rfzqv9o", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cs0($thunk1);
 module.exports = $value2;

@@ -28,7 +28,7 @@ const $cs3 = $script((module, exports, require) => {
   exports.default = ($capture0) => $capture0;
 });
 const $thunk0 = (foo$) => $cs2(() => $cs3(foo$));
-const $value1 = $cached("3rvw12l65jxzh", () => $cs1($thunk0));
+const $value1 = $cached("1zbjej402k585", () => $cs1($thunk0));
 const $thunk2 = () => $value1;
 const $value3 = $cs0($thunk2);
 module.exports = $value3;

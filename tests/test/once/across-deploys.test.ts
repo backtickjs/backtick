@@ -82,6 +82,130 @@ async function homeAcross(before: Files, after: Files) {
   ];
 }
 
+describe("a deploy shows", () => {
+  const home = `${CORE}import { Label } from "./label.ts";\nexport const Home = cs\`({ label: $Label })\`;`;
+  const label = (text: string) =>
+    `${CORE}export const Label = cs\`"${text}"\`;`;
+
+  it("a script changed in another file", async () => {
+    const [before, after] = await homeAcross(
+      { "home.ts": home, "label.ts": label("Count") },
+      { "home.ts": home, "label.ts": label("Total") },
+    );
+    assert.equal(before.label, "Count");
+    assert.equal(after.label, "Total");
+  });
+
+  it("a script changed several files away", async () => {
+    const files = (text: string) => ({
+      "home.ts": home,
+      "label.ts": `${CORE}import { Text } from "./text.ts";\nexport const Label = cs\`[$Text]\`;`,
+      "text.ts": `${CORE}export const Text = cs\`"${text}"\`;`,
+    });
+    const [before, after] = await homeAcross(files("Count"), files("Total"));
+    assert.deepEqual(before.label, ["Count"]);
+    assert.deepEqual(after.label, ["Total"]);
+  });
+
+  it("a script changed in the same file", async () => {
+    const files = (text: string) => ({
+      "home.ts": `${label(text)}\nexport const Home = cs\`({ label: $Label })\`;`,
+    });
+    const [before, after] = await homeAcross(files("Count"), files("Total"));
+    assert.equal(before.label, "Count");
+    assert.equal(after.label, "Total");
+  });
+
+  it("the script itself changed", async () => {
+    const files = (n: number) => ({
+      "home.ts": `${CORE}export const Home = cs\`${n}\`;`,
+    });
+    assert.deepEqual(await homeAcross(files(1), files(2)), [1, 2]);
+  });
+
+  it("a changed server value", async () => {
+    const files = (value: string) => ({
+      "home.ts": home,
+      "label.ts": `export const Label = ${value};`,
+    });
+    const values: [string, string][] = [
+      ["1", "2"],
+      ["1", '"1"'],
+      ["null", "undefined"],
+      ["0", "-0"],
+      ["[1, 2]", "[12]"],
+      ['{ a: { b: "c" } }', '{ a: { b: "d" } }'],
+      ['["a", "b"]', "['a\", \"b']"],
+    ];
+    for (const [one, two] of values) {
+      const [before, after] = await homeAcross(files(one), files(two));
+      const evaluated = (code: string) => new Function(`return ${code};`)();
+      assert.deepStrictEqual(before.label, evaluated(one));
+      assert.deepStrictEqual(after.label, evaluated(two));
+    }
+  });
+
+  it("what a server component draws now", async () => {
+    const files = (text: string) => ({
+      "home.ts": `${CORE}import { text } from "./text.ts";
+        const Label = async () => cs\`[$text]\`;
+        export const Home = cs\`({ label: \${createJsxElement(Label, {})} })\`;`,
+      "text.ts": `export const text = "${text}";`,
+    });
+    const [before, after] = await homeAcross(files("Count"), files("Total"));
+    assert.deepEqual(before.label, ["Count"]);
+    assert.deepEqual(after.label, ["Total"]);
+  });
+
+  it("a changed prelude", async () => {
+    const files = (name: string) => ({
+      "home.ts": `import { prelude } from "@backtickjs/core";
+        const cs = prelude\`import { name } from "${name}";\`;
+        export const Home = cs\`({ name })\`;`,
+    });
+    const [before, after] = await homeAcross(files("one"), files("two"));
+    assert.equal(before.name, "one");
+    assert.equal(after.name, "two");
+  });
+
+  it("one value where there were two", async () => {
+    const files = (second: string) => ({
+      "home.ts": `${CORE}import { a, b } from "./boxes.ts";\nexport const Home = cs\`[$a, $b]\`;`,
+      "boxes.ts": `${CORE}const box = () => cs\`({})\`;\nexport const a = box();\nexport const b = ${second};`,
+    });
+    const [before, after] = await homeAcross(files("box()"), files("a"));
+    assert.notEqual(before[0], before[1]);
+    assert.equal(after[0], after[1]);
+  });
+
+  it("which variable a nested script reads", async () => {
+    const files = (first: string, second: string) => ({
+      "home.ts": `${CORE}export const Home = cs\`((x, y) => [\${cs\`${first}\`}, \${cs\`${second}\`}])(1, 2)\`;`,
+    });
+    const [before, after] = await homeAcross(files("x", "y"), files("y", "x"));
+    assert.deepEqual(before, [1, 2]);
+    assert.deepEqual(after, [2, 1]);
+  });
+
+  it("the same source compiled differently", async () => {
+    const files = { "home.ts": `${CORE}export const Home = cs\`({ n: 1 })\`;` };
+    const run = openApp();
+    const before = await run(serve(files)("home.ts").Home);
+    const after = await run(
+      serve(files, {
+        plugins: [
+          (code) => ({
+            code: code.replace("n: 1", "n: 2"),
+            map: '{"version":3,"sources":[],"mappings":""}',
+          }),
+        ],
+      })("home.ts").Home,
+    );
+    assert.equal(before.n, 1);
+    assert.equal(after.n, 2);
+  });
+});
+
 describe("a deploy keeps", () => {
   const cart = "export const cart = cs`({ items: [] })`;";
   // `cart` before a deploy and after it.

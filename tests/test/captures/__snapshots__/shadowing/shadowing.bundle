@@ -34,7 +34,7 @@ const $cs3 = $script((module, exports, require) => {
 });
 const $thunk0 = () => 100;
 const $thunk1 = (total) => $cs2(() => $cs3(total), $thunk0);
-const $value2 = $cached("2phm0o6h81up6", () => $cs1($thunk1));
+const $value2 = $cached("1vgydk6r1h45", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
 const $value4 = $cs0($thunk3);
 module.exports = $value4;

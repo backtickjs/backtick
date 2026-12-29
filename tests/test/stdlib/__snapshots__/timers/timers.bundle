@@ -24,7 +24,7 @@ const $cs1 = $script((module, exports, require) => {
     return "cleared";
   };
 });
-const $value0 = $cached("1ob028fd0i4db", () => $cs1());
+const $value0 = $cached("1salk76aiv9zl", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cs0($thunk1);
 module.exports = $value2;

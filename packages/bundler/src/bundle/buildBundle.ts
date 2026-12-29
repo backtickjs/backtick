@@ -10,6 +10,7 @@ import {
 import { expandServerComponents } from "./expandServerComponents.js";
 import { bindingsOf, capturesOf } from "./params.js";
 import { sourceName } from "./bindingKey.js";
+import { createCacheKeys } from "./cacheKey.js";
 import { createModuleCheck } from "./moduleCheck.js";
 import { array, arrow, call, literal, object } from "../print/code.js";
 import type { RefuseModule } from "../build.js";
@@ -25,7 +26,7 @@ export interface BundleTree {
   // The values the bundle makes once, each under its label, in the order
   // they're finished: after what they read.
   // Each constant's label and code, and for a value an app's bundles share,
-  // its key: its script's module id.
+  // its key.
   readonly constants: readonly (readonly [string, string, string?])[];
   readonly root: string;
   // whether a script reads the runtime that ran the bundle, `$runtime`
@@ -70,6 +71,7 @@ export async function buildBundle(
   refuseModule?: RefuseModule,
 ): Promise<BundleTree> {
   const checkModule = createModuleCheck(clientModules, refuseModule);
+  const cacheKeyOf = createCacheKeys();
   let readsRuntime = false;
   // Each module's label, in the order rendering first reaches it, which is the
   // order the bundle declares them in. Every run of a `cs` shares its module.
@@ -188,14 +190,12 @@ export async function buildBundle(
     }
     label = `$value${constants.length}`;
     values.set(script, label);
-    // One written at a host module's top level is the app's, under its id,
+    // One written at a host module's top level is the app's, under its key,
     // shared by every bundle of it (`$value`); one written in a function is
     // this bundle's.
-    constants.push([
-      label,
-      code,
-      script.module.scope === "module" ? script.module.id : undefined,
-    ]);
+    const key =
+      script.module.scope === "module" ? cacheKeyOf(script) : undefined;
+    constants.push([label, code, key]);
     return label;
   };
 

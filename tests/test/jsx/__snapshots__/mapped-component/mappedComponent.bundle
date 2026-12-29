@@ -50,7 +50,7 @@ const $cs2 = $script((module, exports, require) => {
       return _el$;
     })();
 });
-const $value0 = $cached("c7kejl1natxo", () => $cs1());
+const $value0 = $cached("1fskbd91d08ad", () => $cs1());
 const $thunk1 = () => $value0;
 const $thunk2 = () => [1, 2, 3];
 const $thunk3 = (row) => $cs2(row);
