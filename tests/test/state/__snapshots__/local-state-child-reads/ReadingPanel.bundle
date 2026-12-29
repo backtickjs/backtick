@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -107,11 +107,11 @@ const $cs8 = $script((module, exports, require) => {
 const $cs9 = $script((module, exports, require) => {
   exports.default = () => 1;
 });
-const $value0 = $cached("ab2ax98qxj61", () => $cs2());
+const $value0 = $singleton("ab2ax98qxj61", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("3jpfx7i8oktiv", () => $cs4());
+const $value2 = $singleton("3jpfx7i8oktiv", () => $cs4());
 const $thunk3 = () => $value2;
-const $value4 = $cached("e0kai70u9jta", () => $cs7());
+const $value4 = $singleton("e0kai70u9jta", () => $cs7());
 const $thunk5 = () => $value4;
 const $thunk6 = (selected) =>
   $cs3($thunk3, () =>
@@ -124,7 +124,7 @@ const $thunk6 = (selected) =>
       $thunk5,
     ),
   );
-const $value7 = $cached("31kg37kbz4yc1", () => $cs9());
+const $value7 = $singleton("31kg37kbz4yc1", () => $cs9());
 const $thunk8 = () => $value7;
 const $thunk9 = (selected) =>
   $cs3($thunk3, () =>
@@ -137,7 +137,7 @@ const $thunk9 = (selected) =>
       $thunk8,
     ),
   );
-const $value10 = $cached("1tt5whlkdk0ha", () =>
+const $value10 = $singleton("1tt5whlkdk0ha", () =>
   $cs1($thunk1, $thunk6, $thunk9),
 );
 const $thunk11 = () => $value10;

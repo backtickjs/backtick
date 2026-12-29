@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -38,7 +38,7 @@ const $cs1 = $script((module, exports, require) => {
     return doubled.join(",") + "|" + empty.length + "|" + absent.join(",");
   };
 });
-const $value0 = $cached("hem8t0i35kx8", () => $cs1());
+const $value0 = $singleton("hem8t0i35kx8", () => $cs1());
 const $thunk1 = () => $value0;
 const $value2 = $cs0($thunk1);
 module.exports = $value2;

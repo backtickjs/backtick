@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -81,7 +81,7 @@ const $cs1 = $script((module, exports, require) => {
     For: require("solid-js").For,
   });
 });
-const $value0 = $cached("gllpu9j5d1ob", () => $cs1());
+const $value0 = $singleton("gllpu9j5d1ob", () => $cs1());
 const $thunk1 = () => $value0;
 const $thunk2 = () => [
   {

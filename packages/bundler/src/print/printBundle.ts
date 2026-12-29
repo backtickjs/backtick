@@ -6,7 +6,7 @@ const MODULE_ID = "bundle.js";
 
 // A client script's function: its module run, with the app's `require` for the
 // modules it needs, and its default export.
-const SCRIPT = `const $script = (run) => {
+const SCRIPT_DECLARATION = `const $script = (run) => {
   const module = { exports: {} };
   run(module, module.exports, require);
   return module.exports.default;
@@ -18,17 +18,16 @@ const RUNTIME_DECLARATION = `if (module.runtime === undefined) {
 }
 const $runtime = module.runtime;`;
 
-// The cache an app's bundles share: each value a script makes once, by key,
-// as a module's exports are shared by every chunk that imports it, made by the
-// first bundle that needs it: handed by whatever runs the bundle (a runtime
-// hands each bundle it runs its own), or the bundle's own.
-const CACHED = `const $cached = (key, make) => {
+// One value per app, shared by all its bundles: the first that needs it makes
+// it. The runtime hands every bundle it runs the same cache; a bundle run
+// without one has its own.
+const SINGLETON_DECLARATION = `const $cache = module.cache ?? new Map();
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
   return $cache.get(key);
 };`;
-const CACHE = `const $cache = module.cache ?? new Map();\n${CACHED}`;
 
 /**
  * A bundle tree as the body of a function of `module`, `exports` and
@@ -54,8 +53,8 @@ export function printBundle(
   if (tree.readsRuntime) {
     module.line(RUNTIME_DECLARATION);
   }
-  module.line(SCRIPT);
-  module.line(CACHE);
+  module.line(SCRIPT_DECLARATION);
+  module.line(SINGLETON_DECLARATION);
   for (const [script, label] of tree.modules) {
     module.write(`const ${label} = $script(`);
     module.script(script);
@@ -65,7 +64,7 @@ export function printBundle(
     module.line(
       key === undefined
         ? `const ${label} = ${code};`
-        : `const ${label} = $cached(${string(key)}, () => ${code});`,
+        : `const ${label} = $singleton(${string(key)}, () => ${code});`,
     );
   }
   // Parenthesized, so a root that is a function isn't a declaration.

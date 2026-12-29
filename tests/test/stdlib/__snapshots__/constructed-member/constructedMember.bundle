@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -24,7 +24,7 @@ const $cs1 = $script((module, exports, require) => {
     geometry: require("app").geometry,
   });
 });
-const $value0 = $cached("1foh8q88vezzx", () => $cs1());
+const $value0 = $singleton("1foh8q88vezzx", () => $cs1());
 const $thunk1 = () => $value0;
-const $value2 = $cached("b0t5pyyzcm0x", () => $cs0($thunk1));
+const $value2 = $singleton("b0t5pyyzcm0x", () => $cs0($thunk1));
 module.exports = $value2;

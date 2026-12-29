@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -53,9 +53,9 @@ const $cs4 = $script((module, exports, require) => {
     createSignal: require("solid-js").createSignal,
   });
 });
-const $value0 = $cached("3jpfx7i8oktiv", () => $cs1());
+const $value0 = $singleton("3jpfx7i8oktiv", () => $cs1());
 const $thunk1 = () => $value0;
-const $value2 = $cached("zc360bgae56o", () => $cs4());
+const $value2 = $singleton("zc360bgae56o", () => $cs4());
 const $thunk3 = () => $value2;
 const $value4 = $cs3($thunk3);
 const $thunk5 = () => $value4;

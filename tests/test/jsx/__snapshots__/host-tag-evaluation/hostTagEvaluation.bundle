@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -58,12 +58,12 @@ const $cs4 = $script((module, exports, require) => {
       return (props) => _tmpl$();
     })();
 });
-const $value0 = $cached("1i258apekzcrz", () => $cs2());
+const $value0 = $singleton("1i258apekzcrz", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("1a5rtgczw8spa", () => $cs1($thunk1));
-const $value3 = $cached("1b14suuycblnn", () => $cs4());
+const $value2 = $singleton("1a5rtgczw8spa", () => $cs1($thunk1));
+const $value3 = $singleton("1b14suuycblnn", () => $cs4());
 const $thunk4 = () => $value3;
-const $value5 = $cached("2ccv6wtowrki2", () => $cs3($thunk4, $thunk4));
+const $value5 = $singleton("2ccv6wtowrki2", () => $cs3($thunk4, $thunk4));
 const $thunk6 = () => ({ unreached: $value2, twice: $value5 });
 const $value7 = $cs0($thunk6);
 module.exports = $value7;

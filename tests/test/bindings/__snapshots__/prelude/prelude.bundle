@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -48,9 +48,9 @@ const $cs2 = $script((module, exports, require) => {
     Button: require("acme-ui").Button,
   });
 });
-const $value0 = $cached("196j0kgf0js8b", () => $cs2());
+const $value0 = $singleton("196j0kgf0js8b", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("2yczkqcu4knyj", () => $cs1($thunk1));
+const $value2 = $singleton("2yczkqcu4knyj", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
 const $value4 = $cs0($thunk3);
 module.exports = $value4;

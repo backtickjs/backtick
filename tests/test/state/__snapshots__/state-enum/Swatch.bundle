@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -46,13 +46,13 @@ const $cs3 = $script((module, exports, require) => {
     return c === $splice0() ? "blue" : "red";
   };
 });
-const $value0 = $cached("24vy135v7zfgi", () => $cs2());
+const $value0 = $singleton("24vy135v7zfgi", () => $cs2());
 const $thunk1 = () => $value0;
 const $thunk2 = () => 0;
 const $thunk3 = () => 1;
-const $value4 = $cached("2zla4kvui386w", () => $cs3($thunk3));
+const $value4 = $singleton("2zla4kvui386w", () => $cs3($thunk3));
 const $thunk5 = () => $value4;
-const $value6 = $cached("27ey0ztzc5fa5", () =>
+const $value6 = $singleton("27ey0ztzc5fa5", () =>
   $cs1($thunk1, $thunk2, $thunk3, $thunk5),
 );
 const $thunk7 = () => $value6;

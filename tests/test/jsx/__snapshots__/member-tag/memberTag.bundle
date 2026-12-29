@@ -6,7 +6,7 @@ const $script = (run) => {
   return module.exports.default;
 };
 const $cache = module.cache ?? new Map();
-const $cached = (key, make) => {
+const $singleton = (key, make) => {
   if (!$cache.has(key)) {
     $cache.set(key, make());
   }
@@ -52,7 +52,7 @@ const $cs1 = $script((module, exports, require) => {
       return _el$;
     })();
 });
-const $value0 = $cached("1awkbuorvwx", () => $cs1());
+const $value0 = $singleton("1awkbuorvwx", () => $cs1());
 const $thunk1 = () => ({ Badge: $value0 });
-const $value2 = $cached("22l5gqju4pc4", () => $cs0($thunk1, $thunk1));
+const $value2 = $singleton("22l5gqju4pc4", () => $cs0($thunk1, $thunk1));
 module.exports = $value2;

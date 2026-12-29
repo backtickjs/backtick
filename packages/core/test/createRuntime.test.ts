@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { type Bundle, createRuntime } from "../dist/index.js";
 
-// Bundles written out as the bundler writes them: CommonJS, `$cached`
+// Bundles written out as the bundler writes them: CommonJS, `$singleton`
 // reading `module.cache` as its runtime hands it.
 const bundle = <T>(code: string) =>
   `// @backtickjs\n"use strict";\n${code}` as Bundle<T>;
