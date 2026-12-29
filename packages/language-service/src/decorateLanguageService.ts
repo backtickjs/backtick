@@ -17,6 +17,15 @@ export function decorateLanguageService(
   language: Language<string>,
 ): ts.LanguageService {
   const overrides: Partial<ts.LanguageService> = {
+    // Where the server gets each new program, before anything checks it.
+    getProgram: () => {
+      const program = inner.getProgram();
+      if (program !== undefined) {
+        bundlePreludeImports(program);
+      }
+      return program;
+    },
+
     getSemanticDiagnostics: (fileName) => [
       ...inner.getSemanticDiagnostics(fileName).map(unmangleDiagnostic),
       ...getBacktickDiagnostics(
@@ -95,11 +104,6 @@ export function decorateLanguageService(
 
   return new Proxy(inner, {
     get(target, property, receiver) {
-      // Each edit makes a new program, which the call about to be made checks.
-      const program = inner.getProgram();
-      if (program !== undefined) {
-        bundlePreludeImports(program);
-      }
       return Object.hasOwn(overrides, property)
         ? overrides[property as keyof ts.LanguageService]
         : Reflect.get(target, property, receiver);
