@@ -3,7 +3,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "1bry8dlsugwwt:8:12",
+  id: "10lyi9dhjyd8l",
   code: '(module, exports, require) => {\nexports.default = () => () => {\n    window.console.log("logged");\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOe;IACbA,MAAM,CAACC,OAAO,CAACC,GAAG,CAAC,QAAQ,CAAC;AAC9B,CAAC","names":["window","console","log"],"ignoreList":[],"sources":["splices/action-spliced-twice.test.tsx"]}',
   params: [],
@@ -11,7 +11,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "1bry8dlsugwwt:12:17",
+  id: "3oypmg0higlcn",
   code: '(module, exports, require) => {\nexports.default = ($splice0, $splice1) => () => {\n    $splice0()();\n    $splice1()();\n    return "logged";\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAWoB,CAAAA,QAAA,EAAAC,QAAA;IAClBD,QAAA,EAAI,EAAE;IACNC,QAAA,EAAI,EAAE;IACN,OAAO,QAAQ;AACjB,CAAC","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/action-spliced-twice.test.tsx"]}',
   params: [
@@ -22,7 +22,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "1bry8dlsugwwt:25:19",
+  id: "1s7dksfeak8u5",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAwBsBA,QAAA,IAAAA,QAAA,EAAS,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/action-spliced-twice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

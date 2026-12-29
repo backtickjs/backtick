@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "ionmgehync3f:7:19",
+  id: "fuoo6x39ohfj",
   code: "(module, exports, require) => {\nexports.default = () => () => {\n    const coins = [5, 31, 7];\n    let total = 0;\n    for (let i = 0; i < coins.length; i = i + 1) {\n        total = total + coins[i];\n    }\n    return total;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAMsB;IACpB,MAAMA,KAAK,GAAG,CAAC,CAAC,EAAE,EAAE,EAAE,CAAC,CAAC;IACxB,IAAIC,KAAK,GAAG,CAAC;IACb,KAAK,IAAIC,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAGF,KAAK,CAACG,MAAM,EAAED,CAAC,GAAGA,CAAC,GAAG,CAAC,EAAE;QAC3CD,KAAK,GAAGA,KAAK,GAAGD,KAAK,CAACE,CAAC,CAAC;IAC1B;IACA,OAAOD,KAAK;AACd,CAAC","names":["coins","total","i","length"],"ignoreList":[],"sources":["stdlib/array-index.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "ionmgehync3f:17:38",
+  id: "2irklul2j0k7i",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAgByCA,QAAA,IAAAA,QAAA,EAAW,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/array-index.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

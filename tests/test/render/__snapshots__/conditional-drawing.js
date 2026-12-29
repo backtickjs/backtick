@@ -5,7 +5,7 @@ import { render, screen } from "@solidjs/testing-library";
 import { snapshotCase } from "../snapshotCase.ts";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "3kfzxnovae8ha:8:11",
+  id: "2kmwy1n7lpbsb",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createSignal: require("solid-js").createSignal\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOmB;IACRA,YAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createSignal","require"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   params: [],
@@ -14,7 +14,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "3kfzxnovae8ha:33:13",
+  id: "1q4f50qcmiwo2",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<em>shown`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<i>waiting`);\nexports.default = $prelude0 => {\n    const { createSignal } = $prelude0();\n    return props => {\n        const [shown, setShown] = createSignal(false);\n        const started = window.setTimeout(() => {\n            if (props.again()) {\n                setShown(true);\n            }\n        }, 0);\n        return (0, web_2.memo)(() => (0, web_2.memo)(() => !!shown())() ? _tmpl$() : _tmpl$2());\n    };\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAgCgBA,SAAA;;WAACC,KAA+B;QAC9C,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGC,YAAY,CAAC,KAAK,CAAC;QAE7C,MAAMC,OAAO,GAAGC,MAAM,CAACC,UAAU,CAAC;YAChC,IAAIN,KAAK,CAACO,KAAK,EAAE,EAAE;gBACjBL,QAAQ,CAAC,IAAI,CAAC;YAChB;QACF,CAAC,EAAE,CAAC,CAAC;QAEL,OAAAM,cAAA,QAAUA,cAAA,UAAAP,KAAK,EAAE,MAAAQ,MAAA,KAAAC,OAAA,EAAkC;IACrD,CAAC;CAAA","names":["$prelude0","props","shown","setShown","createSignal","started","window","setTimeout","again","_$memo","_tmpl$","_tmpl$2"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -22,7 +22,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "3kfzxnovae8ha:45:27",
+  id: "2ad9nowcmthlz",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span></span><section>`);\nexports.default = ($prelude0, $splice1) => {\n    const { createSignal } = $prelude0();\n    return () => {\n        const [builds, setBuilds] = createSignal(0);\n        return (() => {\n            var _el$ = _tmpl$(), _el$2 = _el$.firstChild, _el$3 = _el$2.nextSibling;\n            (0, web_3.insert)(_el$2, () => "builds " + builds());\n            (0, web_3.insert)(_el$3, () => ($Held => (0, web_2.createComponent)($Held, {\n                again: () => {\n                    setBuilds(builds() + 1);\n                    return builds() < 5;\n                }\n            }))($splice1()));\n            return _el$;\n        })();\n    };\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBA4C8B,CAAAA,SAAA,EAAAC,QAAA;;WAAA;QAC5B,MAAM,CAACC,MAAM,EAAEC,SAAS,CAAC,GAAGC,YAAY,CAAC,CAAC,CAAC;QAE3C;YAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA;YAAAC,gBAAA,EAAAJ,KAAA,QAEW,SAAS,GAAGL,MAAM,EAAE;YAAAS,gBAAA,EAAAF,KAAA,QAEzB,CAAAG,KAAA,IAAAC,yBAAA,EAACD,KAAK;gBACJE,KAAK,EAAEA,GAAA;oBACLX,SAAS,CAACD,MAAM,EAAE,GAAG,CAAC,CAAC;oBACvB,OAAOA,MAAM,EAAE,GAAG,CAAC;gBACrB;aAAC,CACD,EALDD,QAAA,EAAK,CAMR;YAAA,OAAAI,IAAA;QAAA;IAGN,CAAC;CAAA","names":["$prelude0","$splice1","builds","setBuilds","createSignal","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","_$insert","$Held","_$createComponent","again"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   params: [
@@ -33,7 +33,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "3kfzxnovae8ha:65:32",
+  id: "2np4azc84jjt2",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ConditionalDrawing => (0, web_1.createComponent)($ConditionalDrawing, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAgEmCA,QAAA,KAAAC,mBAAA,IAAAC,yBAAA,EAACD,mBAAmB,KAAG,EAAtBD,QAAA,EAAmB,CAAG","names":["$splice0","$ConditionalDrawing","_$createComponent"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -41,7 +41,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "3kfzxnovae8ha:90:48",
+  id: "3407wpobeqfr9",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($ConditionalDrawing => (0, web_1.createComponent)($ConditionalDrawing, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAyFmDA,QAAA,KAAAC,mBAAA,IAAAC,yBAAA,EAACD,mBAAmB,KAAG,EAAtBD,QAAA,EAAmB,CAAG","names":["$splice0","$ConditionalDrawing","_$createComponent"],"ignoreList":[],"sources":["render/conditional-drawing.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

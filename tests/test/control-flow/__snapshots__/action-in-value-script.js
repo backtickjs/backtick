@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "1xzhsy4wpo5su:8:47",
+  id: "dtpykn7ovt0a",
   code: "(module, exports, require) => {\nexports.default = () => () => {\n    const x = 1;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOkD;IAChD,MAAMA,CAAC,GAAG,CAAC;AACb,CAAC","names":["x"],"ignoreList":[],"sources":["control-flow/action-in-value-script.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "1xzhsy4wpo5su:12:33",
+  id: "15odk2zy7x9y",
   code: "(module, exports, require) => {\nexports.default = () => () => {\n    let n = 0;\n    n = 1;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAWoC;IAClC,IAAIA,CAAC,GAAG,CAAC;IACTA,CAAC,GAAG,CAAC;AACP,CAAC","names":["n"],"ignoreList":[],"sources":["control-flow/action-in-value-script.test.tsx"]}',
   params: [],
@@ -18,7 +18,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "1xzhsy4wpo5su:21:4",
+  id: "v8im5r8eeuzw",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => b => {\n    let n = 0;\n    $splice0()();\n    if (b) {\n        $splice1()();\n        n = 1;\n    }\n    return n;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAoBO,CAAAA,QAAA,EAAAC,QAAA,KAACC,CAAU;IACZ,IAAIC,CAAC,GAAG,CAAC;IACTH,QAAA,EAAmB,EAAE;IACrB,IAAIE,CAAC,EAAE;QACLD,QAAA,EAAK,EAAE;QACPE,CAAC,GAAG,CAAC;IACP;IACA,OAAOA,CAAC;AACV,CAAC","names":["$splice0","$splice1","b","n"],"ignoreList":[],"sources":["control-flow/action-in-value-script.test.tsx"]}',
   params: [

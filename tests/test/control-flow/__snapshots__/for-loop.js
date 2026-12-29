@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "yrf5pxuea3ix:7:16",
+  id: "2lz7fe8p4vznb",
   code: "(module, exports, require) => {\nexports.default = () => () => {\n    let total = 0;\n    for (let i = 0; i < 5; i = i + 1) {\n        total = total + i;\n    }\n    return total;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAMmB;IACjB,IAAIA,KAAK,GAAG,CAAC;IACb,KAAK,IAAIC,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAGA,CAAC,GAAG,CAAC,EAAE;QAChCD,KAAK,GAAGA,KAAK,GAAGC,CAAC;IACnB;IACA,OAAOD,KAAK;AACd,CAAC","names":["total","i"],"ignoreList":[],"sources":["control-flow/for-loop.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "yrf5pxuea3ix:16:35",
+  id: "1eoz50wyat2pl",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAesCA,QAAA,IAAAA,QAAA,EAAQ,EAAE","names":["$splice0"],"ignoreList":[],"sources":["control-flow/for-loop.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

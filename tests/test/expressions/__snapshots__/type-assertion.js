@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "64ivpysg1zwq:15:22",
+  id: "1omgg31lmyks2",
   code: '(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const page = JSON.parse($splice0());\n    return page.rows[0] + " of " + page.count;\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAcyBA,QAAA;IACvB,MAAMC,IAAI,GAAGC,IAAI,CAACC,KAAK,CAACH,QAAA,EAAS,CAAsC;IAEvE,OAAOC,IAAI,CAACG,IAAI,CAAC,CAAC,CAAC,GAAG,MAAM,GAAGH,IAAI,CAACI,KAAK;AAC3C,CAAC","names":["$splice0","page","JSON","parse","rows","count"],"ignoreList":[],"sources":["expressions/type-assertion.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "64ivpysg1zwq:22:41",
+  id: "2aft6ex3zx922",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAqB4CA,QAAA,IAAAA,QAAA,EAAc,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/type-assertion.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

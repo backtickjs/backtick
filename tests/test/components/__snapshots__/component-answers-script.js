@@ -3,7 +3,7 @@ import { it } from "node:test";
 import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "122h5ykwu9jgl:5:11",
+  id: "3e1hmy15i22cv",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createSignal: require("solid-js").createSignal\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAImB;IACRA,YAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createSignal","require"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
   params: [],
@@ -12,7 +12,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "122h5ykwu9jgl:16:16",
+  id: "3hxha4cwia24q",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<em>`);\nexports.default = $prelude0 => {\n    const { createSignal } = $prelude0();\n    return () => {\n        const [n, setN] = createSignal(2);\n        return (() => {\n            var _el$ = _tmpl$();\n            (0, web_2.insert)(_el$, n);\n            return _el$;\n        })();\n    };\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAemBA,SAAA;;WAAA;QACjB,MAAM,CAACC,CAAC,EAAEC,IAAI,CAAC,GAAGC,YAAY,CAAC,CAAC,CAAC;QACjC;YAAA,IAAAC,IAAA,GAAAC,MAAA;YAAAC,gBAAA,EAAAF,IAAA,EAAYH,CAAC;YAAA,OAAAG,IAAA;QAAA;IACf,CAAC;CAAA","names":["$prelude0","n","setN","createSignal","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -20,7 +20,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "122h5ykwu9jgl:22:9",
+  id: "3dy1edgo9rc4i",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Counter => (0, web_1.createComponent)($Counter, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAqBYA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Counter","_$createComponent"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -28,7 +28,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "122h5ykwu9jgl:29:4",
+  id: "7iuwirqjjkj0",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = $splice0 => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, $splice0);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA4BOA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAMD,QAAA;IAAA,OAAAC,IAAA;AAAA,IAAqB","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["components/component-answers-script.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

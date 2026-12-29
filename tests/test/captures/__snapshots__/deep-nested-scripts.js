@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "2rqwzcdfi281b:7:9",
+  id: "2q9vyodpv94ak",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAMY,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAI,GAAGC,QAAA,EAAI","names":["$splice0","$splice1"],"ignoreList":[],"sources":["captures/deep-nested-scripts.test.tsx"]}',
   params: [
@@ -13,7 +13,7 @@ const $module_1 = {
   scope: "function",
 };
 const $module_2 = {
-  id: "2rqwzcdfi281b:11:45",
+  id: "1uzcjrn1x5h06",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAUgDA,QAAA,IAAAA,QAAA,EAAoB","names":["$splice0"],"ignoreList":[],"sources":["captures/deep-nested-scripts.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -21,7 +21,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "2rqwzcdfi281b:11:54",
+  id: "194caps9stj4h",
   code: "(module, exports, require) => {\nexports.default = () => 1;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAUyD,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-nested-scripts.test.tsx"]}',
   params: [],
@@ -29,7 +29,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "2rqwzcdfi281b:11:61",
+  id: "2f2biw3hcri9u",
   code: "(module, exports, require) => {\nexports.default = () => 2;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAUgE,OAAC","names":[],"ignoreList":[],"sources":["captures/deep-nested-scripts.test.tsx"]}',
   params: [],

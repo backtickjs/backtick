@@ -3,7 +3,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "2xjp8x9bcyeyr:13:28",
+  id: "2bvpipmprjxt9",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>x`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAY+B,MAAAA,MAAA,EAAc","names":["_tmpl$"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [],
@@ -11,7 +11,7 @@ const $module_1 = {
   scope: "function",
 };
 const $module_2 = {
-  id: "2xjp8x9bcyeyr:15:20",
+  id: "12eo4341kel07",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const tree = $splice0();\n    return tree;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAcuBA,QAAA;IACrB,MAAMC,IAAI,GAAGD,QAAA,EAAc;IAC3B,OAAOC,IAAI;AACb,CAAC","names":["$splice0","tree"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -19,7 +19,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "2xjp8x9bcyeyr:16:17",
+  id: "34ed0kpsegf4d",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAeoB,MAAAA,MAAA,EAAO","names":["_tmpl$"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [],
@@ -27,7 +27,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "2xjp8x9bcyeyr:20:22",
+  id: "3a5xxq0xx0tmp",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const tree = $splice0();\n    return tree;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAmByBA,QAAA;IACvB,MAAMC,IAAI,GAAGD,QAAA,EAAgB;IAC7B,OAAOC,IAAI;AACb,CAAC","names":["$splice0","tree"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -35,7 +35,7 @@ const $module_4 = {
   scope: "module",
 };
 const $module_5 = {
-  id: "2xjp8x9bcyeyr:29:4",
+  id: "157cjlk36ej25",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = ($splice0, $splice1) => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, () => $splice0()(), null);\n    (0, web_2.insert)(_el$, () => $splice1()(), null);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBA4BO,CAAAA,QAAA,EAAAC,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,QAEEF,QAAA,EAAY,EAAE;IAAAI,gBAAA,EAAAF,IAAA,QACdD,QAAA,EAAc,EAAE;IAAA,OAAAC,IAAA;AAAA,IAEpB","names":["$splice0","$splice1","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["jsx/tree-in-variable.test.tsx"]}',
   params: [

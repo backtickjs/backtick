@@ -33,7 +33,7 @@ const $cs1 = $script((module, exports, require) => {
       return _el$;
     })();
 });
-const $value0 = $cached("2lbnr65iwftpe:33:14", () => $cs1());
+const $value0 = $cached("f37i7581jj8y", () => $cs1());
 const $thunk1 = () => $value0;
 const $thunk2 = () => "hello";
 const $value3 = $cs0($thunk1, $thunk2);

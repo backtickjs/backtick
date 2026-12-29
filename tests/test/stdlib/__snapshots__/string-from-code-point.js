@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "mh6adv6p7utx:9:16",
+  id: "242lgbaqahgge",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>Hi`);\nexports.default = () => () => {\n    return _tmpl$();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAQmB;IACjB,OAAAA,MAAA;AACF,CAAC","names":["_tmpl$"],"ignoreList":[],"sources":["stdlib/string-from-code-point.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "mh6adv6p7utx:14:35",
+  id: "2gtrx7e1hrk6q",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Written => (0, web_1.createComponent)($Written, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAasCA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Written","_$createComponent"],"ignoreList":[],"sources":["stdlib/string-from-code-point.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

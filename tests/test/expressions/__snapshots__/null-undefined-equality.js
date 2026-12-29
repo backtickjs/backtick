@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "1drgcu0e2h2fy:6:11",
+  id: "9545qkw00lj",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createRoot: require("solid-js").createRoot\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAKmB;IACRA,UAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createRoot","require"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [],
@@ -12,7 +12,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "1drgcu0e2h2fy:13:32",
+  id: "1omqrpn5d54gk",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => null === null);\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAYmCA,SAAA;;WAAAC,UAAU,CAAC,MAAM,IAAI,KAAK,IAAI,CAAC;CAAA","names":["$prelude0","createRoot"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -20,7 +20,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "1drgcu0e2h2fy:15:21",
+  id: "1j6jwvyqatlgi",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => undefined === undefined);\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAcwBA,SAAA;;WAAAC,UAAU,CAAC,MAAMC,SAAS,KAAKA,SAAS,CAAC;CAAA","names":["$prelude0","createRoot","undefined"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -28,7 +28,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "1drgcu0e2h2fy:22:21",
+  id: "m7mpbddy39vz",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => null !== undefined);\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAqBwBA,SAAA;;WAAAC,UAAU,CAAC,MAAM,IAAI,KAAKC,SAAS,CAAC;CAAA","names":["$prelude0","createRoot","undefined"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -36,7 +36,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "1drgcu0e2h2fy:26:21",
+  id: "vp0ebasluijj",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => null === undefined);\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAyBwBA,SAAA;;WAAAC,UAAU,CAAC,MAAM,IAAI,KAAKC,SAAS,CAAC;CAAA","names":["$prelude0","createRoot","undefined"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -44,7 +44,7 @@ const $module_5 = {
   scope: "function",
 };
 const $module_6 = {
-  id: "1drgcu0e2h2fy:37:21",
+  id: "1pmch1k79j0z2",
   code: '(module, exports, require) => {\nexports.default = ($prelude0, $splice1, $splice2, $splice3, $splice4) => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => {\n        const names = ["a"];\n        return [$splice1() === undefined, $splice2() !== null, $splice3() === null, $splice4() !== undefined, names[1] === undefined, names[1] !== null];\n    });\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAoCwB,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAC;QAC3B,MAAMC,KAAK,GAAG,CAAC,GAAG,CAAC;QACnB,OAAO,CACLL,QAAA,EAAQ,KAAKM,SAAS,EACtBL,QAAA,EAAQ,KAAK,IAAI,EACjBC,QAAA,EAAM,KAAK,IAAI,EACfC,QAAA,EAAM,KAAKG,SAAS,EACpBD,KAAK,CAAC,CAAC,CAAC,KAAKC,SAAS,EACtBD,KAAK,CAAC,CAAC,CAAC,KAAK,IAAI,CAClB;IACH,CAAC,CAAC;CAAA","names":["$prelude0","$splice1","$splice2","$splice3","$splice4","createRoot","names","undefined"],"ignoreList":[],"sources":["expressions/null-undefined-equality.test.tsx"]}',
   params: [

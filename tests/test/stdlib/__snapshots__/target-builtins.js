@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "35dhckz2e4ufw:6:11",
+  id: "m4in9wq3j87f",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createRoot: require("solid-js").createRoot,\n    greet: require("app").greet,\n    storage: require("app").storage\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAKmB;IACRA,UAAA,EAAAC,OAAA,aAAAD,UAAA;IACAE,KAAA,EAAAD,OAAA,QAAAC,KAAA;IAAOC,OAAA,EAAAF,OAAA,QAAAE;CAAA","names":["createRoot","require","greet","storage"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
   params: [],
@@ -12,7 +12,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "35dhckz2e4ufw:18:32",
+  id: "177pbapslu8bl",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot, greet } = $prelude0();\n    return createRoot(() => greet());\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAiBmCA,SAAA;;WAAAC,UAAU,CAAC,MAAMC,KAAK,EAAE,CAAC;CAAA","names":["$prelude0","createRoot","greet"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -20,7 +20,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "35dhckz2e4ufw:25:21",
+  id: "og2gncpdi81e",
   code: '(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot, storage } = $prelude0();\n    return createRoot(() => storage.get("greeting"));\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAwBwBA,SAAA;;WAAAC,UAAU,CAAC,MAAMC,OAAO,CAACC,GAAG,CAAC,UAAU,CAAC,CAAC;CAAA","names":["$prelude0","createRoot","storage","get"],"ignoreList":[],"sources":["stdlib/target-builtins.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

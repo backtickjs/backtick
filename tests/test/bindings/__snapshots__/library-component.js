@@ -6,7 +6,7 @@ import { userEvent } from "@testing-library/user-event";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "30pwgh85ba9st:9:11",
+  id: "26189oy5leluq",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createSignal: require("solid-js").createSignal,\n    Acme: require("acme-ui"),\n    Button: require("acme-ui").Button\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAQmB;IACRA,YAAA,EAAAC,OAAA,aAAAD,YAAA;IACGE,IAAA,EAAAD,OAAA;IACHE,MAAA,EAAAF,OAAA,YAAAE;CAAA","names":["createSignal","require","Acme","Button"],"ignoreList":[],"sources":["bindings/library-component.test.tsx"]}',
   params: [],
@@ -15,7 +15,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "30pwgh85ba9st:17:16",
+  id: "3czxpcko90uz9",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<b>+`);\nexports.default = $prelude0 => {\n    const { createSignal, Button } = $prelude0();\n    return () => {\n        const [count, setCount] = createSignal(0);\n        return (0, web_2.createComponent)(Button, {\n            variant: "primary",\n            get icon() {\n                return _tmpl$2();\n            },\n            onClick: () => setCount(count() + 1),\n            get children() {\n                var _el$ = _tmpl$();\n                (0, web_3.insert)(_el$, () => "Pressed " + count() + " times");\n                return _el$;\n            }\n        });\n    };\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAgBmBA,SAAA;;WAAA;QACjB,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGC,YAAY,CAAC,CAAC,CAAC;QACzC,OAAAC,yBAAA,EACGC,MAAM;YACLC,OAAO;YAAA,IACPC,IAAIA;gBAAA,OAAAC,OAAA;YAAA;YACJC,OAAO,EAAEA,GAAA,GAAMP,QAAQ,CAACD,KAAK,EAAE,GAAG,CAAC,CAAC;YAAA,IAAAS;gBAAA,IAAAC,IAAA,GAAAC,MAAA;gBAAAC,gBAAA,EAAAF,IAAA,QAE7B,UAAU,GAAGV,KAAK,EAAE,GAAG,QAAQ;gBAAA,OAAAU,IAAA;YAAA;SAAA;IAG5C,CAAC;CAAA","names":["$prelude0","count","setCount","createSignal","_$createComponent","Button","variant","icon","_tmpl$2","onClick","children","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["bindings/library-component.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -23,7 +23,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "30pwgh85ba9st:31:28",
+  id: "3ql6d24vs1770",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $prelude0 => {\n    const { Button } = $prelude0();\n    return (0, web_1.createComponent)(Button, {\n        variant: "large",\n        onClick: () => { },\n        children: "Save"\n    });\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBA8B+BA,SAAA;;sCAE5BC,MAAM;QAACC,OAAO;QAASC,OAAO,EAAEA,GAAA,KAAO,CAAC;QAAAC,QAAA;KAAA;CAG1C","names":["$prelude0","Button","variant","onClick","children"],"ignoreList":[],"sources":["bindings/library-component.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -31,7 +31,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "30pwgh85ba9st:39:23",
+  id: "2gdsly9vuvzla",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $prelude0 => {\n    const { Acme } = $prelude0();\n    return (0, web_1.createComponent)(Acme.Link, {});\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAsC0BA,SAAA;;sCAEvBC,IAAI,CAACC,IAAI;CACX","names":["$prelude0","Acme","Link"],"ignoreList":[],"sources":["bindings/library-component.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -39,7 +39,7 @@ const $module_4 = {
   scope: "module",
 };
 const $module_5 = {
-  id: "30pwgh85ba9st:45:44",
+  id: "a2rbkzhwcyut",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Counter => (0, web_1.createComponent)($Counter, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBA4C+CA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Counter","_$createComponent"],"ignoreList":[],"sources":["bindings/library-component.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -47,7 +47,7 @@ const $module_5 = {
   scope: "function",
 };
 const $module_6 = {
-  id: "30pwgh85ba9st:50:32",
+  id: "1ssd9vbsubjx8",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Counter => (0, web_1.createComponent)($Counter, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAiDmCA,QAAA,KAAAC,QAAA,IAAAC,yBAAA,EAACD,QAAQ,KAAG,EAAXD,QAAA,EAAQ,CAAG","names":["$splice0","$Counter","_$createComponent"],"ignoreList":[],"sources":["bindings/library-component.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

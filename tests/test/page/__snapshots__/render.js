@@ -4,7 +4,7 @@ import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "32ex0xehxjo1k:8:11",
+  id: "2suxarzko93rp",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    render: require("solid-js/web").render\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOmB;IACRA,MAAA,EAAAC,OAAA,iBAAAD;CAAA","names":["render","require"],"ignoreList":[],"sources":["page/render.test.tsx"]}',
   params: [],
@@ -13,7 +13,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "32ex0xehxjo1k:14:24",
+  id: "221glok4amyz7",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>`);\nexports.default = $splice0 => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, $splice0);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAa2BA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAID,QAAA;IAAA,OAAAC,IAAA;AAAA,IAAU","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["page/render.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -21,7 +21,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "32ex0xehxjo1k:28:4",
+  id: "1jo58nb00xvuw",
   code: "(module, exports, require) => {\nexports.default = ($prelude0, $splice1, $splice2) => {\n    const { render } = $prelude0();\n    return render(() => $splice1(), document.getElementById($splice2()));\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2BO,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAAC,MAAM,CAAC,MAAMF,QAAA,EAAQ,EAAEG,QAAQ,CAACC,cAAc,CAACH,QAAA,EAAG,CAAgB,CAAC;CAAA","names":["$prelude0","$splice1","$splice2","render","document","getElementById"],"ignoreList":[],"sources":["page/render.test.tsx"]}',
   params: [
@@ -33,7 +33,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "32ex0xehxjo1k:40:29",
+  id: "txnzqldbuj7j",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>first`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAuCgC,MAAAA,MAAA,EAAY","names":["_tmpl$"],"ignoreList":[],"sources":["page/render.test.tsx"]}',
   params: [],
@@ -41,7 +41,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "32ex0xehxjo1k:41:30",
+  id: "1mjt81t5di6l4",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<p>second`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAwCiC,MAAAA,MAAA,EAAa","names":["_tmpl$"],"ignoreList":[],"sources":["page/render.test.tsx"]}',
   params: [],

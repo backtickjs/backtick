@@ -27,15 +27,17 @@ export interface RewrittenFile {
 export function rewriteFile(
   ts: typeof import("typescript"),
   parsedFile: ParsedFile,
+  // the file's name, the same on every machine that compiles it
+  sourceName = parsedFile.sourceFile.fileName,
 ): RewrittenFile {
   const sourceFile = parsedFile.sourceFile;
 
   const scripts = new Map<ts.TaggedTemplateExpression, RewrittenScript>();
   const diagnostics: Diagnostic[] = [...parsedFile.diagnostics];
 
-  // One hash per file, shared by binding keys and script locations: both need
-  // to distinguish this file from a same-named file in another codebase.
-  const fileHash = hashText(sourceFile.text);
+  // One hash per file, shared by binding keys and script ids: both need to
+  // distinguish this file from every other, a copy of it among them.
+  const fileHash = hashText(`${sourceName}\n${sourceFile.text}`);
 
   const { bindings, hostReferences, params } = resolveBindings(
     ts,

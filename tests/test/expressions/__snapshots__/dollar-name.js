@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "3us55tag0b5zm:10:9",
+  id: "ydxoddde92nx",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0() + 2;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBASYA,QAAA,IAAAA,QAAA,EAAI,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["expressions/dollar-name.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -10,23 +10,23 @@ const $module_1 = {
   scope: "function",
 };
 const $module_2 = {
-  id: "3us55tag0b5zm:13:19",
+  id: "3rvw12l65jxzh",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const foo$ = 1;\n    return $splice0(foo$);\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAYsBA,QAAA;IACpB,MAAMC,IAAI,GAAG,CAAC;IACd,OAAOD,QAAA,CAAAC,IAAA,CAAgB;AACzB,CAAC","names":["$splice0","foo$"],"ignoreList":[],"sources":["expressions/dollar-name.test.tsx"]}',
-  params: [{ kind: "splice", bindings: ["foo$$3us55tag0b5zm$0"] }],
+  params: [{ kind: "splice", bindings: ["foo$$23alewn2er9x7$0"] }],
   dependencies: [],
   scope: "module",
 };
 const $module_3 = {
-  id: "3us55tag0b5zm:15:15",
+  id: "2wdjri3r2odhd",
   code: "(module, exports, require) => {\nexports.default = $capture0 => $capture0;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAckBA,SAAA,IAAAA,SAAI","names":["$capture0"],"ignoreList":[],"sources":["expressions/dollar-name.test.tsx"]}',
-  params: [{ kind: "capture", key: "foo$$3us55tag0b5zm$0" }],
+  params: [{ kind: "capture", key: "foo$$23alewn2er9x7$0" }],
   dependencies: [],
   scope: "module",
 };
 const $module_4 = {
-  id: "3us55tag0b5zm:19:38",
+  id: "4i1jje36skbu",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAkByCA,QAAA,IAAAA,QAAA,EAAW,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/dollar-name.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

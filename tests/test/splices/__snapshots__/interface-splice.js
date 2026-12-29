@@ -4,7 +4,7 @@ import { build } from "@backtickjs/bundler";
 import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "21zhg8dde9uvw:12:11",
+  id: "6zgdb9fcs7xk",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createRoot: require("solid-js").createRoot\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAWmB;IACRA,UAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createRoot","require"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [],
@@ -13,7 +13,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "21zhg8dde9uvw:31:4",
+  id: "midke32ba6rp",
   code: '(module, exports, require) => {\nexports.default = ($prelude0, $splice1, $splice2, $splice3) => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => $splice1().title + " " + $splice2().done + " " + $splice3().tags[0]);\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBA8BO,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAC,MAAMH,QAAA,EAAK,CAACI,KAAK,GAAG,GAAG,GAAGH,QAAA,EAAK,CAACI,IAAI,GAAG,GAAG,GAAGH,QAAA,EAAK,CAACI,IAAI,CAAC,CAAC,CAAC,CAAC;CAAA","names":["$prelude0","$splice1","$splice2","$splice3","createRoot","title","done","tags"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [
@@ -26,7 +26,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "21zhg8dde9uvw:40:36",
+  id: "1gp4k1089ssbj",
   code: '(module, exports, require) => {\nexports.default = () => "computed";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAuCuC,gBAAU","names":[],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [],
@@ -34,7 +34,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "21zhg8dde9uvw:46:4",
+  id: "9syl8kdngtt0",
   code: "(module, exports, require) => {\nexports.default = ($prelude0, $splice1) => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => $splice1().label.toUpperCase());\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA6CO,CAAAA,SAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAC,MAAMD,QAAA,EAAS,CAACE,KAAK,CAACC,WAAW,EAAE,CAAC;CAAA","names":["$prelude0","$splice1","createRoot","label","toUpperCase"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [
@@ -45,7 +45,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "21zhg8dde9uvw:60:23",
+  id: "30623ymf9dc18",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0().title;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2D0BA,QAAA,IAAAA,QAAA,EAAW,CAACC,KAAK","names":["$splice0","title"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -53,7 +53,7 @@ const $module_5 = {
   scope: "module",
 };
 const $module_6 = {
-  id: "21zhg8dde9uvw:75:40",
+  id: "tf7she9bkkod",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA0E2CA,QAAA,IAAAA,QAAA,EAAK","names":["$splice0"],"ignoreList":[],"sources":["splices/interface-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

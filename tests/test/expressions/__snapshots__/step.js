@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "93nxdt8oml2w:8:13",
+  id: "f9qq5tc6wlfe",
   code: "(module, exports, require) => {\nexports.default = () => () => {\n    let total = 0;\n    for (let i = 0; i < 3; i++) {\n        total = total + i;\n    }\n    let n = 0.1;\n    const before = n++;\n    const after = ++n;\n    const down = n--;\n    return [total, before, after, down, n];\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOgB;IACd,IAAIA,KAAK,GAAG,CAAC;IACb,KAAK,IAAIC,CAAC,GAAG,CAAC,EAAEA,CAAC,GAAG,CAAC,EAAEA,CAAC,EAAE,EAAE;QAC1BD,KAAK,GAAGA,KAAK,GAAGC,CAAC;IACnB;IACA,IAAIC,CAAC,GAAG,GAAG;IACX,MAAMC,MAAM,GAAGD,CAAC,EAAE;IAClB,MAAME,KAAK,GAAG,EAAEF,CAAC;IACjB,MAAMG,IAAI,GAAGH,CAAC,EAAE;IAChB,OAAO,CAACF,KAAK,EAAEG,MAAM,EAAEC,KAAK,EAAEC,IAAI,EAAEH,CAAC,CAAC;AACxC,CAAC","names":["total","i","n","before","after","down"],"ignoreList":[],"sources":["expressions/step.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "93nxdt8oml2w:21:32",
+  id: "g9b3txk455n2",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAoBmCA,QAAA,IAAAA,QAAA,EAAK,EAAE","names":["$splice0"],"ignoreList":[],"sources":["expressions/step.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

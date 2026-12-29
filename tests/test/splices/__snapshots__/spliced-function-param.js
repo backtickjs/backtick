@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "elbs0zat71p7:9:29",
+  id: "qht7l7e8z9mm",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const apply = f => f() + 1;\n    return apply($splice0());\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAQgCA,QAAA;IAC9B,MAAMC,KAAK,GAAIC,CAAe,IAAKA,CAAC,EAAE,GAAG,CAAC;IAC1C,OAAOD,KAAK,CAACD,QAAA,EAAc,CAAC;AAC9B,CAAC","names":["$splice0","apply","f"],"ignoreList":[],"sources":["splices/spliced-function-param.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "elbs0zat71p7:11:17",
+  id: "2zet9rxpsetvx",
   code: "(module, exports, require) => {\nexports.default = () => () => 2;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAUoB,YAAM,CAAC","names":[],"ignoreList":[],"sources":["splices/spliced-function-param.test.tsx"]}',
   params: [],
@@ -18,7 +18,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "elbs0zat71p7:15:48",
+  id: "fqgi8v82illy",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAcmDA,QAAA,IAAAA,QAAA,EAAqB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/spliced-function-param.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

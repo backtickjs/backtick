@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "355ehjmpryw82:11:39",
+  id: "388ff2l0sqyeo",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => ({\n    a: $splice0(),\n    b: $splice1()\n});\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAU0C,CAAAA,QAAA,EAAAC,QAAA,MAAC;IAAEC,CAAC,EAAEF,QAAA,EAAM;IAAEG,CAAC,EAAEF,QAAA;CAAY,CAAC","names":["$splice0","$splice1","a","b"],"ignoreList":[],"sources":["splices/splice-order.test.tsx"]}',
   params: [

@@ -7,9 +7,9 @@ import { createCall, moduleDeclaration } from "./rewriteScript.js";
 
 export interface TransformOptions {
   /**
-   * What a script's source map names its host file, given TypeScript's name for
-   * it: for a build whose file names are paths on its own machine. By default,
-   * TypeScript's name.
+   * What a script's source map and id name its host file, given TypeScript's
+   * name for it: for a build whose file names are paths on its own machine. By
+   * default, TypeScript's name.
    */
   readonly sourceName?: (fileName: string) => string;
   /**
@@ -32,7 +32,8 @@ export function transform(
       return sourceFile;
     }
 
-    const rewrittenFile = rewriteFile(ts, parsedFile);
+    const name = sourceName(sourceFile.fileName);
+    const rewrittenFile = rewriteFile(ts, parsedFile, name);
 
     if (addDiagnostic) {
       for (const diagnostic of rewrittenFile.diagnostics) {
@@ -50,7 +51,6 @@ export function transform(
 
     // Each script as the client gets it, its module declared once for every
     // run of it; one that didn't parse is left as written.
-    const name = sourceName(sourceFile.fileName);
     const modules: ts.Statement[] = [];
     const byStart = new Map<number, ts.Node>();
     for (const [template, { runtime }] of rewrittenFile.scripts) {

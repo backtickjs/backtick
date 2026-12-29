@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { prelude } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "1m5krernubo7q:6:11",
+  id: "3k79pr3gnu3p9",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createRoot: require("solid-js").createRoot\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAKmB;IACRA,UAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createRoot","require"],"ignoreList":[],"sources":["expressions/undefined-binding.test.tsx"]}',
   params: [],
@@ -12,7 +12,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "1m5krernubo7q:16:8",
+  id: "nilil9oouwqe",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => {\n        const undefined = 1;\n        return undefined;\n    });\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAeWA,SAAA;;WAAAC,UAAU,CAAC;QACZ,MAAMC,SAAS,GAAG,CAAC;QACnB,OAAOA,SAAS;IAClB,CAAC,CAAC;CAAA","names":["$prelude0","createRoot","undefined"],"ignoreList":[],"sources":["expressions/undefined-binding.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -20,7 +20,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "1m5krernubo7q:25:8",
+  id: "2w81p3g4zukzs",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => (undefined => undefined + 1)(2));\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAwBWA,SAAA;;WAAAC,UAAU,CAAC,MAAM,CAAEC,SAAiB,IAAKA,SAAS,GAAG,CAAC,EAAE,CAAC,CAAC,CAAC;CAAA","names":["$prelude0","createRoot","undefined"],"ignoreList":[],"sources":["expressions/undefined-binding.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -28,7 +28,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "1m5krernubo7q:34:8",
+  id: "3i3gvih2konpm",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => {\n        {\n            const undefined = 1;\n        }\n        return undefined;\n    });\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAiCWA,SAAA;;WAAAC,UAAU,CAAC;QACZ;YACE,MAAMC,SAAS,GAAG,CAAC;QACrB;QACA,OAAOA,SAAS;IAClB,CAAC,CAAC;CAAA","names":["$prelude0","createRoot","undefined"],"ignoreList":[],"sources":["expressions/undefined-binding.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

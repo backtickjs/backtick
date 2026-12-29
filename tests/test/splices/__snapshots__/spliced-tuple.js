@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "3563fmxj2f50t:7:21",
+  id: "1wjgv5om5zhiy",
   code: "(module, exports, require) => {\nexports.default = () => 4;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAMwB,OAAC","names":[],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "3563fmxj2f50t:9:21",
+  id: "1c4dk5v3584yj",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const [x, z] = $splice0();\n    return x + z;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAQwBA,QAAA;IACtB,MAAM,CAACC,CAAC,EAAEC,CAAC,CAAC,GAAoCF,QAAA,EAAS;IACzD,OAAOC,CAAC,GAAGC,CAAC;AACd,CAAC","names":["$splice0","x","z"],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -18,7 +18,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "3563fmxj2f50t:15:40",
+  id: "jhem1g28wa2v",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAc2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["splices/spliced-tuple.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

@@ -4,7 +4,7 @@ import { cs } from "@backtickjs/core";
 import { render, screen } from "@solidjs/testing-library";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "3etazg9lah9o6:9:15",
+  id: "3ip6u3tr38u66",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>styled`);\nexports.default = () => () => {\n    const rest = {\n        title: "spread",\n        "data-kind": "span"\n    };\n    return (() => {\n        var _el$ = _tmpl$();\n        (0, web_2.spread)(_el$, rest, false, true);\n        return _el$;\n    })();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAQkB;IAChB,MAAMA,IAAI,GAAG;QAAEC,KAAK,EAAE,QAAQ;QAAE,WAAW,EAAE;KAAQ;IACrD;QAAA,IAAAC,IAAA,GAAAC,MAAA;QAAAC,gBAAA,EAAAF,IAAA,EAAiBF,IAAI;QAAA,OAAAE,IAAA;IAAA;AACvB,CAAC","names":["rest","title","_el$","_tmpl$","_$spread"],"ignoreList":[],"sources":["jsx/spread-and-member-tags.test.tsx"]}',
   params: [],
@@ -12,7 +12,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "3etazg9lah9o6:14:18",
+  id: "1e3bl96r8yexg",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<small>`);\nexports.default = () => () => {\n    const Text = {\n        Small: props => (() => {\n            var _el$ = _tmpl$();\n            (0, web_3.insert)(_el$, () => props.children);\n            return _el$;\n        })()\n    };\n    return (0, web_2.createComponent)(Text.Small, {\n        children: "fine print"\n    });\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAaqB;IACnB,MAAMA,IAAI,GAAG;QACXC,KAAK,EAAGC,KAA2B;YAAA,IAAAC,IAAA,GAAAC,MAAA;YAAAC,gBAAA,EAAAF,IAAA,QAAaD,KAAK,CAACI,QAAQ;YAAA,OAAAH,IAAA;QAAA;KAC/D;IACD,OAAAI,yBAAA,EAAQP,IAAI,CAACC,KAAK;QAAAK,QAAA;KAAA;AACpB,CAAC","names":["Text","Small","props","_el$","_tmpl$","_$insert","children","_$createComponent"],"ignoreList":[],"sources":["jsx/spread-and-member-tags.test.tsx"]}',
   params: [],
@@ -20,7 +20,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "3etazg9lah9o6:23:32",
+  id: "25jtsf1uofghd",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Spread => (0, web_1.createComponent)($Spread, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAsBmCA,QAAA,KAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO,KAAG,EAAVD,QAAA,EAAO,CAAG","names":["$splice0","$Spread","_$createComponent"],"ignoreList":[],"sources":["jsx/spread-and-member-tags.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -28,7 +28,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "3etazg9lah9o6:30:32",
+  id: "yqklha9045m5",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($FinePrint => (0, web_1.createComponent)($FinePrint, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBA6BmCA,QAAA,KAAAC,UAAA,IAAAC,yBAAA,EAACD,UAAU,KAAG,EAAbD,QAAA,EAAU,CAAG","names":["$splice0","$FinePrint","_$createComponent"],"ignoreList":[],"sources":["jsx/spread-and-member-tags.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

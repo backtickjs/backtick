@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "3uamaio0f69pf:9:11",
+  id: "2hdfqoh1o5zuv",
   code: "(module, exports, require) => {\nexports.default = () => 1;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAQc,OAAC","names":[],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "3uamaio0f69pf:11:11",
+  id: "2rira867f1asu",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAUc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
   params: [
@@ -21,7 +21,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "3uamaio0f69pf:13:11",
+  id: "3mfxxaaok1kqg",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAYc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
   params: [
@@ -32,7 +32,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "3uamaio0f69pf:15:11",
+  id: "2sivhrf7upbya",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAcc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
   params: [
@@ -43,7 +43,7 @@ const $module_4 = {
   scope: "module",
 };
 const $module_5 = {
-  id: "3uamaio0f69pf:17:11",
+  id: "vdf6mssfgz5o",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0() + $splice1();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAgBc,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAG,GAAGC,QAAA,EAAG","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/diamond.test.tsx"]}',
   params: [

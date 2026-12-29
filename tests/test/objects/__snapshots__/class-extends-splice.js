@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "2qp6hvr8ieylk:7:13",
+  id: "3g5ln2iq11s2x",
   code: '(module, exports, require) => {\nexports.default = () => class Base {\n    value;\n    constructor(value) {\n        this.value = value;\n    }\n    greet() {\n        return "hi " + String(this.value);\n    }\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAMgB,YAAMA,IAAI;IACHC,KAAA;IAArBC,YAAqBD,KAAQ;QAAR,KAAAA,KAAK,GAALA,KAAK;IAAM;IAChCE,KAAKA;QACH,OAAO,KAAK,GAAGC,MAAM,CAAC,IAAI,CAACH,KAAK,CAAC;IACnC;CACD","names":["Base","value","constructor","greet","String"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   params: [],
@@ -11,7 +11,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "2qp6hvr8ieylk:14:21",
+  id: "t44iq1gog73g",
   code: '(module, exports, require) => {\nexports.default = $splice0 => () => {\n    class Loud extends $splice0() {\n        greet() {\n            return super.greet() + "!";\n        }\n    }\n    return new Loud("Ada").greet();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAawBA,QAAA;IACtB,MAAMC,IAAK,SAAQD,QAAA,EAAK;QACtBE,KAAKA;YACH,OAAO,KAAK,CAACA,KAAK,EAAE,GAAG,GAAG;QAC5B;;IAEF,OAAO,IAAID,IAAI,CAAC,KAAK,CAAC,CAACC,KAAK,EAAE;AAChC,CAAC","names":["$splice0","Loud","greet"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -19,7 +19,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "2qp6hvr8ieylk:23:24",
+  id: "ktoogrby5kp1",
   code: '(module, exports, require) => {\nexports.default = $splice0 => () => {\n    class Counted extends $splice0() {\n        greet() {\n            return super.greet() + " times";\n        }\n    }\n    return new Counted(3).greet();\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAsB2BA,QAAA;IACzB,MAAMC,OAAQ,SAAQD,QAAA,EAAa;QACjCE,KAAKA;YACH,OAAO,KAAK,CAACA,KAAK,EAAE,GAAG,QAAQ;QACjC;;IAEF,OAAO,IAAID,OAAO,CAAC,CAAC,CAAC,CAACC,KAAK,EAAE;AAC/B,CAAC","names":["$splice0","Counted","greet"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -27,7 +27,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "2qp6hvr8ieylk:34:36",
+  id: "i3gzunv6si9k",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAiCuCA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -35,7 +35,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "2qp6hvr8ieylk:39:36",
+  id: "2jkga9d6glyrh",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAsCuCA,QAAA,IAAAA,QAAA,EAAgB,EAAE","names":["$splice0"],"ignoreList":[],"sources":["objects/class-extends-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

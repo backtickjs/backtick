@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { prelude } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "34bbnuqdrreve:6:11",
+  id: "3f02llb0ifom0",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createSignal: require("solid-js").createSignal\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAKmB;IACRA,YAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createSignal","require"],"ignoreList":[],"sources":["state/state-enum.test.tsx"]}',
   params: [],
@@ -11,7 +11,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "34bbnuqdrreve:22:48",
+  id: "25u3uvv8nfchp",
   code: '(module, exports, require) => {\nexports.default = $splice0 => c => {\n    return c === $splice0() ? "blue" : "red";\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAqBmDA,QAAA,IAACC,CAAQ;IAC1D,OAAOA,CAAC,KAAKD,QAAA,EAAa,GAAG,MAAM,GAAG,KAAK;AAC7C,CAAC","names":["$splice0","c"],"ignoreList":[],"sources":["state/state-enum.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -19,7 +19,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "34bbnuqdrreve:26:15",
+  id: "14284tpweqc8t",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = ($prelude0, $splice1, $splice2, $splice3) => {\n    const { createSignal } = $prelude0();\n    return () => {\n        const [held, setHeld] = createSignal($splice1());\n        return (() => {\n            var _el$ = _tmpl$();\n            _el$.$$click = () => setHeld($splice2());\n            (0, web_3.insert)(_el$, () => $splice3()(held()));\n            return _el$;\n        })();\n    };\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;kBAyBkB,CAAAA,SAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA;;WAAA;QAChB,MAAM,CAACC,IAAI,EAAEC,OAAO,CAAC,GAAGC,YAAY,CAACL,QAAA,EAAY,CAAC;QAClD;YAAA,IAAAM,IAAA,GAAAC,MAAA;YAAAD,IAAA,CAAAE,OAAA,GACiB,MAAMJ,OAAO,CAACH,QAAA,EAAa,CAAC;YAAAQ,gBAAA,EAAAH,IAAA,QAAGJ,QAAA,EAAU,CAACC,IAAI,EAAE,CAAC;YAAA,OAAAG,IAAA;QAAA;IAEpE,CAAC;CAAA;AAAAI,wBAAA","names":["$prelude0","$splice1","$splice2","$splice3","held","setHeld","createSignal","_el$","_tmpl$","$$click","_$insert","_$delegateEvents"],"ignoreList":[],"sources":["state/state-enum.test.tsx"]}',
   params: [
@@ -32,7 +32,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "34bbnuqdrreve:34:34",
+  id: "3cu1s18ycwq3r",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Swatch => (0, web_1.createComponent)($Swatch, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAiCqCA,QAAA,KAAAC,OAAA,IAAAC,yBAAA,EAACD,OAAO,KAAG,EAAVD,QAAA,EAAO,CAAG","names":["$splice0","$Swatch","_$createComponent"],"ignoreList":[],"sources":["state/state-enum.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

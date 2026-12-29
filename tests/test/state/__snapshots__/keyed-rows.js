@@ -5,7 +5,7 @@ import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { children, drawn, text } from "./dom.ts";
 const $module_1 = {
-  id: "1500cz2qq161w:8:11",
+  id: "15fn3fl2wl98x",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    For: require("solid-js").For,\n    createSignal: require("solid-js").createSignal\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOmB;IACRA,GAAA,EAAAC,OAAA,aAAAD,GAAA;IAAKE,YAAA,EAAAD,OAAA,aAAAC;CAAA","names":["For","require","createSignal"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   params: [],
@@ -14,7 +14,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "1500cz2qq161w:15:22",
+  id: "97iefr80s6ib",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nconst web_4 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div><span>swap</span><span>drop</span><div>`), _tmpl$2 = /*#__PURE__*/ (0, web_1.template)(`<span>`);\nexports.default = $prelude0 => {\n    const { createSignal, For } = $prelude0();\n    return () => {\n        const [ids, setIds] = createSignal([1, 2, 3]);\n        const swap = () => {\n            const held = ids();\n            setIds(held.with(0, held[2]).with(2, held[0]));\n        };\n        const drop = () => {\n            setIds(ids().filter(id => id !== 2));\n        };\n        return (() => {\n            var _el$ = _tmpl$(), _el$2 = _el$.firstChild, _el$3 = _el$2.nextSibling, _el$4 = _el$3.nextSibling;\n            _el$2.$$click = swap;\n            _el$3.$$click = drop;\n            (0, web_3.insert)(_el$4, (0, web_4.createComponent)(For, {\n                get each() {\n                    return ids();\n                },\n                children: id => (() => {\n                    var _el$5 = _tmpl$2();\n                    (0, web_3.insert)(_el$5, "row " + id);\n                    return _el$5;\n                })()\n            }));\n            return _el$;\n        })();\n    };\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAcyBA,SAAA;;WAAA;QACvB,MAAM,CAACC,GAAG,EAAEC,MAAM,CAAC,GAAGC,YAAY,CAAW,CAAC,CAAC,EAAE,CAAC,EAAE,CAAC,CAAC,CAAC;QACvD,MAAMC,IAAI,GAAGA,GAAA;YACX,MAAMC,IAAI,GAAGJ,GAAG,EAAE;YAClBC,MAAM,CAACG,IAAI,CAACC,IAAI,CAAC,CAAC,EAAED,IAAI,CAAC,CAAC,CAAC,CAAC,CAACC,IAAI,CAAC,CAAC,EAAED,IAAI,CAAC,CAAC,CAAC,CAAC,CAAC;QAChD,CAAC;QACD,MAAME,IAAI,GAAGA,GAAA;YACXL,MAAM,CAACD,GAAG,EAAE,CAACO,MAAM,CAAEC,EAAE,IAAKA,EAAE,KAAK,CAAC,CAAC,CAAC;QACxC,CAAC;QACD;YAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAC,WAAA;YAAAH,KAAA,CAAAK,OAAA,GAEmBb,IAAI;YAAAU,KAAA,CAAAG,OAAA,GACJV,IAAI;YAAAW,gBAAA,EAAAF,KAAA,EAAAG,yBAAA,EAEhBC,GAAG;gBAAA,IAACC,IAAIA;oBAAA,OAAEpB,GAAG,EAAE;gBAAA;gBAAAqB,QAAA,EAAIb,EAAU;oBAAA,IAAAc,KAAA,GAAAC,OAAA;oBAAAN,gBAAA,EAAAK,KAAA,EAAY,MAAM,GAAGd,EAAE;oBAAA,OAAAc,KAAA;gBAAA;aAAQ;YAAA,OAAAb,IAAA;QAAA;IAIrE,CAAC;CAAA;AAAAe,wBAAA","names":["$prelude0","ids","setIds","createSignal","swap","held","with","drop","filter","id","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","_el$4","$$click","_$insert","_$createComponent","For","each","children","_el$5","_tmpl$2","_$delegateEvents"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -22,7 +22,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "1500cz2qq161w:42:29",
+  id: "2zdx2d7gz12tg",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($SwappableRows => (0, web_1.createComponent)($SwappableRows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAyCgCA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$SwappableRows","_$createComponent"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -30,7 +30,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "1500cz2qq161w:55:29",
+  id: "1zok1ym94tnck",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($SwappableRows => (0, web_1.createComponent)($SwappableRows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAsDgCA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$SwappableRows","_$createComponent"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -38,7 +38,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "1500cz2qq161w:67:41",
+  id: "2soh4ea39y637",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($SwappableRows => (0, web_1.createComponent)($SwappableRows, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAkE4CA,QAAA,KAAAC,cAAA,IAAAC,yBAAA,EAACD,cAAc,KAAG,EAAjBD,QAAA,EAAc,CAAG","names":["$splice0","$SwappableRows","_$createComponent"],"ignoreList":[],"sources":["state/keyed-rows.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

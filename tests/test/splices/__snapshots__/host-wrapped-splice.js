@@ -2,37 +2,37 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "10b50l16ofw4d:17:9",
+  id: "1nhyi874u14qs",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => () => {\n    const outer = $splice0();\n    return $splice1(outer);\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAgBY,CAAAA,QAAA,EAAAC,QAAA;IACR,MAAMC,KAAK,GAAGF,QAAA,EAAM;IACpB,OAAOC,QAAA,CAAAC,KAAA,CAGH;AACN,CAAC","names":["$splice0","$splice1","outer"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
-    { kind: "splice", bindings: ["outer$10b50l16ofw4d$0"] },
+    { kind: "splice", bindings: ["outer$g0j59wrmmsej$0"] },
   ],
   dependencies: [],
   scope: "function",
 };
 const $module_2 = {
-  id: "10b50l16ofw4d:19:17",
+  id: "n65vfm6dsb7u",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $capture1) => () => {\n    const middle = 10;\n    return middle + $splice0($capture1);\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAkBoB,CAAAA,QAAA,EAAAC,SAAA;IACd,MAAMC,MAAM,GAAG,EAAE;IACjB,OAAOA,MAAM,GAAGF,QAAA,CAAAC,SAAA,CAAkB;AACpC,CAAC","names":["$splice0","$capture1","middle"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
-    { kind: "capture", key: "outer$10b50l16ofw4d$0" },
+    { kind: "capture", key: "outer$g0j59wrmmsej$0" },
   ],
   dependencies: [],
   scope: "function",
 };
 const $module_3 = {
-  id: "10b50l16ofw4d:21:29",
+  id: "2eyn4p4s1ch0g",
   code: "(module, exports, require) => {\nexports.default = $capture0 => $capture0;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAoBgCA,SAAA,IAAAA,SAAK","names":["$capture0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
-  params: [{ kind: "capture", key: "outer$10b50l16ofw4d$0" }],
+  params: [{ kind: "capture", key: "outer$g0j59wrmmsej$0" }],
   dependencies: [],
   scope: "function",
 };
 const $module_4 = {
-  id: "10b50l16ofw4d:27:9",
+  id: "2prnwhz3au0co",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()() + 1;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA0BYA,QAAA,IAAAA,QAAA,EAAM,EAAE,GAAG,CAAC","names":["$splice0"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -40,7 +40,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "10b50l16ofw4d:38:4",
+  id: "3oeprbr7yn5nh",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0()() + $splice1()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAqCO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAc,EAAE,GAAGC,QAAA,EAAc,EAAE","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [
@@ -51,7 +51,7 @@ const $module_5 = {
   scope: "function",
 };
 const $module_6 = {
-  id: "10b50l16ofw4d:38:14",
+  id: "2jnm882wy01ju",
   code: "(module, exports, require) => {\nexports.default = () => 1;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAqCiB,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [],
@@ -59,7 +59,7 @@ const $module_6 = {
   scope: "function",
 };
 const $module_7 = {
-  id: "10b50l16ofw4d:38:33",
+  id: "201blkb4dpys8",
   code: "(module, exports, require) => {\nexports.default = () => 2;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAqCoC,OAAC","names":[],"ignoreList":[],"sources":["splices/host-wrapped-splice.test.tsx"]}',
   params: [],

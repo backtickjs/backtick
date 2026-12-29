@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "3f0us4dfufikl:5:15",
+  id: "93vpqd7ua9e0",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<span>hi`);\nexports.default = () => _tmpl$();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;kBAIkB,MAAAA,MAAA,EAAe","names":["_tmpl$"],"ignoreList":[],"sources":["jsx/jsx-shared-subtree.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "3f0us4dfufikl:13:4",
+  id: "y5h0carp5ij1",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<div>`);\nexports.default = $splice0 => (() => {\n    var _el$ = _tmpl$();\n    (0, web_2.insert)(_el$, $splice0);\n    return _el$;\n})();\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;kBAYOA,QAAA;IAAA,IAAAC,IAAA,GAAAC,MAAA;IAAAC,gBAAA,EAAAF,IAAA,EAAMD,QAAA;IAAA,OAAAC,IAAA;AAAA,IAA0B","names":["$splice0","_el$","_tmpl$","_$insert"],"ignoreList":[],"sources":["jsx/jsx-shared-subtree.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

@@ -22,7 +22,7 @@ const $cs1 = $script((module, exports, require) => {
   };
 });
 const $thunk0 = () => "hello";
-const $value1 = $cached("2lbnr65iwftpe:18:32", () => $cs1($thunk0));
+const $value1 = $cached("3ewxz1rsc8gwo", () => $cs1($thunk0));
 const $thunk2 = () => $value1;
 const $value3 = $cs0($thunk2);
 module.exports = $value3;

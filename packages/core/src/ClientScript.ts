@@ -11,8 +11,8 @@ export type Param =
 
 // The compiled code of one `cs`, shared by every script it creates.
 export interface ScriptModule {
-  // `<fileHash>:<line>:<column>` of the `cs`. The hash keeps ids from two
-  // files apart: they match only when the files are identical.
+  // A hash of where its `cs` is written, the file told apart by its name and
+  // text, and of what it compiles to.
   readonly id: string;
   // A module-table entry, `(module, exports, require) => { … }`, whose default
   // export is the script's function.
@@ -25,8 +25,8 @@ export interface ScriptModule {
   readonly dependencies: readonly string[];
   // Where its `cs` is written in its host file: at the module's top level,
   // run once, so its value is the app's, shared by every bundle of it, as a
-  // module-level `const` is; or in a function, run each call, so each value
-  // is its bundle's own.
+  // module-level `const` is; or in a function or a loop, run each time, so each
+  // value is its bundle's own.
   readonly scope: "module" | "function";
 }
 

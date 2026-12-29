@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "1mxnm4uy9wjjx:7:21",
+  id: "shcqt7avc8qp",
   code: '(module, exports, require) => {\nexports.default = () => () => {\n    return [Array.isArray([]), Array.isArray([1, 2]), Array.isArray("ab"), Array.isArray({\n            length: 0\n        }), Array.isArray(null)];\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAMwB;IACtB,OAAO,CACLA,KAAK,CAACC,OAAO,CAAC,EAAE,CAAC,EACjBD,KAAK,CAACC,OAAO,CAAC,CAAC,CAAC,EAAE,CAAC,CAAC,CAAC,EACrBD,KAAK,CAACC,OAAO,CAAC,IAAI,CAAC,EACnBD,KAAK,CAACC,OAAO,CAAC;YAAEC,MAAM,EAAE;SAAG,CAAC,EAC5BF,KAAK,CAACC,OAAO,CAAC,IAAI,CAAC,CACpB;AACH,CAAC","names":["Array","isArray","length"],"ignoreList":[],"sources":["stdlib/array-is-array.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "1mxnm4uy9wjjx:18:40",
+  id: "35vgcn3txu2ns",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAiB2CA,QAAA,IAAAA,QAAA,EAAa,EAAE","names":["$splice0"],"ignoreList":[],"sources":["stdlib/array-is-array.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

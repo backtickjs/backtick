@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "1h2q1jtsjxrcw:13:9",
+  id: "37zsa5rytwjne",
   code: '(module, exports, require) => {\nexports.default = $splice0 => flag => {\n    if (flag) {\n        return $splice0()();\n    }\n    return "skipped";\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAYYA,QAAA,IAACC,IAAa;IACtB,IAAIA,IAAI,EAAE;QACR,OAAOD,QAAA,EAAS,EAAE;IACpB;IACA,OAAO,SAAS;AAClB,CAAC","names":["$splice0","flag"],"ignoreList":[],"sources":["splices/splice-laziness.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "function",
 };
 const $module_2 = {
-  id: "1h2q1jtsjxrcw:21:11",
+  id: "1e4qc0lvnk1jz",
   code: '(module, exports, require) => {\nexports.default = () => () => "evaluated";\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAoBc,YAAM,WAAW","names":[],"ignoreList":[],"sources":["splices/splice-laziness.test.tsx"]}',
   params: [],
@@ -18,7 +18,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "1h2q1jtsjxrcw:23:15",
+  id: "14rojazp8doio",
   code: '(module, exports, require) => {\nexports.default = () => () => {\n    throw "the guarded fragment must never evaluate";\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAsBkB;IAChB,MAAM,0CAA0C;AAClD,CAAC","names":[],"ignoreList":[],"sources":["splices/splice-laziness.test.tsx"]}',
   params: [],
@@ -26,7 +26,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "1h2q1jtsjxrcw:31:4",
+  id: "23rmmat6odx60",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => ({\n    taken: $splice0()(true),\n    skipped: $splice1()(false)\n});\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA8BO,CAAAA,QAAA,EAAAC,QAAA,MAAC;IACFC,KAAK,EAAEF,QAAA,EAAY,CAAC,IAAI,CAAC;IACzBG,OAAO,EAAEF,QAAA,EAAgB,CAAC,KAAK;CAChC,CAAC","names":["$splice0","$splice1","taken","skipped"],"ignoreList":[],"sources":["splices/splice-laziness.test.tsx"]}',
   params: [

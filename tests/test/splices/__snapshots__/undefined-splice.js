@@ -4,7 +4,7 @@ import { prelude } from "@backtickjs/core";
 import { build } from "@backtickjs/bundler";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "5bg2rpamme90:7:11",
+  id: "131dn2qygag63",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createRoot: require("solid-js").createRoot\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAMmB;IACRA,UAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createRoot","require"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [],
@@ -13,7 +13,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "5bg2rpamme90:16:32",
+  id: "2y6gae7tzhr5h",
   code: "(module, exports, require) => {\nexports.default = ($prelude0, $splice1) => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => $splice1());\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAemC,CAAAA,SAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAC,MAAMD,QAAA,EAAQ,CAAC;CAAA","names":["$prelude0","$splice1","createRoot"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [
@@ -24,7 +24,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "5bg2rpamme90:21:35",
+  id: "2sws6vn41mz5g",
   code: "(module, exports, require) => {\nexports.default = ($prelude0, $splice1) => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => $splice1());\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAoBsC,CAAAA,SAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAC,MAAMD,QAAA,EAAK,CAAC;CAAA","names":["$prelude0","$splice1","createRoot"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [
@@ -35,7 +35,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "5bg2rpamme90:28:36",
+  id: "1qveg35tfu9co",
   code: "(module, exports, require) => {\nexports.default = ($prelude0, $splice1) => {\n    const { createRoot } = $prelude0();\n    return createRoot(() => $splice1());\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2BuC,CAAAA,SAAA,EAAAC,QAAA;;WAAAC,UAAU,CAAC,MAAMD,QAAA,EAAK,CAAC;CAAA","names":["$prelude0","$splice1","createRoot"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [
@@ -46,7 +46,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "5bg2rpamme90:37:13",
+  id: "g8rx7ybo6phu",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAoCgBA,QAAA,IAAAA,QAAA,EAAc","names":["$splice0"],"ignoreList":[],"sources":["splices/undefined-splice.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

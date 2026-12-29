@@ -3,6 +3,7 @@ import type { Diagnostic } from "./diagnostics.js";
 import { type EmittedScript, emitScript, scriptEdits } from "./emitScript.js";
 import { isClass } from "./isClass.js";
 import type { CompiledScript } from "./compileScript.js";
+import { hashText } from "./hashText.js";
 import { isComponentTag } from "./isComponentTag.js";
 import { constant } from "./nodeFactory.js";
 import type { ClientScript } from "./parseFile.js";
@@ -13,7 +14,8 @@ import { tagRoot } from "./tagRoot.js";
 
 /** What `cs.create` is handed for a script: which it is, and what it runs. */
 export interface RuntimeScript {
-  id: string;
+  // where its `cs` is written, `<fileHash>:<line>:<column>`
+  location: string;
   // the module's `scope`
   scope: "module" | "function";
   // the module's `params`, an array literal of literals
@@ -30,11 +32,13 @@ export interface RuntimeScript {
 export function moduleDeclaration(
   ts: typeof import("typescript"),
   name: ts.Identifier,
-  { id, scope, params }: RuntimeScript,
+  { location, scope, params }: RuntimeScript,
   { code, map, dependencies }: CompiledScript,
 ): ts.VariableStatement {
   const f = ts.factory;
   const string = (text: string) => f.createStringLiteral(text);
+  // With its code, which a new version of a plugin changes too.
+  const id = hashText(`${location}\n${code}`);
   return constant(
     ts,
     name,
@@ -160,8 +164,8 @@ export function rewriteScript(
     return leftAsWritten(refused);
   }
 
-  // Where its `cs` is written (see `ScriptModule.scope`): in a function or a
-  // class of the host file, it may run more than once; else once, as the
+  // Where its `cs` is written (see `ScriptModule.scope`): in a function, a class
+  // or a loop of the host file, it may run more than once; else once, as the
   // module loads.
   let scope: "module" | "function" = "module";
   for (
@@ -169,18 +173,21 @@ export function rewriteScript(
     !ts.isSourceFile(at);
     at = at.parent
   ) {
-    if (ts.isFunctionLike(at) || ts.isClassLike(at)) {
+    if (
+      ts.isFunctionLike(at) ||
+      ts.isClassLike(at) ||
+      ts.isIterationStatement(at, false)
+    ) {
       scope = "function";
       break;
     }
   }
 
-  // Which script this is (see `ScriptModule.id`): its line from 1, and its
-  // column from 0.
+  // Its line from 1, and its column from 0.
   const { line, character } = sourceFile.getLineAndCharacterOfPosition(
     scriptRange.start,
   );
-  const id = `${fileHash}:${line + 1}:${character}`;
+  const location = `${fileHash}:${line + 1}:${character}`;
 
   // The function's parameters, as `ScriptModule.params` describes them, and
   // what a run passes: for each splice and tag, the host expression written
@@ -241,7 +248,7 @@ export function rewriteScript(
 
   return {
     runtime: {
-      id,
+      location,
       scope,
       params: paramsLiteral,
       args: argsLiteral,

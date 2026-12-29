@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "1m3z2zuca1y8l:16:9",
+  id: "2473sufd2uprw",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const before = 1;\n    const spliced = $splice0();\n    const after = 2;\n    return before + spliced + after;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAeYA,QAAA;IACR,MAAMC,MAAM,GAAG,CAAC;IAChB,MAAMC,OAAO,GAAGF,QAAA,EAAS;IACzB,MAAMG,KAAK,GAAG,CAAC;IACf,OAAOF,MAAM,GAAGC,OAAO,GAAGC,KAAK;AACjC,CAAC","names":["$splice0","before","spliced","after"],"ignoreList":[],"sources":["splices/splice-before-declaration.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "function",
 };
 const $module_2 = {
-  id: "1m3z2zuca1y8l:28:4",
+  id: "2q7tr9uhka9r2",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0()() + $splice1()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2BO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAmB,EAAE,GAAGC,QAAA,EAAmB,EAAE","names":["$splice0","$splice1"],"ignoreList":[],"sources":["splices/splice-before-declaration.test.tsx"]}',
   params: [
@@ -21,7 +21,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "1m3z2zuca1y8l:28:18",
+  id: "1379amaoazqet",
   code: "(module, exports, require) => {\nexports.default = () => 10;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2BqB,QAAE","names":[],"ignoreList":[],"sources":["splices/splice-before-declaration.test.tsx"]}',
   params: [],
@@ -29,7 +29,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "1m3z2zuca1y8l:28:42",
+  id: "gdyzx5l8ae3",
   code: "(module, exports, require) => {\nexports.default = () => 20;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2B6C,QAAE","names":[],"ignoreList":[],"sources":["splices/splice-before-declaration.test.tsx"]}',
   params: [],

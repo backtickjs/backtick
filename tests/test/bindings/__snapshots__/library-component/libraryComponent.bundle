@@ -49,9 +49,9 @@ const $cs2 = $script((module, exports, require) => {
     Button: require("acme-ui").Button,
   });
 });
-const $value0 = $cached("30pwgh85ba9st:9:11", () => $cs2());
+const $value0 = $cached("26189oy5leluq", () => $cs2());
 const $thunk1 = () => $value0;
-const $value2 = $cached("30pwgh85ba9st:17:16", () => $cs1($thunk1));
+const $value2 = $cached("3czxpcko90uz9", () => $cs1($thunk1));
 const $thunk3 = () => $value2;
 const $value4 = $cs0($thunk3);
 module.exports = $value4;

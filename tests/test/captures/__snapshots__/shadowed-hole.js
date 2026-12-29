@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "1g296qpbd8gqj:15:9",
+  id: "1erj503ywdb6t",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => {\n    const total = 1;\n    {\n        const total = 2;\n        return total + $splice0();\n    }\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAcYA,QAAA;IACR,MAAMC,KAAK,GAAG,CAAC;IACf;QACE,MAAMA,KAAK,GAAG,CAAC;QACf,OAAOA,KAAK,GAAGD,QAAA,EAAS;IAC1B;AACF,CAAC","names":["$splice0","total"],"ignoreList":[],"sources":["captures/shadowed-hole.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "function",
 };
 const $module_2 = {
-  id: "1g296qpbd8gqj:28:4",
+  id: "1g5od3d67lsvc",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0()() + $splice1()();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2BO,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAuB,EAAE,GAAGC,QAAA,EAAuB,EAAE","names":["$splice0","$splice1"],"ignoreList":[],"sources":["captures/shadowed-hole.test.tsx"]}',
   params: [
@@ -21,7 +21,7 @@ const $module_2 = {
   scope: "function",
 };
 const $module_3 = {
-  id: "1g296qpbd8gqj:28:22",
+  id: "1wqh826114m52",
   code: "(module, exports, require) => {\nexports.default = () => 10;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2ByB,QAAE","names":[],"ignoreList":[],"sources":["captures/shadowed-hole.test.tsx"]}',
   params: [],
@@ -29,7 +29,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "1g296qpbd8gqj:28:50",
+  id: "2rphaj6krdozi",
   code: "(module, exports, require) => {\nexports.default = () => 20;\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBA2BqD,QAAE","names":[],"ignoreList":[],"sources":["captures/shadowed-hole.test.tsx"]}',
   params: [],

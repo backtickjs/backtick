@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "28g09xvp2p10c:8:45",
+  id: "1bi7gvay0hsqw",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    "#": "value"\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOgD,OAAC;IAAE,GAAG,EAAE;CAAS,CAAC","names":[],"ignoreList":[],"sources":["objects/reserved-key-script.test.tsx"]}',
   params: [],

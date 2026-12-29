@@ -6,7 +6,7 @@ import { userEvent } from "@testing-library/user-event";
 import { snapshotCase } from "../snapshotCase.ts";
 import { evaluate } from "../evaluate.ts";
 const $module_1 = {
-  id: "2vcj5hfwrnxsb:9:11",
+  id: "1ynnb5odlv2oo",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    createSignal: require("solid-js").createSignal\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAQmB;IACRA,YAAA,EAAAC,OAAA,aAAAD;CAAA","names":["createSignal","require"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   params: [],
@@ -15,7 +15,7 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "2vcj5hfwrnxsb:19:12",
+  id: "19oe0abj925j1",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nconst web_2 = require("solid-js/web");\nconst web_3 = require("solid-js/web");\nconst web_4 = require("solid-js/web");\nvar _tmpl$ = /*#__PURE__*/ (0, web_1.template)(`<button id=row style=display:flex;gap:8px><span style=font-weight:700></span><span>`);\nexports.default = $prelude0 => {\n    const { createSignal } = $prelude0();\n    return () => {\n        const [count, setCount] = createSignal(0);\n        return (() => {\n            var _el$ = _tmpl$(), _el$2 = _el$.firstChild, _el$3 = _el$2.nextSibling;\n            _el$.$$click = () => setCount(count() + 1);\n            (0, web_3.insert)(_el$2, () => count() > 0 ? "\u2611" : "\u2610");\n            (0, web_3.insert)(_el$3, () => "pressed " + count() + " times");\n            return _el$;\n        })();\n    };\n};\n(0, web_2.delegateEvents)(["click"]);\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;;;;;kBAkBeA,SAAA;;WAAA;QACb,MAAM,CAACC,KAAK,EAAEC,QAAQ,CAAC,GAAGC,YAAY,CAAC,CAAC,CAAC;QACzC;YAAA,IAAAC,IAAA,GAAAC,MAAA,IAAAC,KAAA,GAAAF,IAAA,CAAAG,UAAA,EAAAC,KAAA,GAAAF,KAAA,CAAAG,WAAA;YAAAL,IAAA,CAAAM,OAAA,GAIa,MAAMR,QAAQ,CAACD,KAAK,EAAE,GAAG,CAAC,CAAC;YAAAU,gBAAA,EAAAL,KAAA,QAEJL,KAAK,EAAE,GAAG,CAAC,GAAG,GAAG,GAAG,GAAG;YAAAU,gBAAA,EAAAH,KAAA,QAChD,UAAU,GAAGP,KAAK,EAAE,GAAG,QAAQ;YAAA,OAAAG,IAAA;QAAA;IAG5C,CAAC;CAAA;AAAAQ,wBAAA","names":["$prelude0","count","setCount","createSignal","_el$","_tmpl$","_el$2","firstChild","_el$3","nextSibling","$$click","_$insert","_$delegateEvents"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -23,7 +23,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "2vcj5hfwrnxsb:35:32",
+  id: "iysump31sfob",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Row => (0, web_1.createComponent)($Row, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAkCmCA,QAAA,KAAAC,IAAA,IAAAC,yBAAA,EAACD,IAAI,KAAG,EAAPD,QAAA,EAAI,CAAG","names":["$splice0","$Row","_$createComponent"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -31,7 +31,7 @@ const $module_3 = {
   scope: "function",
 };
 const $module_4 = {
-  id: "2vcj5hfwrnxsb:41:32",
+  id: "2ubsm1ke8zrpk",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Row => (0, web_1.createComponent)($Row, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBAwCmCA,QAAA,KAAAC,IAAA,IAAAC,yBAAA,EAACD,IAAI,KAAG,EAAPD,QAAA,EAAI,CAAG","names":["$splice0","$Row","_$createComponent"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
@@ -39,7 +39,7 @@ const $module_4 = {
   scope: "function",
 };
 const $module_5 = {
-  id: "2vcj5hfwrnxsb:48:33",
+  id: "3rqrp6njdqdxu",
   code: '(module, exports, require) => {\nconst web_1 = require("solid-js/web");\nexports.default = $splice0 => ($Row => (0, web_1.createComponent)($Row, {}))($splice0());\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";;kBA+CoCA,QAAA,KAAAC,IAAA,IAAAC,yBAAA,EAACD,IAAI,KAAG,EAAPD,QAAA,EAAI,CAAG","names":["$splice0","$Row","_$createComponent"],"ignoreList":[],"sources":["components/pressable.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

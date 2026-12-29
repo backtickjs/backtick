@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "m50lyvn0wkye:8:39",
+  id: "1lgdkakyrlmwh",
   code: "(module, exports, require) => {\nexports.default = $splice0 => () => $splice0();\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAO0CA,QAAA,UAAMA,QAAA,EAAqB","names":["$splice0"],"ignoreList":[],"sources":["objects/hash-key-data.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],

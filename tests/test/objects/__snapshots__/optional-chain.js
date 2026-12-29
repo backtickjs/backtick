@@ -2,7 +2,7 @@ import { it } from "node:test";
 import { cs } from "@backtickjs/core";
 import { snapshotCase } from "../snapshotCase.ts";
 const $module_1 = {
-  id: "2dtorvijco8u0:8:13",
+  id: "30n3gkt4nmv0m",
   code: "(module, exports, require) => {\nexports.default = () => p => {\n    return p?.x;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAOgB,MAACA,CAAuB;IACtC,OAAOA,CAAC,EAAEC,CAAC;AACb,CAAC","names":["p","x"],"ignoreList":[],"sources":["objects/optional-chain.test.tsx"]}',
   params: [],
@@ -10,7 +10,7 @@ const $module_1 = {
   scope: "module",
 };
 const $module_2 = {
-  id: "2dtorvijco8u0:12:13",
+  id: "17skclulky6k0",
   code: "(module, exports, require) => {\nexports.default = () => o => {\n    return o?.inner?.z;\n};\n}",
   map: '{"version":3,"file":"module.jsx","mappings":";kBAWgB,MAACA,CAAyC;IACxD,OAAOA,CAAC,EAAEC,KAAK,EAAEC,CAAC;AACpB,CAAC","names":["o","inner","z"],"ignoreList":[],"sources":["objects/optional-chain.test.tsx"]}',
   params: [],
@@ -18,7 +18,7 @@ const $module_2 = {
   scope: "module",
 };
 const $module_3 = {
-  id: "2dtorvijco8u0:16:14",
+  id: "2bxaximycfdeo",
   code: '(module, exports, require) => {\nexports.default = () => s => {\n    return s?.concat("!");\n};\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAeiB,MAACA,CAAgB;IAChC,OAAOA,CAAC,EAAEC,MAAM,CAAC,GAAG,CAAC;AACvB,CAAC","names":["s","concat"],"ignoreList":[],"sources":["objects/optional-chain.test.tsx"]}',
   params: [],
@@ -26,7 +26,7 @@ const $module_3 = {
   scope: "module",
 };
 const $module_4 = {
-  id: "2dtorvijco8u0:24:4",
+  id: "3gcexz8jngj8d",
   code: '(module, exports, require) => {\nexports.default = ($splice0, $splice1, $splice2, $splice3, $splice4, $splice5, $splice6) => ({\n    found: $splice0()({\n        x: 5\n    }),\n    missing: $splice1()(null),\n    deep: $splice2()({\n        inner: {\n            z: 7\n        }\n    }),\n    cut: $splice3()({\n        inner: null\n    }),\n    top: $splice4()(null),\n    loud: $splice5()("hi"),\n    silent: $splice6()(null)\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAuBO,CAAAA,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,EAAAC,QAAA,MAAC;IACFC,KAAK,EAAEP,QAAA,EAAK,CAAC;QAAEQ,CAAC,EAAE;KAAG,CAAC;IACtBC,OAAO,EAAER,QAAA,EAAK,CAAC,IAAI,CAAC;IACpBS,IAAI,EAAER,QAAA,EAAK,CAAC;QAAES,KAAK,EAAE;YAAEC,CAAC,EAAE;SAAC;KAAI,CAAC;IAChCC,GAAG,EAAEV,QAAA,EAAK,CAAC;QAAEQ,KAAK,EAAE;KAAM,CAAC;IAC3BG,GAAG,EAAEV,QAAA,EAAK,CAAC,IAAI,CAAC;IAChBW,IAAI,EAAEV,QAAA,EAAM,CAAC,IAAI,CAAC;IAClBW,MAAM,EAAEV,QAAA,EAAM,CAAC,IAAI;CACpB,CAAC","names":["$splice0","$splice1","$splice2","$splice3","$splice4","$splice5","$splice6","found","x","missing","deep","inner","z","cut","top","loud","silent"],"ignoreList":[],"sources":["objects/optional-chain.test.tsx"]}',
   params: [
