@@ -1,3 +1,0 @@
-<button class="ghost" onclick={[function]}>
-  {"Save"}
-</button>
