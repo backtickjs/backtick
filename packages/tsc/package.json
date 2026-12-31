@@ -1,6 +1,6 @@
 {
   "name": "@backtickjs/tsc",
-  "version": "0.14.4",
+  "version": "0.14.5",
   "description": "backtick-tsc: tsc that type-checks Backtick.js client scripts and every splice crossing into them",
   "keywords": [
     "backtick",
@@ -52,9 +52,9 @@
     "prepack": "cp ../../LICENSE ."
   },
   "dependencies": {
-    "@backtickjs/compiler": "0.14.4",
-    "@backtickjs/language-service": "0.14.4",
-    "@backtickjs/language-plugin": "0.14.4",
+    "@backtickjs/compiler": "0.14.5",
+    "@backtickjs/language-service": "0.14.5",
+    "@backtickjs/language-plugin": "0.14.5",
     "@volar/typescript": "~2.4.28"
   },
   "peerDependencies": {

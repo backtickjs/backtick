@@ -1,6 +1,6 @@
 {
   "name": "@backtickjs/template-solid",
-  "version": "0.14.4",
+  "version": "0.14.5",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,18 +12,18 @@
     "format:check": "prettier --check --ignore-unknown ."
   },
   "dependencies": {
-    "@backtickjs/bundler": "0.14.4",
-    "@backtickjs/core": "0.14.4",
-    "@backtickjs/jsx-solid": "0.14.4",
-    "@backtickjs/node-plugin": "0.14.4",
+    "@backtickjs/bundler": "0.14.5",
+    "@backtickjs/core": "0.14.5",
+    "@backtickjs/jsx-solid": "0.14.5",
+    "@backtickjs/node-plugin": "0.14.5",
     "@hono/node-server": "^2.1.11",
     "hono": "^4.13.23",
     "solid-js": "1.9.17"
   },
   "devDependencies": {
-    "@backtickjs/prettier-plugin": "0.14.4",
-    "@backtickjs/tsc": "0.14.4",
-    "@backtickjs/tspatch-plugin": "0.14.4",
+    "@backtickjs/prettier-plugin": "0.14.5",
+    "@backtickjs/tsc": "0.14.5",
+    "@backtickjs/tspatch-plugin": "0.14.5",
     "@types/node": "^26.6.11",
     "prettier": "^3.6.2",
     "ts-patch": "4.0.1",
