@@ -34,7 +34,7 @@ export async function Post({ id }: { id: string }) {
 
 - `Post` is a **server component**. It can be async, read your database and use secrets. It returns a client script.
 - `Like` is a **client component**: a client script that holds a component. It's a normal React Native component, with state, effects and event handlers.
-- `prelude` imports the packages your client scripts use.
+- `prelude` imports the packages your client scripts use, from your app's [`moduleMap`](/docs/how-it-works/#the-app-runs-it).
 
 When the app opens this screen, your server runs `Post` and sends the client script it returns, with the values filled in. The database code stays on your server.
 
@@ -58,11 +58,11 @@ Client components are spliced too, so they also take a `$`: `<$Like />`. Names f
 ### What you can splice
 
 - Strings, numbers, bigints, booleans, `null` and `undefined`
-- Arrays and plain objects of these
 - Client scripts
-- Server components, as `<Post id="7" />`
+- Server components, from a variable, as `$promotion` [below](#decide-on-the-server)
+- Arrays and plain objects of any of these
 
-Anything else, such as a `Date`, a `Map` or a server function, is a type error. Convert it first:
+Anything else, such as a `Date`, a `Map` or a server function, is a type error, which `npm run typecheck` shows. Convert it first:
 
 ```tsx
 const date = post.createdAt.toLocaleDateString("en-US");

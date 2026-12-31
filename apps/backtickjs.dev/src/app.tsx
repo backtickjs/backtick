@@ -3,7 +3,7 @@ import { appendTrailingSlash } from "hono/trailing-slash";
 import { toHtml } from "./html.js";
 import { NOT_FOUND, urlOf } from "./pages.js";
 import {
-  PROJECT_FILES,
+  HOW_IT_WORKS,
   QUICK_START,
   SERVER_AND_CLIENT_CODE,
 } from "./pages/Docs.js";
@@ -19,9 +19,14 @@ app.get("/", (context) => context.html(HOME));
 
 // The docs, served as HTML.
 app.get("/docs/", (context) => context.html(QUICK_START));
-app.get("/docs/project-files/", (context) => context.html(PROJECT_FILES));
+app.get("/docs/how-it-works/", (context) => context.html(HOW_IT_WORKS));
 app.get("/docs/server-and-client-code/", (context) =>
   context.html(SERVER_AND_CLIENT_CODE),
+);
+
+// The page's old address. Not a GET route, which the sitemap would list.
+app.all("/docs/project-files/", (context) =>
+  context.redirect("/docs/how-it-works/", 301),
 );
 
 app.get("/react-summit-talk", (context) =>
