@@ -72,11 +72,3 @@ The result is a normal React Native screen, with native views.
 ```
 
 `FetchedScreen` loads `/how-it-works` from your server each time someone opens the screen. That's why a change is live as soon as you deploy: the next person to open the screen gets the new version. `Home` and the navigator come with `/`, so they update the next time the app starts.
-
-## Ship a change
-
-| What you changed                              | What to do                                                                                        |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `server/`                                     | Deploy your server                                                                                |
-| `client/`, or a package without native code   | Send an over-the-air update, such as [EAS Update](https://docs.expo.dev/eas-update/introduction/) |
-| A package with native code, or the app's icon | Release a new build                                                                               |

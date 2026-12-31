@@ -26,9 +26,15 @@ const ENTRIES: { name: string; pages: Entry[] }[] = [
       {
         path: "/docs/how-it-works/",
         title: "How it works",
-        description:
-          "How a screen gets from your server to the app, and what needs an app update.",
+        description: "How a screen gets from your server to the app.",
         file: "how-it-works.md",
+      },
+      {
+        path: "/docs/ship-a-change/",
+        title: "Ship a change",
+        description:
+          "When to deploy your server, send an over-the-air update or release a new build.",
+        file: "ship-a-change.md",
       },
     ],
   },
@@ -58,6 +64,7 @@ const ORDER = SECTIONS.flatMap((section) => section.pages);
 // alike, and nothing runs in the browser.
 export const QUICK_START: string = await docsPage("/docs/");
 export const HOW_IT_WORKS: string = await docsPage("/docs/how-it-works/");
+export const SHIP_A_CHANGE: string = await docsPage("/docs/ship-a-change/");
 export const SERVER_AND_CLIENT_CODE: string = await docsPage(
   "/docs/server-and-client-code/",
 );

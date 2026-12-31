@@ -6,6 +6,7 @@ import {
   HOW_IT_WORKS,
   QUICK_START,
   SERVER_AND_CLIENT_CODE,
+  SHIP_A_CHANGE,
 } from "./pages/Docs.js";
 import { HOME } from "./pages/Home.js";
 
@@ -20,6 +21,7 @@ app.get("/", (context) => context.html(HOME));
 // The docs, served as HTML.
 app.get("/docs/", (context) => context.html(QUICK_START));
 app.get("/docs/how-it-works/", (context) => context.html(HOW_IT_WORKS));
+app.get("/docs/ship-a-change/", (context) => context.html(SHIP_A_CHANGE));
 app.get("/docs/server-and-client-code/", (context) =>
   context.html(SERVER_AND_CLIENT_CODE),
 );
