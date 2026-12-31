@@ -33,6 +33,9 @@ With Backtick.js, every deploy goes live instantly. That means:
 
 ## What it looks like
 
+A file can mix two kinds of code. Server code runs on your server. Client
+scripts, in `` cs`…` ``, are written on the server but run on the client.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/example-dark.svg" />
   <img src="assets/example.svg" width="830" alt="A React Native screen in one server file. A Like component runs on the client and counts taps. A Post component runs on the server: it reads a post from the database and returns its title and a Like with its count." />

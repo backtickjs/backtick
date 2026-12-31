@@ -1,4 +1,4 @@
-How you ship a change depends on what you changed. Most of the time, you only deploy your server.
+Most changes only need a server deploy. Some need an app update instead:
 
 | What you changed                              | What to do                                                                                        |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |

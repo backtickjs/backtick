@@ -1,149 +1,133 @@
 import { html, raw } from "hono/html";
 import { chrome } from "../chrome.js";
+import { readPage, renderPage } from "../docs.js";
 import { toStaticHtml } from "../html.js";
 
 const COMMAND = "npx create-backtick-app@latest my-app --template expo";
-const PROMPT =
-  "Create a new Backtick.js app by following https://backtickjs.dev/docs/";
 
-// Each screen's request in the recording, in seconds: sent as the app starts
-// or on a tap, then 200 ms of loading. Sizes are the bundles' gzipped sizes,
-// measured on the TV Shows app.
-const REQUESTS = [
-  { start: 0.87, end: 1.07, path: "/", kb: 12 },
-  { start: 2.93, end: 3.13, path: "/show/82", kb: 10 },
-  { start: 5.4, end: 5.6, path: "/person/14072", kb: 3 },
-];
-
-// Copies a button's text and counts the click in Vercel Analytics. Lights each
-// request as the video makes it, reading the time every frame (timeupdate
-// fires only every ~250 ms).
+// Copies the command, and counts the click in Vercel Analytics.
 const SCRIPT = `
-for (const button of document.querySelectorAll("[data-copy]")) {
-  const label = button.textContent;
-  button.addEventListener("click", async () => {
-    window.va("event", { name: button.dataset.event });
-    await navigator.clipboard.writeText(button.dataset.copy);
-    button.textContent = "Copied";
-    setTimeout(() => (button.textContent = label), 1500);
-  });
-}
-
-const video = document.querySelector("video");
-const requests = [...document.querySelectorAll(".request")].map((row) => ({
-  row,
-  size: row.lastElementChild,
-  text: row.lastElementChild.textContent,
-  start: Number(row.dataset.start),
-  end: Number(row.dataset.end),
-}));
-const tick = () => {
-  const time = video.currentTime;
-  for (const { row, size, text, start, end } of requests) {
-    const loading = time >= start && time <= end;
-    row.style.visibility = time >= start ? "visible" : "hidden";
-    row.classList.toggle("network-loading", loading);
-    size.textContent = loading ? "" : text;
-  }
-  requestAnimationFrame(tick);
-};
-requestAnimationFrame(tick);
+const copy = document.querySelector("[data-copy]");
+copy.addEventListener("click", async () => {
+  window.va("event", { name: "Copy command" });
+  await navigator.clipboard.writeText(copy.dataset.copy);
+  copy.textContent = "Copied";
+  setTimeout(() => (copy.textContent = "Copy"), 1500);
+});
 `;
 
+const HEADING =
+  "text-[clamp(28px,4vw,40px)] leading-[1.1] font-bold tracking-[-0.03em]";
+
+// The README's reasons, in its words.
+const BENEFITS = [
+  {
+    title: "Ship features faster",
+    text: "Release each one when it's ready, with no release train to wait for.",
+  },
+  {
+    title: "Instant hotfixes and rollbacks",
+    text: "Both are just a deploy. Users get the fix the next time they open the screen.",
+  },
+  {
+    title: "Faster experiments",
+    text: html`An A/B test is an
+      <code class="font-mono text-[0.9em] text-ink">if</code> on your server. It
+      starts when you deploy, so you get results sooner.`,
+  },
+  {
+    title: "Fewer versions to support",
+    text: "Every new open gets the latest screen, so old ones don't linger for months.",
+  },
+];
+
+const EXAMPLE = await renderPage(await readPage("home-example.md"));
+
 // The home page, its whole content in the document like the docs', for
-// readers and agents alike. The script only adds the copy buttons and the
-// log following the video.
+// readers and agents alike. The script only runs the copy button.
 export const HOME: string = await toStaticHtml(
   {
     path: "/",
-    title: "Backtick.js · Fully server-driven React Native",
+    title: "Backtick.js · Write React Native on your server, ship instantly",
     description:
-      "Fully server-driven React Native. Next.js for mobile. Ship your" +
-      " React Native app as fast as a website, and keep it fully native.",
+      "An open-source framework for serving React Native screens from your" +
+      " server. Each screen is fetched when it opens, so changes go live as" +
+      " soon as you deploy.",
   },
   chrome(
-    html`<div
-        class="my-auto grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto]"
-      >
-        <div>
-          <h1
-            class="max-w-[12.5em] text-[clamp(34px,6.4vw,72px)] leading-[1.02] font-extrabold tracking-[-0.045em]"
+    html`<div class="pt-10 sm:pt-14">
+        <h1
+          class="max-w-[12.5em] text-[clamp(34px,5.4vw,62px)] leading-[1.05] font-extrabold tracking-[-0.045em] text-balance"
+        >
+          Write React&nbsp;Native on your server, ship instantly.
+        </h1>
+        <p class="mt-[26px] max-w-[620px] text-xl leading-[1.55] text-muted">
+          Backtick.js is an open-source framework for serving React Native
+          screens from your server. Each screen is fetched when it opens, so
+          changes go live as soon as you deploy. No app update or restart
+          required.
+        </p>
+        <div
+          class="mt-[34px] inline-flex max-w-full items-center gap-3 rounded-full border border-ink py-1.5 pr-1.5 pl-4 font-mono text-[13px] sm:pl-5 sm:text-[15px]"
+        >
+          <code class="min-w-0 truncate"
+            ><span class="text-muted select-none">$ </span>${COMMAND}</code
           >
-            Fully
-            <span class="text-shine whitespace-nowrap">server-driven</span>
-            React&nbsp;Native.
-          </h1>
-          <p class="mt-[26px] max-w-[720px] text-xl leading-[1.55] text-muted">
-            Next.js for mobile. Ship your React Native app as fast as a website,
-            and keep it fully native.
-          </p>
-          <div class="mt-[34px] flex flex-wrap gap-3">
-            <div
-              class="inline-flex max-w-full items-center gap-3 rounded-full border border-ink py-1.5 pr-1.5 pl-4 font-mono text-[13px] sm:pl-5 sm:text-[15px]"
-            >
-              <code class="scrollbar-none overflow-x-auto whitespace-nowrap"
-                ><span class="text-muted select-none">$ </span>${COMMAND}</code
-              >
-              <button
-                data-copy="${COMMAND}"
-                data-event="Copy command"
-                class="flex-none cursor-pointer rounded-full border border-ink bg-ink px-3.5 py-2 font-sans text-sm font-medium text-paper transition hover:opacity-90 sm:px-4"
-              >
-                Copy
-              </button>
-            </div>
-            <button
-              data-copy="${PROMPT}"
-              data-event="Copy prompt"
-              class="inline-flex cursor-pointer items-center rounded-full border border-ink px-[22px] py-[13px] font-sans text-[15px] font-semibold text-ink transition hover:-translate-y-px hover:shadow-lg"
-            >
-              Copy prompt
-            </button>
-          </div>
-        </div>
-        <!-- The TV Shows app, made with Backtick.js, and the requests it makes. -->
-        <div class="relative mx-auto">
-          <div class="phone mx-auto">
-            <video
-              src="/videos/tv-shows.mp4"
-              autoplay
-              muted
-              loop
-              playsinline
-            ></video>
-          </div>
-          <div
-            class="relative left-1/2 z-10 -mt-12 w-[min(320px,calc(100vw-32px))] -translate-x-1/2 lg:absolute lg:-bottom-14 lg:-left-40 lg:mt-0 lg:w-72 lg:translate-x-0"
+          <button
+            data-copy="${COMMAND}"
+            class="flex-none cursor-pointer rounded-full border border-ink bg-ink px-3.5 py-2 font-sans text-sm font-medium text-paper transition hover:opacity-90 sm:px-4"
           >
-            <div
-              class="overflow-hidden rounded-xl border border-white/15 bg-code font-mono text-[13px] text-code-ink shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)]"
-            >
-              <div class="border-b border-code-line px-4">
-                <span
-                  class="inline-block border-b-2 border-[#0891b2] py-1.5 text-code-ink"
-                  >Network</span
-                >
-              </div>
-              <div class="min-h-[88px] py-2">
-                ${REQUESTS.map(
-                  (request) =>
-                    html`<div
-                      data-start="${request.start}"
-                      data-end="${request.end}"
-                      class="request grid grid-cols-[3ch_1fr_auto] gap-3 px-4 leading-6"
-                    >
-                      <span class="text-zinc-400">GET</span>
-                      <span class="truncate">${request.path}</span>
-                      <span class="text-right text-zinc-400"
-                        >${request.kb} kB of JS</span
-                      >
-                    </div>`,
-                )}
-              </div>
-            </div>
-          </div>
+            Copy
+          </button>
         </div>
       </div>
+      <section class="pt-14 sm:pt-16">
+        <h2 class="${HEADING}">Why Backtick.js?</h2>
+        <p class="mt-4 text-lg text-muted">
+          A code change can be ready long before it reaches most users.
+        </p>
+        <picture>
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset="/images/rollout-dark.svg"
+          />
+          <img
+            src="/images/rollout.svg"
+            width="866"
+            height="402"
+            alt="Line chart: share of traffic on the new version, by days after a deploy. Backtick.js is at 100% from the moment of the deploy, because each screen is fetched from your server when it opens. EAS Update is at about 70% after 1 day, 86% after 2 and 93% after 3, because it downloads first and runs on the next launch. A store release is at about 1% after 1 day, 45% after 2 and 78% after 3, because it waits for review, then for people to update."
+            class="mt-8 h-auto w-full max-w-[866px]"
+          />
+        </picture>
+        <ul class="mt-12 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+          ${BENEFITS.map(
+            ({ title, text }) =>
+              html`<li class="max-w-[30rem]">
+                <h3 class="font-semibold">${title}</h3>
+                <p class="mt-1 text-muted">${text}</p>
+              </li>`,
+          )}
+        </ul>
+      </section>
+      <section
+        class="grid grid-cols-[minmax(0,1fr)] gap-x-12 pt-24 lg:grid-cols-2"
+      >
+        <div>
+          <h2 class="${HEADING}">What it looks like</h2>
+          <p class="mt-4 max-w-[30rem] text-lg text-muted">
+            A file can mix two kinds of code. Server code runs on your server.
+            Client scripts, in
+            <code class="font-mono text-[0.9em] text-ink">cs\`…\`</code>, are
+            written on the server but run on the client.
+          </p>
+          <a
+            href="/docs/"
+            class="mt-7 inline-flex rounded-full border border-ink bg-ink px-[22px] py-[13px] text-[15px] font-semibold text-paper transition hover:opacity-90"
+            >Read the docs</a
+          >
+        </div>
+        <div class="mt-4 lg:-mt-6">${raw(EXAMPLE)}</div>
+      </section>
       <script type="module">
         ${raw(SCRIPT)};
       </script>`,

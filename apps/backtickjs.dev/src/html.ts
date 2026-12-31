@@ -91,7 +91,7 @@ function documentOf({ path, title, description }: Meta, body: string): string {
     <meta property="og:image" content="${ORIGIN}/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Backtick.js: fully server-driven React Native.">
+    <meta property="og:image:alt" content="Backtick.js: Write React Native on your server, ship instantly.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
