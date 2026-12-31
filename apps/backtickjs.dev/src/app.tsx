@@ -26,11 +26,6 @@ app.get("/docs/server-and-client-code/", (context) =>
   context.html(SERVER_AND_CLIENT_CODE),
 );
 
-// The page's old address. Not a GET route, which the sitemap would list.
-app.all("/docs/project-files/", (context) =>
-  context.redirect("/docs/how-it-works/", 301),
-);
-
 app.get("/react-summit-talk", (context) =>
   context.redirect(
     "https://gitnation.com/contents/vibe-code-react-native-apps-from-your-phone-no-computer-needed",
