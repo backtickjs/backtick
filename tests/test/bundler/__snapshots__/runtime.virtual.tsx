@@ -37,17 +37,6 @@ function appRuntime(bundles: Record<string, string>) {
   return { runtime, requests };
 }
 
-// A bundle run as a page runs one: no runtime, a `require` of its own.
-function runOnPage(code: string): unknown {
-  const module = { exports: {} as unknown };
-  new Function("module", "exports", "require", code)(
-    module,
-    module.exports,
-    () => ({ answer: 41 }),
-  );
-  return module.exports;
-}
-
 describe("$runtime", () => {
   it("loads a bundle through the runtime that ran the script", async () => {
     const screen = await bundleOf(cs.lift(0 || (() => __cs_answer + 1)()));
@@ -69,16 +58,8 @@ describe("$runtime", () => {
     assert.equal(app.exec(outer), app);
   });
 
-  it("throws as the bundle starts where nothing provides one", async () => {
-    const root = await bundleOf(cs.lift(0 || (() => () => (cs.splice((runtime))))()));
-    assert.throws(
-      () => runOnPage(root),
-      /\$runtime is missing: run this bundle with createRuntime/,
-    );
-  });
-
-  it("is declared only in a bundle that reads it", async () => {
-    assert.doesNotMatch(await bundleOf(cs.lift(0 || (() => 1)())), /\$runtime/);
+  it("is only in a bundle that reads it", async () => {
+    assert.doesNotMatch(await bundleOf(cs.lift(0 || (() => 1)())), /runtime/);
   });
 });
 

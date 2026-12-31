@@ -12,12 +12,6 @@ const SCRIPT_DECLARATION = `const $script = (run) => {
   return module.exports.default;
 };`;
 
-// The runtime that ran this bundle, required of whatever runs it.
-const RUNTIME_DECLARATION = `if (module.runtime === undefined) {
-  throw new Error("$runtime is missing: run this bundle with createRuntime");
-}
-const $runtime = module.runtime;`;
-
 // One value per app, shared by all its bundles: the first that needs it makes
 // it. The runtime hands every bundle it runs the same cache; a bundle run
 // without one has its own.
@@ -50,9 +44,6 @@ export function printBundle(
   const module = new ModuleWriter(withMap);
   module.line("// @backtickjs");
   module.line('"use strict";');
-  if (tree.readsRuntime) {
-    module.line(RUNTIME_DECLARATION);
-  }
   module.line(SCRIPT_DECLARATION);
   module.line(SINGLETON_DECLARATION);
   for (const [script, label] of tree.modules) {

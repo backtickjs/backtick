@@ -29,8 +29,6 @@ export interface BundleTree {
   // its key.
   readonly constants: readonly (readonly [string, string, string?])[];
   readonly root: string;
-  // whether a script reads the runtime that ran the bundle, `$runtime`
-  readonly readsRuntime: boolean;
 }
 
 // Names a binding may not take: what strict code cannot bind. Every name the
@@ -72,7 +70,6 @@ export async function buildBundle(
 ): Promise<BundleTree> {
   const checkModule = createModuleCheck(clientModules, refuseModule);
   const cacheKeyOf = createCacheKeys();
-  let readsRuntime = false;
   // Each module's label, in the order rendering first reaches it, which is the
   // order the bundle declares them in. Every run of a `cs` shares its module.
   const labels = new Map<ScriptModule, string>();
@@ -212,8 +209,7 @@ export async function buildBundle(
       return renderJsx(spliceable);
     }
     if (isClientRuntime(spliceable)) {
-      readsRuntime = true;
-      return "$runtime";
+      return "module.runtime";
     }
     if (
       spliceable === null ||
@@ -331,5 +327,5 @@ export async function buildBundle(
   // Every server component first, so siblings run at once; then the drawing,
   // in order. Nothing encloses the root, so nothing it holds can capture.
   const root = render(await expandServerComponents(spliceable));
-  return { modules: labels, constants, root, readsRuntime };
+  return { modules: labels, constants, root };
 }

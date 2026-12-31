@@ -3,8 +3,8 @@ import type { Runtime } from "./createRuntime.js";
 
 /**
  * In a script, `$runtime`: the runtime that ran the bundle, to fetch and run
- * other bundles as the app does. A bundle that uses it throws as it starts if
- * what runs it provides none, as a page's own few lines don't.
+ * other bundles as the app does. Only `createRuntime` provides one: it's
+ * undefined in a bundle a page runs with its own few lines.
  */
 export interface ClientRuntime extends Client<Runtime> {
   readonly "@backtickjs": "ClientRuntime";

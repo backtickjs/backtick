@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { build } from "@backtickjs/bundler";
 import { createRuntime, prelude, runtime } from "@backtickjs/core";
 const $module_1 = {
-  id: "1vg6j018arlak",
+  id: "ckalkbmt7qvp",
   code: '(module, exports, require) => {\nexports.default = () => ({\n    answer: require("app").answer\n});\n}',
   map: '{"version":3,"file":"module.jsx","mappings":";kBAYmB;IACRA,MAAA,EAAAC,OAAA,QAAAD;CAAA","names":["answer","require"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [],
@@ -12,33 +12,33 @@ const $module_1 = {
 };
 const $prelude_1 = prelude.cs.create($module_1, []);
 const $module_2 = {
-  id: "1rnavthu0ajo9",
+  id: "3g27813q3ax1a",
   code: "(module, exports, require) => {\nexports.default = $prelude0 => {\n    const { answer } = $prelude0();\n    return answer + 1;\n};\n}",
-  map: '{"version":3,"file":"module.jsx","mappings":";kBAoDqCA,SAAA;;WAAAC,MAAM,GAAG,CAAC;CAAA","names":["$prelude0","answer"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAyCqCA,SAAA;;WAAAC,MAAM,GAAG,CAAC;CAAA","names":["$prelude0","answer"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_3 = {
-  id: "3altjct6dfu9r",
+  id: "3mm3z90ahuee4",
   code: '(module, exports, require) => {\nexports.default = $splice0 => $splice0().load("https://app.example/screen");\n}',
-  map: '{"version":3,"file":"module.jsx","mappings":";kBAuDSA,QAAA,IAAAA,QAAA,EAAQ,CAACC,IAAI,CAAC,4BAA4B,CAAC","names":["$splice0","load"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA4CSA,QAAA,IAAAA,QAAA,EAAQ,CAACC,IAAI,CAAC,4BAA4B,CAAC","names":["$splice0","load"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_4 = {
-  id: "ewfb7d7p2z1o",
+  id: "1rt89tfst9bbp",
   code: "(module, exports, require) => {\nexports.default = $splice0 => $splice0();\n}",
-  map: '{"version":3,"file":"module.jsx","mappings":";kBAiEoCA,QAAA,IAAAA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAsDoCA,QAAA,IAAAA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [{ kind: "splice", bindings: [] }],
   dependencies: [],
   scope: "function",
 };
 const $module_5 = {
-  id: "2mumm78vsbewc",
+  id: "158y1otl4553r",
   code: "(module, exports, require) => {\nexports.default = ($splice0, $splice1) => $splice0().exec($splice1());\n}",
-  map: '{"version":3,"file":"module.jsx","mappings":";kBAmEoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAQ,CAACE,IAAI,CAACD,QAAA,EAAM,CAAC","names":["$splice0","$splice1","exec"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBAwDoC,CAAAA,QAAA,EAAAC,QAAA,KAAAD,QAAA,EAAQ,CAACE,IAAI,CAACD,QAAA,EAAM,CAAC","names":["$splice0","$splice1","exec"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [
     { kind: "splice", bindings: [] },
     { kind: "splice", bindings: [] },
@@ -47,17 +47,9 @@ const $module_5 = {
   scope: "function",
 };
 const $module_6 = {
-  id: "3gawqe4zd64pn",
-  code: "(module, exports, require) => {\nexports.default = $splice0 => () => $splice0();\n}",
-  map: '{"version":3,"file":"module.jsx","mappings":";kBAwEmCA,QAAA,UAAMA,QAAA,EAAQ","names":["$splice0"],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
-  params: [{ kind: "splice", bindings: [] }],
-  dependencies: [],
-  scope: "function",
-};
-const $module_7 = {
-  id: "38o02dvvy28rw",
+  id: "i0qezl17veha",
   code: "(module, exports, require) => {\nexports.default = () => 1;\n}",
-  map: '{"version":3,"file":"module.jsx","mappings":";kBAgF0C,OAAC","names":[],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
+  map: '{"version":3,"file":"module.jsx","mappings":";kBA6D0C,OAAC","names":[],"ignoreList":[],"sources":["bundler/runtime.test.tsx"]}',
   params: [],
   dependencies: [],
   scope: "function",
@@ -82,16 +74,6 @@ function appRuntime(bundles) {
   });
   return { runtime, requests };
 }
-// A bundle run as a page runs one: no runtime, a `require` of its own.
-function runOnPage(code) {
-  const module = { exports: {} };
-  new Function("module", "exports", "require", code)(
-    module,
-    module.exports,
-    () => ({ answer: 41 }),
-  );
-  return module.exports;
-}
 describe("$runtime", () => {
   it("loads a bundle through the runtime that ran the script", async () => {
     const screen = await bundleOf(cs.create($module_2, [$prelude_1]));
@@ -109,14 +91,7 @@ describe("$runtime", () => {
     const outer = await bundleOf(cs.create($module_5, [runtime, inner]));
     assert.equal(app.exec(outer), app);
   });
-  it("throws as the bundle starts where nothing provides one", async () => {
-    const root = await bundleOf(cs.create($module_6, [runtime]));
-    assert.throws(
-      () => runOnPage(root),
-      /\$runtime is missing: run this bundle with createRuntime/,
-    );
-  });
-  it("is declared only in a bundle that reads it", async () => {
-    assert.doesNotMatch(await bundleOf(cs.create($module_7, [])), /\$runtime/);
+  it("is only in a bundle that reads it", async () => {
+    assert.doesNotMatch(await bundleOf(cs.create($module_6, [])), /runtime/);
   });
 });
