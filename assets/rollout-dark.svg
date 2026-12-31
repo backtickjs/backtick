@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 74 830 422" width="830" height="422" role="img" aria-label="Traffic on the new version after a deploy"><style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}
-.u{font-size:18px}.n{font-size:18px;font-weight:600;letter-spacing:-.01em}.k{font-weight:600}.small{display:none}
-@media(max-width:560px){text{font-size:23px}.u{font-size:26px}.n{font-size:26px}.small{display:inline}.wide{display:none}}</style><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b82f6" stop-opacity="0.3"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><text x="0" y="98" class="u" fill="#a1a1aa">Traffic on the new version</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36 106 866 402" width="866" height="402" role="img" aria-label="Traffic on the new version after a deploy"><style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}
+.n{font-size:18px;font-weight:600;letter-spacing:-.01em}.k{font-weight:600}
+@media(max-width:560px){text{font-size:21.5px}.n{font-size:23.5px}}</style><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3b82f6" stop-opacity="0.3"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><text transform="translate(-16 306) rotate(-90)" text-anchor="middle" fill="#a1a1aa">Traffic on the new version</text>
 <path d="M82 166H820V446H82Z" fill="url(#f)"/>
 <path d="M52 446.0H820" stroke="#2a2e36"/>
 <text x="0" y="452" class="" fill="#a1a1aa">0%</text>
@@ -15,10 +15,8 @@
 <circle cx="820" cy="186.7" r="4" fill="#7d8590" stroke="#0d1117" stroke-width="2"/>
 <circle cx="820" cy="166.0" r="5" fill="#3b82f6" stroke="#0d1117" stroke-width="2"/>
 <text x="82" y="148"><tspan class="n" fill="#fafafa">Backtick.js</tspan><tspan dx="10" fill="#a1a1aa">Each screen is fetched from your server when it opens</tspan></text>
-<text class="wide" x="426.4" y="249"><tspan class="n" fill="#fafafa">EAS Update</tspan><tspan x="426.4" dy="1.4em" fill="#a1a1aa">Downloads first, runs</tspan><tspan x="426.4" dy="1.4em" fill="#a1a1aa">on next launch</tspan></text>
-<text class="small" x="219.76" y="338"><tspan class="n" fill="#fafafa">EAS Update</tspan><tspan x="219.76" dy="1.4em" fill="#a1a1aa">Downloads first, runs</tspan><tspan x="219.76" dy="1.4em" fill="#a1a1aa">on next launch</tspan></text>
-<text class="wide" x="591.22" y="332.789"><tspan class="n" fill="#fafafa">Store release</tspan><tspan x="591.22" dy="1.4em" fill="#a1a1aa">Waits for review, then</tspan><tspan x="591.22" dy="1.4em" fill="#a1a1aa">for people to update</tspan></text>
-<text class="small" x="591.22" y="339.789"><tspan class="n" fill="#fafafa">Store release</tspan><tspan x="591.22" dy="1.4em" fill="#a1a1aa">Waits for review, then</tspan><tspan x="591.22" dy="1.4em" fill="#a1a1aa">for people to update</tspan></text>
+<text x="219.76" y="338"><tspan class="n" fill="#fafafa">EAS Update</tspan><tspan x="219.76" dy="1.4em" fill="#a1a1aa">Downloads first, runs</tspan><tspan x="219.76" dy="1.4em" fill="#a1a1aa">on next launch</tspan></text>
+<text x="591.22" y="338"><tspan class="n" fill="#fafafa">Store release</tspan><tspan x="591.22" dy="1.4em" fill="#a1a1aa">Waits for review, then</tspan><tspan x="591.22" dy="1.4em" fill="#a1a1aa">for people to update</tspan></text>
 <text x="82" y="480" class="k" fill="#fafafa" text-anchor="middle" >Deploy</text>
 <text x="328" y="480" class="" fill="#a1a1aa" text-anchor="middle" >1 day</text>
 <text x="574" y="480" class="" fill="#a1a1aa" text-anchor="middle" >2 days</text>

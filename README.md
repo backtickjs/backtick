@@ -1,18 +1,18 @@
-<a href="https://backtickjs.dev/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
-    <img src="assets/logo.svg" alt="Backtick.js" width="300" />
-  </picture>
-</a>
-
-<br />
+<p>
+  <a href="https://backtickjs.dev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
+      <img src="assets/logo.svg" alt="Backtick.js" width="300" />
+    </picture>
+  </a>
+</p>
 
 [![npm](https://img.shields.io/npm/v/@backtickjs/core)](https://www.npmjs.com/package/@backtickjs/core)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Backtick.js is an open-source framework for serving React Native screens
-directly from your server. Your app fetches the latest version each time a
-screen opens, so changes go live as soon as you deploy. No app update or restart
+directly from your server. Each screen is fetched from your server when it
+opens, so changes go live as soon as you deploy. No app update or restart
 required.
 
 ## Why Backtick.js?
@@ -34,8 +34,8 @@ With Backtick.js, every deploy goes live instantly. That means:
 ## What it looks like
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/example-dark.png" />
-  <img src="assets/example.png" width="830" alt="A React Native screen in one server file. A Like component runs on the client and counts taps. A Post component runs on the server: it reads a post from the database and returns its title and a Like with its count." />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/example-dark.svg" />
+  <img src="assets/example.svg" width="830" alt="A React Native screen in one server file. A Like component runs on the client and counts taps. A Post component runs on the server: it reads a post from the database and returns its title and a Like with its count." />
 </picture>
 
 <details>
@@ -53,7 +53,12 @@ const cs = prelude`
 // Runs on the client
 const Like = cs`(props: { count: number }) => {
   const [count, setCount] = useState(props.count);
-  return <Button title={"♥ " + count} onPress={() => setCount(count + 1)} />;
+  return (
+    <Button
+      title={"♥ " + count}
+      onPress={() => setCount(count + 1)}
+    />
+  );
 }`;
 
 // Runs on the server, for each request
