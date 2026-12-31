@@ -31,6 +31,18 @@ const ENTRIES: { name: string; pages: Entry[] }[] = [
       },
     ],
   },
+  {
+    name: "Learn",
+    pages: [
+      {
+        path: "/docs/server-and-client-code/",
+        title: "Server and client code",
+        description:
+          "What runs on your server, what runs in the app, and how values go from one to the other.",
+        file: "server-and-client-code.md",
+      },
+    ],
+  },
 ];
 
 const SECTIONS: DocsSection[] = ENTRIES.map((section) => ({
@@ -45,6 +57,9 @@ const ORDER = SECTIONS.flatMap((section) => section.pages);
 // alike, and nothing runs in the browser.
 export const QUICK_START: string = await docsPage("/docs/");
 export const PROJECT_FILES: string = await docsPage("/docs/project-files/");
+export const SERVER_AND_CLIENT_CODE: string = await docsPage(
+  "/docs/server-and-client-code/",
+);
 
 // The docs page at `path`, with the sidebar beside it and the pages before
 // and after it in the sidebar's order below.

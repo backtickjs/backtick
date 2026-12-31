@@ -1,4 +1,4 @@
 {
   "plugins": ["@backtickjs/prettier-plugin"],
-  "overrides": [{ "files": "content/**/*.md", "options": { "printWidth": 90 } }]
+  "overrides": [{ "files": "content/**/*.md", "options": { "printWidth": 60 } }]
 }

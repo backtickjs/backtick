@@ -2,7 +2,11 @@ import { Hono } from "hono";
 import { appendTrailingSlash } from "hono/trailing-slash";
 import { toHtml } from "./html.js";
 import { NOT_FOUND, urlOf } from "./pages.js";
-import { PROJECT_FILES, QUICK_START } from "./pages/Docs.js";
+import {
+  PROJECT_FILES,
+  QUICK_START,
+  SERVER_AND_CLIENT_CODE,
+} from "./pages/Docs.js";
 import { HOME } from "./pages/Home.js";
 
 // The site's routes, as Vercel's function and the preview serve them.
@@ -16,6 +20,9 @@ app.get("/", (context) => context.html(HOME));
 // The docs, served as HTML.
 app.get("/docs/", (context) => context.html(QUICK_START));
 app.get("/docs/project-files/", (context) => context.html(PROJECT_FILES));
+app.get("/docs/server-and-client-code/", (context) =>
+  context.html(SERVER_AND_CLIENT_CODE),
+);
 
 app.get("/react-summit-talk", (context) =>
   context.redirect(
