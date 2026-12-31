@@ -183,6 +183,16 @@ function at(origin?: string) {
   return { requests, runtime };
 }
 
+test("a bundle reads the origin of the runtime that runs it", () => {
+  const origin = bundle<string>("module.exports = module.runtime.origin;");
+  const runtime = createRuntime({ ...empty, origin: "https://a.example" });
+  assert.equal(runtime.exec(origin), "https://a.example");
+  assert.equal(runtime.create().exec(origin), "https://a.example");
+  const other = runtime.create({ origin: "https://b.example" });
+  assert.equal(other.exec(origin), "https://b.example");
+  assert.equal(createRuntime(empty).exec(origin), undefined);
+});
+
 test("init says what a request sends", async () => {
   const { requests, runtime } = at("https://api.test");
   await runtime.fetch("/save", { method: "POST", body: "data" });

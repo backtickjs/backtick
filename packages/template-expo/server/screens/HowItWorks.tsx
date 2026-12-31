@@ -39,8 +39,8 @@ const steps = [
   },
   {
     title: "$ puts a value into client code",
-    text: "In server/screens/Home.tsx, $origin is a server value, and $Counter and $styles are cs values, all used on the phone.",
-    code: '$origin + "/assets/logo.png"',
+    text: "In server/screens/HowItWorks.tsx, $props.title is a server value, and $Appear is a client component, both used on the phone.",
+    code: "{$props.title}",
   },
   {
     title: "Packages come from the app",

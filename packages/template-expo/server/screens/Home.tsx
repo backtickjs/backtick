@@ -1,5 +1,5 @@
 // Server and client code share this file.
-import { prelude } from "@backtickjs/core";
+import { prelude, runtime } from "@backtickjs/core";
 import { useColors } from "../colors.js";
 import { ThemedText } from "../components/ThemedText.js";
 import { ThemedView } from "../components/ThemedView.js";
@@ -48,12 +48,12 @@ const Counter = cs`() => {
 }`;
 
 // A server component: it runs on your server for each request.
-export function Home({ origin }: { origin: string }) {
+export function Home() {
   return cs`(
     <$ThemedView style={{ flex: 1 }}>
       <SafeAreaView style={$styles.screen}>
         <Image
-          source={{ uri: $origin + "/assets/logo.png" }}
+          source={{ uri: $runtime.origin + "/assets/logo.png" }}
           style={$styles.logo}
         />
         <$ThemedText type="title">

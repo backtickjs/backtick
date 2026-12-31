@@ -18,6 +18,8 @@ export interface RuntimeOptions {
 export interface Runtime {
   /** Each module it provides, at its package's version. */
   readonly modules: Readonly<Record<string, string>>;
+  /** Your server's URL, as passed to `createRuntime`. */
+  readonly origin: string | undefined;
   /**
    * Runs `bundle` and returns its value, as it is: a promise if its root is
    * one. Throws a `TypeError` for text that isn't valid JavaScript, such as
@@ -44,7 +46,7 @@ export interface Runtime {
    * Creates a runtime with the same modules but its own cache; `origin` and
    * `fetch` are this runtime's unless given.
    */
-  create(options?: {
+  create(overrides?: {
     readonly fetch?: (request: Request) => Response | Promise<Response>;
     readonly origin?: string;
   }): Runtime;
@@ -82,6 +84,7 @@ export function createRuntime(options: RuntimeOptions): Runtime {
   // Handed to every bundle it runs, as `module.runtime`: a script's `$runtime`.
   const runtime: Runtime = {
     modules,
+    origin,
     exec<T>(bundle: Bundle<T>): T {
       // Only a prefix, so the bundler can add to the line later.
       if (!bundle.startsWith("// @backtickjs")) {

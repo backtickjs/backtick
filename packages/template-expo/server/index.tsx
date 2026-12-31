@@ -16,8 +16,7 @@ app.use(compress());
 app.use(cors());
 
 app.get("/", (c) => {
-  const origin = new URL(c.req.url).origin;
-  const home = <Home origin={origin} />;
+  const home = <Home />;
   return render(c.req.raw, cs`<$Navigator home={$home} />`);
 });
 app.get("/how-it-works", (c) => {
